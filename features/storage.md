@@ -264,7 +264,16 @@ HexOS removes its own managed access as part of deletion. Other app dependencies
 
 If HexOS can't read the settings of every installed app, it won't delete the pool, because it can't confirm that no app uses it. Try again. If the message keeps coming back, contact support.
 
-You cannot delete your only pool or the pool currently used for Apps. A pool used by a virtual machine, Buddy Backups or an active storage operation may also be blocked. Follow the message shown in HexOS before trying again.
+You cannot delete your only pool or the pool currently used for Apps. These also block deletion, even when they are stopped or turned off:
+
+- A virtual machine with disks or shared folders on the pool
+- A TrueNAS container on the pool
+- An iSCSI share on the pool
+- A replication task, or HexOS App Backup, that copies to or from the pool
+- Buddy Backups from the pool
+- An active storage operation on the pool
+
+Each message names what is using the pool. Remove it or move it to another pool, then try again. If HexOS can't check one of these, it won't delete the pool. Try again later.
 
 If deletion fails, read its **Activity Center** entry and check whether the pool is still listed in **Storage**. Keep the drives connected while you investigate. If the result is unclear, contact support with the pool name and a screenshot of the error.
 
