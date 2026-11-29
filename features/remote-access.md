@@ -321,6 +321,50 @@ Regions follow where the relay thinks a visitor's internet address is. A visitor
 
 A change stops new connections. A device that is already connected stays connected until it reconnects. To turn a device away at once, ban it in the **Devices** tab.
 
+### What a blocked visitor sees
+
+The relay turns a visitor away before any page loads, so it can't show a message. The browser shows a connection error instead, such as `ERR_SSL_PROTOCOL_ERROR`. A phone app usually says it can't connect. Nothing is wrong with your server when this happens.
+
+When your apps open from home but not from somewhere else, check your Geo-restrictions first. A mobile network or a VPN can make a visitor appear to be in another country, and that includes you.
+
+### When HexOS tells you a region was blocked
+
+When Geo-restrictions turn visitors away, HexOS tells you. The alert shows in the app's **Anywhere** tab, in **Settings** > **Anywhere**, and in the notifications under **Needs attention**. It names the app and the country, for example "Geo-restrictions blocked at least 12 connections to Immich from United States."
+
+<details>
+<summary> A blocked region alert </summary>
+
+![geo-alert-overview.png](/features/remote-access/geo-alert-overview.png){.medium .framed}
+</details>
+
+The count is a lower bound. The relay records a burst of attempts as one, so the real number can be higher.
+
+- To let that country in, click **Allow** with the country's name, then click it again in the dialog to confirm. HexOS adds only that country to your list. Your other regions and blocked IP addresses stay as they are.
+
+<details>
+<summary> Allow a country </summary>
+
+![geo-allow-confirm.png](/features/remote-access/geo-allow-confirm.png){.medium .framed}
+</details>
+
+- To keep your regions as they are, click **Keep my settings**, then **Dismiss alert**. The alert goes away until visitors from that country are turned away again after you next change your regions.
+
+<details>
+<summary> Keep your settings </summary>
+
+![geo-keep-confirm.png](/features/remote-access/geo-keep-confirm.png){.medium .framed}
+</details>
+
+When the relay can't tell which country a visitor came from, the alert says so. It offers **Review regions** instead of **Allow**, which opens the **Security** tab. When your list already has 50 regions, remove one before you can add another.
+
+Each address with Geo-restrictions also shows **Only reachable from:** and the regions on your list, so you can see the limit where you use the address.
+
+> **Tip:** Before you save a list that leaves out the country you're connecting from, the **Security** tab warns you that it would block you. Click **Include** with your country's name to add it, or **Save anyway**.
+{.is-tip}
+
+> **Help:** If your own Command Deck address is blocked, open [deck.hexos.com](https://deck.hexos.com) and change your regions there. When Remote Management is off, use the local Command Deck at home.
+{.is-troubleshooting}
+
 ## Use your own domain
 
 If you own a domain, your apps can use it: Jellyfin answers at `jellyfin.example.com` instead of its relay address.
