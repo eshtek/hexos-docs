@@ -15,6 +15,7 @@ Stay up to date with the latest news and updates from the HexOS team.
 Subscribe by RSS at [feeds.hexos.com](https://feeds.hexos.com) to get new posts in your feed reader.
 
 ## 2026
+- [Our Black Friday Sale Is Now a Holiday Sale - November 29, 2026](/blog/2026-11-29)
 - [HexOS Is Now in the TrueNAS App Catalog - November 24, 2026](/blog/2026-11-24-truenas-app-catalog)
 - [Black Friday Is Here, With Three New Ways to Get HexOS - November 24, 2026](/blog/2026-11-24)
 - [Introducing HexOS Anywhere - November 13, 2026](/blog/2026-11-13)
