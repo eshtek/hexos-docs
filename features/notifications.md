@@ -44,6 +44,8 @@ Click **View all** in the bell, or open **Settings** > **Notifications**. The hi
 
 Click a tab to filter the history. **Mark all read** on this page marks the open unread messages as read. Running work is shown in the bell's **Jobs** tab; history is for reviewing earlier activity.
 
+A pool deletion notice can move to history automatically. If its outcome is unclear, see [What if HexOS can’t confirm the deletion?](/features/storage#delete-an-extra-pool).
+
 ## Types of notification
 
 | Type | What to check |
