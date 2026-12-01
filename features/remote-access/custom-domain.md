@@ -47,9 +47,19 @@ New to HexOS Anywhere? [HexOS Anywhere](/features/remote-access) covers the rest
 </details>
 
 
+5. To share your first app, click **Choose an app**, then pick its name. In the app's **Anywhere** tab, turn on **Anywhere**. Open the address shown there.
+
+<details>
+<summary> Choose an app after verifying your domain </summary>
+
+![Choose an app on the verified domain card](/features/remote-access/custom-domain/choose-an-app.png){.medium .framed}
+</details>
+
+If you don't see **Choose an app**, open the app from **Apps** and click **Anywhere**. See [If an app has no Anywhere tab](/features/remote-access#if-an-app-has-no-anywhere-tab) if the tab is missing.
+
 Most providers publish a change within minutes, but some take an hour or more (see [your provider](#notes-for-common-providers) below). If the check can't find the record yet, wait a little and select **Re-check** again.
 
-Once your domain is verified, your apps answer only at their addresses on it, and their relay addresses stop working. Update your bookmarks and the addresses in TV and phone apps. If you remove the domain, your apps go back to their relay addresses.
+Once your domain is verified, the apps you share answer only at their addresses on it, and their relay addresses stop working. Update your bookmarks and the addresses in TV and phone apps. If you remove the domain, your apps go back to their relay addresses.
 
 ## The records
 
@@ -211,6 +221,8 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 | My DNS provider won't accept `*` as the host | See [If your DNS provider does not accept the asterisk](#if-your-dns-provider-does-not-accept-the-asterisk). |
 
 ### My domain is verified, but my browser shows a certificate error
+
+For an app, first look under **Settings** > **Anywhere** > **Overview** > **Apps**. If the app isn't listed, [turn on sharing for it](/features/remote-access#turn-on-hexos-anywhere-for-an-app). If you just turned sharing on, leave it on. Even if the switch shows **On**, the address may show a security warning until your server gets its certificate. Try again later.
 
 **Verified** means HexOS checked your DNS record and registered the domain with the relay. Your browser also needs a valid certificate for the exact address you open.
 

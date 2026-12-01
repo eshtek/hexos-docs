@@ -45,6 +45,8 @@ If HexOS Anywhere ends on a server, for example when a payment is past due, its 
 
 ## Turn on HexOS Anywhere for an app
 
+If you've just verified your own domain, **Choose an app** on the **Custom domain** tab takes you directly to the selected app's **Anywhere** tab. Sharing starts when you turn on the switch.
+
 1. Open the app from your dashboard or the **Apps** screen, and click its **Anywhere** tab.
 2. Turn on the **Anywhere** switch.
 
@@ -63,7 +65,15 @@ If HexOS Anywhere ends on a server, for example when a payment is past due, its 
 </details>
 
 
-The app gets its address right away. We suggest the app's name, such as `jellyfin`. The Command Deck confirms it, for example "Jellyfin is reachable at `https://jellyfin.k7pqm4tz.relay.hexos.com`". The badge next to **Anywhere** reads **Connecting** while we set the address up, then **On**. This can take a few minutes or several hours, while your server gets the certificate for the address. Until then, the address may not open, or your browser may show a security warning. Leave the switch on and check back later. If it still says **Connecting** the next day, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting).
+**Connecting** means HexOS is setting up the address. **On** means sharing is enabled. If the server is still waiting for its domain certificate, you'll see a note beside the switch.
+
+<details>
+<summary> Sharing is on while the server waits for its certificate </summary>
+
+![Certificate message beside the Anywhere switch](/features/remote-access/anywhere-certificate-wait.png){.medium .framed}
+</details>
+
+A new address can take a few minutes or several hours to open securely. If your browser shows a security warning, leave the switch on and try again later. If the warning persists the next day, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting).
 
 There is no Apply button in this tab. Each switch saves on its own a moment after you flip it.
 
@@ -254,6 +264,8 @@ Some phone and computer apps can't wait for approval. We turn them away, and the
 
 To use one of these apps away from home, turn off **Require sign-in** for the app it connects to:
 
+If you've just verified your own domain, **Choose an app** on the **Custom domain** tab takes you directly to the selected app's **Anywhere** tab. Sharing starts when you turn on the switch.
+
 1. Open the app from your dashboard, such as Navidrome, and click its **Anywhere** tab.
 2. Turn off **Require sign-in**.
 
@@ -387,7 +399,7 @@ If you own a domain, your apps can use it: Jellyfin answers at `jellyfin.example
 </details>
 
 
-Once your domain is verified, each app answers only at its address on your domain, and its relay address stops working. Update your bookmarks and the addresses in TV and phone apps. If you remove the domain later, your apps go back to their relay addresses.
+Once your domain is verified, each app you share answers only at its address on your domain, and its relay address stops working. Update your bookmarks and the addresses in TV and phone apps. If you remove the domain later, your apps go back to their relay addresses.
 
 <details>
 <summary> An app's address on your own domain </summary>
@@ -421,13 +433,13 @@ If you run your own reverse proxy, you can serve the Command Deck from it instea
 
 ## When something needs attention
 
-Each address has a badge next to **Anywhere** in the app's tab, and next to the app in **Settings** > **Anywhere**.
+The badge beside the app's **Anywhere** switch shows its sharing status. You can also see apps that need attention in **Settings** > **Anywhere** > **Overview**.
 
 | Badge | What it means |
 |---|---|
 | **Off** | HexOS Anywhere is off for this app. |
 | **Connecting** | We are setting the address up. This can take a few minutes or several hours. If it still says this the next day, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting). |
-| **On** | The address works. |
+| **On** | Sharing is enabled. A new address may still be waiting for its security certificate. |
 | **Needs attention** | Something went wrong. The reason is written under the badge. |
 | **Paused** | The server doesn't have HexOS Anywhere right now. See [Get HexOS Anywhere](#get-hexos-anywhere). |
 
