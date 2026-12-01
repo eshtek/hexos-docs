@@ -48,7 +48,7 @@ A running check never shows 100%. It shows at most 99%. The same is true for a d
 
 ## When the check takes longer than expected
 
-A check can read more data than TrueNAS first expected. This is common on pools with shared or copied data, and on RAIDZ pools. When a running check passes its first estimate, HexOS hides the percentage, the progress bar and the time remaining. The pool card and the pool's panel show **Still checking** and the amount checked so far, for example **Still checking · 49 TB checked so far**. The amount keeps going up while the check runs.
+A check can read more data than TrueNAS first expected. This is common on pools with shared or copied data, and on RAIDZ pools. When a running check passes its first estimate, HexOS hides the percentage, the progress bar and the time remaining. The pool's panel shows **Still checking** and the amount checked so far, for example **Still checking · 49 TB checked so far**. The pool card has less room, so it shows the shorter **Still checking · 49 TB**. The amount keeps going up while the check runs.
 
 > **Warning:** This is normal and safe. The check can take much longer than the first estimate. Do not stop the check or restart the server. Leave it running until it finishes.
 {.is-warning}
@@ -59,6 +59,7 @@ The check mark appears only when that same check finishes. A check that finishes
 
 - **Still checking · 49 TB checked so far** means the check passed its first estimate and is still running. The amount shows how much data it has checked so far.
 - **Still rebuilding · 49 TB checked so far** means the same for a drive rebuild. A rebuild copies data onto a new or returning drive.
+- **Still checking · 49 TB** or **Still rebuilding · 49 TB** on the pool card is the short form of the same message.
 - **Still checking** or **Still rebuilding** on its own means the same, without the amount. You see this when the HexOS app on your server is an older version that does not send the amount, or when HexOS cannot refresh the pool.
 - **Still expanding** in the pool's panel means a pool expansion passed its first estimate and is still running. The pool card shows **Expanding...** without a percentage. An expansion makes a pool bigger after you add a drive.
 - **Check paused** means TrueNAS reports the check as paused. HexOS does not show a running time estimate while it is paused.
