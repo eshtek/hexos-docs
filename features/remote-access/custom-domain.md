@@ -214,6 +214,8 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 
 **Verified** means HexOS checked your DNS record and registered the domain with the relay. Your browser also needs a valid certificate for the exact address you open.
 
-Open your custom Command Deck or app address in a private browser window. If you see the same warning, leave your DNS records in place and send HexOS support a private message with the hostname (for example, `deck.example.com`) and the exact error shown in your browser (for example, `ERR_SSL_PROTOCOL_ERROR`).
+First check your Geo-restrictions in **Settings** > **Anywhere** > **Security**. When they leave out the country you're connecting from, the relay turns you away and the browser shows `ERR_SSL_PROTOCOL_ERROR`. See [What a blocked visitor sees](/features/remote-access#what-a-blocked-visitor-sees).
+
+Then open your custom Command Deck or app address in a private browser window. If you see the same warning, leave your DNS records in place and send HexOS support a private message with the hostname (for example, `deck.example.com`) and the exact error shown in your browser (for example, `ERR_SSL_PROTOCOL_ERROR`).
 
 [Back to HexOS Anywhere](/features/remote-access#use-your-own-domain)
