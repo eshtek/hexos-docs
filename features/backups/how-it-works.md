@@ -2,7 +2,7 @@
 title: How Buddy Backups works
 description: The ZFS, WireGuard, and NetBird underneath Buddy Backups, for readers who want to know what is actually happening
 published: true
-date: 2026-10-15T00:00:00.000Z
+date: 2026-11-29T00:00:00.000Z
 tags: backups, buddy, zfs, wireguard, netbird, replication, technical
 editor: markdown
 dateCreated: 2026-09-08T14:00:00.000Z
@@ -150,6 +150,14 @@ Once it unlocks, the restored folder is shared on your network with the access y
 {.is-info}
 
 ## Transfer speed
+
+A relay is another server that passes data between your two servers. If **Transfer speed** shows a relay, your files still travel over an encrypted connection. This extra step can slow a backup even at **Full speed**. You can leave the backup running.
+
+<details>
+<summary>Transfer speed while using a relay</summary>
+
+![The relay message below the outgoing transfer speed](/features/backups/images/relay-transfer-speed.png){.small .framed}
+</details>
 
 The speed setting is a limit on the replication task. TrueNAS applies it on your server as the data leaves, so it holds whatever the network does.
 
