@@ -42,17 +42,32 @@ You do not need to start another check to see the estimate. The panel refreshes 
 
 TrueNAS estimates the time using the work left and the check's processing rate. Other activity on the server can change that rate, so the estimate can go up or down. It is not a promised finish time.
 
-The percentage and the time estimate answer different questions. The percentage shows how much of the check is done. The estimate describes how long the remaining work might take at the measured rate.
+The percentage and the time estimate answer different questions. The percentage shows how much of the estimated work the check has done. The estimate describes how long the remaining work might take at the measured rate.
+
+A running check never shows 100%. It shows at most 99%. The same is true for a drive rebuild and a pool expansion.
+
+## When the check takes longer than expected
+
+A check can read more data than TrueNAS first expected. This is common on pools with shared or copied data, and on RAIDZ pools. When a running check passes its first estimate, HexOS hides the percentage, the progress bar and the time remaining. The pool card and the pool's panel show **Still checking** and the amount checked so far, for example **Still checking · 49 TB checked so far**. The amount keeps going up while the check runs.
+
+> **Warning:** This is normal and safe. The check can take much longer than the first estimate. Do not stop the check or restart the server. Leave it running until it finishes.
+{.is-warning}
+
+The check mark appears only when that same check finishes. A check that finishes with errors gets no check mark. Check the pool's status and any notices for errors.
 
 ## Other messages
 
+- **Still checking · 49 TB checked so far** means the check passed its first estimate and is still running. The amount shows how much data it has checked so far.
+- **Still rebuilding · 49 TB checked so far** means the same for a drive rebuild. A rebuild copies data onto a new or returning drive.
+- **Still checking** or **Still rebuilding** on its own means the same, without the amount. You see this when the HexOS app on your server is an older version that does not send the amount, or when HexOS cannot refresh the pool.
+- **Still expanding** in the pool's panel means a pool expansion passed its first estimate and is still running. The pool card shows **Expanding...** without a percentage. An expansion makes a pool bigger after you add a drive.
 - **Check paused** means TrueNAS reports the check as paused. HexOS does not show a running time estimate while it is paused.
 - **Time estimate unavailable** means HexOS does not have enough information to show an estimate. This can happen before progress is measurable, when TrueNAS has no usable estimate, or when an older HexOS server version does not report whether the check is paused. This message alone does not mean the check failed.
 - If HexOS loses its connection or cannot refresh the pool, it hides the time estimate rather than showing an old value as current.
 
 The time estimate disappears when the check stops running. Its disappearance alone does not prove the check succeeded. Check the pool's status and any notices for errors. For help with reported errors, see [Files that can't be read on a pool](/troubleshooting/pool-data-errors).
 
-> **Info:** Time remaining is shown for **Checking pool**. This guide does not describe a drive rebuild or a pool expansion.
+> **Info:** Time remaining is shown for **Checking pool** only. A drive rebuild or a pool expansion shows its percentage, or one of the **Still** messages above.
 {.is-info}
 
 ## Sources
