@@ -277,7 +277,17 @@ Each message names what is using the pool. Remove it or move it to another pool,
 
 If deletion fails, read its **Activity Center** entry and check whether the pool is still listed in **Storage**. Keep the drives connected while you investigate. If the result is unclear, contact support with the pool name and a screenshot of the error.
 
-If HexOS cannot confirm the result, the **Activity Center** entry explains when a server restart is needed before another attempt. HexOS does not automatically repeat an unconfirmed deletion.
+### How do I unlock storage settings after a deletion?
+
+If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
+
+<details>
+<summary> Unlock storage settings after a pool deletion </summary>
+
+![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
+</details>
+
+After HexOS confirms the unlock, return to **Storage** to continue. Unlocking leaves your drives alone. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
 
 ## Critical errors
 
