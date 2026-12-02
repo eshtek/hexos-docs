@@ -14,7 +14,7 @@ This section contains guides and troubleshooting information for apps officially
 
 ## Available app guides
 
-Guides will be added soon, check back for updates! 
+- [HandBrake memory](/features/apps/handbrake-memory)
 
 ## About curated apps
 
