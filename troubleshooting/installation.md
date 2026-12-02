@@ -23,6 +23,8 @@ Click **Finish installing HexOS**. You can leave the server claimed throughout.
 
 </details>
 
+If you do nothing, HexOS finishes the install on its own after about 5 to 15 minutes. It checks your apps storage first, the same as the button does.
+
 While **Installing HexOS** is on screen, leave the server online. Your server opens in Command Deck when it connects.
 
 <details>
@@ -31,6 +33,8 @@ While **Installing HexOS** is on screen, leave the server online. Your server op
 ![Installing HexOS message while Command Deck waits for the server](/troubleshooting/installation/installing-hexos.png){.medium .framed}
 
 </details>
+
+If Deck says **Apps aren't running in TrueNAS, so HexOS can't finish installing.**, start **Apps** in TrueNAS first. Then click **Finish installing HexOS** again.
 
 If Deck shows the same error again, send the exact message to HexOS support.
 
