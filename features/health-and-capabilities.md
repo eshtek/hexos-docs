@@ -144,6 +144,22 @@ HexOS also keeps daily totals for up to 13 months. A daily total needs at least 
 
 When hardware sharing is on, an updated server can silently check whether a proposed warning matches a part and whether it saw one of the listed trouble signs. A match alone does not mean a part failed. During a pilot, enrolled owners can see the warning. Older servers continue to receive released warnings. Turning sharing off removes the server from the trial counts.
 
+### How staff review a warning
+
+HexOS staff can propose a stronger warning, limit a warning to a smaller hardware group, or stop showing it. An engineer reviews the proposal before it changes the warning on your server.
+
+If you told HexOS you understood a warning, an updated server remembers how serious the warning was. If staff approve a stronger warning, you can see it again and read what changed. If the new warning says your data is at risk, it stays visible while your hardware matches, even if you marked the earlier warning fixed. Your sharing choices stay the same.
+
+To read the warning, open **Settings** > **Health & Capabilities**, click **Run diagnostics** or **Run again**, then click **Hardware advisories**. The entry names the affected part. The example below shows a warning about a part on this TrueNAS version.
+
+<details>
+<summary> A stronger warning in the diagnostics report </summary>
+
+![A hardware warning and the affected device in the diagnostics report](/features/health-and-capabilities/images/reviewed-hardware-warning.png){.medium .framed}
+</details>
+
+An older server can keep showing a broader warning until its software is updated.
+
 ### What is never sent
 
 - Your files, or anything in them
