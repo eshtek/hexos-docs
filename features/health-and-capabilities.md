@@ -101,6 +101,20 @@ If you have never made a choice for this server, the switch is off and the page 
 > **Tip:** **Share drive statistics** in **Settings** > **Preferences** > **Advanced settings** is a separate switch with its own data. Turning one switch on or off does not change the other. See [Drive Certification](/features/storage/drive-certification#drive-statistics).
 {.is-tip}
 
+### Share hardware warning outcomes
+
+If you own the server and see **Share hardware warning outcomes** under **Settings** > **Health & Capabilities**, you can help HexOS staff check whether a warning matches what happens on similar parts. Turn on **Share hardware data**, read the description, then click **Share hardware warning outcomes**. The second switch starts off.
+
+<details>
+<summary> Share hardware warning outcomes </summary>
+
+![The separate warning outcome switch and its explanation](/features/health-and-capabilities/images/warning-outcome-sharing.png){.medium .framed}
+</details>
+
+From that point, your server can report which listed problems it saw and the day in UTC. It can also report the order in which you changed your response and whether a problem returned after you marked a fix. It also reports whether the check ran and observed the part in use. The report is linked to your server. Exact event times and log messages stay on your server.
+
+Click **Share hardware warning outcomes** again to stop and remove your outcome reports. You can keep ordinary hardware sharing on. Turning off **Share hardware data** also removes your outcome reports. If you turn hardware sharing on again, choose separately whether to share new outcomes.
+
 ## What we collect
 
 The **What we collect** link next to the switch opens this page. A report is sent only while sharing is on for that server, and it counts only what happened after you last turned sharing on. It contains:
@@ -108,14 +122,27 @@ The **What we collect** link next to the switch opens this page. A report is sen
 - **The parts in your server:** the motherboard's maker and model, its BIOS version, the processor model, each network card and its driver name, storage and graphics controllers and their driver names, and any USB dock or enclosure that holds a drive. Each part comes with the hardware ID numbers that tell its make and model apart.
 - **CPU and memory:** the CPU maker, model, family, stepping (hardware revision), microcode version, socket, cores, threads and reported base and maximum speeds. The report includes total memory, whether the server reports error-correcting memory (ECC), and each reported memory slot. For each module it includes the maker, part number, capacity, memory type, form factor, and rated and configured speeds.
 - **Motherboard, BIOS, case and power supplies:** the board maker, model and revision, BIOS maker, version and date, boot mode, case maker, type and version, and each reported power supply's maker, model and power rating. Your server may leave some of these details unknown.
-- **Drives that match a known issue:** the drive's model, and its firmware version when the issue depends on it.
+- **Drives and pools:** each drive's model, capacity, connection and bay number when available. Staff see how the drives are grouped and which pools hold apps, system data or other data. Your pool names stay private. HexOS reports a drive's firmware version only when it already has a reading for that drive. It does not wake a drive to get one.
+- **Network and connected devices:** the network speed when available, PCI and USB model IDs, driver names and versions, and which controller or USB bridge a device connects to. Some hardware also reports its graphics memory or management controller firmware.
 - **How those parts behave:** counts of trouble signs, such as a network connection dropping, network errors, drive read or write errors, drive timeouts, a drive that disappears, or a restart that HexOS did not start. The report also says how many hours it covers.
 - **Known issues that match your parts:** which known hardware issues match this server, and whether you marked one as fixed.
 - **Your TrueNAS version** and how long the server has been running since it last started.
 
 Drives and network ports are identified by private codes that your server makes, never by a drive's serial number or a network port's name.
 
+Staff can see when a part appeared, disappeared or changed. HexOS keeps up to 500 changes per sharing server for up to 12 months. A missing reading does not count as a removed part.
+
 Reports are not anonymous. Each report is linked to your server, so HexOS knows which server sent it.
+
+### How staff use the inventory
+
+HexOS staff with Hardware Advisor access can see how many sharing servers report each hardware model. They can open a model to see its versions, known issues and the servers that reported it. A server with four drives of the same model counts as one server and four drives. A server that last reported more than seven days ago is shown as stale.
+
+HexOS also keeps daily totals for up to 13 months. A daily total needs at least 25 servers. Smaller groups can be combined into a larger group for the same model. These totals contain server and part counts without server IDs.
+
+### How staff check a new warning
+
+When hardware sharing is on, an updated server can silently check whether a proposed warning matches a part and whether it saw one of the listed trouble signs. A match alone does not mean a part failed. During a pilot, enrolled owners can see the warning. Older servers continue to receive released warnings. Turning sharing off removes the server from the trial counts.
 
 ### What is never sent
 
@@ -139,7 +166,7 @@ Reports are not anonymous. Each report is linked to your server, so HexOS knows 
 ### If you turn sharing off
 
 - The server stops sending reports. If you turn sharing back on, reports never include anything from while it was off. Your server keeps its own record for diagnostics.
-- Turning sharing off removes the saved compute and memory inventory, including motherboard, BIOS, case and power supply details. Earlier advisory observations stay with HexOS. To ask HexOS to delete those observations, email support@hexos.com and name the server.
+- Turning sharing off removes the saved parts list and its change history. Your server also leaves the current fleet inventory. Earlier daily totals stay until they expire. Earlier advisory observations stay with HexOS. To ask HexOS to delete those observations, email support@hexos.com and name the server.
 - When a server is unclaimed or reset, its choice goes back to not chosen. The next owner is asked again, and nothing is sent until they turn sharing on. Reports never include anything from before the new owner turned sharing on.
 
 ## Run diagnostics
@@ -296,7 +323,7 @@ No. Each report is linked to the server that sent it. Drives and network ports a
 No. HexOS does not show the reports in the app. [What we collect](#what-we-collect) lists everything a report contains.
 
 **How do I delete what was already sent?**
-You cannot delete it yourself. Email support@hexos.com and name the server.
+Turn off **Hardware data sharing** to remove the saved parts list and its changes. To request deletion of earlier advisory observations, email support@hexos.com and name the server.
 
 **I own several servers. Do I choose once?**
 No. The choice is for one server. HexOS asks once for each server, and each server has its own switch in **Settings** > **Health & Capabilities**.
