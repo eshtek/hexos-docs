@@ -62,6 +62,8 @@ Use **Update** to check for operating-system updates. **Recheck** looks for True
 > **Info:** HexOS updates itself. You do not need to install HexOS updates. In TrueNAS, the **Apps** screen lists HexOS as an app named **hexos**. When that row shows **Update available**, HexOS installs the update on its own. This happens when TrueNAS next reports the update, or when HexOS next restarts. During the update, the Command Deck may disconnect for about a minute.
 {.is-info}
 
+To monitor a Tripp Lite SMART1500PSGLCD, click **Power**, click **Start USB monitoring** and select the UPS. Its readings show on the dashboard. This model is monitored only, so it does not shut down your server when the battery runs low. HexOS used to hide this model.
+
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
 ### Notifications
