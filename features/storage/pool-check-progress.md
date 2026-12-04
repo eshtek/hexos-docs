@@ -10,7 +10,7 @@ dateCreated: 2026-11-07T00:00:00.000Z
 
 # Pool check progress
 
-A pool check, also called a scrub, reads stored data to check its integrity. You can keep using the pool while the check runs. HexOS shows its progress and, when available, TrueNAS's estimate of the time left.
+A pool check, also called a scrub, reads stored data to check its integrity. By default, a scrub runs weekly. You can keep using the pool while the check runs. HexOS shows its progress and, when available, TrueNAS's estimate of the time left.
 
 <details>
 <summary> Checking stored files </summary>
@@ -52,6 +52,11 @@ A check can read more data than TrueNAS first expected. This is common on pools 
 
 > **Warning:** This is normal and safe. The check can take much longer than the first estimate. Do not stop the check or restart the server. Leave it running until it finishes.
 {.is-warning}
+
+A check that takes several days is often slow for one of these reasons:
+
+- **Other disk use.** ZFS slows the check down when the disks are busy with other work, such as apps, backups or SMART long tests.
+- **A pause or restart.** A reboot or an update can pause the check or restart it from the beginning.
 
 The check mark appears only when that same check finishes. A check that finishes with errors gets no check mark. Check the pool's status and any notices for errors.
 
