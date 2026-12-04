@@ -71,6 +71,8 @@ These five are only the start. There is much more to HexOS than we have room for
 
 ## How to install it
 
+Already using HexOS on this server? Keep your current HexOS app. You already have the Command Deck, even if TrueNAS calls the app “Custom App.” If you already replaced it and your deck stays on **Claimed**, leave the server claimed and follow [Reconnect HexOS after replacing the app](/troubleshooting/repair-hexos-catalog-replacement).
+
 1. In TrueNAS, open **Apps** > **Discover** and search for "hexos".
 2. Click **Install**. There are no options to choose, so click **Install** again on the form.
 3. When the app is running, click its **Web UI** button, then click **Claim this server**.
