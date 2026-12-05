@@ -201,6 +201,9 @@ Select one or more files and click **Download**.
 - **Copy to** and **Move to** — choose the destination folder, then click **Copy here** or **Move here**
 - **Delete** — asks you to confirm first, because this cannot be undone
 
+> **Info:** HexOS carries out copy, move and delete itself, inside the HexOS container on your server. It does not use command-line tools such as `cp`, `mv` or `rsync`, and it does not go through the TrueNAS middleware API. A move within the same dataset just renames the file's location, so it is quick. A move to a different dataset copies the file, checks the copy, and then removes the original.
+{.is-info}
+
 **Rename**, **New folder**, and **Delete** stay open until your server answers. If something goes wrong, they stay open with what you entered, so you can try again.
 
 If a file you chose changes or disappears while you decide (for example, someone renames it from another computer), HexOS does nothing and shows **Something changed in this folder**. Choose the items again.
