@@ -22,6 +22,7 @@ Something not working? Find the area below that matches what you are seeing.
 - [**Avoid USB drives**](/troubleshooting/usb-drives) - Why USB drives cause problems and what to use instead
 - [**UGREEN NAS keeps restarting**](/troubleshooting/ugreen-watchdog) - Turn off the BIOS watchdog that restarts a UGREEN NAS every few minutes
 - [**Connection issues**](/troubleshooting/connection) - Server not getting an IP address, discovery problems
+- [**Reconnect after reinstalling TrueNAS**](/troubleshooting/reinstalled-truenas) - Reconnect your existing HexOS server after reinstalling TrueNAS and importing its apps pool
 - [**TrueNAS access restrictions**](/troubleshooting/truenas-access-restrictions) - Check an existing allowed list that may block HexOS discovery
 - [**Network ports**](/troubleshooting/network-ports) - What ports 43705 and 43706 are for, and whether it is safe to block them
 - [**DNS rebind protection**](/troubleshooting/dns-rebind-protection) - Your router is blocking local access to your server
