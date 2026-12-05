@@ -12,7 +12,7 @@ dateCreated: 2026-10-08T00:00:00.000Z
 
 **Reset** in **Settings** has two actions for the server you have open:
 
-- **Unclaim system** removes this server from your HexOS account. Your pools and files stay on it, and you can claim it again.
+- **Unclaim system** removes this server from your HexOS account and tries to uninstall the HexOS app in TrueNAS. Your pools and files stay on it, and you can claim it again.
 - **System wipe** erases every pool on this server and removes HexOS, then the server waits to be claimed again.
 
 These are the panel's own words.
@@ -45,10 +45,11 @@ The **Reset** panel explains each action and has a button for each.
 
 ## Unclaim system
 
-Unclaim takes the server off your account and leaves HexOS, your pools, files and apps on the server. You can claim it again later.
+Unclaim takes the server off your account and leaves your pools, files and apps on the server. You can claim it again later.
 
 What Unclaim also does:
 
+- It attempts to uninstall the HexOS app in TrueNAS.
 - It takes the server off the private network HexOS sets up between your servers.
 - It clears this server's **Share hardware data** and **Share drive statistics** choices. Whoever claims the server next chooses again.
 - It clears the server's activity history in HexOS.
@@ -201,7 +202,7 @@ When HexOS cannot start a wipe or an unclaim, it shows the reason and what to do
 ## Frequently asked questions
 
 **Does Unclaim erase anything?**
-HexOS, your pools, files and apps stay on the server. On the server, the only thing deleted is buddy backups it stores for other servers, and HexOS asks you first. In HexOS, the server's activity history and data sharing choices are cleared.
+Your pools, files and apps stay on the server. Unclaim attempts to uninstall the HexOS app in TrueNAS. Apart from that, the only thing deleted is buddy backups it stores for other servers, and HexOS asks you first. In HexOS, the server's activity history and data sharing choices are cleared.
 
 **What is the difference between Unclaim and System wipe?**
 Unclaim only takes the server off your account. System wipe also erases every pool and removes HexOS from the server.
