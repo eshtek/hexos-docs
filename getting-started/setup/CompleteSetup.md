@@ -64,7 +64,7 @@ Each server that HexOS finds is one row:
 
 ### If your server does not show up
 
-Click **Having problems?**. It lists the things to check first. If your network is set up in a custom way, click **entering the server IP manually** and type your network's public IP address.
+Click **Having problems?**. It lists the things to check first. If your network is set up in a custom way, click **entering the server IP manually** and type your network's public (internet) IP address. Do not enter the server's local address, such as `192.168.x.x`. The app will not find the server with it.
 
 <details>
 <summary> Having problems </summary>
