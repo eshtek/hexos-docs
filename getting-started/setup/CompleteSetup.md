@@ -128,6 +128,9 @@ After claiming the server, review the license shown for it. If a suitable licens
 ![license.png](/complete-setup/license.png){.medium .framed}
 </details>
 
+> **Info:** Only drives in a storage pool count toward the Personal plan's four-drive limit. The boot drive does not count.
+{.is-info}
+
 ## Health and capabilities
 
 HexOS checks your hardware and shows four cards: **System**, **Storage**, **Applications** and **Virtualization**. Each card has one status line. Click a card to see the details.
