@@ -46,6 +46,20 @@ If deck.hexos.com can't find your server:
    - Check server status lights/indicators
    - Try refreshing the discovery page
 
+### Server shows offline or keeps showing Looking for servers
+
+If the HexOS app shows your server as offline, or keeps spinning on **Looking for servers**, the ix-vendor service on your server may have crashed. You can start it again from TrueNAS.
+
+1. Open TrueNAS in your browser and sign in.
+2. Click **System** > **Shell**.
+3. Run this command:
+
+   ```
+   sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py
+   ```
+
+4. If the command fails, for example with a message that `websocat.service` is already loaded, restart the server. A restart can restore the connection.
+
 ### First setup still cannot find your server
 
 If you can open the TrueNAS dashboard but **Find my server** still shows no server after the checks above, [contact HexOS support](mailto:support@hexos.com). Tell us that you can reach TrueNAS and whether you have ever finished HexOS setup on this server. Support can check whether HexOS sees the installation on your account.
