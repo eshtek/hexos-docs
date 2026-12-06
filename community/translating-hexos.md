@@ -23,7 +23,7 @@ The HexOS interface is thousands of strings — button labels, error messages, s
 ## Getting started
 
 1. **Sign in at [translate.hexos.com](https://translate.hexos.com)** — it uses your HexOS account, the same login as HexOS itself. No separate registration.
-2. **Pick your language** — join one that's already started, or add yours from the Deck component page. If yours isn't in the list, ask in Discord and we'll add it.
+2. **Pick your language** — join one that's already started, or add yours from the Deck component page. If yours isn't in the list, you can [start a new language](https://translate.hexos.com/new-lang/hexos/) yourself. Any HexOS user can do this.
 3. **Translate** — open the Deck component in your language and work through the strings. Filter by "Untranslated strings" to see what's left, or by label to stay in one feature area.
 
 There are no deadlines and no minimum commitment. Translate ten strings or a thousand — every approved string helps.
