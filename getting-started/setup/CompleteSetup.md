@@ -128,6 +128,9 @@ After claiming the server, review the license shown for it. If a suitable licens
 ![license.png](/complete-setup/license.png){.medium .framed}
 </details>
 
+> **Info:** The Personal plan covers up to four drives in storage pools. Only drives in a pool count. The boot drive and unused drives do not, and a spare drive counts only once it takes the place of a failed drive.
+{.is-info}
+
 ## Health and capabilities
 
 HexOS checks your hardware and shows four cards: **System**, **Storage**, **Applications** and **Virtualization**. Each card has one status line. Click a card to see the details.
