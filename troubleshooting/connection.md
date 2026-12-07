@@ -36,8 +36,8 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 1. In TrueNAS, click **System** > **Shell**.
 2. Run `sudo systemctl status websocat` and look for `active (running)`.
 3. If the service is not running, start it with `sudo /usr/bin/start_vendor_service`, then check the status again.
-4. If it still does not run, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
-5. If it still does not run, restart the server. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
+4. If it still does not run, or it shows `active (running)` but the server is still unavailable after a few minutes, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This also clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
+5. If the server is still unavailable, restart it. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
 
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
