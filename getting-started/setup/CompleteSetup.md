@@ -66,12 +66,6 @@ Each server that HexOS finds is one row:
 
 Click **Having problems?**. It lists the things to check first.
 
-<details>
-<summary> Having problems </summary>
-
-![having-problems.png](/complete-setup/having-problems.png){.medium .framed}
-</details>
-
 If your computer is on a different network from your server, or your network is set up in a custom way, you can enter the server's ID:
 
 1. In **Having problems?**, click **entering the server ID manually**.
