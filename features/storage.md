@@ -154,7 +154,10 @@ This procedure applies to a supported RAIDZ pool with **Add drive** available. A
 
 ### Add protection to a single-drive pool
 
-A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. The pool gains that protection only after rebuilding completes.
+A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. You do not need to recreate the pool, and your apps and data stay intact. The pool gains that protection only after rebuilding completes.
+
+> **Requirement:** The drive you add must be the same size as the existing drive or larger.
+{.is-success}
 
 > **Danger:** The added drive will be erased. Confirm its serial number and keep a separate backup before continuing.
 {.is-danger}
@@ -190,6 +193,22 @@ A single-drive pool has no redundancy. Where offered, **Add redundancy** opens *
 
 ![The completed two-drive mirror](/storage/pool-mirrored.png){.medium .framed}
 </details>
+
+### Add a mirror to the boot drive
+
+The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your storage pools, and your apps and files are on a storage pool, not on the boot drive. You can add a second drive to the boot drive so it becomes a mirror. HexOS cannot do this yet, so you do it in TrueNAS.
+
+> **Requirement:** The new drive must be the same size as the boot drive or larger. Use a drive that is not in a pool.
+{.is-success}
+
+> **Danger:** TrueNAS erases the drive you attach.
+{.is-danger}
+
+1. Turn off the server, install the new drive, and turn the server on again.
+2. Open TrueNAS in your browser and sign in.
+3. Click **System** > **Boot**, then click **Boot Pool Status**.
+4. On the row of the current boot drive, click the three dots, then click **Attach**.
+5. In **Member Disk**, choose the new drive, then click **Save**.
 
 ### Expanding drives 
 
@@ -275,9 +294,23 @@ You cannot delete your only pool or the pool currently used for Apps. These also
 
 Each message names what is using the pool. Remove it or move it to another pool, then try again. If HexOS can't check one of these, it won't delete the pool. Try again later.
 
-If deletion fails, read its **Activity Center** entry and check whether the pool is still listed in **Storage**. Keep the drives connected while you investigate. If the result is unclear, contact support with the pool name and a screenshot of the error.
+### If HexOS can't confirm the deletion
 
-If HexOS cannot confirm the result, the **Activity Center** entry explains when a server restart is needed before another attempt. HexOS does not automatically repeat an unconfirmed deletion.
+While the deletion is running, you can follow it in the bell under **Jobs**. If the bell lists it under **Notifications** in **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
+
+Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
+
+### Unlock storage settings after a deletion
+
+If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
+
+<details>
+<summary> Unlock storage settings after a pool deletion </summary>
+
+![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
+</details>
+
+After HexOS confirms the unlock, return to **Storage** to continue. Unlocking does not change your drives. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
 
 ## Critical errors
 

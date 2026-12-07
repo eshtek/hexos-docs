@@ -12,7 +12,7 @@ dateCreated: 2026-10-08T00:00:00.000Z
 
 **Reset** in **Settings** has two actions for the server you have open:
 
-- **Unclaim system** removes this server from your HexOS account. Your pools and files stay on it, and you can claim it again.
+- **Unclaim system** removes this server from your HexOS account. Your pools and files stay on it. You can claim it again. Its license goes back to your account for another server.
 - **System wipe** erases every pool on this server and removes HexOS, then the server waits to be claimed again.
 
 These are the panel's own words.
@@ -45,10 +45,11 @@ The **Reset** panel explains each action and has a button for each.
 
 ## Unclaim system
 
-Unclaim takes the server off your account and leaves HexOS, your pools, files and apps on the server. You can claim it again later.
+Unclaim takes the server off your account and leaves your pools, files and apps on the server. You can claim it again later.
 
 What Unclaim also does:
 
+- It removes the HexOS app and the HexOS access keys from TrueNAS. If the server is offline when you unclaim it, they stay on the server, and you can remove the app in TrueNAS yourself.
 - It takes the server off the private network HexOS sets up between your servers.
 - It clears this server's **Share hardware data** and **Share drive statistics** choices. Whoever claims the server next chooses again.
 - It clears the server's activity history in HexOS.
@@ -62,7 +63,7 @@ What Unclaim also does:
 2. Tick **I understand that my server will be removed from HexOS Command Deck and will not be accessible remotely.**
 3. Click **Proceed with unclaim**.
 
-The dialog says: **This removes the server from your HexOS account. Your pools, files and apps stay on the server. You can claim it again later.**
+The dialog says: **This removes the server from your HexOS account. Your pools, files and apps stay on the server. You can claim it again later. Its license goes back to your account for another server.**
 
 <details>
 <summary> Unclaim system </summary>
@@ -198,13 +199,32 @@ When HexOS cannot start a wipe or an unclaim, it shows the reason and what to do
 > **Help:** Something not working? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz), or email support@hexos.com with the notice text.
 {.is-troubleshooting}
 
+## Remove HexOS and go back to stock TrueNAS
+
+You can turn the server back into a standard TrueNAS system without reinstalling it. Your pools, files and TrueNAS settings stay as they are.
+
+1. In HexOS, [unclaim the server](#unclaim-system). This removes the HexOS app from TrueNAS while the server is online.
+2. Open TrueNAS in your browser and sign in. Click **Apps**. If an app named **hexos** is still listed, delete it.
+3. Click **System** > **Shell** and run this command:
+
+   ```
+   sudo rm /data/.vendor
+   ```
+
+4. Restart the server.
+
+The server is then a standard TrueNAS system. It no longer connects to HexOS and no longer shows up in **Find my server**.
+
+> **Info:** Unclaim the server and remove the HexOS app before you run the command. While the HexOS app runs on a claimed server, HexOS puts the file back to keep the server connected.
+{.is-info}
+
 ## Frequently asked questions
 
 **Does Unclaim erase anything?**
-HexOS, your pools, files and apps stay on the server. On the server, the only thing deleted is buddy backups it stores for other servers, and HexOS asks you first. In HexOS, the server's activity history and data sharing choices are cleared.
+Your pools, files and apps stay on the server. Unclaim removes the HexOS app from TrueNAS. Apart from that, the only thing deleted is buddy backups it stores for other servers, and HexOS asks you first. In HexOS, the server's activity history and data sharing choices are cleared.
 
 **What is the difference between Unclaim and System wipe?**
-Unclaim only takes the server off your account. System wipe also erases every pool and removes HexOS from the server.
+Unclaim takes the server off your account and removes the HexOS app. System wipe also erases every pool on the server.
 
 **Can I undo a System wipe?**
 No. Once a pool is erased, HexOS cannot bring it back.
