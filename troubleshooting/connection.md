@@ -29,6 +29,18 @@ Network connectivity problems after installation:
    - Check if your network uses static IP assignments
    - Verify network subnet and DHCP range
 
+## Turn off IPv6 autoconfiguration
+
+If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
+
+1. Open TrueNAS and click **System** > **Network**.
+2. Click the three dots on your network interface, for example `ens18`, then click **Edit**.
+3. Clear the **Autoconfigure IPv6** box and click **Save**.
+4. In the next dialog, click **Register**. Close any error dialogs about not reaching the gateway.
+5. Click **Test Changes**, then click **Save Changes**.
+
+If TrueNAS shows a change still waiting, see [TrueNAS has network changes waiting](/troubleshooting/truenas-network-changes-waiting).
+
 ## Server discovery problems
 
 If deck.hexos.com can't find your server:
