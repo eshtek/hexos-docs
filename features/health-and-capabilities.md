@@ -106,6 +106,8 @@ If you have never made a choice for this server, the switch is off and the page 
 The **What we collect** link next to the switch opens this page. A report is sent only while sharing is on for that server, and it counts only what happened after you last turned sharing on. It contains:
 
 - **The parts in your server:** the motherboard's maker and model, its BIOS version, the processor model, each network card and its driver name, storage and graphics controllers and their driver names, and any USB dock or enclosure that holds a drive. Each part comes with the hardware ID numbers that tell its make and model apart.
+- **CPU and memory:** the CPU maker, model, family, stepping (hardware revision), microcode version, socket, cores, threads and reported base and maximum speeds. The report includes total memory, whether the server reports error-correcting memory (ECC), and each reported memory slot. For each module it includes the maker, part number, capacity, memory type, form factor, and rated and configured speeds.
+- **Motherboard, BIOS, case and power supplies:** the board maker, model and revision, BIOS maker, version and date, boot mode, case maker, type and version, and each reported power supply's maker, model and power rating. Your server may leave some of these details unknown.
 - **Drives that match a known issue:** the drive's model, and its firmware version when the issue depends on it.
 - **How those parts behave:** counts of trouble signs, such as a network connection dropping, network errors, drive read or write errors, drive timeouts, a drive that disappears, or a restart that HexOS did not start. The report also says how many hours it covers.
 - **Known issues that match your parts:** which known hardware issues match this server, and whether you marked one as fixed.
@@ -120,7 +122,7 @@ Reports are not anonymous. Each report is linked to your server, so HexOS knows 
 - Your files, or anything in them
 - The names of your folders, shares, apps or users
 - Passwords or keys
-- Drive serial numbers
+- Part serial numbers, system UUIDs and asset tags
 - Network port names and hardware (MAC) addresses
 - The motherboard's serial number or system ID
 - Lines from your server's system log
@@ -128,16 +130,16 @@ Reports are not anonymous. Each report is linked to your server, so HexOS knows 
 ### When reports are sent
 
 - Once a day, at night. The report starts at 3:37 a.m. US Central time, and each server waits a different time of up to two hours, so the reports do not all arrive together.
-- After you turn sharing on, the server first takes a starting reading on its nightly check and sends nothing. The first report goes out on the night after that and counts only what happened since the starting reading. On a server that logs a lot, this can take a few nights.
+- After you turn sharing on, the next nightly check can send the CPU, memory and platform details. If the details stay the same, the server usually sends a short confirmation. It sends the full details again at least every seven days when checks succeed. The first check also takes a starting reading for trouble signs. The first trouble-sign report goes out on the night after that and counts only what happened since the starting reading. On a server that logs a lot, this can take a few nights.
 - Each later report covers the time since the server's last report, up to the last 7 days.
 - The server needs its connection to HexOS. If a night is missed, the next report covers the missed time, up to 7 days.
-- HexOS support can ask your server to send its report early. This works only while sharing is on. Right after you turn sharing on, the first early request only takes the starting reading.
-- A server sends reports only once it runs a current version of HexOS.
+- HexOS support can ask your server to send its report early. This works only while sharing is on. The same starting reading is needed before an early trouble-sign report.
+- A server already sharing begins sending the added details when its software and the HexOS service support them. Your current choice stays in effect.
 
 ### If you turn sharing off
 
 - The server stops sending reports. If you turn sharing back on, reports never include anything from while it was off. Your server keeps its own record for diagnostics.
-- What was already sent stays with HexOS. You cannot delete it yourself. To ask HexOS to delete it, email support@hexos.com and name the server.
+- Turning sharing off removes the saved compute and memory inventory, including motherboard, BIOS, case and power supply details. Earlier advisory observations stay with HexOS. To ask HexOS to delete those observations, email support@hexos.com and name the server.
 - When a server is unclaimed or reset, its choice goes back to not chosen. The next owner is asked again, and nothing is sent until they turn sharing on. Reports never include anything from before the new owner turned sharing on.
 
 ## Run diagnostics
@@ -294,7 +296,7 @@ No. Each report is linked to the server that sent it. Drives and network ports a
 No. HexOS does not show the reports in the app. [What we collect](#what-we-collect) lists everything a report contains.
 
 **How do I delete what was already sent?**
-You cannot delete it yourself. Email support@hexos.com and name the server.
+Turn off **Share hardware data** to remove the saved CPU, memory, motherboard, BIOS, case and power supply details. To ask HexOS to delete earlier advisory observations, email support@hexos.com and name the server.
 
 **I own several servers. Do I choose once?**
 No. The choice is for one server. HexOS asks once for each server, and each server has its own switch in **Settings** > **Health & Capabilities**.
