@@ -281,6 +281,18 @@ While the deletion is running, you can follow it in the bell under **Jobs**. If 
 
 Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
 
+### Unlock storage settings after a deletion
+
+If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
+
+<details>
+<summary> Unlock storage settings after a pool deletion </summary>
+
+![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
+</details>
+
+After HexOS confirms the unlock, return to **Storage** to continue. Unlocking does not change your drives. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
+
 ## Critical errors
 
 Read the pool's status and error before changing drives or restarting the server.
