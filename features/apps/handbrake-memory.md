@@ -14,7 +14,7 @@ If HandBrake closes during a 4K conversion, the video may need more memory than 
 
 ## Increase memory
 
-Open **Apps**, choose **HandBrake**, then open **Customize**. If HandBrake reached its memory limit and the server has room, you'll see **Increase memory**.
+Click **Apps**, click **HandBrake**, then click the **Customize** tab. If HandBrake reached its memory limit and the server has room, you'll see **Increase memory**.
 
 When you're ready to restart HandBrake, click **Run** beside **Increase memory**. Once HandBrake opens again, retry the video that stopped.
 
