@@ -2,10 +2,10 @@
 title: Use your own domain with HexOS Anywhere
 description: The DNS records your own domain needs for HexOS Anywhere, and what to watch for at common DNS providers
 published: true
-date: 2026-10-28T00:00:00.000Z
-tags: hexos anywhere, remote access, custom domain, dns, cname, cloudflare, namecheap, godaddy, porkbun, squarespace, route 53
+date: 2026-12-07T22:28:12.142Z
+tags: remote access, hexos anywhere, custom domain, dns, cname, cloudflare, namecheap, godaddy, porkbun, squarespace, route 53
 editor: markdown
-dateCreated: 2026-10-28T00:00:00.000Z
+dateCreated: 2026-11-13T17:16:00.718Z
 ---
 
 # Use your own domain with HexOS Anywhere
@@ -205,6 +205,7 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 ### Other providers
 
 - **Gandi**: end the value with a dot (`.`), or Gandi adds your domain to the end of it.
+- **Hetzner**: end the value with a dot (`.`), or Hetzner adds your domain to the end of it.
 - **DigitalOcean**: end the value with a dot. DigitalOcean documents wildcards for A and AAAA records; we haven't confirmed a `*` CNAME there.
 - **Hover**: new domains may come with a `*` A record. Delete it before adding the CNAME.
 - **Wix**: doesn't accept `*` as a host. Add one record for each name instead, as described in [If your DNS provider does not accept the asterisk](#if-your-dns-provider-does-not-accept-the-asterisk).
