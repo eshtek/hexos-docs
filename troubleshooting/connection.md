@@ -29,6 +29,30 @@ Network connectivity problems after installation:
    - Check if your network uses static IP assignments
    - Verify network subnet and DHCP range
 
+## Server unavailable or unreachable
+
+If your server shows as unavailable or unreachable, check the service that connects it to HexOS. It is called `websocat`.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `sudo systemctl status websocat` and look for `active (running)`.
+3. If the service is not running, start it with `sudo /usr/bin/start_vendor_service`, then check the status again.
+4. If it still does not run, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
+
+> **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
+{.is-info}
+
+## Turn off IPv6 autoconfiguration
+
+If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
+
+1. Open TrueNAS and click **System** > **Network**.
+2. Under **Interfaces**, click the edit (pencil) icon on your network interface, for example `ens18`.
+3. Clear the **Autoconfigure IPv6** box and click **Save**.
+4. If TrueNAS asks for a default gateway, check the address shown and click **Register**. Close any error about not reaching the gateway.
+5. Click **Test Changes**, then click **Save Changes**.
+
+If TrueNAS shows a change still waiting, see [TrueNAS has network changes waiting](/troubleshooting/truenas-network-changes-waiting).
+
 ## Server discovery problems
 
 If deck.hexos.com can't find your server:
