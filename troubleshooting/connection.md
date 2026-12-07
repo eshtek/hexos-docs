@@ -46,6 +46,10 @@ If deck.hexos.com can't find your server:
    - Check server status lights/indicators
    - Try refreshing the discovery page
 
+### Your server may still be in the legacy system
+
+Some discovery problems happen because accounts are still being migrated and your server may still be in the legacy system. Support can check this for you. Find your internet IPv4 address on a site such as whatismyip.com, then send it to HexOS staff in a direct message.
+
 ### First setup still cannot find your server
 
 If you can open the TrueNAS dashboard but **Find my server** still shows no server after the checks above, [contact HexOS support](mailto:support@hexos.com). Tell us that you can reach TrueNAS and whether you have ever finished HexOS setup on this server. Support can check whether HexOS sees the installation on your account.
