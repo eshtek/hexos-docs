@@ -2,7 +2,7 @@
 title: Local access to your server
 description: What local access is, how the Command Deck uses it, and where to find your server's own address
 published: true
-date: 2026-11-25T00:00:00.000Z
+date: 2026-12-03T00:00:00.000Z
 tags: local access, browser, permissions
 editor: markdown
 dateCreated: 2026-11-04T00:00:00.000Z
@@ -111,6 +111,8 @@ Firefox asks the first time with a prompt about allowing the site to access your
 
 If the icon shows nothing, open **Settings** > **Privacy & Security** > **Permissions** and look for a local network entry there.
 
+If Firefox never asks, and your server's address shows an error page about DNS settings, see [Firefox shows a DNS error for your server's address](#firefox-shows-a-dns-error-for-your-servers-address).
+
 ### Safari
 
 Safari does not have a setting of its own for this. On a Mac, the permission belongs to the operating system; see the next section.
@@ -132,6 +134,48 @@ When your server's own address does not open, or the **Direct** badge never appe
 - **Your router's DNS rebind protection.** Many routers refuse the kind of address HexOS uses for local access. The deck shows a **Network** message when it finds this; the steps are in [DNS rebind protection](/troubleshooting/dns-rebind-protection).
 - **A server that is still updating.** The deck talks to your server directly only when the server runs the current HexOS version. Right after a HexOS release, the badge returns once your server has updated itself.
 - **Remote Management is off.** A server set to be managed locally only answers its own Command Deck; use **Open local deck**.
+- **Secure DNS in Firefox.** When Firefox is set to always use secure DNS, it cannot find your server's address. See [Firefox shows a DNS error for your server's address](#firefox-shows-a-dns-error-for-your-servers-address) below.
 - **A firewall or an isolated Wi-Fi network.** Client isolation on a Wi-Fi network, or a firewall on this device, can block the connection to the server's ports. See [Network ports](/troubleshooting/network-ports) for what must be open.
 
 Everything in the Command Deck except uploads and downloads keeps working through HexOS Cloud in the meantime. Only the direct path to your server is affected.
+
+## Firefox shows a DNS error for your server's address
+
+Firefox can look up website addresses with secure DNS, which it calls **DNS over HTTPS**. Secure DNS asks an online service for each address instead of your home router. When Firefox is set to always use it, Firefox refuses any answer that points to a device in your home, and your server is one of those devices. Your server's address then shows an error page about DNS settings, and the Command Deck cannot find the server. Because Firefox never reaches the server, it may also never ask you about local network access.
+
+You can keep secure DNS on and tell Firefox to skip it for HexOS server addresses only:
+
+1. In Firefox, open the menu (☰) and click **Settings**.
+2. Click **Privacy and security**, then scroll down to **DNS over HTTPS** and click **Advanced settings**.
+
+<details>
+<summary> DNS over HTTPS in Firefox settings </summary>
+
+![firefox-dns-over-https-card.png](/local-access/firefox-dns-over-https-card.png){.medium .framed}
+</details>
+
+3. Check the settings. This problem happens when **Custom** is chosen and **Always warn me if secure DNS isn’t available** is ticked. Older versions of Firefox call the same setting **Max Protection**. Click **Manage exceptions**.
+
+<details>
+<summary> Custom with Always warn me ticked, and Manage exceptions </summary>
+
+![firefox-dns-over-https-advanced.png](/local-access/firefox-dns-over-https-advanced.png){.medium .framed}
+</details>
+
+4. In **Enter website domain name**, type `local.hexos.com` and click **Add**. This one entry covers your server's address, so you do not need to type the long name in front of it.
+5. Click **Save changes**.
+
+<details>
+<summary> local.hexos.com added as an exception </summary>
+
+![firefox-dns-over-https-exceptions.png](/local-access/firefox-dns-over-https-exceptions.png){.medium .framed}
+</details>
+
+6. Reload the Command Deck, or open your server's address again.
+
+To check that it worked, open the server dropdown and choose **Open local deck**. Your server's sign-in page should open instead of the error page.
+
+> **Tip:** Leave the exception in place. If you remove it, your server's address keeps working for about a minute, then the error comes back.
+{.is-tip}
+
+Secure DNS stays on for every other website. If you would rather not add an exception, untick **Always warn me if secure DNS isn’t available**, or choose **Default** or **Off**. Firefox then uses your home router for addresses that secure DNS cannot find.

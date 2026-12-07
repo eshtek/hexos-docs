@@ -47,9 +47,19 @@ New to HexOS Anywhere? [HexOS Anywhere](/features/remote-access) covers the rest
 </details>
 
 
+5. To share your first app, click **Choose an app**, then pick its name. In the app's **Anywhere** tab, turn on **Anywhere**. Open the address shown there.
+
+<details>
+<summary> Choose an app after verifying your domain </summary>
+
+![Choose an app on the verified domain card](/features/remote-access/custom-domain/choose-an-app.png){.medium .framed}
+</details>
+
+If you don't see **Choose an app**, open the app from **Apps** and click **Anywhere**. See [If an app has no Anywhere tab](/features/remote-access#if-an-app-has-no-anywhere-tab) if the tab is missing.
+
 Most providers publish a change within minutes, but some take an hour or more (see [your provider](#notes-for-common-providers) below). If the check can't find the record yet, wait a little and select **Re-check** again.
 
-Once your domain is verified, your apps answer only at their addresses on it, and their relay addresses stop working. Update your bookmarks and the addresses in TV and phone apps. If you remove the domain, your apps go back to their relay addresses.
+Once your domain is verified, the apps you share answer only at their addresses on it, and their relay addresses stop working. Update your bookmarks and the addresses in TV and phone apps. If you remove the domain, your apps go back to their relay addresses.
 
 ## The records
 
@@ -212,8 +222,12 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 
 ### My domain is verified, but my browser shows a certificate error
 
+For an app, first look under **Settings** > **Anywhere** > **Overview** > **Apps**. If the app isn't listed, [turn on sharing for it](/features/remote-access#turn-on-hexos-anywhere-for-an-app). If you just turned sharing on, leave it on. Even if the switch shows **On**, the address may show a security warning until your server gets its certificate. Try again later.
+
 **Verified** means HexOS checked your DNS record and registered the domain with the relay. Your browser also needs a valid certificate for the exact address you open.
 
-Open your custom Command Deck or app address in a private browser window. If you see the same warning, leave your DNS records in place and send HexOS support a private message with the hostname (for example, `deck.example.com`) and the exact error shown in your browser (for example, `ERR_SSL_PROTOCOL_ERROR`).
+First check your Geo-restrictions in **Settings** > **Anywhere** > **Security**. When they leave out the country you're connecting from, the relay turns you away and the browser shows `ERR_SSL_PROTOCOL_ERROR`. See [What a blocked visitor sees](/features/remote-access#what-a-blocked-visitor-sees).
+
+Then open your custom Command Deck or app address in a private browser window. If you see the same warning, leave your DNS records in place and send HexOS support a private message with the hostname (for example, `deck.example.com`) and the exact error shown in your browser (for example, `ERR_SSL_PROTOCOL_ERROR`).
 
 [Back to HexOS Anywhere](/features/remote-access#use-your-own-domain)
