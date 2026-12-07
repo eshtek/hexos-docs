@@ -323,7 +323,7 @@ No. Each report is linked to the server that sent it. Drives and network ports a
 No. HexOS does not show the reports in the app. [What we collect](#what-we-collect) lists everything a report contains.
 
 **How do I delete what was already sent?**
-Turn off **Hardware data sharing** to remove the saved parts list and its changes. To request deletion of earlier advisory observations, email support@hexos.com and name the server.
+Turn off **Share hardware data** to remove the saved parts list and its change history. To ask HexOS to delete earlier advisory observations, email support@hexos.com and name the server.
 
 **I own several servers. Do I choose once?**
 No. The choice is for one server. HexOS asks once for each server, and each server has its own switch in **Settings** > **Health & Capabilities**.
