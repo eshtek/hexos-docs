@@ -14,9 +14,9 @@ HexOS staff can prepare a parts list for the server you want to build. Tell staf
 
 ## Open your private build link
 
-Open the link that HexOS staff sent you. You can read the parts list without signing in. Anyone you forward the link to can also read it. The link expires after 30 days. Staff can end access sooner or send you a new link. If you see **This link is unavailable**, ask the person who shared it for a new link.
+Open the link that HexOS staff sent you. You can read the parts list without signing in. Anyone you forward the link to can also read it. The link expires after 30 days. Staff can end access sooner or send you a new link. A new link replaces the old one, so the old link stops working. If you see **This link is unavailable**, ask the person who shared it for a new link.
 
-The shared page shows the saved parts and quantities. Each available price has a date. **Check live price** means the amount is missing or has expired. If every amount is missing, the page shows **Estimated subtotal unavailable**.
+The shared page shows the saved parts and quantities. Each available price has a date. **Check live price** means the amount is missing or has expired. When some amounts are missing, **Estimated subtotal** adds up only the parts that have a price. If every amount is missing, the page shows **Estimated subtotal unavailable**. The page also says when some delivery costs are unknown.
 
 <details>
 <summary> Shared parts list with missing prices </summary>
