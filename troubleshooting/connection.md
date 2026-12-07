@@ -31,12 +31,13 @@ Network connectivity problems after installation:
 
 ## Server unavailable or unreachable
 
-If your server shows as unavailable or unreachable, check the service that connects it to HexOS. It is called `websocat`.
+If your server shows as unavailable or unreachable, or setup keeps showing **Looking for servers...** while you can open TrueNAS, check the service that connects it to HexOS. It is called `websocat`.
 
 1. In TrueNAS, click **System** > **Shell**.
 2. Run `sudo systemctl status websocat` and look for `active (running)`.
 3. If the service is not running, start it with `sudo /usr/bin/start_vendor_service`, then check the status again.
-4. If it still does not run, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
+4. If it still does not run, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
+5. If it still does not run, restart the server. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
 
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
@@ -69,20 +70,6 @@ If deck.hexos.com can't find your server:
    - Verify the server has finished booting (wait 2-3 minutes)
    - Check server status lights/indicators
    - Try refreshing the discovery page
-
-### Server shows offline or keeps showing Looking for servers
-
-If the HexOS app shows your server as offline, or keeps spinning on **Looking for servers**, the ix-vendor service on your server may have crashed. You can start it again from TrueNAS.
-
-1. Open TrueNAS in your browser and sign in.
-2. Click **System** > **Shell**.
-3. Run this command:
-
-   ```
-   sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py
-   ```
-
-4. If the command fails, for example with a message that `websocat.service` is already loaded, restart the server. A restart can restore the connection.
 
 ### First setup still cannot find your server
 
