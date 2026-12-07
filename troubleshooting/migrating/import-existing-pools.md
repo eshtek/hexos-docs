@@ -510,6 +510,16 @@ Once the pool is imported the **Storage Dashboard** will be populated.
 ![](/import-pool-truenas-4.png){.medium .framed}
 </details>
 
+#### If a degraded pool does not import
+
+A degraded pool may not import or mount on its own. In that case, open the TrueNAS Shell and force the import. Replace `HDDs` with the name of your pool:
+
+`sudo zpool import -f HDDs`
+
+When the command finishes, check the pool:
+
+`sudo zpool status HDDs`
+
 ### Upload your config
 
 Go into **System** > **Advanced Settings**
