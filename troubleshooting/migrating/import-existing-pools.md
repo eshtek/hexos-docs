@@ -512,13 +512,22 @@ Once the pool is imported the **Storage Dashboard** will be populated.
 
 #### If a degraded pool does not import
 
-A degraded pool may not import or mount on its own. In that case, open the TrueNAS Shell and force the import. Replace `HDDs` with the name of your pool:
+A degraded pool may not import with **Import Pool**. You can force the import from the TrueNAS Shell, then export the pool so TrueNAS can import it and show it in **Storage**:
 
-`sudo zpool import -f HDDs`
-
-When the command finishes, check the pool:
-
-`sudo zpool status HDDs`
+1. Click **System** > **Shell**.
+2. Force the import. Replace `tank` with the name of your pool:
+   ```
+   sudo zpool import -f tank
+   ```
+3. Check the pool and note any drive that is not `ONLINE`:
+   ```
+   sudo zpool status tank
+   ```
+4. Export the pool so TrueNAS can import it:
+   ```
+   sudo zpool export tank
+   ```
+5. Import the pool again with **Storage** > **Import Pool**, as described above.
 
 ### Upload your config
 
