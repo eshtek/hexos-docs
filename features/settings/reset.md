@@ -199,6 +199,25 @@ When HexOS cannot start a wipe or an unclaim, it shows the reason and what to do
 > **Help:** Something not working? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz), or email support@hexos.com with the notice text.
 {.is-troubleshooting}
 
+## Remove HexOS and go back to stock TrueNAS
+
+You can turn the server back into a standard TrueNAS system without reinstalling it. Your pools, files and TrueNAS settings stay as they are.
+
+1. In HexOS, [unclaim the server](#unclaim-system). This removes the HexOS app from TrueNAS while the server is online.
+2. Open TrueNAS in your browser and sign in. Click **Apps**. If an app named **hexos** is still listed, delete it.
+3. Click **System** > **Shell** and run this command:
+
+   ```
+   sudo rm /data/.vendor
+   ```
+
+4. Restart the server.
+
+The server is then a standard TrueNAS system. It no longer connects to HexOS and no longer shows up in **Find my server**.
+
+> **Info:** Unclaim the server and remove the HexOS app before you run the command. While the HexOS app runs on a claimed server, HexOS puts the file back to keep the server connected.
+{.is-info}
+
 ## Frequently asked questions
 
 **Does Unclaim erase anything?**
