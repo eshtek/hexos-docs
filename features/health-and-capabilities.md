@@ -125,7 +125,7 @@ During the tester rollout, the description under **Share hardware warning outcom
 ![Health & Capabilities shows the weekly count explanation before the switch is turned on](/features/health-and-capabilities/images/weekly-outcome-consent.png){.medium .framed}
 </details>
 
-When a hardware warning appears in **Activity**, click **See details**. If HexOS has enough measurements for your exact hardware and firmware on the same TrueNAS train, the warning shows a week and two approximate counts. The first is how many sharing servers reported a listed problem. The second is how many had enough measured use to be counted. You can read these results while your own **Share hardware warning outcomes** switch is off.
+When a hardware warning appears in **Activity**, click **See details**. If HexOS has enough measurements for your exact hardware and firmware on the same TrueNAS train, counted separately for physical servers and virtual machines, the warning shows a week and two approximate counts. The first is how many sharing servers reported a listed problem. The second is how many had enough measured use to be counted. You can read these results while your own **Share hardware warning outcomes** switch is off.
 
 A second line can tell you how many servers reached a reviewed version and reported no repeat over the stated number of measured days. For a warning about how a drive is used, the line can instead count servers where the same drive moved to a different role and the problem did not return during that period. Clicking **I fixed it** alone cannot contribute to that line. When there are too few reports, or a change could reveal a small group, you may see an earlier week's figures or just the usual warning.
 
