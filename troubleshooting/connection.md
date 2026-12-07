@@ -33,11 +33,12 @@ Network connectivity problems after installation:
 
 If your server shows as unavailable or unreachable, check the service that connects it to HexOS. It is called `websocat`.
 
-1. Open the TrueNAS shell.
-2. Run `sudo systemctl status websocat` and read the status it shows.
-3. To see more detail, run the websocat program by hand with the `-vvv` flag, which turns on verbose output, and review what it prints.
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `sudo systemctl status websocat` and look for `active (running)`.
+3. If the service is not running, start it with `sudo /usr/bin/start_vendor_service`, then check the status again.
+4. If it still does not run, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
 
-> **Info:** HexOS uses two API keys on your server: an older one named `HexOS` and a newer one named `HexOS2`. Seeing both in TrueNAS is expected.
+> **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
 
 ## Server discovery problems
