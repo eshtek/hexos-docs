@@ -19,8 +19,8 @@ When TrueNAS reports this limit, Hardware Advisor explains it. HexOS also checks
 
 Choose a VM that needs one virtual CPU or less. HexOS can use one virtual CPU for a custom VM when that VM's minimum requirement allows it. For a catalog VM, HexOS checks the minimum before starting the install.
 
-A catalog VM that needs more than one virtual CPU cannot run on this server. The [VM guide](/features/vms) explains custom VM requirements and setup.
+A catalog VM that needs more than one virtual CPU cannot run on this server.
 
-This is a hardware capability limit. Updating HexOS or changing a BIOS setting cannot add a processor feature the CPU does not provide. Your existing VMs are not changed.
+This is a limit of your processor. Updating HexOS cannot add a processor feature the CPU does not provide. HexOS does not change your existing VMs.
 
 For an overview of VM requirements and setup, see [VMs](/features/vms).
