@@ -176,6 +176,8 @@ If you shorten the window, HexOS shows how many points are older than the new wi
 
 ### Review older restore points
 
+HexOS keeps the shared restore point it needs for the next backup. If it cannot confirm that point on both servers, it leaves all restore points in place.
+
 1. On the server sending the backup, open the **Schedule** tile and click **Review older restore points**.
 
 <details>
