@@ -12,12 +12,12 @@ dateCreated: 2026-08-20T18:00:00.000Z
 
 ## Finish installing HexOS from the TrueNAS app catalog
 
-If you claimed your server but HexOS did not finish installing, open [Command Deck](https://deck.hexos.com) and select your server. If Deck shows an apps storage problem, resolve it first.
+If you claimed your server but HexOS did not finish installing, open the [Command Deck](https://deck.hexos.com) and select your server. If the Command Deck shows an apps storage problem, resolve it first.
 
 Click **Finish installing HexOS**. You can leave the server claimed throughout.
 
 <details>
-<summary>Finish installing HexOS in Command Deck</summary>
+<summary>Finish installing HexOS in the Command Deck</summary>
 
 ![Unavailable server with the Finish installing HexOS button](/troubleshooting/installation/finish-installing-hexos.png){.medium .framed}
 
@@ -25,7 +25,7 @@ Click **Finish installing HexOS**. You can leave the server claimed throughout.
 
 If you do nothing, HexOS finishes the install on its own after about 5 to 15 minutes. It checks your apps storage first, the same as the button does.
 
-While **Installing HexOS** is on screen, leave the server online. Your server opens in Command Deck when it connects.
+While **Installing HexOS** is on screen, leave the server online. Your server opens in the Command Deck when it connects.
 
 <details>
 <summary>Installation in progress</summary>
@@ -34,9 +34,9 @@ While **Installing HexOS** is on screen, leave the server online. Your server op
 
 </details>
 
-If Deck says **Apps aren't running in TrueNAS, so HexOS can't finish installing.**, start **Apps** in TrueNAS first. Then click **Finish installing HexOS** again.
+If the Command Deck says **Apps aren't running in TrueNAS, so HexOS can't finish installing**, start Apps in TrueNAS first. Then click **Finish installing HexOS** again.
 
-If Deck shows the same error again, send the exact message to HexOS support.
+If the Command Deck shows the same error again, send the exact message to [HexOS support](mailto:support@hexos.com).
 
 ## Cannot image USB stick with ISO
 
