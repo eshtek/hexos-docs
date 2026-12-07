@@ -154,7 +154,10 @@ This procedure applies to a supported RAIDZ pool with **Add drive** available. A
 
 ### Add protection to a single-drive pool
 
-A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. The pool gains that protection only after rebuilding completes.
+A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. You do not need to recreate the pool, and your apps and data stay intact. The pool gains that protection only after rebuilding completes.
+
+> **Requirement:** The drive you add must be the same size as the existing drive or larger.
+{.is-success}
 
 > **Danger:** The added drive will be erased. Confirm its serial number and keep a separate backup before continuing.
 {.is-danger}
