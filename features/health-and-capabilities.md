@@ -138,6 +138,12 @@ Reports are not anonymous. Each report is linked to your server, so HexOS knows 
 
 HexOS staff with Hardware Advisor access can see how many sharing servers report each hardware model. They can open a model to see its versions, known issues and the servers that reported it. A server with four drives of the same model counts as one server and four drives. A server that last reported more than seven days ago is shown as stale.
 
+An engineer who signs in again can look for servers with a combination of parts, such as a particular processor and network card. The search uses reports from the last seven days. A tool checking the impact of a software change can receive a count. Only staff can open the list of matching servers.
+
+When staff ask a question in their own words, a language model can turn the question into search conditions. HexOS runs the search itself. The model never receives your report or the search results.
+
+HexOS can also ask a research model to look into repeated problems with a type of hardware. The model receives the standard numbers that identify the type of part. It also receives the number of servers that reported the part and the number that showed repeated trouble. A group needs at least 25 reporting servers, including at least 10 with repeated trouble. An engineer reviews any proposed warning.
+
 HexOS also keeps daily totals for up to 13 months. A daily total needs at least 25 servers. Smaller groups can be combined into a larger group for the same model. These totals contain server and part counts without server IDs.
 
 ### How staff check a new warning
