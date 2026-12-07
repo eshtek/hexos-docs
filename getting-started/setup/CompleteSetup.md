@@ -128,7 +128,7 @@ After claiming the server, review the license shown for it. If a suitable licens
 ![license.png](/complete-setup/license.png){.medium .framed}
 </details>
 
-> **Info:** Only drives in a storage pool count toward the Personal plan's four-drive limit. The boot drive does not count.
+> **Info:** The Personal plan covers up to four drives in storage pools. Only drives in a pool count. The boot drive and unused drives do not, and a spare drive counts only once it takes the place of a failed drive.
 {.is-info}
 
 ## Health and capabilities
