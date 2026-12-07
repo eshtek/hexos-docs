@@ -41,6 +41,18 @@ If your server shows as unavailable or unreachable, check the service that conne
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
 
+## Turn off IPv6 autoconfiguration
+
+If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
+
+1. Open TrueNAS and click **System** > **Network**.
+2. Under **Interfaces**, click the edit (pencil) icon on your network interface, for example `ens18`.
+3. Clear the **Autoconfigure IPv6** box and click **Save**.
+4. If TrueNAS asks for a default gateway, check the address shown and click **Register**. Close any error about not reaching the gateway.
+5. Click **Test Changes**, then click **Save Changes**.
+
+If TrueNAS shows a change still waiting, see [TrueNAS has network changes waiting](/troubleshooting/truenas-network-changes-waiting).
+
 ## Server discovery problems
 
 If deck.hexos.com can't find your server:
