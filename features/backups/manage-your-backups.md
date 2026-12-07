@@ -157,7 +157,7 @@ On a buddy's backup, folders that are not encrypted cannot be added yet. The dia
 1. Click the **Schedule** tile.
 2. In **Schedule & Retention**, choose how often backups run: **Weekly**, **Daily**, or **Hourly**. Hourly is only offered between your own servers.
 3. For **Weekly**, choose the **Day** and **Time**. For **Daily**, choose the **Time**. Backups run on your server's local time.
-4. Under **Keep restore points for**, choose **1 week**, **2 weeks**, **1 month**, or **3 months**.
+4. Under **Keep scheduled restore points for**, choose **1 week**, **2 weeks**, **1 month**, or **3 months**.
 5. Click **Save changes**.
 
 <details>
@@ -170,9 +170,47 @@ One schedule covers every folder in the backup. Folders do not have separate sch
 
 Weekly backups need at least 2 weeks, so **1 week** is not offered for them. When you change how often backups run, choose how long to keep restore points again.
 
-Each restore point stores only what changed since the one before. Restore points become eligible for cleanup after the time you choose. Some may stay longer while needed for backup history.
+A scheduled restore point becomes eligible for cleanup after the window you choose. A point made with **Back up now** or under a previous schedule can stay longer.
 
-Keeping restore points for longer saves straight away. Keeping them for less time asks "Remove older restore points?" and previews how many go. The count is unavailable while the other server cannot be reached. Click **Shorten and remove** to confirm.
+If you shorten the window, HexOS shows how many points are older than the new window when it can reach the other server. Click **Shorten window** to confirm. Some points may still be needed for backups.
+
+### Review older restore points
+
+HexOS keeps the shared restore point it needs for the next backup. If it cannot confirm that point on both servers, it leaves all restore points in place.
+
+1. On the server sending the backup, open the **Schedule** tile and click **Review older restore points**.
+
+<details>
+<summary> Open the older restore point review </summary>
+
+![Open the older restore point review](/features/backups/images/older-points-open-review.png){.medium .framed}
+</details>
+
+2. If the backup has several folders, choose one and click **Review older restore points** again.
+
+<details>
+<summary> Choose the backup folder </summary>
+
+![Choose the backup folder](/features/backups/images/older-points-choose-folder.png){.medium .framed}
+</details>
+
+3. Check the dates and folders shown. To keep the points, close the confirmation. To permanently remove them, click **Remove reviewed points**.
+
+<details>
+<summary> Check which restore points will be removed </summary>
+
+![Check which restore points will be removed](/features/backups/images/older-points-confirm-removal.png){.medium .framed}
+</details>
+
+
+Removing these points can also remove their copies on the other server. HexOS shows how many points it removed or tells you when a folder has no eligible older points. You can repeat the review for another folder.
+
+<details>
+<summary> Check the result </summary>
+
+![Check the result](/features/backups/images/older-points-removed.png){.medium .framed}
+</details>
+
 
 While a backup is paused, **Folders**, **Schedule** and **Back up now** are unavailable until you resume it. A pause made by you or your buddy still allows **Restore** and **Restore from this backup**. If your server is offline, the dialog cannot read the current schedule and asks you to try again later.
 

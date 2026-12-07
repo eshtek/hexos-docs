@@ -117,6 +117,7 @@ When you set up a backup, HexOS suggests how much space to ask for. The suggesti
 | I want to… | Guide |
 |---|---|
 | Set up my first backup | [Set up a backup](/features/backups/set-up-a-backup) |
+| Back up to two pools on one of my servers | [Use two backup pools](/features/backups/use-two-destination-pools) |
 | Store a backup for a friend | [Host a buddy's backup](/features/backups/host-a-buddys-backup) |
 | Change what is backed up, how often, or how fast | [Manage your backups](/features/backups/manage-your-backups) |
 | Get a folder back | [Restore a folder](/features/backups/restore-a-folder) |
