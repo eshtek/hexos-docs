@@ -154,7 +154,10 @@ This procedure applies to a supported RAIDZ pool with **Add drive** available. A
 
 ### Add protection to a single-drive pool
 
-A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. The pool gains that protection only after rebuilding completes.
+A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. You do not need to recreate the pool, and your apps and data stay intact. The pool gains that protection only after rebuilding completes.
+
+> **Requirement:** The drive you add must be the same size as the existing drive or larger.
+{.is-success}
 
 > **Danger:** The added drive will be erased. Confirm its serial number and keep a separate backup before continuing.
 {.is-danger}
@@ -280,6 +283,18 @@ Each message names what is using the pool. Remove it or move it to another pool,
 While the deletion is running, you can follow it in the bell under **Jobs**. If the bell lists it under **Notifications** in **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
 
 Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
+
+### Unlock storage settings after a deletion
+
+If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
+
+<details>
+<summary> Unlock storage settings after a pool deletion </summary>
+
+![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
+</details>
+
+After HexOS confirms the unlock, return to **Storage** to continue. Unlocking does not change your drives. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
 
 ## Critical errors
 
