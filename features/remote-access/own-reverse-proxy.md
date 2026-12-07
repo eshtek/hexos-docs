@@ -12,7 +12,7 @@ dateCreated: 2026-11-25T00:00:00.000Z
 
 If you already run a reverse proxy, such as Nginx Proxy Manager, Caddy, Traefik, Pangolin or a Cloudflare Tunnel, you can serve your server's Command Deck from it at an address on your own domain, such as `https://nas.example.net`. You sign in there with your HexOS account.
 
-> **Info:** This doesn't need HexOS Anywhere. Anywhere is only needed when HexOS serves the address through its own relay. If your proxy carries the traffic, the address is free on HexOS Lifetime.
+> **Info:** This doesn't need HexOS Anywhere. Anywhere is only needed when HexOS serves the address through its own relay. If your proxy carries the traffic, the address is free.
 {.is-info}
 
 You set the address up once in the Command Deck and prove the domain is yours with a TXT record. After that, signing in at the address works like signing in at deck.hexos.com.
