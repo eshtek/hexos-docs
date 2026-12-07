@@ -29,6 +29,17 @@ Network connectivity problems after installation:
    - Check if your network uses static IP assignments
    - Verify network subnet and DHCP range
 
+## Server unavailable or unreachable
+
+If your server shows as unavailable or unreachable, check the service that connects it to HexOS. It is called `websocat`.
+
+1. Open the TrueNAS shell.
+2. Run `sudo systemctl status websocat` and read the status it shows.
+3. To see more detail, run the websocat program by hand with the `-vvv` flag, which turns on verbose output, and review what it prints.
+
+> **Info:** HexOS uses two API keys on your server: an older one named `HexOS` and a newer one named `HexOS2`. Seeing both in TrueNAS is expected.
+{.is-info}
+
 ## Server discovery problems
 
 If deck.hexos.com can't find your server:
