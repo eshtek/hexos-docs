@@ -10,7 +10,7 @@ dateCreated: 2026-11-30T00:00:00.000Z
 
 # Reconnect HexOS after replacing the app
 
-If you removed the HexOS app from a licensed server, kept its volumes, and installed the catalog version, you may see **Claimed** while the deck stays offline. Leave the server claimed.
+If you removed the HexOS app from a claimed server, kept its volumes, and installed the catalog version, you may see **Claimed** while the deck stays offline. Leave the server claimed.
 
 1. Open your [Command Deck](https://deck.hexos.com) and select the affected server. On the **Reconnect HexOS** screen, click **Repair HexOS**.
 
