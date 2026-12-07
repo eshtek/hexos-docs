@@ -247,6 +247,8 @@ Approve only a device you just tried to connect. If you don't recognize one, cli
 
 Once approved, the device works from any network. An approval covers one app: a TV you approved for Jellyfin still needs approval for Plex.
 
+If you use Moonfin with Remux from the TrueNAS app catalog, leave **Require sign-in** on. Enter the full Remux Anywhere address in Moonfin and try to sign in. In the Command Deck, open the **Anywhere** tab for Remux and approve the device you just used. Then try signing in to Moonfin again with your Remux username and password.
+
 Some apps show our sign-in page inside the app. Signing in there is enough: the device gets in without a separate approval, and it is listed as **Signed in**.
 
 With sign-in off, TV and phone apps go straight to the app and need no approval.

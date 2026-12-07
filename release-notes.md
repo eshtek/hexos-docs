@@ -18,11 +18,11 @@ The Command Deck is the HexOS web interface. The hosted interface is updated by 
 
 ### Recent updates
 
+- [**2026-12-04**](/release-notes/command-deck/2026-12-04) - Arcade, a managed way to host your own game servers, and more
 - [**2026-12-01**](/release-notes/command-deck/2026-12-01) - Background thumbnails, smarter Anywhere country limits, and more
 - [**2026-11-27**](/release-notes/command-deck/2026-11-27) - Phone and TV apps with HexOS Anywhere, app startup order, easier VM setup, and more
 - [**2026-11-24**](/release-notes/command-deck/2026-11-24) - Buddy Backups and VMs out of beta, encrypted Bring over, clearer app errors, and more
 - [**2026-11-20**](/release-notes/command-deck/2026-11-20) - HexOS Anywhere improvements, Automatic Ripping Machine, VM installs from your own ISO files, and more
-- [**2026-11-17**](/release-notes/command-deck/2026-11-17) - A faster Command Deck at home, Stardew Valley and Rust servers, and more
 
 **[View all Command Deck release notes](/release-notes/command-deck/)**
 
