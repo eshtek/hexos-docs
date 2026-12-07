@@ -1,0 +1,39 @@
+---
+title: Read a Hardware Advisor build
+description: Check the parts, prices and storage capacity in a build prepared by HexOS staff.
+published: true
+date: 2026-12-07T00:00:00.000Z
+tags: hardware, storage, hardware advisor
+editor: markdown
+dateCreated: 2026-12-07T00:00:00.000Z
+---
+
+# Read a Hardware Advisor build
+
+HexOS staff can prepare a parts list for the server you want to build. Tell staff where you will buy the parts, how much you want to spend and how much storage you need. Mention apps, Virtual Machines or media transcoding if you plan to use them. You can also ask for refurbished parts, quiet operation or a particular store.
+
+## Check the parts list
+
+The sheet shows the quantity and model for each part. For a replacement or a different store listing, ask staff to check the exact model, hardware revision and software again. Two products with similar names can have different network chips, firmware or memory requirements.
+
+<details>
+<summary> Sample parts list with an estimated total </summary>
+
+![Sample build sheet showing the number of drives and the dated price for each part.](/features/hardware-advisor-builds/images/sample-build-sheet.png){.large .framed}
+</details>
+
+The storage figure allows for the drives used for protection. It is a starting capacity before filesystem overhead. The boot SSD is separate from your data drives. Staff can show cheaper and faster options when their parts library contains another suitable combination.
+
+**Estimated total** includes the listed parts and known shipping. The sheet identifies missing shipping costs. An **Estimated subtotal** means one or more prices are missing or have expired. Check the store price, tax, delivery costs, stock and condition before you buy. **Check price on Amazon** opens a search for the model. It adds no price to the estimate.
+
+## Understand the hardware evidence
+
+A part can be suitable even when few owners have reported it. A count of servers that reported a part shows how often it was seen. A clean result applies to a particular warning on the listed hardware and software. It requires at least 25 different sharing servers with enough measured time. It cannot predict the life of the unit you buy.
+
+A refurbished drive can have many hours of earlier use. Check its power-on hours and warranty with the seller. The model's annual failure rate covers drives HexOS observed entering service new.
+
+A part with a matching data-risk or missing-driver warning is left out. Staff can include a part with another warning only after verifying that the exact configuration starts with the fix active. A fix that you must apply yourself does not qualify.
+
+Staff can reopen a saved build to check prices and warnings before you order. Your server's existing sharing choice stays in effect. Reading a build requires no new hardware report.
+
+See the [hardware requirements](/getting-started/overview) and [hardware sharing choices](/features/health-and-capabilities).
