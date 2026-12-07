@@ -61,7 +61,7 @@ A pool combines drives. Its layout determines usable capacity, protection and th
 
 | Starting layout | Protection and growth |
 |---|---|
-| One data drive | No redundancy. Adding a mirror can add protection, not usable capacity. |
+| One data drive | No redundancy. You can add a drive to make it a mirror, which keeps your apps and data intact. The new drive must be the same size or larger. A mirror adds protection, not usable capacity. |
 | Two-drive mirror | Keeps duplicate data across two drives. An eligible mirror may offer a separate conversion to a three-drive pool when that feature is enabled. |
 | RAIDZ pool | Uses parity for drive-failure protection. Supported single-group layouts can add capacity through the pool's expansion action. |
 
