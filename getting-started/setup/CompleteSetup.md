@@ -64,13 +64,17 @@ Each server that HexOS finds is one row:
 
 ### If your server does not show up
 
-Click **Having problems?**. It lists the things to check first. If your network is set up in a custom way, click **entering the server IP manually** and type your network's public IP address.
+Click **Having problems?**. It lists the things to check first.
 
-<details>
-<summary> Having problems </summary>
+If your computer is on a different network from your server, or your network is set up in a custom way, you can enter the server's ID:
 
-![having-problems.png](/complete-setup/having-problems.png){.medium .framed}
-</details>
+1. In **Having problems?**, click **entering the server ID manually**.
+2. Open TrueNAS in your browser and sign in. Click **System** > **Shell** and run `sha256sum /etc/hostid`.
+3. Copy only the first 64 characters of the output, the letters and numbers before the space.
+4. Paste them into **Server ID**. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog**.
+5. Click **Continue to sign in**.
+
+HexOS no longer asks for your network's public IP address here.
 
 If HexOS cannot look for servers at all, the card says **We could not look for servers. Check this device's internet connection.** Check the internet connection of the computer you are using, then click **Try again**. While this message shows, the buttons on the server rows, such as **Claim**, cannot be clicked.
 
