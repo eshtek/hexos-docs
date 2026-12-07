@@ -275,11 +275,11 @@ You cannot delete your only pool or the pool currently used for Apps. These also
 
 Each message names what is using the pool. Remove it or move it to another pool, then try again. If HexOS can't check one of these, it won't delete the pool. Try again later.
 
-### What if HexOS can’t confirm the deletion?
+### If HexOS can't confirm the deletion
 
-While the deletion is running, you can follow it in the bell under **Jobs**. If it appears under **Notifications** > **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
+While the deletion is running, you can follow it in the bell under **Jobs**. If the bell lists it under **Notifications** in **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
 
-Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn’t confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
+Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
 
 ## Critical errors
 
