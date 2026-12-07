@@ -193,12 +193,19 @@ A single-drive pool has no redundancy. Where offered, **Add redundancy** opens *
 
 ### Add a mirror to the boot drive
 
-The boot drive holds HexOS and TrueNAS, and it is separate from your storage pools. You can add a second drive to it to create a mirror. This can only be done in TrueNAS right now, not in HexOS. Apps are installed on storage, not on the boot drive.
+The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your storage pools, and your apps and files are on a storage pool, not on the boot drive. You can add a second drive to the boot drive so it becomes a mirror. HexOS cannot do this yet, so you do it in TrueNAS.
 
-1. Physically install the new NVMe drive.
-2. In TrueNAS, go to **System** > **Boot** > **Boot Pool Status**.
-3. Click the three dots, then click **Attach**.
-4. Select the new drive to create the mirror.
+> **Requirement:** The new drive must be the same size as the boot drive or larger. Use a drive that is not in a pool.
+{.is-success}
+
+> **Danger:** TrueNAS erases the drive you attach.
+{.is-danger}
+
+1. Turn off the server, install the new drive, and turn the server on again.
+2. Open TrueNAS in your browser and sign in.
+3. Click **System** > **Boot**, then click **Boot Pool Status**.
+4. On the row of the current boot drive, click the three dots, then click **Attach**.
+5. In **Member Disk**, choose the new drive, then click **Save**.
 
 ### Expanding drives 
 
