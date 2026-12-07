@@ -10,7 +10,7 @@ dateCreated: 2026-06-08T15:43:33.887Z
 
 # Why you should avoid USB attached drives for data pool disks
 
-> **Warning:** HexOS and TrueNAS do not recommend USB connections for storage pool devices. Too many issues arise, and files can get corrupted easily.
+> **Warning:** HexOS and TrueNAS do not recommend USB-connected drives in a storage pool. A USB connection can drop without warning, which can take the pool offline and put its data at risk.
 {.is-warning}
 
 This subject has been coming up quite often since about 2022. Perhaps because TrueNAS SCALE has brought forth some attention to TrueNAS in general and ZFS in particular.
