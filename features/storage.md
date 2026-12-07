@@ -275,9 +275,13 @@ You cannot delete your only pool or the pool currently used for Apps. These also
 
 Each message names what is using the pool. Remove it or move it to another pool, then try again. If HexOS can't check one of these, it won't delete the pool. Try again later.
 
-If deletion fails, read its **Activity Center** entry and check whether the pool is still listed in **Storage**. Keep the drives connected while you investigate. If the result is unclear, contact support with the pool name and a screenshot of the error.
+### If HexOS can't confirm the deletion
 
-### How do I unlock storage settings after a deletion?
+While the deletion is running, you can follow it in the bell under **Jobs**. If the bell lists it under **Notifications** in **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
+
+Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
+
+### Unlock storage settings after a deletion
 
 If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
 
@@ -287,7 +291,7 @@ If the old pool is gone but **New pool** or the Apps pool picker is still unavai
 ![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
 </details>
 
-After HexOS confirms the unlock, return to **Storage** to continue. Unlocking leaves your drives alone. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
+After HexOS confirms the unlock, return to **Storage** to continue. Unlocking does not change your drives. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
 
 ## Critical errors
 
