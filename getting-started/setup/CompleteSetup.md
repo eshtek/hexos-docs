@@ -525,6 +525,26 @@ Tick any consent boxes shown, then click **Finish setup**. **Finish setup** wait
 > **Info:** If a drive for a new pool is unplugged or swapped after you saw the summary, setup stops before it changes anything and asks you to check the plan again.
 {.is-info}
 
+## Imported pool location
+
+A pool you bring from another NAS can have a different folder location. For example, HexOS expects a pool named **Media** at `/mnt/Media`. An imported pool might be at `/mnt/mnt/Media`. Your files can still be on the disks even when HexOS cannot reach them.
+
+If setup stops on the pool used for apps, leave the pool and its files in place. Send [HexOS support](mailto:support@hexos.com) the pool name and the message shown in setup. Support can help you check which shares and apps use that location before you change it. Once the pool is available at the expected location, click **Try again**.
+
+<details>
+<summary> Setup stopped on the Apps pool </summary>
+
+![Setup shows where the Apps pool was found and where HexOS expects it](/complete-setup/imported-pool-location-required.png){.medium .framed}
+</details>
+
+If setup says it can continue, finish setup. HexOS can use the other pools. For help with the pool named in the message, send its name to [HexOS support](mailto:support@hexos.com).
+
+<details>
+<summary> Setup can continue with another pool unavailable </summary>
+
+![Setup identifies the pool HexOS cannot access](/complete-setup/imported-pool-location-optional.png){.medium .framed}
+</details>
+
 ## After setup
 
 Hardware checks are recommended and do not lock storage. You can create folders, install apps and create virtual machine disks without passing or skipping them. The server is unavailable while it restarts and runs a memory test. See [New server checklist](/getting-started/setup/new-server-checklist).
