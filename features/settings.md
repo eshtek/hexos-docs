@@ -82,6 +82,8 @@ Read each reset action carefully. Some remove ownership or permanently erase dat
 
 ### Locations
 
+Sign in with the HexOS account that owns the server. If clicking **Locations** returns you to the dashboard, check [which sign-in you used](/troubleshooting/local-access#which-sign-in-should-i-use). **Expert mode** changes the folder choices after you open the page.
+
 Open **Settings** > **Locations** to choose which folder HexOS uses for a purpose such as downloads, documents or media. You need an available storage pool first. If you see **No storage pools present**, click **Go to Storage** to review your pools.
 
 Click the location you want to change. If it hasn't been set up yet, **Create Default** uses the folder shown. To choose your own folder during this first setup, turn on **Expert mode** in **Settings** > **Preferences** > **Advanced settings**, then return to the location. Click **Existing folder** to pick a folder or **New folder** to create one. Choose a folder inside a pool, such as `HDDs/Videos`.
