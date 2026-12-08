@@ -42,6 +42,17 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
 
+## Test network speed to your server
+
+TrueNAS includes a tool called `iperf3` that measures the network speed between your server and another computer.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `iperf3 -s`. The server now waits for a test.
+3. On another computer on the same network, install an `iperf3` client. Clients are available for download for Windows and macOS.
+4. On that computer, run `iperf3 -c <truenas-ip>`. Replace `<truenas-ip>` with your server's IP address.
+
+The client shows the speed it measured.
+
 ## Turn off IPv6 autoconfiguration
 
 If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
