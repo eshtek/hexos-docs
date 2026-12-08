@@ -20,6 +20,8 @@ This screen allows you to
 
 A pool combines drives into storage. Its layout determines how much space is available and how many drive failures it can tolerate. A single drive has no redundancy; a mirror adds protection, while supported RAIDZ layouts also allow later capacity growth.
 
+**New pool** does not ask you to choose an encryption key. To encrypt a folder, create the pool first, then open **Folders**. The **Encryption** step in the new-folder wizard applies to that folder. See [Encrypted folders](/features/folders/encryption) for the available choices.
+
 > **Danger:** Creating a pool erases the selected drives. Check their identities and keep a separate backup of anything you need before continuing.
 {.is-danger}
 
