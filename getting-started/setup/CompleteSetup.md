@@ -24,6 +24,8 @@ You need:
 
 ## Log in to HexOS
 
+Use the HexOS account that will own this server. Later, you can also use a TrueNAS administrator account for local server tasks. See [which sign-in to use](/troubleshooting/local-access#which-sign-in-should-i-use).
+
 Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, and click **Sign In**. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
 
 <details>
