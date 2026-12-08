@@ -2,7 +2,7 @@
 title: Installation issues
 description: USB imaging problems and installer failures
 published: true
-date: 2026-08-20T19:30:00.000Z
+date: 2026-11-16T12:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-08-20T18:00:00.000Z
@@ -45,6 +45,7 @@ If you are having trouble creating a bootable USB drive:
 1. **Use HexOS Imager**
    - [HexOS Imager](/getting-started/installation/InstallGuide#install-hexos-imager) downloads and verifies the installer for you, then writes it to the USB drive. It is the recommended tool and removes most imaging problems.
    - If you prefer another tool, use [Balena Etcher](https://etcher.balena.io/#download-etcher). Do not use Rufus, which has produced unbootable installers.
+   - If HexOS Imager says **This installer could not be verified, so it was not used. You can use the standard installer instead.**, click **Retry**. If it happens again, click **Use the standard installer**. The standard installer needs a monitor and a keyboard connected to the server. See [Install with a monitor and keyboard](/getting-started/installation/InstallGuide#install-with-a-monitor-and-keyboard).
 
 2. **Try a different USB drive**
    - Use a high-quality USB 3.0+ drive (minimum 8GB)
@@ -71,6 +72,44 @@ Installation problems can happen for various reasons:
 3. **Memory issues**
    - Run a memory test (memtest86+) if the installer crashes
    - Try installing with minimal RAM configuration
+
+## Problems when you install from your browser
+
+These apply when you started your server from the installation USB and install from [deck.hexos.com](https://deck.hexos.com). The steps are in [Set up from your browser](/getting-started/installation/InstallGuide#set-up-from-your-browser).
+
+1. **Your server is not listed**
+   - Wait a few minutes after you turn the server on. Check its ethernet cable and your internet connection.
+   - Use a phone or computer on the same network as the server, and turn off any VPN.
+   - If the server still does not appear, it may not be starting from the USB drive. See [If your server does not start from the USB drive](/getting-started/installation/InstallGuide#if-your-server-does-not-start-from-the-usb-drive). Some of those fixes need a monitor and a keyboard connected once.
+   - From another network, click **Having problems?**, then **entering the code**, and type your [installer code](/getting-started/installation/installer-code).
+
+2. **Check my network cannot confirm your network**
+   - The message is **This device could not reach your server. Join the server's network, not guest Wi-Fi, mobile data or a VPN. Then try again.**
+   - Join the server's network and click **Try again**, or use one of the cards under **Other ways to show that the server is yours**. See [Show that the server is yours](/getting-started/installation/InstallGuide#show-that-the-server-is-yours).
+
+3. **The page keeps saying Waiting for your server**
+   - The server has not started from the USB drive yet, or it has no internet connection. See [Your installer code](/getting-started/installation/installer-code).
+
+4. **The install did not finish, or the install is stuck**
+   - The screen gives the reason and a reference such as `HX-4WVZ-4C1B`.
+   - For **The install did not finish**, click **Choose a drive again** and try again. If HexOS could not read or write the drive, the drive may be failing or loose.
+   - For **The install is stuck**, click **Restart server**. When the server is back on, start the install again.
+   - If it fails again, click **Copy reference**, then **Get help**, and give HexOS support the reference.
+
+5. **Your server started from the installer again**
+   - The USB drive is still in the server. Remove it. Press the server's power button once to turn the server off, then press it again to turn it on.
+
+6. **HexOS is installed, but your server has not connected yet**
+   - Check that the USB drive is removed, that the server is on and that its ethernet cable is connected. Then click **Find my server**.
+   - If the server does not appear, connect a monitor and a keyboard and check the [boot device order](/getting-started/installation/InstallGuide#boot-device-order).
+
+7. **Your server was not added by itself**
+   - Rarely, HexOS cannot add your server by itself, for example when HexOS was updated while your server was installing. Your server is installed and nothing is lost.
+   - Go to [deck.hexos.com](https://deck.hexos.com) from any device and any network. If your account already has a server, click **Add Server**. Your server is listed first as **Your server is almost ready**. Click **Enter password** and type the admin password you chose.
+   - This works for 7 days after the install finished. See [If your server is not added by itself](/getting-started/installation/InstallGuide#if-your-server-is-not-added-by-itself).
+
+8. **The installer is too old**
+   - The **Install HexOS** screen says that HexOS needs a later version than the one on your USB drive. Nothing was erased. Write the USB drive again with HexOS Imager, then start the server from it again.
 
 ## Server restarts a few minutes after starting
 

@@ -13,6 +13,9 @@ dateCreated: 2026-06-08T15:41:10.493Z
 
 After installation, find your server, give it a name, assign a license, review its hardware and choose how to use its drives. New pool creation waits for **Finish setup**. Drive formatting is different: clicking **Format all drives** immediately starts erasing the eligible drives shown, without another confirmation dialog.
 
+> **Info:** If you installed HexOS from your browser, your server is already on your account. HexOS added it by itself with the name, time zone and admin password you chose, and opened the **License** screen. Continue at [License](#license).
+{.is-info}
+
 ## Before you start
 
 You need:
@@ -55,6 +58,8 @@ Each server that HexOS finds is one row:
 
 - A new server has a **Claim** button. Click it to add the server to your account.
 - A server you started to set up before shows **Continue setup**.
+- A server you installed from your browser that HexOS could not add by itself is listed first. It says **Your server is almost ready** and has an **Enter password** button. See [If your server is not added by itself](/getting-started/installation/InstallGuide#if-your-server-is-not-added-by-itself).
+- A server that is still running the HexOS installer says **A server is ready for HexOS** and has an **Install HexOS** button. HexOS is not installed on it yet. See [Set up from your browser](/getting-started/installation/InstallGuide#set-up-from-your-browser) in the installation guide.
 
 <details>
 <summary> A server found on the network </summary>
@@ -65,6 +70,8 @@ Each server that HexOS finds is one row:
 ### If your server does not show up
 
 Click **Having problems?**. It lists the things to check first.
+
+If your server is still running the HexOS installer and your phone or computer is on another network, click **entering the code** instead. Type your installer code from HexOS Imager or the code on your server's screen. See [Your installer code](/getting-started/installation/installer-code).
 
 If your computer is on a different network from your server, or your network is set up in a custom way, you can enter the server's ID:
 
@@ -106,6 +113,8 @@ If a server finishes its setup somewhere else while you are on this screen, for 
 
 ## Server basics
 
+This screen is for a server you installed with a monitor and keyboard. A server you installed from your browser skips it, because you entered these details before the install. If HexOS could not add that server by itself, this screen opens with your details filled in and a message, either **HexOS is installed, but we could not finish adding your server. Check the details and continue.** or **Your server is installed. Enter the admin password you chose to finish adding it.**
+
 Enter a name for your server, pick your time zone, and type the admin password you chose when you installed HexOS. Use 2 to 15 characters for the name: letters, numbers or hyphens, without spaces. Start with a letter and end with a letter or number, for example **HexOS-Server**.
 
 <details>
@@ -124,7 +133,7 @@ If the password is refused, click **Change keyboard layout**, choose the keyboar
 
 ## License
 
-After claiming the server, review the license shown for it. If a suitable license is available in your account, choose it and click **Continue**. Setup checks the server's coverage before moving on. A Buddy Backup-only license does not provide the server controls needed for storage setup. If the license information cannot be read, use the retry control and wait for a confirmed result.
+After the server is on your account, review the license shown for it. If a suitable license is available in your account, choose it and click **Continue**. Setup checks the server's coverage before moving on. A Buddy Backup-only license does not provide the server controls needed for storage setup. If the license information cannot be read, use the retry control and wait for a confirmed result.
 
 <details>
 <summary> A license assigned to this server </summary>

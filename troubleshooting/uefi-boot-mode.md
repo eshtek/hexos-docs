@@ -2,7 +2,7 @@
 title: UEFI boot mode
 description: Why HexOS needs your server to start in UEFI mode, how HexOS tells you, and how to switch or reinstall
 published: true
-date: 2026-10-09T00:00:00.000Z
+date: 2026-11-16T12:00:00.000Z
 tags: install, uefi, bios, boot, memory test
 editor: markdown
 dateCreated: 2026-10-03T00:00:00.000Z
@@ -35,6 +35,10 @@ The memory test checks your server's memory (RAM) for errors. To run it, HexOS r
 Only UEFI firmware lets HexOS ask for that one-time start. In legacy mode there is no safe way to do it, so the memory test cannot run. Features that HexOS adds later may need UEFI too. This is why HexOS asks you to fix it early, before you store anything on the server.
 
 ## How HexOS tells you
+
+### When you install from your browser
+
+If the server started the HexOS USB drive in legacy mode, the **Install HexOS** screen shows the red message **Switch this server to UEFI mode** before anything is erased. Restart the server and choose the USB drive's UEFI entry in the boot menu, as in steps 2 and 3 of Fix 2 below. Then start the install again. To install in legacy mode anyway, click **I understand. Continue without UEFI.**
 
 ### During setup
 
@@ -178,7 +182,11 @@ The picture is an example. Your boot menu may use other colors and words. Some l
 
 ### 4. Install HexOS
 
-Follow the [Illustrated installation guide](/getting-started/installation/InstallGuide#installation-process) from the boot screen. When the installer asks where to install, pick only the boot drive. Keep Secure Boot off.
+If your USB drive holds the installer, follow [Set up from your browser](/getting-started/installation/InstallGuide#set-up-from-your-browser). On the **Install drive** screen, choose only the boot drive.
+
+If it holds the standard installer, which needs a monitor and a keyboard for the install, follow the [Illustrated installation guide](/getting-started/installation/InstallGuide#installation-process) from the boot screen. When the installer asks where to install, pick only the boot drive.
+
+Keep Secure Boot off in both cases.
 
 ## Check that it worked
 

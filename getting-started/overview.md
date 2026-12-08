@@ -2,7 +2,7 @@
 title: Getting started
 description: Check your hardware and storage plan before installing HexOS.
 published: true
-date: 2026-07-22T12:52:26.058Z
+date: 2026-11-16T12:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-06-08T15:41:06.152Z
@@ -22,7 +22,7 @@ These are starting requirements for basic storage. Apps and Virtual Machines can
 | Memory | At least 8 GB. Apps and Virtual Machines can need more. |
 | Boot device | Use a dedicated SSD of at least 20 GB. It is separate from the drives used for your files. |
 | Data storage | At least one data drive, separate from the boot SSD. One drive has no redundancy. Two drives can form a mirror; start with at least three for an expandable RAIDZ pool. |
-| Installer | An 8 GB or larger USB drive that you can erase. |
+| Installer | An 8 GB or larger USB drive that you can erase. You install from a browser on a phone or computer, so the server does not need a monitor or a keyboard. |
 | Network | A supported wired network connection. |
 
 These requirements follow the [HexOS hardware page](https://hexos.com/hardware). ARM processors are not supported. Virtual Machines require at least four processor cores; check the requirements for each VM before installing it.
@@ -74,6 +74,6 @@ Separate HDD and SSD pools can be useful when files and app databases have diffe
 
 ## Next steps
 
-- [**Install HexOS**](/getting-started/installation/InstallGuide) - Prepare the installer and install it on the boot device.
-- [**Complete server setup**](/getting-started/setup/CompleteSetup) - Find the server, review its hardware and choose storage.
+- [**Install HexOS**](/getting-started/installation/InstallGuide) - Write the installer to a USB drive, start your server from it and install HexOS from your browser.
+- [**Complete server setup**](/getting-started/setup/CompleteSetup) - Choose a license, review the server's hardware and choose storage.
 - [**Buddy Backups**](/features/backups) - Learn how to keep a copy on another HexOS server.
