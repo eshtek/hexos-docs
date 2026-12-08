@@ -75,5 +75,6 @@ Separate HDD and SSD pools can be useful when files and app databases have diffe
 ## Next steps
 
 - [**Install HexOS**](/getting-started/installation/InstallGuide) - Prepare the installer and install it on the boot device.
+- [**Install HexOS from the TrueNAS app catalog**](/getting-started/installation/TrueNASCatalog) - Add HexOS to a server that already runs TrueNAS.
 - [**Complete server setup**](/getting-started/setup/CompleteSetup) - Find the server, review its hardware and choose storage.
 - [**Buddy Backups**](/features/backups) - Learn how to keep a copy on another HexOS server.
