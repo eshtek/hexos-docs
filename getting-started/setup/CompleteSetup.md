@@ -17,16 +17,16 @@ After installation, find your server, give it a name, assign a license, review i
 
 You need:
 
-- Your **HexOS email and password**.
-- The **admin password** you chose when you installed HexOS.
+- Your **HexOS account email and password** to sign in to the Command Deck.
+- The **TrueNAS administrator password** you chose during installation. The setup wizard asks for it after you find your server.
 - Your **server connected to your router** with a network cable.
 - A **computer on the same network** as your server.
 
 ## Log in to HexOS
 
-Use the HexOS account that will own this server. Later, you can also use a TrueNAS administrator account for local server tasks. See [which sign-in to use](/troubleshooting/local-access#which-sign-in-should-i-use).
+**First-time setup requires your HexOS account.** Open [deck.hexos.com](https://deck.hexos.com) and sign in with the email and password you used to buy HexOS. If you see two buttons, click **Sign in with HexOS**. Do not choose **Sign in with TrueNAS** for setup. A TrueNAS sign-in cannot claim the server or assign its license.
 
-Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, and click **Sign In**. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
+If you already signed in with TrueNAS, open [deck.hexos.com](https://deck.hexos.com) in a new tab and sign in with your HexOS account to continue. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
 
 <details>
 <summary> The sign in page </summary>
@@ -34,8 +34,7 @@ Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, a
 ![log-in.png](/complete-setup/log-in.png){.medium .framed}
 </details>
 
-> **Info:** This is the email and password you used when you bought HexOS. It is not the admin password you chose when you installed HexOS.
-{.is-info}
+After setup, you can also use a TrueNAS administrator account for local server tasks. See [what each sign-in lets you do](/troubleshooting/local-access#which-sign-in-should-i-use).
 
 ## What every screen looks like
 
