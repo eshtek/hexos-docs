@@ -40,6 +40,8 @@ Check the processor, memory, network controller and storage connections before r
 
 For questions about a particular hardware configuration, include the exact part models when asking in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 
+If HexOS staff prepare a parts list for you, see [Read a Hardware Advisor build](/features/hardware-advisor-builds) before ordering.
+
 ### Buy a prebuilt server
 
 Before buying, confirm that the device can boot another operating system and exposes its storage and network hardware to TrueNAS. Do not assume that a device marketed as a NAS supports installing HexOS. Check the exact model's specifications and installation restrictions.

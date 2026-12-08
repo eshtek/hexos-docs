@@ -111,7 +111,7 @@ If you own the server and see **Share hardware warning outcomes** under **Settin
 ![The separate warning outcome switch and its explanation](/features/health-and-capabilities/images/warning-outcome-sharing.png){.medium .framed}
 </details>
 
-From that point, your server can report which listed problems it saw and the day in UTC. It can also report the order in which you changed your response and whether a problem returned after you marked a fix. It also reports whether the check ran and observed the part in use. The report is linked to your server. Exact event times and log messages stay on your server.
+From that point, your server can report which listed problems it saw and the day in UTC. It can also report the order in which you changed your response and whether a problem returned after you marked a fix. It also reports whether the check ran and observed the part in use. HexOS uses the reported TrueNAS and part versions to compare listed problems before and after a reviewed fix. The report is linked to your server. Exact event times and log messages stay on your server.
 
 Click **Share hardware warning outcomes** again to stop and remove your outcome reports. You can keep ordinary hardware sharing on. Turning off **Share hardware data** also removes your outcome reports. If you turn hardware sharing on again, choose separately whether to share new outcomes.
 
@@ -230,6 +230,15 @@ This part lists known problems with parts like the ones in your server. It shows
 - **No known issues with this server's hardware.**
 - **Hardware advisories are off because this server doesn't share hardware data. Turn sharing on above to see them.** The page keeps showing this until a new run. After you turn sharing on, click **Run again**.
 - **This server hasn't compared its hardware with the known issues yet. Try again in a few minutes.** This can show shortly after the server starts, or when the server has not reached HexOS since it started. Run diagnostics again a few minutes later.
+
+When HexOS can read the exact release that fixes a warning, **Protection active** shows the version your server is running. The fix can be in TrueNAS, a driver, the board's BIOS or a drive's firmware. If the server cannot read the version, an update alone will not clear the warning. Older HexOS servers can keep showing the original warning. A permanent data risk stays visible on hardware that still matches it.
+
+<details>
+<summary> The version that fixed a hardware warning </summary>
+
+![The Hardware advisories tab shows Protection active and the TrueNAS release that includes the fix](/features/health-and-capabilities/images/reviewed-fixed-version.png){.medium .framed}
+</details>
+
 
 <details>
 <summary> A hardware advisory </summary>
