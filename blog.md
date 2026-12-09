@@ -2,7 +2,7 @@
 title: Blog
 description: Read news and announcements from the HexOS team.
 published: true
-date: 2026-12-05T03:50:18.919Z
+date: 2026-12-09T17:41:28.717Z
 tags: 
 editor: markdown
 dateCreated: 2026-06-08T15:38:53.875Z
@@ -15,6 +15,8 @@ Stay up to date with the latest news and updates from the HexOS team.
 Subscribe by RSS at [feeds.hexos.com](https://feeds.hexos.com) to get new posts in your feed reader.
 
 ## 2026
+
+- [HexOS Anywhere Gets Faster, and HexOS Can Now Be a Gift - December 9, 2026](/blog/2026-12-08)
 - [Introducing HexOS Arcade - December 4, 2026](/blog/2026-12-04)
 - [Our Black Friday Sale Is Now a Holiday Sale - November 29, 2026](/blog/2026-11-29)
 - [HexOS Is Now in the TrueNAS App Catalog - November 24, 2026](/blog/2026-11-24-truenas-app-catalog)
