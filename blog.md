@@ -2,7 +2,7 @@
 title: Blog
 description: Read news and announcements from the HexOS team.
 published: true
-date: 2026-12-09T17:41:28.717Z
+date: 2026-12-09T17:41:43.335Z
 tags: 
 editor: markdown
 dateCreated: 2026-06-08T15:38:53.875Z
