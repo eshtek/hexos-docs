@@ -161,6 +161,26 @@ What to do:
 > **Help:** You can also ask in the [HexOS Discord Community](https://discord.gg/DjEp3WRHKz) or the [community forum](https://hub.hexos.com/).
 {.is-troubleshooting}
 
+## If HexOS cannot verify the app’s storage
+
+After you import a pool, setup may say **HexOS left the app unchanged because its existing data mount could not be safely replaced.** This means HexOS found an app on your drives and could not confirm where it keeps its data. Leave the app and pool in place.
+
+1. Click **Contact support**. Your email app opens a draft with the error code. Send it so support can check your setup. If your device cannot open an email draft, email support@hexos.com and include the code `HEXOS_APP_STORAGE_LAYOUT_UNVERIFIED`.
+
+<details>
+<summary> See the storage warning and support button </summary>
+
+![Setup paused with the Contact support button](/keep-your-apps-after-reinstall/storage-check.png){.medium .framed}
+</details>
+
+2. Once support has checked your server and told you to continue, click **Support has checked my server**. This opens the next step. If you see **Held for support**, follow the instructions above. If you see **Try again**, click it to retry setup. HexOS checks the storage again before replacing the app.
+
+<details>
+<summary> See the next step after support has checked the server </summary>
+
+![Setup offers Try again after the support check](/keep-your-apps-after-reinstall/resume-after-support.png){.medium .framed}
+</details>
+
 ## Other messages
 
 - **HexOS could not finish checking the settings.** Click **Check status** to read the latest status.
