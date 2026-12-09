@@ -78,6 +78,12 @@ To use the server with HexOS again, claim it from [Find your server](/getting-st
 > **Info:** You cannot unclaim a server while it is being wiped. HexOS says **This server is being wiped. Wait for the wipe to finish.**
 {.is-info}
 
+### Claim the server again and keep your pool
+
+To unclaim and reclaim a server without losing your pool, click **Settings** > **Reset** > **Unclaim system**. Then claim the server again from [Find your server](/getting-started/setup/CompleteSetup#find-your-server).
+
+During the claim, skip pool creation. HexOS then restores your current array configuration instead of building a new one. See [Import existing pools](/getting-started/setup/CompleteSetup#import-existing-pools) for the screens.
+
 ## System wipe
 
 ### Start the wipe
