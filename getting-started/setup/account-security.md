@@ -12,16 +12,25 @@ dateCreated: 2026-12-09T00:00:00.000Z
 
 You can protect your HexOS sign-in before you set up your first server.
 
-1. Sign in to [My Account](https://hexos.com/account) with your HexOS account. Under your email address, click **Account security**.
+1. Sign in to [My Account](https://hexos.com/account) with your HexOS account. Under your email address, click **Manage account**.
 
 <details>
-<summary> Where to find Account security </summary>
+<summary> Where to find Manage account </summary>
 
-![Account security under My Account](/account-security/store-security.png){.medium .framed}
+![Manage account under My Account](/account-security/store-security.png){.medium .framed}
 
 </details>
 
-2. Command Deck opens **Security**. Click **Set Up 2FA** to connect an authenticator app. If you already connected one, you’ll see it listed here.
+2. Command Deck opens your account settings. Click **Security**.
+
+<details>
+<summary> Where to find Security in account settings </summary>
+
+![Security in the account settings overview](/account-security/account-settings.png){.medium .framed}
+
+</details>
+
+3. Click **Set Up 2FA** to connect an authenticator app. If you already connected one, you’ll see it listed here.
 
 <details>
 <summary> Security in Command Deck </summary>
