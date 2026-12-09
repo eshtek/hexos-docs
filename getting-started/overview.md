@@ -12,6 +12,8 @@ dateCreated: 2026-06-08T15:41:06.152Z
 
 Start by checking the hardware you want to use and deciding how to protect your files. Then follow the [installation guide](/getting-started/installation/InstallGuide) and [server setup guide](/getting-started/setup/CompleteSetup).
 
+You can [secure your HexOS account](/getting-started/setup/account-security) before installing a server.
+
 ## System requirements
 
 These are starting requirements for basic storage. Apps and Virtual Machines can need more memory, processor capacity or graphics hardware.
