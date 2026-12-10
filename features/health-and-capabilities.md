@@ -146,6 +146,10 @@ HexOS can also ask a research model to look into repeated problems with a type o
 
 HexOS also keeps daily totals for up to 13 months. A daily total needs at least 25 servers. Smaller groups can be combined into a larger group for the same model. These totals contain server and part counts without server IDs.
 
+### What appears on hexos.com
+
+Rounded group results, never your server, appear on hexos.com. The hardware guide on hexos.com uses reports from sharing servers to rate parts and suggest builds. A part is shown only when at least 25 sharing servers report it. The guide shows the number of servers as a range, such as 25 to 49, not an exact count. Drive failure figures are rounded and are shown only for a drive model with at least 50 drives in the group. The guide never shows a server ID, a serial number, a host name or anything else that points to one server.
+
 ### How staff check a new warning
 
 When hardware sharing is on, an updated server can silently check whether a proposed warning matches a part and whether it saw one of the listed trouble signs. A match alone does not mean a part failed. During a pilot, enrolled owners can see the warning. Older servers continue to receive released warnings. Turning sharing off removes the server from the trial counts.
