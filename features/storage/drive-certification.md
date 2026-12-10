@@ -71,7 +71,8 @@ Use the action in the report to decide what to do next.
 | What HexOS found | What to do |
 | --- | --- |
 | Older errors, many hours of use, or an SSD that has reached its estimated write life | Keep using the drive if the rest of the report is healthy. HexOS keeps these readings for comparison. |
-| New connection errors, or a failed surface check without a matching drive failure | Check the drive cable, port and power, then retest. Leave the drive out of a new pool until the check passes. |
+| New connection errors | Check the cable, port and power, then retest the drive. |
+| A full test or burn-in could not write and read back the same data | Check the connections. Choose another drive for the pool, or repeat the surface test on the unused drive. **A full test or burn-in erases the drive.** Copy any files you need first. A passing Quick check cannot clear this result. |
 | A temperature warning | Check the fans and airflow around the drive. |
 | A failed drive self-test or an SSD that has switched itself to read-only | Back up important files. For a pool drive, leave it connected and follow [Drive failure](/troubleshooting/drive-failure) to identify and replace it. |
 | A test that could not finish | Read the reason in the report. Retry a read-only test when the drive is available. |
