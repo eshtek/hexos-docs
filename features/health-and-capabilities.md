@@ -49,6 +49,8 @@ What sharing gives you:
 - **Hardware advisories** in your diagnostics report. These are known problems with parts like yours, with what to do about them. With sharing off, this server gets no hardware advisories.
 - Your reports help HexOS learn which hardware causes trouble with TrueNAS. HexOS runs on top of TrueNAS.
 
+A report can include information you can leave alone. For example, a drive model can have more reported failures than other models while your own drive is working normally. You can keep using it. If your drive needs a check, HexOS tells you which test to run.
+
 Diagnostics works with sharing on or off. Only the **Hardware advisories** part of the report needs sharing.
 
 ### When HexOS asks

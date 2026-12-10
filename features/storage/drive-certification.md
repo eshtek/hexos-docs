@@ -66,6 +66,10 @@ When the test finishes, click the result beside **Tested** to open the **Drive t
 
 **Health** describes current health information. **Tested** records a completed test. If a retest is stopped, an earlier conclusive result can remain beside **Tested**; the newest report explains the interrupted run.
 
+A drive can replace a damaged sector with a spare and keep working. A past remap stays in the report. If the count holds steady, that finding alone does not call for a replacement.
+
+A pending sector is a spot the drive had trouble reading. If a quick check finds one, click **Run thorough test** before adding the drive to a pool. This checks the surface without erasing files. If the drive fails its own test, read the result before using it.
+
 For the drive's reported measurements, click **Technical details** in the report. **Before** and **After** show the values the drive supplied. Some drives provide fewer measurements than others.
 
 <details>

@@ -12,6 +12,8 @@ dateCreated: 2026-08-24T00:00:00.000Z
 
 Some AMD Ryzen processors from the 1000, 2000, and 3000 series (including Threadripper of the same era and APUs like the 2400G and 3400G) have a well-documented quirk: the server can **freeze completely while it is sitting idle** — no error message, no warning, and the only way back is holding the power button.
 
+If your processor name starts with **AMD EPYC**, leave the BIOS settings in this guide alone. For example, the EPYC 7402P shares a processor model number with some Ryzen Threadripper systems, but this Ryzen warning does not apply to it.
+
 This matters more for a server than for a desktop. A server spends most of its life idle, which is exactly when this problem strikes. The good news: **one BIOS setting fixes it**, it takes about five minutes, and on most boards it costs you nothing in power usage.
 
 > **Info:** Not every system is affected. Many systems with these processors — not all — can hit this issue. It depends on the combination of CPU, motherboard, and power supply. If HexOS flagged your processor, it means your hardware generation is the one with the known issue; changing the setting below is cheap insurance either way.
