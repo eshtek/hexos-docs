@@ -10,6 +10,8 @@ dateCreated: 2026-12-07T16:00:00.000Z
 
 # Choose where an app saves files
 
+App Folders is available to selected testers. When it’s available on your server, you’ll see **View folders** on supported apps. Your apps keep using their saved folders if this option is hidden.
+
 An app can call its folder “Music” while the same files appear in “Family music” on your server. Changing the destination lets you keep using Music inside the app and find its files in Family music from HexOS.
 
 <details>
