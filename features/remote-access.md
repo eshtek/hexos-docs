@@ -514,6 +514,8 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 > **Warning:** Phones and computers you set up with OpenCloud's home address stop syncing when you move it. Add the server to them again with the new address. Your files stay on the server and on your devices.
 {.is-warning}
 
+**Editing with a PIN.** If you need **Require sign-in** on both OpenCloud and Euro-Office, keep it on and edit documents at home using OpenCloud’s home address. With a PIN on both apps, you can get past the Anywhere PIN screen and still see “Access denied” in OpenCloud. OpenCloud can also fail to connect to Euro-Office. If you already moved OpenCloud to its Anywhere address, see **Going back** below before using the home address.
+
 1. Open OpenCloud from your dashboard and click its **Anywhere** tab.
 2. Turn on **Anywhere**, and wait until the badge reads **On**.
 3. Turn off **Require sign-in**. OpenCloud's apps sign in with OpenCloud's own sign-in, and ours blocks them. OpenCloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
@@ -524,12 +526,12 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 ![opencloud-anywhere-tab.png](/features/remote-access/opencloud-anywhere-tab.png){.medium .framed}
 </details>
 
-4. Click the **Customize** tab, then click **Run** next to **Use its Anywhere address**. OpenCloud restarts, which takes a minute or two.
+4. Click the **Customize** tab, then click **Run** next to **Enable Anywhere for OpenCloud**. OpenCloud restarts, which takes a minute or two.
 
 <details>
-<summary> Use its Anywhere address </summary>
+<summary> Enable Anywhere for OpenCloud after the action has run </summary>
 
-![opencloud-use-anywhere-address.png](/features/remote-access/opencloud-use-anywhere-address.png){.medium .framed}
+![Enable Anywhere for OpenCloud showing Done and Re-run](/features/remote-access/opencloud-enable-anywhere.png){.medium .framed}
 </details>
 
 5. Open OpenCloud with **Launch**. It now opens at its HexOS Anywhere address, at home too.
@@ -537,7 +539,7 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 
 If you rename the address or turn **Anywhere** off later, OpenCloud follows on its own. Turning it off moves OpenCloud back to its home address.
 
-**Documents.** To open documents away from home, the office app linked to OpenCloud (ONLYOFFICE, Euro-Office or Collabora) needs its own HexOS Anywhere address too. Turn on **Anywhere** for the office app with **Require sign-in** off, then click **Run** next to **Use its Anywhere address** on OpenCloud again. Do the same if you rename the office app's address later. We suggest ONLYOFFICE or Euro-Office for this: they share a secret with OpenCloud. Collabora has no sign-in of its own, so its address is open to anyone who finds it.
+**Documents.** To open documents away from home, the office app linked to OpenCloud (ONLYOFFICE, Euro-Office or Collabora) needs its own HexOS Anywhere address too. Turn on **Anywhere** for the office app with **Require sign-in** off, then click **Run** next to **Enable Anywhere for OpenCloud** on OpenCloud again (**Re-run** if it already shows **Done**). Do the same if you rename the office app's address later. We suggest ONLYOFFICE or Euro-Office for this: they share a secret with OpenCloud. Collabora has no sign-in of its own, so its address is open to anyone who finds it.
 
 **Speed.** Every visit to the Anywhere address crosses our relay, at home too, so OpenCloud is limited to 10 Mbit/s each way (see [Good to know](#good-to-know)). For full speed at home, set up a [direct connection at home](/features/remote-access/direct-connection): devices at home then reach the same address straight at your server.
 
