@@ -70,6 +70,12 @@ A drive can replace a damaged sector with a spare and keep working. A past remap
 
 A pending sector is a spot the drive had trouble reading. If a quick check finds one, click **Run thorough test** before adding the drive to a pool. This checks the surface without erasing files. If the drive fails its own test, read the result before using it.
 
+<details>
+<summary> Pending sector found during a quick check </summary>
+
+![Drive test report offering a read-only Thorough test](/drive-certification/pending-sectors-read-only.png){.medium .framed}
+</details>
+
 For the drive's reported measurements, click **Technical details** in the report. **Before** and **After** show the values the drive supplied. Some drives provide fewer measurements than others.
 
 <details>
