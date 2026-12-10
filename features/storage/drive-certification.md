@@ -66,6 +66,28 @@ When the test finishes, click the result beside **Tested** to open the **Drive t
 
 **Health** describes current health information. **Tested** records a completed test. If a retest is stopped, an earlier conclusive result can remain beside **Tested**; the newest report explains the interrupted run.
 
+Use the action in the report to decide what to do next.
+
+| What HexOS found | What to do |
+| --- | --- |
+| Older errors, many hours of use, or an SSD that has reached its estimated write life | Keep using the drive if the rest of the report is healthy. HexOS keeps these readings for comparison. |
+| New connection errors, or a failed surface check without a matching drive failure | Check the drive cable, port and power, then retest. Leave the drive out of a new pool until the check passes. |
+| A temperature warning | Check the fans and airflow around the drive. |
+| A failed drive self-test or an SSD that has switched itself to read-only | Back up important files. For a pool drive, leave it connected and follow [Drive failure](/troubleshooting/drive-failure) to identify and replace it. |
+| A test that could not finish | Read the reason in the report. Retry a read-only test when the drive is available. |
+
+<details>
+<summary> Failed built-in test </summary>
+
+![Drive report for a failed built-in test](/drive-certification/confirmed-drive-failure.png){.medium .framed}
+</details>
+
+<details>
+<summary> Interrupted test </summary>
+
+![Drive report offering a retry after an interruption](/drive-certification/interrupted-test.png){.medium .framed}
+</details>
+
 A drive can replace a damaged sector with a spare and keep working. A past remap stays in the report. If the count holds steady, that finding alone does not call for a replacement.
 
 A pending sector is a spot the drive had trouble reading. If a quick check finds one, click **Run thorough test** before adding the drive to a pool. This checks the surface without erasing files. If the drive fails its own test, read the result before using it.
