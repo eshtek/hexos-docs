@@ -180,6 +180,8 @@ Click **Cancel** beside the running test, then click **Stop the test**. The **X*
 ![Share drive statistics switch](/drive-certification/statistics-sharing.png){.medium .framed}
 </details>
 
+The separate **Share hardware data** switch lets Hardware Advisor record drive models and findings from routine health readings. See [what hardware sharing collects](/features/health-and-capabilities#what-we-collect).
+
 Fleet comparisons are not populated in this release. This switch records your preference for future comparisons; it does not add a comparison section to today's reports.
 
 Separately, if a full test or burn-in detects a sharp sustained write-speed drop, HexOS can send the drive model, capacity, and speed measurements to its hardware catalog while connected to HexOS. That catalog update is independent of this switch. It does not include the drive's serial number or your files; the service records the reporting server to distinguish independent observations.
