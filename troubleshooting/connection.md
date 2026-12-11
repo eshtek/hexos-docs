@@ -31,6 +31,8 @@ Network connectivity problems after installation:
 
 ## Server unavailable or unreachable
 
+If the server stopped starting after a TrueNAS update, see [Server did not come back after an update](/troubleshooting/start-after-update).
+
 If your server shows as unavailable or unreachable, or setup keeps showing **Looking for servers...** while you can open TrueNAS, check the service that connects it to HexOS. It is called `websocat`.
 
 1. In TrueNAS, click **System** > **Shell**.
