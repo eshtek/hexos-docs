@@ -15,6 +15,12 @@ Something not working? Find the area below that matches what you are seeing.
 > **Help:** If your problem is not covered here, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz); other users and the team are there.
 {.is-troubleshooting}
 
+## Fix updates in Discord
+
+If HexOS support links your report to a fix, you may receive an automatic update in your support conversation when the team prepares the fix. A later message may say the fix is in testing and give an estimated release window. You can keep using a workaround while testing finishes.
+
+To stop automatic fix updates across your Discord support tickets, reply with `stop fix updates` as a message on its own in your support conversation. You can still ask the team for help.
+
 ## Setting up
 
 - [**Installation issues**](/troubleshooting/installation) - USB imaging problems and installer failures
