@@ -16,12 +16,14 @@ If the console shows the usual TrueNAS menu with a web address, the server has s
 
 ## Start the last working version
 
-If the updated version has already failed to start and you are at the boot menu, use the arrow keys to highlight the version that last worked. If the menu groups older versions under **Advanced options**, open that entry first. Press the Enter key on the working version. If you already started that version, skip to the next section.
+If the updated version fails to start, restart the server and watch for the boot menu. Press an arrow key as soon as it appears to stop the countdown. The menu has one entry for each installed version, with the version number in its name. The version set to start next is at the top, so after an update the new version comes first.
+
+Use the arrow keys to highlight the version that last worked, then press the Enter key. Use the entry named for that version and skip its **Advanced options** entry. If you already started that version, skip to the next section.
 
 <details>
 <summary>See the boot menu</summary>
 
-![HexOS boot menu with the operating system version and Advanced options](/installation-guide/first-boot-menu.png){.medium .framed}
+![Boot menu with a HexOS version entry and its Advanced options entry](/installation-guide/first-boot-menu.png){.medium .framed}
 
 </details>
 
@@ -32,7 +34,7 @@ Wait for the TrueNAS console menu and its web address. If the previous version i
 Choosing a version at the boot menu can get you online for one session. Check which version TrueNAS will use after a restart or power outage.
 
 1. Sign in to the TrueNAS web interface at the address shown on the console. Open **System** > **Boot**.
-2. Find the version you just started. In the **Active** column, **Now** means it is running. If it already says **Now/Reboot**, you are done.
+2. Find the version you just started. In the **Active** column, **Now** marks the running version and **Restart** marks the version the server will start next. If no row shows **Restart**, the running version also starts next and you are done.
 
 <details>
 <summary>Find the running version in the boot environment list</summary>
@@ -41,8 +43,8 @@ Choosing a version at the boot menu can get you online for one session. Check wh
 
 </details>
 
-3. If a different version is selected for the next restart, choose **Activate** on the row for the working version. Check **Confirm**, then click **Activate**.
-4. Check that the working version now shows **Now/Reboot**. You can keep using your server without restarting it again. If the action is unavailable or the result is different, send HexOS support a screenshot of the boot list before making further changes.
+3. If another row shows **Restart**, click the **Activate** icon (a check mark badge) on the row for the working version. Check **Confirm**, then click **Activate**.
+4. Check that the working version still shows **Now** and no row shows **Restart**. You can keep using your server without restarting it again. If the **Activate** icon is missing or the result is different, send HexOS support a screenshot of the boot list before making further changes.
 
 <details>
 <summary>See the activation confirmation</summary>
