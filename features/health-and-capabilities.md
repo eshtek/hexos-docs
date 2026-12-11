@@ -49,6 +49,8 @@ What sharing gives you:
 - **Hardware advisories** in your diagnostics report. These are known problems with parts like yours, with what to do about them. With sharing off, this server gets no hardware advisories.
 - Your reports help HexOS learn which hardware causes trouble with TrueNAS. HexOS runs on top of TrueNAS.
 
+A report can include information you can leave alone. For example, a drive model can have more reported failures than other models while your own drive is working normally. You can keep using it. If your drive needs a check, HexOS tells you which test to run.
+
 Diagnostics works with sharing on or off. Only the **Hardware advisories** part of the report needs sharing.
 
 ### When HexOS asks
@@ -122,7 +124,7 @@ The **What we collect** link next to the switch opens this page. A report is sen
 - **The parts in your server:** the motherboard's maker and model, its BIOS version, the processor model, each network card and its driver name, storage and graphics controllers and their driver names, and any USB dock or enclosure that holds a drive. Each part comes with the hardware ID numbers that tell its make and model apart.
 - **CPU and memory:** the CPU maker, model, family, stepping (hardware revision), microcode version, socket, cores, threads and reported base and maximum speeds. The report includes total memory, whether the server reports error-correcting memory (ECC), and each reported memory slot. For each module it includes the maker, part number, capacity, memory type, form factor, and rated and configured speeds.
 - **Motherboard, BIOS, case and power supplies:** the board maker, model and revision, BIOS maker, version and date, boot mode, case maker, type and version, and each reported power supply's maker, model and power rating. Your server may leave some of these details unknown.
-- **Drives and pools:** each drive's model, capacity, connection and bay number when available. Staff see how the drives are grouped and which pools hold apps, system data or other data. Your pool names stay private. HexOS reports a drive's firmware version only when it already has a reading for that drive. It does not wake a drive to get one.
+- **Drives and pools:** each drive's model, capacity, connection and bay number when available. Staff see how the drives are grouped and which pools hold apps, system data or other data. Your pool names stay private. HexOS reports a drive's firmware version only when it already has a reading for that drive. It does not wake a drive to get one. When a drive reports a sector problem, HexOS can record the model and what the drive found, such as a sector it already repaired or one it still has trouble reading. HexOS keeps the first and most recent reports of each finding, even if the sector count later clears. A failed built-in drive test is recorded separately. A sector observation by itself does not count as a drive failure.
 - **Network and connected devices:** the network speed when available, PCI and USB model IDs, driver names and versions, and which controller or USB bridge a device connects to. Some hardware also reports its graphics memory or management controller firmware.
 - **How those parts behave:** counts of trouble signs, such as a network connection dropping, network errors, drive read or write errors, drive timeouts, a drive that disappears, or a restart that HexOS did not start. The report also says how many hours it covers.
 - **Known issues that match your parts:** which known hardware issues match this server, and whether you marked one as fixed.
@@ -354,7 +356,7 @@ No. Each report is linked to the server that sent it. Drives and network ports a
 No. HexOS does not show the reports in the app. [What we collect](#what-we-collect) lists everything a report contains.
 
 **How do I delete what was already sent?**
-Turn off **Share hardware data** to remove the saved parts list and its change history. To ask HexOS to delete earlier advisory observations, email support@hexos.com and name the server.
+Turn off **Share hardware data** to remove the saved parts list, its change history and shared drive-sector and firmware-failure records. To ask HexOS to delete earlier advisory observations, email support@hexos.com and name the server.
 
 **I own several servers. Do I choose once?**
 No. The choice is for one server. HexOS asks once for each server, and each server has its own switch in **Settings** > **Health & Capabilities**.
