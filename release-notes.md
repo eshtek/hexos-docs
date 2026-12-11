@@ -18,11 +18,11 @@ The Command Deck is the HexOS web interface. The hosted interface is updated by 
 
 ### Recent updates
 
+- [**2026-12-11**](/release-notes/command-deck/2026-12-11) - Grow a mirror into RAIDZ1, clearer drive health warnings, and more
 - [**2026-12-09**](/release-notes/command-deck/2026-12-09) - Faster HexOS Anywhere speeds, up to 100 Mbps, and more
 - [**2026-12-08**](/release-notes/command-deck/2026-12-08) - Seven more games in Arcade, Steam Workshop mods, and more
 - [**2026-12-04**](/release-notes/command-deck/2026-12-04) - Arcade, a managed way to host your own game servers, and more
 - [**2026-12-01**](/release-notes/command-deck/2026-12-01) - Background thumbnails, smarter Anywhere country limits, and more
-- [**2026-11-27**](/release-notes/command-deck/2026-11-27) - Phone and TV apps with HexOS Anywhere, app startup order, easier VM setup, and more
 
 **[View all Command Deck release notes](/release-notes/command-deck/)**
 

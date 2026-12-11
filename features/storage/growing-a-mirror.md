@@ -10,7 +10,7 @@ dateCreated: 2026-10-23T14:33:48.821Z
 
 # Grow a mirror and reclaim space
 
-Growing a mirror and Reclaim space are available only on servers where HexOS offers those controls. If a control is missing, your server may not qualify or the feature may not be available to it yet.
+Growing a mirror needs TrueNAS 25.10 or later, and Reclaim space needs TrueNAS 26 or later. If a control is missing, your pool may not qualify. HexOS tells you why when it can't grow a pool.
 
 The screenshots show example pools. Their sizes and time estimates are examples; read the estimates for your own pool.
 
