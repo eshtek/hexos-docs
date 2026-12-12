@@ -44,6 +44,14 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
 
+## High CPU load or fan noise from start_vendor_service
+
+`start_vendor_service` normally runs only once. For some users, a faulty IP change trigger restarts it again and again, which can cause high CPU load or fan noise.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `top` and check whether `start_vendor_service` is at the top of the list.
+3. If it is, click **System** > **General** > **Save Debug** and send the saved debug file to [HexOS support](mailto:support@hexos.com). Staff can review it.
+
 ## Turn off IPv6 autoconfiguration
 
 If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
