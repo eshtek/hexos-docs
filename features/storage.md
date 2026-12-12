@@ -212,6 +212,20 @@ The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your
 4. On the row of the current boot drive, click the three dots, then click **Attach**.
 5. In **Member Disk**, choose the new drive, then click **Save**.
 
+### Check the boot drive for checksum errors
+
+TrueNAS may show checksum errors (**CKSUM**) on the boot pool. You can check whether the boot drive's data is still readable from the TrueNAS shell.
+
+1. Run `sudo zpool scrub boot-pool` to read all the data on the boot pool.
+2. When the scrub is done, run `sudo zpool status -v boot-pool` to see the result.
+
+A scrub that finishes with 0 errors means the data is readable. The **CKSUM** counts are a history of past errors. They stay until you clear them with `sudo zpool clear boot-pool`.
+
+After you clear the counts, check again later:
+
+- If the counts climb again, the boot drive is wearing out. Replace it.
+- If they stay at zero, it was most likely a one-time event.
+
 ### Expanding drives 
 
 This is how you can upgrade individual drives one at a time. The process for this is the same as replacing individual drives that have failed.
