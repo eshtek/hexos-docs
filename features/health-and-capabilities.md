@@ -117,6 +117,26 @@ From that point, your server can report which listed problems it saw and the day
 
 Click **Share hardware warning outcomes** again to stop and remove your outcome reports. You can keep ordinary hardware sharing on. Turning off **Share hardware data** also removes your outcome reports. If you turn hardware sharing on again, choose separately whether to share new outcomes.
 
+### Weekly results on a hardware warning
+
+During the tester rollout, the description under **Share hardware warning outcomes** says that other owners may see rounded weekly counts. Turning on the switch after reading that description allows HexOS to use new reports in those counts. If you already share warning outcomes under the earlier description, your choice still covers staff use only. To include future reports, turn the switch off, read the new description and turn it on again. Turning it off deletes the outcome reports linked to your server. Counts that HexOS already published can stay visible.
+
+<details>
+<summary> Weekly results sharing is off </summary>
+
+![Health & Capabilities shows the weekly count explanation before the switch is turned on](/features/health-and-capabilities/images/weekly-outcome-consent.png){.medium .framed}
+</details>
+
+When a hardware warning appears in **Activity**, click **See details**. If HexOS has enough measurements for your exact hardware and firmware on the same TrueNAS train, counted separately for physical servers and virtual machines, the warning shows a week and two approximate counts. The first is how many sharing servers reported a listed problem. The second is how many had enough measured use to be counted. You can read these results while your own **Share hardware warning outcomes** switch is off.
+
+A second line can tell you how many servers reached a reviewed version and reported no repeat over the stated number of measured days. For a warning about how a drive is used, the line can instead count servers where the same drive moved to a different role and the problem did not return during that period. Clicking **I fixed it** alone cannot contribute to that line. When there are too few reports, or a change could reveal a small group, you may see an earlier week's figures or just the usual warning.
+
+<details>
+<summary> Example warning with weekly measurements </summary>
+
+![Known hardware issues shows measured counts for a firmware change and a change in drive role on a test server](/features/health-and-capabilities/images/weekly-outcome-notice.png){.medium .framed}
+</details>
+
 ## What we collect
 
 The **What we collect** link next to the switch opens this page. A report is sent only while sharing is on for that server, and it counts only what happened after you last turned sharing on. It contains:
@@ -133,6 +153,8 @@ The **What we collect** link next to the switch opens this page. A report is sen
 Drives and network ports are identified by private codes that your server makes, never by a drive's serial number or a network port's name.
 
 Staff can see when a part appeared, disappeared or changed. HexOS keeps up to 500 changes per sharing server for up to 12 months. A missing reading does not count as a removed part.
+
+Your server can also contribute to [weekly results on a hardware warning](#weekly-results-on-a-hardware-warning) if you turn on separate sharing for warning outcomes. Only observations made after you accept that notice count toward those results.
 
 Reports are not anonymous. Each report is linked to your server, so HexOS knows which server sent it.
 
