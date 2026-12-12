@@ -10,6 +10,8 @@ dateCreated: 2026-06-08T15:43:29.316Z
 
 # Application troubleshooting guide
 
+For short answers to questions people often ask, see [Common questions about apps](/troubleshooting/apps-common-questions).
+
 ## Installation
 
 - If installation fails once, try again immediately
