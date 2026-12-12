@@ -12,6 +12,28 @@ dateCreated: 2026-12-07T00:00:00.000Z
 
 HexOS staff can prepare a parts list for the server you want to build. Tell staff where you will buy the parts, how much you want to spend and how much storage you need. Mention apps, Virtual Machines or media transcoding if you plan to use them. You can also ask for refurbished parts, quiet operation or a particular store.
 
+## Open your private build link
+
+Open the link that HexOS staff sent you. You can read the parts list without signing in. Anyone you forward the link to can also read it. The link expires after 30 days. Staff can end access sooner or send you a new link. A new link replaces the old one, so the old link stops working. If you see **This link is unavailable**, ask the person who shared it for a new link.
+
+The shared page shows the saved parts and quantities. Each available price has a date. **Check live price** means the amount is missing or has expired. When some amounts are missing, **Estimated subtotal** adds up only the parts that have a price. If every amount is missing, the page shows **Estimated subtotal unavailable**. The page also says when some delivery costs are unknown.
+
+<details>
+<summary> Shared parts list with missing prices </summary>
+
+![Shared build with the quantities, price status and store links for each sample part.](/features/hardware-advisor-builds/images/shared-build.png){.large .framed}
+</details>
+
+Click a store name to open its listing. **Check price on Amazon** and **Check price on eBay** search for the part in the build’s country. US and Canadian builds also offer **Check price on Newegg**. A search opens in a new tab. Check the exact model, condition, quantity, delivery costs and price before you buy.
+
+If you see **Build needs review**, ask staff to check the parts again before you buy.
+
+<details>
+<summary> A build that needs another check </summary>
+
+![The review message shown in place of the parts and purchase links.](/features/hardware-advisor-builds/images/build-needs-review.png){.large .framed}
+</details>
+
 ## Check the parts list
 
 The sheet shows the quantity and model for each part. For a replacement or a different store listing, ask staff to check the exact model, hardware revision and software again. Two products with similar names can have different network chips, firmware or memory requirements.
