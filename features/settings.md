@@ -66,6 +66,16 @@ To monitor a USB UPS such as the Tripp Lite SMART1500PSGLCD, click **Power**, cl
 
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
+#### Set up a UPS in TrueNAS
+
+You can also set up a UPS directly in TrueNAS. The UPS needs a USB B data connection to the server.
+
+1. In TrueNAS, go to **System** > **Services** and click the pencil icon on the **UPS** row.
+2. Choose the driver that matches your UPS. This is the most important setting. For example, for an APC Back-UPS connected by USB, choose `APC ups 2 Back-UPS (USB) USB (usbhid-ups)`.
+
+> **Warning:** Advanced changes made directly in TrueNAS can affect what HexOS manages. Use this only if you are not setting up the UPS from **Power**.
+{.is-warning}
+
 ### Notifications
 
 Review previous messages in **Notifications**. See [Notifications](/features/notifications).
