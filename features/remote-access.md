@@ -223,7 +223,7 @@ When you turn sign-in back on, the Command Deck asks you to confirm, because TV 
 
 ## TV and phone apps
 
-Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-in page. The first time one connects to an address with sign-in on, we turn it away, and it waits for you to approve it.
+Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-in page. Neither can the Plex app for Windows, Mac and Linux. The first time one connects to an address with sign-in on, we turn it away, and it waits for you to approve it.
 
 1. You get a notification, such as "A device is waiting to use Jellyfin". Click **Review devices**.
 
@@ -456,7 +456,7 @@ When an address needs attention, we try again every few minutes on our own. To t
 | **This app has multiple saved addresses. Contact HexOS support to rename one.** | Tell [HexOS support](mailto:support@hexos.com) which address you want to rename. |
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |
-| A TV or phone app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
+| A TV, phone or Plex desktop app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
 | Too many attempts. Try again in 15 minutes. | Wait 15 minutes, then sign in with the right password or PIN code. |
 
 ### An address that never finishes connecting
