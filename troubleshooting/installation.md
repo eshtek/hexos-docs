@@ -12,6 +12,8 @@ dateCreated: 2026-08-20T18:00:00.000Z
 
 ## Finish installing HexOS from the TrueNAS app catalog
 
+If the app says **Use a newer TrueNAS version** before you claim the server, follow [Set up HexOS on a newer TrueNAS version](/getting-started/setup/catalog-preview).
+
 If you claimed your server but HexOS did not finish installing, open the [Command Deck](https://deck.hexos.com) and select your server. If the Command Deck shows an apps storage problem, resolve it first.
 
 Click **Finish installing HexOS**. You can leave the server claimed throughout.

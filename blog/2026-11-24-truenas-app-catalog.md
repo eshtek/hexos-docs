@@ -75,11 +75,11 @@ Already using HexOS on this server? Keep your current HexOS app. You already hav
 
 1. In TrueNAS, open **Apps** > **Discover** and search for "hexos".
 2. Click **Install**. There are no options to choose, so click **Install** again on the form.
-3. When the app is running, click its **Web UI** button, then click **Claim this server**.
+3. When the app is running, open its web interface. If the page says **Use a newer TrueNAS version**, follow [Set up HexOS on a newer TrueNAS version](/getting-started/setup/catalog-preview). When **Claim this server** appears, click it.
 
 ![The HexOS page on the server, with the Claim this server button](/blog/truenas-catalog-1-claim-this-server.png){.medium .framed}
 
-4. Sign in to your HexOS account, or create one. Your server is already found and waiting. Click **Claim**.
+4. Sign in to your HexOS account, or create one. The app selects your server for you. If you see the server list, click **Claim** beside your server.
 
 ![A new server is detected, running HexOS from the TrueNAS app catalog](/blog/truenas-catalog-2-server-detected.png){.medium .framed}
 
