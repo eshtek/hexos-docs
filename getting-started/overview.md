@@ -12,6 +12,8 @@ dateCreated: 2026-06-08T15:41:06.152Z
 
 Start by checking the hardware you want to use and deciding how to protect your files. Then follow the [installation guide](/getting-started/installation/InstallGuide) and [server setup guide](/getting-started/setup/CompleteSetup).
 
+You can [secure your HexOS account](/getting-started/setup/account-security) before installing a server.
+
 ## System requirements
 
 These are starting requirements for basic storage. Apps and Virtual Machines can need more memory, processor capacity or graphics hardware.
@@ -39,6 +41,8 @@ The [TrueNAS hardware guide](https://www.truenas.com/docs/scale/25.10/gettingsta
 Check the processor, memory, network controller and storage connections before reusing or buying a computer. Meeting a minimum does not establish that every app will run well. Check the requirements of the apps you intend to install.
 
 For questions about a particular hardware configuration, include the exact part models when asking in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
+
+If HexOS staff prepare a parts list for you, see [Read a Hardware Advisor build](/features/hardware-advisor-builds) before ordering.
 
 ### Buy a prebuilt server
 

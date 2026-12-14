@@ -20,6 +20,8 @@ This screen allows you to
 
 A pool combines drives into storage. Its layout determines how much space is available and how many drive failures it can tolerate. A single drive has no redundancy; a mirror adds protection, while supported RAIDZ layouts also allow later capacity growth.
 
+**New pool** does not ask you to choose an encryption key. To encrypt a folder, create the pool first, then open **Folders**. The **Encryption** step in the new-folder wizard applies to that folder. See [Encrypted folders](/features/folders/encryption) for the available choices.
+
 > **Danger:** Creating a pool erases the selected drives. Check their identities and keep a separate backup of anything you need before continuing.
 {.is-danger}
 
@@ -209,6 +211,20 @@ The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your
 3. Click **System** > **Boot**, then click **Boot Pool Status**.
 4. On the row of the current boot drive, click the three dots, then click **Attach**.
 5. In **Member Disk**, choose the new drive, then click **Save**.
+
+### Check the boot drive for checksum errors
+
+TrueNAS may show checksum errors (**CKSUM**) on the boot pool. You can check whether the boot drive's data is still readable from the TrueNAS shell.
+
+1. Run `sudo zpool scrub boot-pool` to read all the data on the boot pool.
+2. When the scrub is done, run `sudo zpool status -v boot-pool` to see the result.
+
+A scrub that finishes with 0 errors means the data is readable. The **CKSUM** counts are a history of past errors. They stay until you clear them with `sudo zpool clear boot-pool`.
+
+After you clear the counts, check again later:
+
+- If the counts climb again, the boot drive is wearing out. Replace it.
+- If they stay at zero, it was most likely a one-time event.
 
 ### Expanding drives 
 

@@ -201,6 +201,8 @@ Select one or more files and click **Download**.
 - **Copy to** and **Move to** — choose the destination folder, then click **Copy here** or **Move here**
 - **Delete** — asks you to confirm first, because this cannot be undone
 
+When you choose a destination, folders appear in ascending name order at every level. For example, `Series 2` appears before `Series 10`, even if you sorted the main file list by date.
+
 > **Info:** Copy, move and delete run on your server, so you can close the browser while they finish. A move inside the same dataset only changes where the item is listed, so it is quick. A move to a different dataset, such as another folder from the **Folders** screen, copies the item, checks the copy, and only then removes the original. If you cancel while the originals are being removed, the ones that remain stay next to their checked copies.
 {.is-info}
 

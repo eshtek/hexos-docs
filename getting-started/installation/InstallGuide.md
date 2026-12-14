@@ -308,7 +308,9 @@ The console shows startup messages. Wait for the **Console setup** screen to lis
 
 ## Next step
 
-- Open a browser window on your laptop and go to [https://deck.hexos.com/](https://deck.hexos.com/) to configure your server
+Open [deck.hexos.com](https://deck.hexos.com) on a computer on the same network as your server. **First-time setup requires your HexOS account.** If you see two sign-in buttons, click **Sign in with HexOS**. Do not choose **Sign in with TrueNAS** for setup. Keep the administrator password you just created handy. The wizard asks for it after you find your server.
+
+Continue with [Complete server setup](/getting-started/setup/CompleteSetup).
 
 > **Help:** Installer will not boot, or stuck partway? See [Installation issues](/troubleshooting/installation) or ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
