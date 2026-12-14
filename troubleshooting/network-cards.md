@@ -74,7 +74,7 @@ This page explains each of those warnings. A warning does not mean your server i
 
 **Which cards:** 10 gigabit and 5 gigabit cards built on the Tehuti TN40xx chips, such as the TN9210, TN9310, TN9510 and TN9710. Several brands used them, including ASUS, D-Link, Edimax and QNAP. Older Tehuti TN30xx cards are a different case: TrueNAS has a driver for those, and HexOS does not warn about them.
 
-**The problem:** No TrueNAS version has a driver for these cards, so the port cannot be used at all. Updating TrueNAS does not help: TrueNAS 25.04, 25.10 and 27 all leave the driver out. The company that made the chips has closed, so no maintained driver exists to add.
+**The problem:** No TrueNAS version has a driver for these cards, so the port cannot be used at all. Updating TrueNAS does not help: TrueNAS 25.04, 25.10 and 27 all leave the driver out, even though newer Linux versions include one.
 
 **The recommended fix:** Replace the card with an Intel-based one. See [what to buy instead](#what-to-buy-instead).
 
@@ -94,7 +94,7 @@ TrueNAS documentation names Intel and Chelsio network cards as the best-supporte
 |---|---|---|
 | 1 gigabit | Intel I210 or I350 (for example the I350-T2 dual-port card) | Uses the igb driver, built into TrueNAS |
 | 2.5 gigabit | Intel I226-V | Uses the igc driver, built into TrueNAS. Choose I226 over I225. If it drops off the network, see [this fix](/troubleshooting/intel-i225-i226-link-loss) |
-| 10 gigabit | Intel X520, X550 or X710 (for example the X710-DA2 SFP+ card), or Chelsio T520 | Built-in drivers. SFP+ cards need a matching module or direct-attach cable. An X520 accepts only Intel-coded modules unless you change one setting: see [Intel X520 cards and SFP+ modules](/troubleshooting/intel-x520-sfp-modules) |
+| 10 gigabit | Intel X520, X550 or X710 (for example the X710-DA2 SFP+ card), or Chelsio T520 | Built-in drivers. SFP+ cards need a matching module or direct-attach cable. An X520 accepts only Intel-coded fiber and RJ45 modules unless you change one setting: see [Intel X520 cards and SFP+ modules](/troubleshooting/intel-x520-sfp-modules) |
 
 Before you buy, check that the card fits a free slot in your server. A 1 or 2.5 gigabit card needs one PCIe lane; a 10 gigabit card usually needs a slot with four or more lanes.
 

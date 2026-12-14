@@ -10,12 +10,15 @@ dateCreated: 2026-12-13T00:00:00.000Z
 
 # Intel X520 cards and SFP+ modules
 
-The Intel X520 is a popular 10 gigabit card for home servers, and many used ones are sold cheaply. It is built on the Intel 82599 chip. Its ports take SFP+ modules: a fiber transceiver, a copper RJ45 module or a direct-attach cable.
+The Intel X520 is a popular 10 gigabit card for home servers, and many used ones are sold cheaply. It is built on the Intel 82599 chip. The SFP+ models (such as the X520-DA1, DA2, SR1 and SR2) take SFP+ modules: a fiber transceiver, a copper RJ45 module or a direct-attach cable.
 
 The card's driver checks each module when it starts. Unless the module is one Intel approved, the driver refuses it and the port stays down. A fiber or RJ45 module from another brand can work perfectly well, but the card won't use it until you change one setting.
 
 > **Info:** Direct-attach cables from any brand always work, and so do Intel-coded modules. Some X520 cards are also set at the factory to accept any module. If your port is up and working, there is nothing to do.
 {.is-info}
+
+> **Requirement:** The steps below need the TrueNAS web interface. If the X520 is the only network connection in the server, connect another network port or a USB network adapter for now, or attach a monitor and keyboard to the server and choose the Linux shell from the TrueNAS console menu, then run the same commands there.
+{.is-success}
 
 ## Check whether you are affected
 
@@ -24,10 +27,10 @@ The card's driver checks each module when it starts. Unless the module is one In
 3. Run this command. Enter your TrueNAS password if it asks for one:
 
    ```
-   sudo dmesg | grep -i "unsupported SFP"
+   sudo journalctl -k -b | grep -i "unsupported SFP"
    ```
 
-   A line like `ixgbe 0000:03:00.0: failed to load because an unsupported SFP+ or QSFP module type was detected.` means the card refused your module. No output means it did not.
+   A line like `ixgbe 0000:03:00.0: failed to load because an unsupported SFP+ or QSFP module type was detected.` means the card refused your module since the last restart. No output means it did not.
 
 ## The fix
 
@@ -48,9 +51,9 @@ You will tell the driver to accept modules that Intel did not approve. TrueNAS s
    If the result was not empty, keep what is there and add the new setting after it, with a space between them. For example, if it showed `iommu=pt`, use `"iommu=pt ixgbe.allow_unsupported_sfp=1"`.
 
 3. Restart the server from the HexOS power menu.
-4. After the restart, run the command from step 3 of [Check whether you are affected](#check-whether-you-are-affected) again. It should print nothing, and the port should come up.
+4. After the restart, check that the setting took effect: `cat /sys/module/ixgbe/parameters/allow_unsupported_sfp` should print `Y`, and the port should come up.
 
-> **Warning:** Intel only tests its cards with its own modules, and the driver logs a warning that untested modules are not supported. Most modules work fine. If a module still won't link, or the connection drops, try a different module or a direct-attach cable.
+> **Warning:** Intel only tests its cards with its own modules, and the driver logs a warning that untested modules are not supported and may cause unstable operation or damage the module or the card. Use a module made for 10 gigabit SFP+ ports from a seller who lists it as compatible with Intel cards. If a module still won't link, or the connection drops, try a different module or a direct-attach cable.
 {.is-warning}
 
 ## Common questions
