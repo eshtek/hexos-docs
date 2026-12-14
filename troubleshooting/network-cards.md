@@ -89,6 +89,9 @@ TrueNAS documentation names Intel and Chelsio network cards as the best-supporte
 | 2.5 gigabit | Intel I226-V | Uses the igc driver, built into TrueNAS. Choose I226 over I225. If it drops off the network, see [this fix](/troubleshooting/intel-i225-i226-link-loss) |
 | 10 gigabit | Intel X520, X550 or X710 (for example the X710-DA2 SFP+ card), or Chelsio T520 | Built-in drivers. SFP+ cards need a matching module or direct-attach cable |
 
+> **Info:** Some switches' 10G ports only support 10G or 1G. A 2.5 gigabit or 5 gigabit device plugged into one may fall back to 1 gigabit. Check your switch's specifications before you buy. 2.5 gigabit is about 300 MB/s, which is enough for a single spinning hard drive. Three 18 TB hard drives can fill only about 2.5 gigabit.
+{.is-info}
+
 Before you buy, check that the card fits a free slot in your server. A 1 or 2.5 gigabit card needs one PCIe lane; a 10 gigabit card usually needs a slot with four or more lanes.
 
 > **Help:** Not sure which card to pick? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) with your motherboard model and the speed you need.
