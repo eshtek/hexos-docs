@@ -26,6 +26,9 @@ Configure your server's network connection and how devices reach it.
 - Set up network interfaces with static IPs.
 - Review the network interfaces and global network configuration shown for the server.
 
+> **Info:** You can connect a computer directly to the server with an Ethernet cable for file transfers or a speed test. Both ends need a static IP address on that link, and the link has no internet access. The server's connection to your router can stay on DHCP. SMB may get confused about which link to use.
+{.is-info}
+
 ### Preferences
 
 Fine-tune your HexOS experience with dashboard controls.  
