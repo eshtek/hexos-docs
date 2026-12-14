@@ -52,6 +52,17 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 2. Run `top` and check whether `start_vendor_service` is at the top of the list.
 3. If it is, click **System** > **General** > **Save Debug** and send the saved debug file to [HexOS support](mailto:support@hexos.com). Staff can review it.
 
+## Test network speed to your server
+
+TrueNAS includes a tool called `iperf3` that measures the network speed between your server and another computer.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `iperf3 -s`. The server now waits for a test.
+3. On another computer on the same network, install an `iperf3` client. Clients are available for download for Windows and macOS.
+4. On that computer, run `iperf3 -c <truenas-ip>`. Replace `<truenas-ip>` with your server's IP address.
+
+The client shows the speed it measured.
+
 ## Turn off IPv6 autoconfiguration
 
 If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
