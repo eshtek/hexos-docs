@@ -245,6 +245,8 @@ Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-i
 
 Approve only a device you just tried to connect. If you don't recognize one, click **Ban**. A device you leave waiting is dropped after 7 days.
 
+Two phones of the same model, with the same app, on the same Wi-Fi look alike to HexOS. After you approve one, the other may connect for up to a day while it is still listed under **Waiting for approval**. Approve it too, so it keeps working away from home and after that day.
+
 Once approved, the device works from any network. An approval covers one app: a TV you approved for Jellyfin still needs approval for Plex.
 
 If you use Moonfin with Remux from the TrueNAS app catalog, leave **Require sign-in** on. Enter the full Remux Anywhere address in Moonfin and try to sign in. In the Command Deck, open the **Anywhere** tab for Remux and approve the device you just used. Then try signing in to Moonfin again with your Remux username and password.
