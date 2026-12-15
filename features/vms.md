@@ -528,3 +528,4 @@ If your server has not reached HexOS in the last 30 days, or has not reached it 
 | Use a VM's screen from my phone | [Using a VM's console from a phone or tablet](/features/vms/console-on-a-phone) |
 | Keep a nightly copy of a VM | [App backups](/features/storage/app-backups#virtual-machines) |
 | Bring VMs back after the apps drive fails | [When the apps drive fails](/features/storage/apps-drive-failed#step-4-restore-your-apps) |
+| Find answers to common questions | [Virtual Machines questions and answers](/features/vms/questions) |
