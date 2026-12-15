@@ -42,7 +42,7 @@ This page explains each of those warnings. A warning does not mean your server i
 
 **The recommended fix:** Consider replacing it with an Intel I226-based network card. See [what to buy instead](#what-to-buy-instead).
 
-> **Tip:** The newer RTL8125D revision is a different case: it has no driver on TrueNAS versions before 26. See [no driver on your TrueNAS version](#no-driver-on-your-truenas-version).
+> **Tip:** The newer RTL8125D revision is a different case: it has no driver on TrueNAS versions before 25.10.4. See [no driver on your TrueNAS version](#no-driver-on-your-truenas-version).
 {.is-tip}
 
 ## Intel I225 early revisions
@@ -60,9 +60,8 @@ This page explains each of those warnings. A warning does not mean your server i
 
 **Which cards:**
 
-- Realtek RTL8125D (the newest 2.5 gigabit revision) on TrueNAS versions before 26
+- Realtek RTL8125D (the newest 2.5 gigabit revision) on TrueNAS versions before 25.10.4
 - Realtek RTL8126 (5 gigabit) on TrueNAS versions before 25.04
-- Tehuti TN4010 and TN9710 (10 gigabit) on TrueNAS versions before 25
 
 **The problem:** Your TrueNAS version has no driver for this card, so the port cannot be used at all. The card is not faulty. The software to run it arrived in a later TrueNAS release.
 
@@ -71,11 +70,19 @@ This page explains each of those warnings. A warning does not mean your server i
 > **Requirement:** Your server needs a working network connection to update. If the affected card is the only one in the server, connect a supported card first, or use a USB network adapter for the update only.
 {.is-success}
 
+## Tehuti TN40xx cards
+
+**Which cards:** 10 gigabit and 5 gigabit cards built on the Tehuti TN40xx chips, such as the TN9210, TN9310, TN9510 and TN9710. Several brands used them, including ASUS, D-Link, Edimax and QNAP. Older Tehuti TN30xx cards are a different case: TrueNAS has a driver for those, and HexOS does not warn about them.
+
+**The problem:** No TrueNAS version has a driver for these cards, so the port cannot be used at all. Updating TrueNAS does not help: TrueNAS 25.04, 25.10 and 27 all leave the driver out, even though newer Linux versions include one.
+
+**The recommended fix:** Replace the card with an Intel-based one. See [what to buy instead](#what-to-buy-instead).
+
 ## Drivers no longer maintained
 
-**Which cards:** Mellanox ConnectX-2 (10 gigabit) and Tehuti TN4010 and TN9710 (10 gigabit) on TrueNAS 25 and later.
+**Which cards:** Mellanox ConnectX-2 (10 gigabit).
 
-**The problem:** The driver for these cards is no longer maintained on current TrueNAS versions. The card may work today and stop working after an update.
+**The problem:** The driver for this card is no longer maintained by its vendor. The card may work today and stop working after an update.
 
 **The recommended fix:** Consider replacing it with an Intel-based network card before your next update. See [what to buy instead](#what-to-buy-instead).
 
@@ -87,7 +94,7 @@ TrueNAS documentation names Intel and Chelsio network cards as the best-supporte
 |---|---|---|
 | 1 gigabit | Intel I210 or I350 (for example the I350-T2 dual-port card) | Uses the igb driver, built into TrueNAS |
 | 2.5 gigabit | Intel I226-V | Uses the igc driver, built into TrueNAS. Choose I226 over I225. If it drops off the network, see [this fix](/troubleshooting/intel-i225-i226-link-loss) |
-| 10 gigabit | Intel X520, X550 or X710 (for example the X710-DA2 SFP+ card), or Chelsio T520 | Built-in drivers. SFP+ cards need a matching module or direct-attach cable |
+| 10 gigabit | Intel X520, X550 or X710 (for example the X710-DA2 SFP+ card), or Chelsio T520 | Built-in drivers. SFP+ cards need a matching module or direct-attach cable. An X520 accepts only Intel-coded fiber and RJ45 modules unless you change one setting: see [Intel X520 cards and SFP+ modules](/troubleshooting/intel-x520-sfp-modules) |
 
 > **Info:** Some switches' 10G ports only support 10G or 1G. A 2.5 gigabit or 5 gigabit device plugged into one may fall back to 1 gigabit. Check your switch's specifications before you buy. 2.5 gigabit is about 300 MB/s, which is enough for a single spinning hard drive. Three 18 TB hard drives can fill only about 2.5 gigabit.
 {.is-info}
