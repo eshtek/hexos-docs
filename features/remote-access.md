@@ -345,8 +345,18 @@ When your apps open from home but not from somewhere else, check your Geo-restri
 
 When Geo-restrictions turn visitors away, HexOS tells you. The alert shows in the app's **Anywhere** tab, in **Settings** > **Anywhere**, and in the notifications under **Needs attention**. It names the app and the country, for example "Geo-restrictions blocked at least 12 connections to Immich from United States."
 
+Open the notification bell and click **Notifications**. Under **Needs attention**, click **View** on the alert for your app.
+
 <details>
-<summary> A blocked region alert </summary>
+<summary> View a blocked region alert in Notifications </summary>
+
+![View link on a blocked region alert](/features/remote-access/blocked-region-notification.png){.medium .framed}
+</details>
+
+**View** opens the installed app's **Anywhere** tab. If HexOS is still loading the app list or the app is no longer installed, **View** opens **Settings** > **Anywhere** > **Overview**, where you can review the same alert. Opening the alert leaves your country restrictions in place.
+
+<details>
+<summary> Blocked region alerts in Anywhere Overview </summary>
 
 ![geo-alert-overview.png](/features/remote-access/geo-alert-overview.png){.medium .framed}
 </details>
