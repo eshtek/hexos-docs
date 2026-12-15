@@ -248,7 +248,17 @@ Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-i
 
 Approve only a device you just tried to connect. If you don't recognize one, click **Ban**. A device you leave waiting is dropped after 7 days.
 
-Two phones of the same model, with the same app, on the same Wi-Fi look alike to HexOS. After you approve one, the other may connect for up to a day while it is still listed under **Waiting for approval**. Approve it too, so it keeps working away from home and after that day.
+If the request says **Applies to this app session**, approve the phone you just signed in on. It can then use Wi-Fi or cellular. A second phone needs its own approval, even if it uses the same account. If the phones look alike, finish connecting the first before signing in on the second.
+
+<details>
+<summary> Two Immich sessions in the Anywhere tab </summary>
+
+![An Immich phone waiting for approval above another approved phone](/features/remote-access/anywhere-session-approval.png){.medium .framed}
+</details>
+
+If the row says **Applies to all devices using this app login**, approval covers every client using that credential. Removing that approval affects those clients together. If HexOS asks you to reconnect, open the app again and look for its new sign-in under **Waiting for approval**.
+
+If the request shows no **Applies to** line, two phones of the same model, with the same app, on the same Wi-Fi look alike to HexOS. After you approve one, the other may connect for up to a day while it is still listed under **Waiting for approval**. Approve it too, so it keeps working away from home and after that day.
 
 Once approved, the device works from any network. An approval covers one app: a TV you approved for Jellyfin still needs approval for Plex.
 
