@@ -136,21 +136,21 @@ The code stops being useful early:
 
 ### If the server's screen names an account that is not yours
 
-A server with a monitor shows who is setting it up. Once someone has shown that the server is theirs, the server's screen names that HexOS account. The account is partly hidden, as in `j***@e***.com`, and the line ends with **is setting up this server from HexOS.** The next line says **If that is not you, restart this server.**
+A server with a monitor shows who is setting it up. Once someone has shown that the server is theirs, the server's screen names that HexOS account. The account is partly hidden, as in `j***@e***.com`, and the line ends with **is setting up this server from HexOS.** The next line says **If that is not you, turn this server off and make a new installer.**
 
 <details>
 <summary> The server's screen names the account that is setting it up </summary>
 
-![Server screen with a partly hidden account that is setting up this server from HexOS, and the line If that is not you, restart this server](/installer-code/server-screen-owner.png){.medium .framed}
+![Server screen with a partly hidden account that is setting up this server from HexOS, and the line If that is not you, turn this server off and make a new installer](/installer-code/server-screen-owner.png){.medium .framed}
 </details>
 
 If the account is yours, nothing is wrong. If it is not yours, someone else has used your installer code:
 
-1. Restart the server. With a keyboard, choose **Restart** on the server's screen. Without one, press the power button once to turn the server off, then press it again to turn it on. The restart ends the other person's connection to your server.
-2. When the screen says **This server is ready for HexOS.** again, show that the server is yours before anyone else does. Use **Check my network** or the code on the server's screen, not the installer code.
-3. Make a new installer before you use the USB drive again. Write the USB drive again with HexOS Imager, because the old code is known to someone else.
+1. Turn the server off. With a keyboard, choose **Shut down** on the server's screen. Without one, press the power button once.
+2. Write the USB drive again with HexOS Imager. This makes a new installer with a new code, which only you know.
+3. Start the server from the new installer, then show that the server is yours.
 
-If the other account appears again before you can do step 2, turn the server off, write the USB drive again and start the server from the new installer.
+Do not restart the server from the same USB drive. The other person's page keeps asking for the server, and the old code still works after a restart.
 
 Without a monitor you cannot see this line. If you think someone else knows your code, turn the server off, write the USB drive again and start the server from the new installer.
 

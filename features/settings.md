@@ -26,6 +26,9 @@ Configure your server's network connection and how devices reach it.
 - Set up network interfaces with static IPs.
 - Review the network interfaces and global network configuration shown for the server.
 
+> **Info:** You can connect a computer directly to the server with an Ethernet cable for file transfers or a speed test. Both ends need a static IP address on that link, and the link has no internet access. The server's connection to your router can stay on DHCP. SMB may get confused about which link to use.
+{.is-info}
+
 ### Preferences
 
 Fine-tune your HexOS experience with dashboard controls.  
@@ -66,6 +69,16 @@ To monitor a USB UPS such as the Tripp Lite SMART1500PSGLCD, click **Power**, cl
 
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
+#### Set up a UPS in TrueNAS
+
+You can also set up a UPS directly in TrueNAS. The UPS needs a USB B data connection to the server.
+
+1. In TrueNAS, go to **System** > **Services** and click the pencil icon on the **UPS** row.
+2. Choose the driver that matches your UPS. This is the most important setting. For example, for an APC Back-UPS connected by USB, choose `APC ups 2 Back-UPS (USB) USB (usbhid-ups)`.
+
+> **Warning:** Advanced changes made directly in TrueNAS can affect what HexOS manages. Use this only if you are not setting up the UPS from **Power**.
+{.is-warning}
+
 ### Notifications
 
 Review previous messages in **Notifications**. See [Notifications](/features/notifications).
@@ -82,10 +95,11 @@ Read each reset action carefully. Some remove ownership or permanently erase dat
 
 ### Locations
 
-A location editor which allows for customizations of system folder paths. 
-- Select where applications install. 
-- Choose the locations for downloads, documents, media, and other system folders across your storage pools.
-- A location is always a folder inside a pool, such as `HDDs/Videos`. A whole pool cannot be chosen as a location.
+Sign in with the HexOS account that owns the server. If clicking **Locations** returns you to the dashboard, check [which sign-in you used](/troubleshooting/local-access#which-sign-in-should-i-use). **Expert mode** changes the folder choices after you open the page.
+
+Open **Settings** > **Locations** to choose which folder HexOS uses for a purpose such as downloads, documents or media. You need an available storage pool first. If you see **No storage pools present**, click **Go to Storage** to review your pools.
+
+Click the location you want to change. If it hasn't been set up yet, **Create Default** uses the folder shown. To choose your own folder during this first setup, turn on **Expert mode** in **Settings** > **Preferences** > **Advanced settings**, then return to the location. Click **Existing folder** to pick a folder or **New folder** to create one. Choose a folder inside a pool, such as `HDDs/Videos`.
 
 Choosing a location is not a procedure for moving an existing library. Read the confirmation and any **Used by** restrictions before changing it. Use the appropriate migration guide when existing data must move.
 

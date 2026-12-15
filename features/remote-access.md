@@ -172,7 +172,7 @@ To turn **Host Network** off for an app:
 
 ### Change an address
 
-Click **Edit address** next to the address, type a new name, and click **Save**. Use lowercase letters, numbers and hyphens. Press Escape to keep the old name.
+If the app already has several addresses, the **Anywhere** tab shows a section for each one. Find the address you want to change. Click **Edit address** next to it, type a new name, and click **Save**. Use lowercase letters, numbers and hyphens. Press Escape to keep the old name.
 
 <details>
 <summary> Editing an address </summary>
@@ -449,9 +449,11 @@ When an address needs attention, we try again every few minutes on our own. To t
 
 | You see | What to do |
 |---|---|
+| **This address has conflicting settings. Contact HexOS support to recover it.** | Keep the address and its sign-in settings as they are. Tell [HexOS support](mailto:support@hexos.com) which app and server show the message. |
 | The relay could not be updated | Wait a few minutes, or turn **Anywhere** off and on in the app's **Anywhere** tab. |
 | The relay holds an entry for this address that this HexOS did not make | Choose another address, or contact support to have it released. |
 | Jellyfin on old-nas uses this address. Pick another. | Choose another name. A server you still own keeps its names, even while it's offline, until you unclaim it or change its address. |
+| **This app has multiple saved addresses. Contact HexOS support to rename one.** | Tell [HexOS support](mailto:support@hexos.com) which address you want to rename. |
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |
 | A TV or phone app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
@@ -466,7 +468,28 @@ If it still says **Connecting** after a few hours:
 1. Check that your server is turned on and shows as online in the Command Deck. An address can't connect while its server is offline.
 2. Leave the **Anywhere** switch on. We keep trying on our own, and wait longer between tries each time one fails, so there's nothing to restart. Don't reinstall the app or HexOS.
 
-If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name. The badge doesn't show a reason in this case, so we need to look at it from our side.
+If HexOS saved the same app address more than once with the same settings, Anywhere uses one copy automatically. Your address and its sign-in setting stay the same. You can keep using your bookmark.
+
+If the app also had another name, an old public address might still be saved from a rename. Anywhere leaves that public address off until you choose to share it again.
+
+1. Open **Apps**, choose the app and click **Anywhere**.
+2. Find the public address you still use and turn on its switch. Anyone with that address can reach the app without signing in to Anywhere. Leave an old address off.
+
+<details>
+<summary> A public address paused during recovery </summary>
+
+![The public address has its own switch, which is off until you choose to share it again](/features/remote-access/anywhere-address-confirmation.png){.medium .framed}
+</details>
+
+If the saved settings disagree about which app to open or whether to ask for sign-in, Anywhere keeps that address closed and shows **Needs attention**. Other addresses can still work.
+
+<details>
+<summary> An app address with conflicting settings </summary>
+
+![Anywhere shows Needs attention for an app address with conflicting settings](/features/remote-access/anywhere-address-conflict.png){.medium .framed}
+</details>
+
+If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name and the affected app. Keep its address and sign-in settings as they are so support can check them.
 
 ### A Nextcloud phone app can't connect away from home
 

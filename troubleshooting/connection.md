@@ -31,16 +31,37 @@ Network connectivity problems after installation:
 
 ## Server unavailable or unreachable
 
+If the server stopped starting after a TrueNAS update, see [Server did not come back after an update](/troubleshooting/start-after-update).
+
 If your server shows as unavailable or unreachable, or setup keeps showing **Looking for servers...** while you can open TrueNAS, check the service that connects it to HexOS. It is called `websocat`.
 
 1. In TrueNAS, click **System** > **Shell**.
 2. Run `sudo systemctl status websocat` and look for `active (running)`.
-3. If the service is not running, start it with `sudo /usr/bin/start_vendor_service`, then check the status again.
+3. If the service is not running, restart it with `sudo systemctl restart websocat`, then check the status again. If it still does not run, run `sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py`, then check the status again. You can also start it with `sudo /usr/bin/start_vendor_service`.
 4. If it still does not run, or it shows `active (running)` but the server is still unavailable after a few minutes, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This also clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
 5. If the server is still unavailable, restart it. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
 
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
+
+## High CPU load or fan noise from start_vendor_service
+
+`start_vendor_service` normally runs only once. For some users, a faulty IP change trigger restarts it again and again, which can cause high CPU load or fan noise.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `top` and check whether `start_vendor_service` is at the top of the list.
+3. If it is, click **System** > **General** > **Save Debug** and send the saved debug file to [HexOS support](mailto:support@hexos.com). Staff can review it.
+
+## Test network speed to your server
+
+TrueNAS includes a tool called `iperf3` that measures the network speed between your server and another computer.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `iperf3 -s`. The server now waits for a test.
+3. On another computer on the same network, install an `iperf3` client. Clients are available for download for Windows and macOS.
+4. On that computer, run `iperf3 -c <truenas-ip>`. Replace `<truenas-ip>` with your server's IP address.
+
+The client shows the speed it measured.
 
 ## Turn off IPv6 autoconfiguration
 

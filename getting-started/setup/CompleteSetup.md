@@ -20,14 +20,16 @@ After installation, find your server, give it a name, assign a license, review i
 
 You need:
 
-- Your **HexOS email and password**.
-- The **admin password** you chose when you installed HexOS.
+- Your **HexOS account email and password** to sign in to the Command Deck.
+- The **TrueNAS administrator password** you chose during installation. The setup wizard asks for it after you find your server.
 - Your **server connected to your router** with a network cable.
 - A **computer on the same network** as your server.
 
 ## Log in to HexOS
 
-Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, and click **Sign In**. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
+**First-time setup requires your HexOS account.** Open [deck.hexos.com](https://deck.hexos.com) and sign in with the email and password you used to buy HexOS. If you see two buttons, click **Sign in with HexOS**. Do not choose **Sign in with TrueNAS** for setup. A TrueNAS sign-in cannot claim the server or assign its license.
+
+If you already signed in with TrueNAS, open [deck.hexos.com](https://deck.hexos.com) in a new tab and sign in with your HexOS account to continue. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
 
 <details>
 <summary> The sign in page </summary>
@@ -35,8 +37,7 @@ Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, a
 ![log-in.png](/complete-setup/log-in.png){.medium .framed}
 </details>
 
-> **Info:** This is the email and password you used when you bought HexOS. It is not the admin password you chose when you installed HexOS.
-{.is-info}
+After setup, you can also use a TrueNAS administrator account for local server tasks. See [what each sign-in lets you do](/troubleshooting/local-access#which-sign-in-should-i-use).
 
 ## What every screen looks like
 
@@ -73,15 +74,20 @@ Click **Having problems?**. It lists the things to check first.
 
 If your server is still running the HexOS installer and your phone or computer is on another network, click **entering the code** instead. Type your installer code from HexOS Imager or the code on your server's screen. See [Your installer code](/getting-started/installation/installer-code).
 
-If your computer is on a different network from your server, or your network is set up in a custom way, you can enter the server's ID:
+If your computer is on a different network from your server, you can enter the public IP address of the server's network:
 
-1. In **Having problems?**, click **entering the server ID manually**.
+1. In **Having problems?**, click **entering the server IP manually**.
+2. Type the public (WAN) IP address of the network your server is on, then click **Continue**. A private address, such as 192.168.1.10, is not accepted.
+3. Sign in with the server's TrueNAS administrator account. For a regular HexOS install, that's the `truenas_admin` password. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog** and type the account name too.
+4. Click **Find my server**. After a few seconds, HexOS opens the next step for the server that accepted your sign-in, with the password already filled in.
+
+If no server matches, HexOS shows one message for every case: a wrong password, a wrong address and no server at that address all look the same. HexOS also shows that message when more than one unclaimed HexOS server shares the address. In that case, or if your network is set up in a custom way, use the server's ID instead:
+
+1. In the same window, click **Use server ID instead**.
 2. Open TrueNAS in your browser and sign in. Click **System** > **Shell** and run `sha256sum /etc/hostid`.
 3. Copy only the first 64 characters of the output, the letters and numbers before the space.
 4. Paste them into **Server ID**. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog**.
 5. Click **Continue to sign in**.
-
-HexOS no longer asks for your network's public IP address here.
 
 If HexOS cannot look for servers at all, the card says **We could not look for servers. Check this device's internet connection.** Check the internet connection of the computer you are using, then click **Try again**. While this message shows, the buttons on the server rows, such as **Claim**, cannot be clicked.
 
@@ -533,6 +539,26 @@ Tick any consent boxes shown, then click **Finish setup**. **Finish setup** wait
 
 > **Info:** If a drive for a new pool is unplugged or swapped after you saw the summary, setup stops before it changes anything and asks you to check the plan again.
 {.is-info}
+
+## Imported pool location
+
+A pool you bring from another NAS can have a different folder location. For example, HexOS expects a pool named **Media** at `/mnt/Media`. An imported pool might be at `/mnt/mnt/Media`. Your files can still be on the disks even when HexOS cannot reach them.
+
+If setup stops on the pool used for apps, leave the pool and its files in place. Send [HexOS support](mailto:support@hexos.com) the pool name and the message shown in setup. Support can help you check which shares and apps use that location before you change it. Once the pool is available at the expected location, click **Try again**.
+
+<details>
+<summary> Setup stopped on the Apps pool </summary>
+
+![Setup shows where the Apps pool was found and where HexOS expects it](/complete-setup/imported-pool-location-required.png){.medium .framed}
+</details>
+
+If setup says it can continue, finish setup. HexOS can use the other pools. For help with the pool named in the message, send its name to [HexOS support](mailto:support@hexos.com).
+
+<details>
+<summary> Setup can continue with another pool unavailable </summary>
+
+![Setup identifies the pool HexOS cannot access](/complete-setup/imported-pool-location-optional.png){.medium .framed}
+</details>
 
 ## After setup
 

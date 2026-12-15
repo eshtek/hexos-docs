@@ -71,7 +71,7 @@ All downloads, including a `SHA256SUMS.txt` file for checking them, are on the [
 ![HexOS Imager with the Download HexOS, Select target and Flash buttons](/installation-guide/imager-start.png){.medium .framed}
 </details>
 
-2. Click **Download HexOS**. The **Download HexOS** dialog says **This installer sets up your server from a browser. The server does not need a monitor or a keyboard.** Leave this choice as it is.
+2. Click **Download HexOS**. The **Download HexOS** dialog says **This installer sets up your server from a browser on another device.** It also says **The server does not need a monitor or a keyboard.** Leave this choice as it is.
 
 <details>
 <summary> The Download HexOS dialog </summary>
@@ -224,21 +224,21 @@ If the screen says **This server cannot reach HexOS.**, check the network cable 
 ![Server screen that says This server is ready for HexOS, with a QR code, a code and the Restart, Shut down and Install manually buttons](/installation-guide/server-screen-ready.png){.medium .framed}
 </details>
 
-Once someone has shown that the server is theirs, the screen names that HexOS account. The account is partly hidden, as in `j***@e***.com`, and the line ends with **is setting up this server from HexOS.** The next line says **If that is not you, restart this server.**
+Once someone has shown that the server is theirs, the screen names that HexOS account. The account is partly hidden, as in `j***@e***.com`, and the line ends with **is setting up this server from HexOS.** The next line says **If that is not you, turn this server off and make a new installer.**
 
 <details>
 <summary> The server's screen names the account that is setting it up </summary>
 
-![Server screen with a partly hidden account that is setting up this server from HexOS, and the line If that is not you, restart this server](/installation-guide/server-screen-owner.png){.medium .framed}
+![Server screen with a partly hidden account that is setting up this server from HexOS, and the line If that is not you, turn this server off and make a new installer](/installation-guide/server-screen-owner.png){.medium .framed}
 </details>
 
 If the account is yours, nothing is wrong. If it is not yours, someone else has used your installer code:
 
-1. Restart the server. With a keyboard, choose **Restart** on the server's screen. Without one, press the power button once to turn the server off, then press it again to turn it on. The restart ends the other person's connection to your server.
-2. When the screen says **This server is ready for HexOS.** again, show that the server is yours before anyone else does. Use **Check my network** or the code on the server's screen, not the installer code.
-3. Make a new installer before you use the USB drive again. Write the USB drive again with HexOS Imager, because the old code is known to someone else.
+1. Turn the server off. With a keyboard, choose **Shut down** on the server's screen. Without one, press the power button once.
+2. Write the USB drive again with HexOS Imager. This makes a new installer with a new code, which only you know.
+3. Start the server from the new installer, then show that the server is yours.
 
-If the other account appears again before you can do step 2, turn the server off, write the USB drive again and start the server from the new installer.
+Do not restart the server from the same USB drive. The other person's page keeps asking for the server, and the old code still works after a restart.
 
 ### If your server does not start from the USB drive
 
@@ -534,20 +534,8 @@ You can do this from any device and any network, for 7 days after the install fi
    - **HexOS is installed on your server** means the server has not started HexOS yet. Remove the USB drive from the server, then start the server. The row changes once the server has started.
    - **Your server is almost ready** means the server is waiting for you. Click **Enter password**.
 
-<details>
-<summary> Your server is almost ready </summary>
-
-![List of servers with the row Your server is almost ready and the Enter password button](/installation-guide/deck-your-server-is-almost-ready.png){.medium .framed}
-</details>
-
 3. On the **Server basics** screen, check the name and the time zone. They are already filled in. The screen says **Your server is installed. Enter the admin password you chose to finish adding it.**
 4. Type the admin password you chose before the install in **Admin password**, then click **Continue**.
-
-<details>
-<summary> Enter the admin password to finish adding the server </summary>
-
-![Server basics screen with the name and time zone filled in and the message Your server is installed. Enter the admin password you chose to finish adding it](/installation-guide/deck-server-basics-enter-password.png){.medium .framed}
-</details>
 
 5. Check that the **License** screen opens. Continue with [Complete server setup](/getting-started/setup/CompleteSetup#license).
 
@@ -721,7 +709,7 @@ A server installed this way is not added to your account by itself. You add it i
 ## Next step
 
 - If you installed from your browser, your server is already on your account. Continue with [Complete server setup](/getting-started/setup/CompleteSetup#license) at the **License** screen.
-- If you installed with a monitor and keyboard, open a browser window on your laptop and go to [https://deck.hexos.com/](https://deck.hexos.com/) to configure your server. Follow [Complete server setup](/getting-started/setup/CompleteSetup) from the start.
+- If you installed with a monitor and keyboard, open [deck.hexos.com](https://deck.hexos.com) on a computer on the same network as your server. **First-time setup requires your HexOS account.** If you see two sign-in buttons, click **Sign in with HexOS**. Do not choose **Sign in with TrueNAS** for setup. Follow [Complete server setup](/getting-started/setup/CompleteSetup) from the start.
 
 > **Help:** Installer will not boot, or stuck partway? See [Installation issues](/troubleshooting/installation) or ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
