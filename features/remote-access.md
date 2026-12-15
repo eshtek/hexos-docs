@@ -250,6 +250,8 @@ Approve only a device you just tried to connect. If you don't recognize one, cli
 
 If the request says **Applies to this app session**, approve the phone you just signed in on. It can then use Wi-Fi or cellular. A second phone needs its own approval, even if it uses the same account. If the phones look alike, finish connecting the first before signing in on the second.
 
+After you approve a phone, ask the person to close and reopen the app. Some apps, such as Immich for Android, finish setting up only when they start again.
+
 <details>
 <summary> Two Immich sessions in the Anywhere tab </summary>
 
