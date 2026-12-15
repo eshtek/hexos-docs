@@ -1,0 +1,176 @@
+---
+title: Common questions about apps
+description: Short answers to questions people often ask HexOS support about apps, updates, folders and backups.
+published: true
+isPublished: true
+date: 2026-12-11T00:00:00.000Z
+tags: apps, troubleshooting
+editor: markdown
+dateCreated: 2026-12-11T00:00:00.000Z
+---
+
+# Common questions about apps
+
+This page answers questions that people often ask HexOS support about apps. Each answer says what is happening and what is safe to do next.
+
+> **Warning:** Do not uninstall an app or delete its folders to fix a problem unless HexOS support asks you to. Deleting a folder removes the files in it. Keep the app and its folders in place while you check the error or contact HexOS support.
+{.is-warning}
+
+## Does resetting app curation move or delete my files?
+
+No. A curation is the set of settings HexOS prepares for an app. **Reset App Curation** applies the newest HexOS settings to the app. It does not move, copy or delete files.
+
+The reset can replace settings you changed in TrueNAS. By default, the app keeps the folders it uses now.
+
+To open the reset:
+
+1. In the Command Deck, click **Apps**, then click the app.
+2. Click the **Customize** tab, then click **Reset** beside **App curation**.
+
+<details>
+<summary> Reset beside App curation on the Customize tab </summary>
+
+![customize-reset-curation.png](/apps-common-questions/customize-reset-curation.png){.medium .framed}
+</details>
+
+3. Read the dialog. You can close it here without changing anything. To apply the changes, click **Reset App Curation**. For an app that asks setup questions, the button reads **Update** instead.
+
+<details>
+<summary> The reset dialog with the folder option unchecked </summary>
+
+![reset-curation-dialog.png](/apps-common-questions/reset-curation-dialog.png){.medium .framed}
+</details>
+
+The two screenshots show Sonarr. On another app, the button and the folder option can differ as described here.
+
+If the app uses folders that are not the HexOS defaults, the dialog shows a box that starts with **Also reset** and names your app.
+
+- **Box unchecked:** the app keeps its current folders. This is the safe choice when your files are in those folders. The exception is a folder location that you turned off in HexOS: the app stops using that folder, and its files stay where they are.
+- **Box checked:** the app starts using the HexOS default folders and volumes. If a folder changes, its files stay in the old folder, and the app no longer sees them. HexOS does not copy them to the new folder.
+
+> **Tip:** If you are not sure, leave the box unchecked. You can ask HexOS support before you change which folders an app uses.
+{.is-tip}
+
+## Will resetting app curation move my Immich photos?
+
+No. **Reset App Curation** never moves photos.
+
+On a new Immich install from HexOS, the photos and videos you upload go in an **immich** folder inside your **Photos** folder. It keeps the Immich database in your **Applications** folder. An older install can use other folders.
+
+If you reset an older install and leave the folder box unchecked, Immich keeps its current folders and no files move. If you turned off a folder location in HexOS, Immich may stop seeing that folder. Its files stay where they are. If you check the box, Immich starts using the default folders. Files in a folder that changed stay in the old folder, and photos can disappear from Immich.
+
+To move an older library, do not use the reset. If your Immich settings in TrueNAS show **Use Old Storage Configuration (Deprecated)**, read [Update an older Immich storage layout](/troubleshooting/migrating/immich-storage). Check the requirements at the top of that guide before you start. For any other layout, or if you are not sure, email [HexOS support](mailto:support@hexos.com) before you change anything.
+
+## What do I need to back up for Immich?
+
+You need two things. One without the other is not a full backup.
+
+- **Your photos and videos.** On a new HexOS install, the photos and videos you upload to Immich go in the **immich** folder inside your **Photos** folder. If you use an external library or an older layout with separate folders, include those folders too.
+- **The Immich database.** It records where your photos and videos are stored and keeps information about them. Immich uses it to find your files. A new HexOS install keeps it in your **Applications** folder.
+
+Immich also helps with the database. By default, it saves a database backup file each day into a **backups** folder inside its photo folder. On a new HexOS install, a backup of the whole **immich** folder inside **Photos** then includes those files. An older install can keep them in a different folder, so check where yours are. The Immich guide to [backup and restore](https://docs.immich.app/administration/backup-and-restore/) explains this and how to restore.
+
+What HexOS backups cover:
+
+- [Buddy Backups](/features/backups) copies the folders you choose, such as **Photos**, to another HexOS server.
+- [App backups](/features/storage/app-backups) keeps a nightly copy of the **Applications** folder on your apps drive on another pool in the same server, when your server is set up for it. It does not copy the **Photos** folder. If your Immich database is outside that **Applications** folder, it is not copied either.
+
+> **Warning:** A copy on the same server does not protect your photos if the whole server is lost. Keep a copy of both the photos and the database on another device.
+{.is-warning}
+
+## An app update failed and says there were too many downloads
+
+An app's program is downloaded from a website that limits how many downloads it allows in a short time. An update or start can fail when the server needs to download part of the app and the website refuses the download. HexOS may then say **Too many downloads from the image site right now.** and **Wait an hour, then try again.** Some errors show the words `toomanyrequests` or `pull rate limit` instead.
+
+The limit is temporary. Some messages say to wait a few hours instead of one. The error happens while the program is downloaded, before the app starts.
+
+The app can show the newer version number even though the update did not finish. TrueNAS saves the new version number before it downloads the program.
+
+1. Wait as long as the message says. If it gives no time, wait an hour.
+2. In the Command Deck, click **Apps**, then click the app.
+3. If the app shows **Stopped**, click **Start** to try again. The server tries to download any missing parts while the app starts.
+
+<details>
+<summary> Start on a stopped app </summary>
+
+![start-stopped-app.png](/apps-common-questions/start-stopped-app.png){.medium .framed}
+</details>
+
+4. Wait until the app shows **Running**, then open the app and check that your content is there.
+5. If the app's page still says **An update is available**, click **Update now**.
+
+If the same message comes back, wait longer before the next try.
+
+> **Help:** If the app still does not start after you wait and try again, see [If an app update fails](/troubleshooting/apps#if-an-app-update-fails) to read the reason, or ask HexOS support.
+{.is-troubleshooting}
+
+## An app says it is running but does not work
+
+**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database, or it can keep restarting.
+
+1. Wait a few minutes after the app starts. Some apps need time before their page opens.
+2. If the app still does not work, read its logs. See [Read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs). Look for an error from the time the problem started, even if it appears only once.
+3. Send HexOS support the app's name, its version and the lines that show the error. See [What should I send to support?](#what-should-i-send-to-support-when-an-app-will-not-install-or-start) below.
+
+> **Warning:** Logs can contain private details. Remove passwords before you share log lines, and do not post them in a public place.
+{.is-warning}
+
+## Can two apps use the same folder?
+
+Yes, two apps can use the same shared folder. For example, with the default HexOS settings, Paperless-ngx uses a **paperless** folder inside **Documents**, and OpenCloud uses an **opencloud** folder inside **Documents**. Each app has its own place to store files. Both apps also keep other data in **Applications**. Some apps, such as Plex, use a whole shared folder, such as **Movies**.
+
+Paperless-ngx and OpenCloud can use **Documents** at the same time. If one of them does not start, check its logs for the error. See [An app says it is running but does not work](#an-app-says-it-is-running-but-does-not-work) above for how to find the cause.
+
+## Do app updates change the permissions on my shared folders?
+
+When you install or update an app through the Command Deck, current HexOS versions keep the existing permissions on shared folders, such as your media folders. If an app has no access to a shared folder it needs, HexOS adds access for that app when it is safe to do so. It leaves the existing permissions in place. Files that were already in the folder keep their own permissions, so the app may still be unable to open some of them.
+
+Older HexOS versions could replace custom permissions on a shared folder during an app update. HexOS cannot bring back permissions that were removed then. If you set custom permissions in TrueNAS and they are gone, set them again in TrueNAS.
+
+If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
+
+## Plex remote access stopped working after I moved Plex to HexOS
+
+If you set up a port forward on your router for your old computer, it may still point there. Plex on HexOS runs at your server's address on your home network. It normally uses port 32400. If another app already used that port when you installed Plex, HexOS chose a different one.
+
+Plex can ask some routers to open the port automatically. This does not work on every network. If Plex says your server is not available outside your network, set the port forward on your router yourself:
+
+- **Internal address:** your server's address on your home network. See [Find your server's local address](/troubleshooting/local-access#find-your-servers-local-address).
+- **Internal port:** the port Plex uses on your server, normally 32400. The protocol is TCP.
+- **External port:** the same number, or another free port you choose.
+
+If an old forward points to your old computer, change it or remove it. Then, in Plex, turn on the setting to specify the public port manually and enter the same external port. The Plex guide to [troubleshooting remote access](https://support.plex.tv/articles/200931138-troubleshooting-remote-access/) shows each step. If HexOS chose a different port for Plex, use that port as the internal port, even where the Plex guide says 32400. Your router's manual shows where its port forward settings are.
+
+> **Tip:** Ask your router to always give your server the same address. If the address changes, the forward stops working. See [Keep the address from changing](/troubleshooting/server-address-changed#keep-the-address-from-changing).
+{.is-tip}
+
+## ARM takes a long time to start the first time
+
+The first start of Automatic Ripping Machine (ARM) can take several minutes on hard drives. During that time the app can show **Installing** or **Deploying**.
+
+A new install of ARM from HexOS allows 10 minutes for this first start before a failed start check counts against the app. Wait at least 10 minutes before you try anything else.
+
+If ARM has not started after that, do not delete its folders. Send HexOS support the details listed in [What should I send to support?](#what-should-i-send-to-support-when-an-app-will-not-install-or-start) below.
+
+If ARM runs but Radarr or Sonarr cannot see its rips, see [Connect ARM to Radarr or Sonarr](/troubleshooting/arm-folder-access).
+
+## Nextcloud does not start after it updated itself
+
+Nextcloud can update its own files from inside the app. The files are then newer than the app's program, and Nextcloud refuses to start. HexOS shows **Deploying** or **Crashed**. When an update is available that brings the program up to the version of the files, HexOS offers it as the fix. See [App stuck starting](/troubleshooting/app-stuck-starting).
+
+## What is the hexos app in TrueNAS, and should I update it?
+
+The **hexos** app in the TrueNAS **Apps** screen is HexOS itself. You do not need to update it. HexOS installs its own updates. See the note about updates in [Settings](/features/settings).
+
+## What should I send to support when an app will not install or start?
+
+A message such as "try again or contact support" does not say what went wrong. These details let HexOS support find the cause faster:
+
+- The app's name and what its page in the Command Deck shows, such as **Deploying**, **Crashed** or **Stopped**.
+- The error message, copied exactly as you see it.
+- What you did just before the problem started, such as an update or a change in TrueNAS.
+- A diagnostics report. See [Run diagnostics](/features/health-and-capabilities#run-diagnostics) and [Copy the report for support](/features/health-and-capabilities#copy-the-report-for-support).
+
+Email these to [HexOS support](mailto:support@hexos.com). The diagnostics report includes details about your server, so do not post it in a public place.
+
+For the steps to try first, see the [Application troubleshooting guide](/troubleshooting/apps).
