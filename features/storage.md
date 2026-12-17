@@ -214,6 +214,8 @@ The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your
 
 ### Check the boot drive for checksum errors
 
+If the drive has failed and your server no longer starts, see [Recover HexOS after a boot drive fails](/troubleshooting/failed-boot-drive).
+
 TrueNAS may show checksum errors (**CKSUM**) on the boot pool. You can check whether the boot drive's data is still readable from the TrueNAS shell.
 
 1. Run `sudo zpool scrub boot-pool` to read all the data on the boot pool.
