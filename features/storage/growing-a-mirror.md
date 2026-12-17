@@ -2,7 +2,7 @@
 title: Grow a mirror and reclaim space
 description: Choose how to grow a two-drive mirror, manage the kept copy, and reclaim space after expansion.
 published: true
-date: 2026-11-08T20:30:00.000Z
+date: 2026-12-16T00:00:00.000Z
 tags: storage, pools, drives
 editor: markdown
 dateCreated: 2026-10-23T14:33:48.821Z
@@ -21,6 +21,8 @@ A two-drive mirror stores the same data on both drives. HexOS can grow it into a
 Keep a separate backup of files you cannot replace before starting. Growing changes the pool's layout and erases drives as part of the method you confirm.
 
 HexOS offers this on a healthy two-drive mirror with a suitable unused drive, on TrueNAS 25.10 or later. Other work on the pool, a drive problem or insufficient room can prevent it from starting. The dialog explains what needs attention.
+
+For **Grow in place**, choose an unused drive of the same kind, such as another hard drive for a hard-drive mirror. It must be at least as large as the smaller mirror drive. For example, an 18 TB hard drive meets the size requirement for a mirror with 16 TB and 18 TB hard drives. HexOS bases its space estimate on the 16 TB drive. The extra space on the larger drives adds no usable capacity to this three-drive layout.
 
 ## Choose a method
 
@@ -98,6 +100,8 @@ These actions are available only while HexOS can take that way back. During a la
 ### If growing stops
 
 Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
+
+If **Put the mirror back** stops and says the surviving partition is too large for the original mirror drive, leave all three drives connected and contact HexOS support. Include the message and the name of the pool.
 
 If the message says your data is kept on the holding pool, leave that pool and the conversion's drives in place. The original pool may be temporarily absent. Open the holding pool's info panel to find the stopped run, and contact support if you are unsure how to continue. Do not delete the holding copy or repurpose its drives to try to clear the error.
 
