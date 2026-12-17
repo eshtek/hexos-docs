@@ -74,6 +74,17 @@ Installation problems can happen for various reasons:
    - Run a memory test (memtest86+) if the installer crashes
    - Try installing with minimal RAM configuration
 
+## Black screen after starting the installer
+
+If the screen goes black after you choose **Start HexOS Installation**, try starting the installer with the `nomodeset` option. This can help on very new hardware or graphics cards.
+
+1. Restart the server and boot from the installation USB drive.
+2. In the boot menu, highlight **Start HexOS Installation** and press `e` to edit it.
+3. Find the line that starts with `linux`. Add `nomodeset` at the end of that line.
+4. Press `Ctrl+x` or `F10` to boot.
+
+This change applies to this start only.
+
 ## Server restarts a few minutes after starting
 
 If your server restarts by itself about 3 minutes after it turns on, during installation or after, check for a hardware watchdog in the BIOS. UGREEN NAS models have one turned on from the factory. See [UGREEN NAS keeps restarting](/troubleshooting/ugreen-watchdog) to turn it off.

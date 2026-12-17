@@ -191,6 +191,7 @@ Once you see this screen, you are ready to boot into HexOS and install it:
 
 - Choose **Start HexOS Installation** (the default option).
 - The installer continues automatically if you leave this option selected.
+- If the screen goes black after this step, see [Black screen after starting the installer](/troubleshooting/installation#black-screen-after-starting-the-installer).
 
 <details>
 <summary> HexOS installer boot screen </summary>
