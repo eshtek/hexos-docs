@@ -204,6 +204,8 @@ If a drive or part is missing from the list, click **Something missing?**. It li
 
 ## Import existing pools
 
+Replacing a failed boot drive? Start with [Recover HexOS after a boot drive fails](/troubleshooting/failed-boot-drive) before you continue setup.
+
 You only see this screen when your drives already hold storage pools. It lists two kinds of pools:
 
 - **Pools from another server**, for example drives you moved from an older server. Their cards say **Previously used on** and the other server's name.
