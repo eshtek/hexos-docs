@@ -18,7 +18,7 @@ Before publishing:
 
 HexOS Anywhere runs as one container on any system with Docker. This guide starts it with Docker Compose and opens its web page.
 
-If your system has an app store, use its guide instead: [umbrelOS](/features/remote-access/standalone/umbrelos), [ZimaOS](/features/remote-access/standalone/zimaos) or [Unraid](/features/remote-access/standalone/unraid).
+If your system has its own guide, use that instead: [umbrelOS](/features/remote-access/standalone/umbrelos), [ZimaOS](/features/remote-access/standalone/zimaos) or [Unraid](/features/remote-access/standalone/unraid).
 
 ## Before you start
 
