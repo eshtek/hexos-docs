@@ -108,7 +108,7 @@ If an app uses the folder, the dialog says **Stop the app that uses this folder 
 ![repair-access-in-progress.png](/repair-access/repair-access-in-progress.png){.medium .framed}
 </details>
 
-8. When the repair is done, HexOS checks every file again, and the message goes away. Your computers can open the folder and everything in it again.
+8. When the repair is done, HexOS checks every file again, and the message goes away. Accounts that have the standard permissions can open the folder and everything in it again. What an account can open still depends on its permissions and the folder's sharing settings.
 
 <details>
 <summary> The folder after the repair </summary>
