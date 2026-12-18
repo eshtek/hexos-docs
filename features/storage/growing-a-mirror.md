@@ -99,7 +99,7 @@ These actions are available only while HexOS can take that way back. During a la
 
 Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
 
-If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder from a connected computer. If it opens, click **Try again** when it appears. If you cannot open it, leave both pools connected and contact support. Include the step shown in the pool's info panel. Open **Notifications**, select the mirror growth message, and include its text.
+If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder from a connected computer, once for each kind of sharing you use, such as SMB or NFS. When they open, click **Try again** once the pool's info panel offers it. If a folder does not open, or the same message returns after **Try again**, leave both pools connected and contact support. Include the step shown in the pool's info panel. Click the bell, open the **Notifications** tab, select the mirror growth message, and include its text.
 
 <details>
 <summary> The pool's progress card asks you to check file sharing </summary>
