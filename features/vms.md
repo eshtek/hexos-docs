@@ -156,7 +156,7 @@ See [Install media for VMs](/features/vms/installation-media).
 
 **Account.** The **Username** and **Password** you will sign in to the VM with for the first time, and **Confirm password**. Passwords need at least 8 characters. Linux systems also take an **SSH public key (optional)**. On Linux servers it can replace the password. You can add more users later from inside the VM. A few systems come with a built-in account, so they ask for a password but no username. Appliances skip this step.
 
-For a new Linux Mint or Zorin OS VM, add your public key here if you want to sign in over SSH. HexOS installs the SSH server during setup. Connect to the VM’s **IP Address** with the username you chose and the matching private key. Keep the private key on your computer. If you leave the field empty, HexOS skips SSH setup.
+For a new Linux Mint or Zorin OS VM, add your public key here if you want to sign in over SSH. HexOS installs the SSH server during setup. Connect to the VM's **IP Address** with the username you chose and the matching private key. Keep the private key on your computer. SSH on the VM then accepts keys only, for every user, so a password won't work over SSH. If you lose the key, sign in from the VM's [console](/features/vms#the-console) instead. If you leave the field empty, HexOS skips SSH setup.
 
 <details>
 <summary> Account </summary>
