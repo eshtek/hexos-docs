@@ -21,7 +21,7 @@ New to HexOS Anywhere? [HexOS Anywhere](/features/remote-access) covers the rest
 
 ## Add your domain
 
-1. In the Command Deck, open **Settings** > **Anywhere** > **Custom domain**.
+1. In the Command Deck, open **Settings** > **Anywhere** > **Custom domain**. On a server that doesn't run HexOS, open **Settings** > **Custom domain** on the Anywhere page.
 2. Type your domain, such as `example.com`, and select **Continue**.
 
 <details>
