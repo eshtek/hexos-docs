@@ -48,7 +48,7 @@ Anywhere opens no ports to the internet, and you don't forward anything on your 
 | Where | What it is for |
 | --- | --- |
 | **Settings** > **Network Services** > **HexOS Anywhere** | Shows whether Anywhere is running, opens its page, and restarts it. |
-| The `anywhere` command in the Unraid terminal | Manages Anywhere without the page. [Set up HexOS Anywhere from the terminal](/features/remote-access/standalone/terminal) lists the commands. |
+| The `anywhere` command in the Unraid terminal | Manages Anywhere without the page. [Commands](/features/remote-access/standalone/terminal#commands) lists what it can do. |
 | `/boot/config/plugins/hexos-anywhere` on the USB stick | Keeps your sign-in, your apps and their certificates. |
 
 Anywhere runs on the server itself, not in a container. It starts when Unraid boots and keeps running while the array is stopped.
