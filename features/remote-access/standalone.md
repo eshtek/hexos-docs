@@ -12,8 +12,8 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The install guides this page links to wait on a public image, a public store and a download for the anywhere program.
-- The three screenshots are the dark store images with sample data. The style guide asks for light mode.
+- The install guides this page links to wait on a public image and a public store repository. The installer and the downloads are in that repository. The Unraid plugin also waits on the release after 0.5.0.
+- The three screenshots were taken on Anywhere 0.4.1 in dark mode with sample data. The Apps screen has gained a Status column since. Retake all three in light mode, which the style guide asks for.
 - Check the example address against the base address a real server gets at launch.
 - The Games section describes the screen. Confirm that game traffic is carried before this goes out.
 -->
@@ -88,7 +88,7 @@ The app appears on the **Apps** screen. The first visit to a new address can tak
 
 The list shows apps that run in Docker on this server. There are two ways to add any other app.
 
-- **Scan your network.** Click **Scan your network** under the list. Anywhere looks for web pages on other machines on your network and lists them under **On your network**. A scan takes up to a minute. Pages that Anywhere doesn't recognize are hidden at first. Click **Show them** to see every page the scan found.
+- **Scan your network.** Click **Scan your network** under the list. Anywhere looks for web pages on other machines on your network and lists them under **On your network**. A scan takes up to a minute. Apps that Anywhere doesn't recognize are hidden at first. Click **Show all apps** to see everything the scan found.
 - **Set up manually.** Click **Set up manually**, then type the Anywhere address and the local address yourself.
 
 The scan only looks at your own network, and only when you ask. Nothing it finds leaves your server.
@@ -101,11 +101,11 @@ Which address you use depends on where the app runs.
 
 | Where the app runs | Local address to use | Example |
 | --- | --- | --- |
-| On the same server as Anywhere, and Anywhere uses host networking | `127.0.0.1` and the app's port | `127.0.0.1:8096` |
-| On the same server as Anywhere, and Anywhere doesn't use host networking | The server's address on your network and the app's port | `192.168.1.10:8096` |
+| On the same server as Anywhere | `127.0.0.1` and the app's port | `127.0.0.1:8096` |
+| On the same server as Anywhere, when Anywhere runs in a container without host networking | The server's address on your network and the app's port | `192.168.1.10:8096` |
 | On another machine on your network | That machine's address on your network and the app's port | `192.168.1.25:8096` |
 
-Every install guide here sets Anywhere up with host networking, so `127.0.0.1` is the address to use for an app on the same server. Host networking means the Anywhere container shares the server's own network. Without it, `127.0.0.1` leads back to the Anywhere container, not to your server, and the app isn't found.
+Every install guide here sets Anywhere up so that `127.0.0.1` reaches your server. On Unraid and in the terminal, Anywhere runs on the server itself. On umbrelOS, on ZimaOS and with Docker Compose, Anywhere runs in a container with host networking. Host networking means the container shares the server's own network. Without it, `127.0.0.1` leads back to the Anywhere container, not to your server. The app isn't found then.
 
 Three more things can apply:
 
@@ -119,7 +119,7 @@ To change a local address later, open the app from the **Apps** screen and click
 
 Click an app on the **Apps** screen to open its details.
 
-- **Open** opens the app at its Anywhere address in a new tab.
+- **Open** opens the app in a new tab. It uses the app's address on your network. An app that only your server can reach opens at its Anywhere address.
 - **Copy address** copies the Anywhere address.
 - **Edit** changes the Anywhere address, the local address or the authentication method. When you change the Anywhere address, the old address stops working.
 - **Remove** takes the address down. The app itself keeps running. Anyone connected through the address loses access.

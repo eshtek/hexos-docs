@@ -16,7 +16,7 @@ Before publishing:
 - The plugin address below has not been used as written, because the store repo is still private and the plugin needs the release after 0.5.0.
 - A first sign-in on a fresh plugin install has not been run. The test install carried a sign-in over from the container.
 - The custom network row under "Add your apps" has not been run.
-- The screenshot shows sample values: a server named Tower at 192.168.1.10 and the address yourname.hexos.direct.
+- The screenshot shows sample values: a server named tower and the account alex@example.com. It was taken on Anywhere 0.4.4 from the container install. Retake it on the plugin.
 -->
 
 HexOS Anywhere installs on Unraid as a plugin. This guide installs it and opens its page.
