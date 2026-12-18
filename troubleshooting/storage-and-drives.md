@@ -27,6 +27,10 @@ If your drives aren't showing up:
    - Ensure adequate power supply capacity for all drives
    - Check that all power connectors are secure
 
+### Drive shows its name and serial number but 0B size
+
+Sometimes a drive shows its vendor, model and serial number but reports a size of 0B, and the system logs a `Device not ready` error. This means the drive's controller answers basic identification requests but does not accept the commands it needs to read or write data. The drive is effectively dead. Try a different cable and port to rule out a connection problem. If the drive still shows 0B, it likely needs a warranty replacement.
+
 ## Pool creation issues
 
 Problems creating storage pools:
