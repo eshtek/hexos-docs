@@ -12,7 +12,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The store at github.com/eshtek/hexos-apps is public and holds the listing for version 0.5.2. The image is still private, and the install needs it public.
+- The store at github.com/eshtek/hexos-apps is public and holds the listing for version 0.5.2. The image is eshtek/anywhere on Docker Hub, which is public.
 - The install was run on umbrelOS 2.1.0 through umbreld's API, and once by hand from a LAN-only store. Nobody recorded the menu names. Walk steps 1 to 6 on a box and correct the names of the controls.
 - Add screenshots of the store dialog and the installed app.
 -->

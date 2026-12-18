@@ -12,7 +12,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The image ghcr.io/eshtek/anywhere is private. Version 0.5.2 is there for x86-64 and ARM64. This guide needs the image public, and a run of these exact commands against the public image.
+- The image is eshtek/anywhere on Docker Hub, public since 2026-12-18. Version 0.5.2 is there for x86-64 and ARM64. Run these exact commands once against it before this goes out.
 - The lab container ran with host networking. The bridge networking section is written from the program's settings and has not been run.
 -->
 
@@ -36,7 +36,7 @@ If your system has its own guide, use that instead: [umbrelOS](/features/remote-
 ```yaml
 services:
   anywhere:
-    image: ghcr.io/eshtek/anywhere:latest
+    image: eshtek/anywhere:latest
     container_name: anywhere
     restart: unless-stopped
     network_mode: host
