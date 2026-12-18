@@ -95,11 +95,33 @@ Read each reset action carefully. Some remove ownership or permanently erase dat
 
 ### Locations
 
-Sign in with the HexOS account that owns the server. If clicking **Locations** returns you to the dashboard, check [which sign-in you used](/troubleshooting/local-access#which-sign-in-should-i-use). **Expert mode** changes the folder choices after you open the page.
+Sign in with the HexOS account that owns the server. If clicking **Locations** returns you to the dashboard, check [which sign-in you used](/troubleshooting/local-access#which-sign-in-should-i-use).
 
 Open **Settings** > **Locations** to choose which folder HexOS uses for a purpose such as downloads, documents or media. You need an available storage pool first. If you see **No storage pools present**, click **Go to Storage** to review your pools.
 
-Click the location you want to change. If it hasn't been set up yet, **Create Default** uses the folder shown. To choose your own folder during this first setup, turn on **Expert mode** in **Settings** > **Preferences** > **Advanced settings**, then return to the location. Click **Existing folder** to pick a folder or **New folder** to create one. Choose a folder inside a pool, such as `HDDs/Videos`.
+Click the location you want to change. If its folder hasn't been created yet, **Create Default** uses the path shown.
+
+If you have two or more pools, you can choose a different folder for documents, downloads, media or VM installation media. To keep new ISOs on your HDD pool, open **Install Media**. If it already has a folder, click the path under **Current location** to show the folder choices. Then choose one of these options.
+
+- Click **Existing folder** to select a folder inside your HDD pool.
+- Click **New folder** to create one. Enter a folder name such as `ISOs` and select your HDD pool under **Location**. Click **Continue** to review access, options and encryption. Create the folder when the review shows the settings you want.
+
+The **Install Media** location shows the folder path you chose.
+
+<details>
+<summary> Install Media folder choices </summary>
+
+![Install Media folder choices](/settings/install-media-folder-choices.png){.medium .framed}
+
+</details>
+
+<details>
+<summary> Create a folder on the HDD pool </summary>
+
+![Create Folder with ISOs on the HDD pool](/settings/new-folder-pool.png){.medium .framed}
+</details>
+
+On a server with one pool, turn on **Expert mode** in **Settings** > **Preferences** > **Advanced settings** to see the custom folder choices during setup. Application storage and virtual disks also require **Expert mode** for a custom folder during setup. **Create Default** keeps those folders unshared.
 
 Choosing a location is not a procedure for moving an existing library. Read the confirmation and any **Used by** restrictions before changing it. Use the appropriate migration guide when existing data must move.
 
