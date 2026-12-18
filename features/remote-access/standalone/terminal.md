@@ -123,6 +123,7 @@ Your server:
 
 ```
 anywhere license [<id>]      # shows your licenses, or puts one on this machine
+anywhere license release     # takes the license off this machine, so another machine can use it
 anywhere rename <name>       # changes this machine's name
 anywhere logout              # takes every address down and signs this machine out
 ```

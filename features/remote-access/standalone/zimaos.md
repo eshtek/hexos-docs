@@ -12,7 +12,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The store at github.com/eshtek/hexos-apps holds the listing for version 0.5.0, but it is private, and so is the image. Both need to be public.
+- The store at github.com/eshtek/hexos-apps holds the listing for version 0.5.1, but it is private, and so is the image. Both need to be public.
 - On ZimaOS 1.8.1 the store was added and the app installed through the API, from a LAN-only store. The app reached its setup page on port 43710. Nobody has used the App Store's own dialog, so walk the steps on a box and correct the names of the controls.
 - The source address for ZimaOS before 1.8 and for CasaOS has never been tried.
 - Add screenshots of the add-source dialog and the installed app.

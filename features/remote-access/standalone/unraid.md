@@ -13,7 +13,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 <!--
 Before publishing:
 - The plugin was installed, updated, removed and installed again on Unraid 7.4.1 with Unraid's `plugin` command, which is what the Install Plugin box runs. It also came up by itself after a reboot. The Install Plugin box, the Plugins list and the Settings page have not been seen in a browser, so this guide has no screenshots of them yet.
-- The plugin address below has not been used as written, because the store repo is still private and the plugin needs the release after 0.5.0.
+- The plugin address below has not been used as written, because the store repo is still private. The plugin file is there since release 0.5.1.
 - A first sign-in on a fresh plugin install has not been run. The test install carried a sign-in over from the container.
 - The custom network row under "Add your apps" has not been run.
 - The screenshot shows sample values: a server named tower and the account alex@example.com. It was taken on Anywhere 0.4.4 from the container install. Retake it on the plugin.

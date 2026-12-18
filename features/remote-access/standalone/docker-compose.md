@@ -12,7 +12,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The image ghcr.io/eshtek/anywhere is private. Version 0.5.0 is there for x86-64 and ARM64. This guide needs the image public, and a run of these exact commands against the public image.
+- The image ghcr.io/eshtek/anywhere is private. Version 0.5.1 is there for x86-64 and ARM64. This guide needs the image public, and a run of these exact commands against the public image.
 - The lab container ran with host networking. The bridge networking section is written from the program's settings and has not been run.
 -->
 
