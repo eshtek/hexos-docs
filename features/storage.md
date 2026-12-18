@@ -351,7 +351,7 @@ File sizes and pool usage can differ because of compression, redundancy, metadat
 | Test one drive and understand its report | [Drive Certification](/features/storage/drive-certification) |
 | Know what the deep check does to my drives | [Deep check](/features/storage/deep-check) |
 | Understand a notice about drive errors | [Drive errors](/features/storage/drive-errors) |
-| Keep a nightly copy of apps on a single drive | [App backups](/features/storage/app-backups) |
+| Check when app data was last backed up | [App backups](/features/storage/app-backups) |
 | Get my apps back after the apps drive fails | [When the apps drive fails](/features/storage/apps-drive-failed) |
 | Grow a two-drive mirror into a three-drive pool or reclaim space after expanding | [Grow a mirror and reclaim space](/features/storage/growing-a-mirror) |
 

@@ -557,7 +557,7 @@ If setup says it can continue, finish setup. HexOS can use the other pools. For 
 
 Hardware checks are recommended and do not lock storage. You can create folders, install apps and create virtual machine disks without passing or skipping them. The server is unavailable while it restarts and runs a memory test. See [New server checklist](/getting-started/setup/new-server-checklist).
 
-If your apps run on a single drive, HexOS can keep a nightly copy of them on a protected pool. See [App backups](/features/storage/app-backups).
+Automatic app backup setup is on hold. A proposed destination in your storage plan does not start nightly copies. If you already have a schedule, check the last successful copy and which folders it covers. See [App backups](/features/storage/app-backups).
 
 > **Help:** Something not working during setup? See [Troubleshooting](/troubleshooting) or ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
