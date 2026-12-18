@@ -258,9 +258,11 @@ After you approve a phone, ask the person to close and reopen the app. Some apps
 ![An Immich phone waiting for approval above another approved phone](/features/remote-access/anywhere-session-approval.png){.medium .framed}
 </details>
 
-If the row says **Applies to all devices using this app login**, approval covers every client using that credential. Removing that approval affects those clients together. If HexOS asks you to reconnect, open the app again and look for its new sign-in under **Waiting for approval**.
+If the row says **Applies to all devices using this app login**, approval covers every client using that credential. Removing that approval affects those clients together.
 
-If the request shows no **Applies to** line, two phones of the same model, with the same app, on the same Wi-Fi look alike to HexOS. After you approve one, the other may connect for up to a day while it is still listed under **Waiting for approval**. Approve it too, so it keeps working away from home and after that day.
+If a row says **Open the app again to request approval for its current sign-in**, HexOS can't tell which sign-in the request belongs to, so you can't approve it. Ask the person to close and reopen the app, then approve the new sign-in that shows up under **Waiting for approval**.
+
+If the request shows none of these lines, two phones of the same model, with the same app, on the same Wi-Fi look alike to HexOS. After you approve one, the other may connect for up to a day while it is still listed under **Waiting for approval**. Approve it too, so it keeps working away from home and after that day.
 
 Once approved, the device works from any network. An approval covers one app: a TV you approved for Jellyfin still needs approval for Plex.
 
