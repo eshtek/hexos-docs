@@ -99,6 +99,14 @@ These actions are available only while HexOS can take that way back. During a la
 
 Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
 
+If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder from a connected computer. If you cannot open it, leave both pools connected and contact support. Include the step shown in the pool's info panel. Open **Notifications**, select the mirror growth message, and include its text.
+
+<details>
+<summary> The pool's progress card asks you to check file sharing </summary>
+
+![The pool's progress card asks you to check file sharing](/growing-a-mirror/check-sharing.png){.large .framed}
+</details>
+
 If the message says your data is kept on the holding pool, leave that pool and the conversion's drives in place. The original pool may be temporarily absent. Open the holding pool's info panel to find the stopped run, and contact support if you are unsure how to continue. Do not delete the holding copy or repurpose its drives to try to clear the error.
 
 ## The copy kept after a rebuild
