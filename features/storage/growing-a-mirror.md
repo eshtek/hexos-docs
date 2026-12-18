@@ -2,7 +2,7 @@
 title: Grow a mirror and reclaim space
 description: Choose how to grow a two-drive mirror, manage the kept copy, and reclaim space after expansion.
 published: true
-date: 2026-11-08T20:30:00.000Z
+date: 2026-12-18T08:00:00.000Z
 tags: storage, pools, drives
 editor: markdown
 dateCreated: 2026-10-23T14:33:48.821Z
@@ -99,7 +99,7 @@ These actions are available only while HexOS can take that way back. During a la
 
 Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
 
-If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder from a connected computer. If you cannot open it, leave both pools connected and contact support. Include the step shown in the pool's info panel. Open **Notifications**, select the mirror growth message, and include its text.
+If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder from a connected computer. If it opens, click **Try again** when it appears. If you cannot open it, leave both pools connected and contact support. Include the step shown in the pool's info panel. Open **Notifications**, select the mirror growth message, and include its text.
 
 <details>
 <summary> The pool's progress card asks you to check file sharing </summary>
