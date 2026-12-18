@@ -16,6 +16,7 @@ Start with the installation and setup guides if this is your first HexOS server.
 
 - [**Before you buy hardware**](/getting-started/overview) - Check what you need to run HexOS.
 - [**Install HexOS**](/getting-started/installation/InstallGuide) - Make an installation USB and install HexOS.
+- [**Install HexOS from the TrueNAS app catalog**](/getting-started/installation/TrueNASCatalog) - Already running TrueNAS? Add HexOS to the server you have.
 - [**Complete server setup**](/getting-started/setup/CompleteSetup) - Find your server and choose how to use its drives.
 
 ## Use HexOS

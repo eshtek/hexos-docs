@@ -10,6 +10,9 @@ dateCreated: 2026-06-08T15:41:01.586Z
 
 # Install HexOS
 
+> **Already running TrueNAS?** You don't need this guide or a USB drive. [Install HexOS from the TrueNAS app catalog](/getting-started/installation/TrueNASCatalog) instead, and keep your pools, shares and apps as they are.
+{.is-info}
+
 > **Thank you:** @Mawson for the original guide, with edits by @gingerling
 {.is-contribute}
 
@@ -26,7 +29,7 @@ You will need:
 
 ## Create the installation USB
 
-The recommended way is **HexOS Imager**. It downloads the latest HexOS installer, checks that the download is complete and unmodified, and writes it to your USB drive in one step. There is no separate ISO to find or verify.
+The recommended way is **HexOS Imager**. It downloads the latest HexOS installer, checks that the download is complete and unmodified, and writes it to your USB drive in one step. There is no separate ISO to find or verify. If you would rather have the ISO file itself, it's under [Alternative: use your own imaging tool](#alternative-use-your-own-imaging-tool).
 
 > **Warning:** The USB drive will be **erased** during this process. Make sure there is nothing on it you want to keep.
 {.is-warning}
