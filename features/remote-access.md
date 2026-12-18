@@ -14,6 +14,9 @@ HexOS Anywhere gives an app on your server its own web address, such as `https:/
 
 You choose which apps get an address. Every other app, and the rest of your server, stays reachable only at home.
 
+> **Info:** This guide is for a server that runs HexOS. For Unraid, umbrelOS, ZimaOS or any other system, see [HexOS Anywhere on other systems](/features/remote-access/standalone).
+{.is-info}
+
 ## How it works
 
 1. A visitor opens your app's address. It leads to our relay, not to your home.
@@ -322,6 +325,8 @@ Remove and Ban are in the menu next to a device you let in.
 ## Limit where visitors come from
 
 **Settings** > **Anywhere** > **Security** has two more ways to keep visitors out. Both apply to every address on the server, and to your Command Deck address. The relay checks them before a visitor reaches your server.
+
+On a server that doesn't run HexOS, they are **Settings** > **Geo-restrictions** and **Settings** > **Blocked IP addresses** on the Anywhere page.
 
 - **Geo-restrictions.** Click **Select regions**, choose the regions you and your people connect from, and click **Apply**. From then on, only those regions can reach your apps. Everyone else is turned away, and that includes you when you travel somewhere else. To take a region off the list, click the X on its chip. With no regions listed, every region can connect. You can list up to 50.
 
