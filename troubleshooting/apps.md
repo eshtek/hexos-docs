@@ -67,7 +67,7 @@ It is good practice to update apps regularly.
 
 ### If an app update fails
 
-If TrueNAS rejects an app setting, open **Settings** > **Notifications** in HexOS. Click the **Failed to upgrade app** notice for your app.
+To find out why an update failed, open **Settings** > **Notifications** in HexOS. Click the failed update notice for your app. Its title starts with **Failed to upgrade** or **Automatic update failed for**, followed by the app name.
 
 <details>
 <summary>Find the failed update in Notifications</summary>
