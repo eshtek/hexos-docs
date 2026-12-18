@@ -101,7 +101,7 @@ Open **Settings** > **Locations** to choose which folder HexOS uses for a purpos
 
 Click the location you want to change. If its folder hasn't been created yet, **Create Default** uses the path shown.
 
-If you have two or more pools, you can choose a different folder for documents, downloads, media or VM installation media. To keep new ISOs on your HDD pool, open **Install Media** and choose one of these options.
+If you have two or more pools, you can choose a different folder for documents, downloads, media or VM installation media. To keep new ISOs on your HDD pool, open **Install Media**. If it already has a folder, click the path under **Current location** to show the folder choices. Then choose one of these options.
 
 - Click **Existing folder** to select a folder inside your HDD pool.
 - Click **New folder** to create one. Enter a folder name such as `ISOs` and select your HDD pool under **Location**. Click **Continue** to review access, options and encryption. Create the folder when the review shows the settings you want.
