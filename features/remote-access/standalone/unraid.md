@@ -1,9 +1,9 @@
 ---
 title: Set up HexOS Anywhere on Unraid
-description: Add the HexOS Anywhere template to Unraid, install it from the Docker tab, and give your Docker apps their own web addresses
+description: Install the HexOS Anywhere plugin on Unraid, and give your Docker apps their own web addresses
 published: false
 date: 2026-12-18T00:00:00.000Z
-tags: hexos anywhere, remote access, unraid, docker template, docker
+tags: hexos anywhere, remote access, unraid, plugin, docker
 editor: markdown
 dateCreated: 2026-12-18T00:00:00.000Z
 ---
@@ -12,66 +12,46 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- Anywhere is not listed in Community Applications, so this guide saves the template as a user template.
-- The install was run on Unraid 7.4.1 from the Docker tab (Add Container > Template: HexOS-Anywhere). The command in step 2 has not been run against its public address, because the store repo is still private. For the test run the template was put in the same folder over SSH.
-- "Update Anywhere", "Remove Anywhere" and the custom network row under "Add your apps" have not been run.
-- The screenshots show sample values: a server named Tower at 192.168.1.10 and the address yourname.hexos.direct.
+- The plugin was installed, updated, removed and installed again on Unraid 7.4.1 with Unraid's `plugin` command, which is what the Install Plugin box runs. It also came up by itself after a reboot. The Install Plugin box, the Plugins list and the Settings page have not been seen in a browser, so this guide has no screenshots of them yet.
+- The plugin address below has not been used as written, because the store repo is still private and the plugin needs the release after 0.5.0.
+- A first sign-in on a fresh plugin install has not been run. The test install carried a sign-in over from the container.
+- The custom network row under "Add your apps" has not been run.
+- The screenshot shows sample values: a server named Tower at 192.168.1.10 and the address yourname.hexos.direct.
 -->
 
-HexOS Anywhere installs on Unraid from a Docker template. This guide saves the template on your server, installs Anywhere, and opens its page.
+HexOS Anywhere installs on Unraid as a plugin. This guide installs it and opens its page.
 
 ## Before you start
 
 > **Requirement:** You need a HexOS account and an Anywhere license. You can buy a license at [hexos.com/anywhere](https://hexos.com/anywhere).
 {.is-success}
 
-- Docker is turned on under **Settings** > **Docker**.
-
 Anywhere is not listed in Community Applications, so you won't find it on the **Apps** tab.
 
 ## Install Anywhere
 
-1. Click the terminal icon (`>_`) at the top right of the Unraid web interface.
-2. Paste this command and press Enter. It saves the **HexOS-Anywhere** template on your server.
+1. Open the **Plugins** tab and click **Install Plugin**.
+2. Paste this address into the box and click **Install**.
 
-    ```bash
-    wget -O /boot/config/plugins/dockerMan/templates-user/my-HexOS-Anywhere.xml https://raw.githubusercontent.com/eshtek/hexos-apps/main/templates/hexos-anywhere.xml
+    ```text
+    https://raw.githubusercontent.com/eshtek/hexos-apps/main/unraid/hexos-anywhere.plg
     ```
 
-3. Open the **Docker** tab and click **Add Container**.
-4. Open the **Template** list and choose **HexOS-Anywhere** under **User templates**. The template's settings appear.
-5. Leave the settings as they are and click **Apply**. Unraid downloads the image and starts the container.
-6. Wait for "The command finished successfully!" and click **Done**. The **Docker** tab opens.
-7. Click the **HexOS-Anywhere** icon and click **WebUI**. The Anywhere page opens at `http://<your server's address>:43710` and shows **Welcome**.
-8. Follow [Set up your server](/features/remote-access/standalone#set-up-your-server) to sign in and choose your license.
-
-<details>
-<summary> HexOS-Anywhere template </summary>
-
-![Unraid template for HexOS-Anywhere with Network Type set to Host, the App data path and the Apply button](/features/remote-access/standalone/unraid-template.jpg){.medium .framed}
-</details>
-
-<details>
-<summary> Finished install </summary>
-
-![Unraid showing The command finished successfully and the Done button](/features/remote-access/standalone/unraid-install-finished.jpg){.medium .framed}
-</details>
-
-<details>
-<summary> WebUI in the container's menu </summary>
-
-![Docker tab with the HexOS-Anywhere container's menu open and WebUI at the top](/features/remote-access/standalone/unraid-webui-menu.jpg){.medium .framed}
-</details>
-
-## The template's settings
-
-| Setting | Default | What it is for |
-| --- | --- | --- |
-| **Network Type** | `Host` | The container shares the server's network. An app on the same server is then at `127.0.0.1` and its port. |
-| **App data** | `/mnt/user/appdata/hexos-anywhere` | Where Anywhere keeps its settings. |
-| **Docker socket** | `/var/run/docker.sock` | Lets **Add an app** list the containers on this server. It is read-only. Click **Show more settings** in the template to see it. |
+3. Wait for "plugin: hexos-anywhere.plg installed" and click **Done**.
+4. Open **Settings** > **Network Services** > **HexOS Anywhere** and click **Open Anywhere**. The Anywhere page opens at `http://<your server's address>:43710` and shows **Welcome**.
+5. Follow [Set up your server](/features/remote-access/standalone#set-up-your-server) to sign in and choose your license.
 
 Anywhere opens no ports to the internet, and you don't forward anything on your router.
+
+## What the plugin adds
+
+| Where | What it is for |
+| --- | --- |
+| **Settings** > **Network Services** > **HexOS Anywhere** | Shows whether Anywhere is running, opens its page, and restarts it. |
+| The `anywhere` command in the Unraid terminal | Manages Anywhere without the page. [Set up HexOS Anywhere from the terminal](/features/remote-access/standalone/terminal) lists the commands. |
+| `/boot/config/plugins/hexos-anywhere` on the USB stick | Keeps your sign-in, your apps and their certificates. |
+
+Anywhere runs on the server itself, not in a container. It starts when Unraid boots and keeps running while the array is stopped.
 
 ## Add your apps
 
@@ -97,9 +77,9 @@ An app on a custom network can only be reached when **Host access to custom netw
 
 ## Update Anywhere
 
-Open the **Docker** tab. When an update is ready, Unraid shows **apply update** next to the container. Your sign-in and your apps are kept.
+Open the **Plugins** tab. When an update is ready, Unraid offers it next to **HexOS Anywhere**. Your sign-in and your apps are kept.
 
 ## Remove Anywhere
 
 1. On the Anywhere page, open **Settings** > **Server** and click **Unclaim**. Your license becomes available for another server.
-2. On the **Docker** tab, click the **HexOS-Anywhere** icon and click **Remove**.
+2. On the **Plugins** tab, remove **HexOS Anywhere**.
