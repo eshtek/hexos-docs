@@ -16,6 +16,39 @@ This page answers questions that people often ask HexOS support about apps. Each
 > **Warning:** Do not uninstall an app or delete its folders to fix a problem unless HexOS support asks you to. Deleting a folder removes the files in it. Keep the app and its folders in place while you check the error or contact HexOS support.
 {.is-warning}
 
+## How do you find an app's local web port when away from home?
+
+When another app asks for a port to connect to a web interface on your server, use the number shown in the installed app's details. You can look it up from home or away.
+
+1. In the Command Deck, click **Apps**, then click **Installed apps**.
+
+<details>
+<summary> The Installed apps button in Apps </summary>
+
+![Installed apps button](/apps-common-questions/installed-apps-link.png){.small .framed}
+
+</details>
+
+2. Click the app you want to connect to.
+
+<details>
+<summary> HandBrake in the installed apps list </summary>
+
+![HandBrake in the installed apps list](/apps-common-questions/installed-app.png){.small .framed}
+
+</details>
+
+3. Read **Local web port** in the app details. If you see **Local web ports**, use the number beside the web page you want.
+
+<details>
+<summary> HandBrake shows its local web port in its details </summary>
+
+![HandBrake details with the local web port](/apps-common-questions/local-web-port.png){.medium .framed}
+
+</details>
+
+Use the number from your own server. **Launch** can open an Anywhere address when you are away. Looking up the port does not turn on remote access. The field only appears when HexOS can read the app's details and identify a local web page.
+
 ## Does resetting app curation move or delete my files?
 
 No. A curation is the set of settings HexOS prepares for an app. **Reset App Curation** applies the newest HexOS settings to the app. It does not move, copy or delete files.
