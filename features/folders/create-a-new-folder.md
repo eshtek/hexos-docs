@@ -72,7 +72,7 @@ The **Access** step starts with **Public**. File-sharing accounts can connect, a
 Choose **Private** to select the local users who can connect. **View Only** limits the connection to reading. **Full Access** also allows writing when the file permissions allow it. If there are no local users, use **New user**. See [Folder permissions](/features/folders#folder-permissions).
 
 <details>
-<summary> Access step </summary>
+<summary> Private access before you add local users </summary>
 
 ![access.png](/create-a-new-folder/folder-access-private.png){.medium .framed}
 </details>
