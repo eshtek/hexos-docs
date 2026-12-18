@@ -12,6 +12,9 @@ dateCreated: 2026-12-14T23:00:00.000Z
 
 If you installed HexOS from the TrueNAS app catalog, the app may say **Use a newer TrueNAS version**. This means your server already runs a release newer than the ones HexOS has approved. Some HexOS features may not work as expected on that release.
 
+> **Info:** HexOS does not officially support the TrueNAS 26 beta yet, although some people run it.
+{.is-info}
+
 You can leave the app installed and wait for HexOS to approve your version. You can also continue with the warning. You can keep your current TrueNAS installation either way.
 
 ## Allow setup for your installed version
