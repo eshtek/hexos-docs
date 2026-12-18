@@ -12,7 +12,8 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The install guides this page links to wait on a public image and a public store repository. The installer and the downloads are in that repository. The Unraid plugin also waits on the release after 0.5.0.
+- The store repository github.com/eshtek/hexos-apps is public since 2026-12-18, with release 0.5.2. The installer, the downloads and the Unraid plugin file are in it. The image ghcr.io/eshtek/anywhere is still private, so the Docker, ZimaOS and Umbrel guides wait on it.
+- Signing in needs the host API deployed on production. Release 0.5.2 signs in at prod.hexos.com.
 - The three screenshots were taken on Anywhere 0.4.1 in dark mode with sample data. The Apps screen has gained a Status column since. Retake all three in light mode, which the style guide asks for.
 - Check the example address against the base address a real server gets at launch.
 - The Games section describes the screen. Confirm that game traffic is carried before this goes out.

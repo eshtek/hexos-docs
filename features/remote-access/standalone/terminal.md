@@ -12,8 +12,8 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The installer and the downloads are in github.com/eshtek/hexos-apps, which is private. The command in "Install the anywhere command" needs that repository public.
-- The installer was run from a local copy of the 0.5.0 release on macOS (Apple silicon) and on Ubuntu (x86-64). Run the command as written once the repository is public. Updating over an installed copy while its service runs has not been tried.
+- The installer and the downloads are in github.com/eshtek/hexos-apps, which is public since 2026-12-18.
+- The command in "Install the anywhere command" was run as written against release 0.5.2 on macOS (Apple silicon). Release 0.5.1 was installed the same way on Ubuntu (x86-64) and on Linux ARM64. An Intel Mac has not been tried. Updating over an installed copy while its service runs has not been tried.
 - The commands below were run on Debian 13 against the development service. Run them again against the public service.
 - anywhere games gives a game server its address and ports. Confirm that game traffic is carried before this goes out.
 -->
