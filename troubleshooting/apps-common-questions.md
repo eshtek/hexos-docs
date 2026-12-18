@@ -3,7 +3,7 @@ title: Common questions about apps
 description: Short answers to questions people often ask HexOS support about apps, updates, folders and backups.
 published: true
 isPublished: true
-date: 2026-12-11T00:00:00.000Z
+date: 2026-12-18T08:00:00.000Z
 tags: apps, troubleshooting
 editor: markdown
 dateCreated: 2026-12-11T00:00:00.000Z
