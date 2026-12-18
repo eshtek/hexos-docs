@@ -12,6 +12,7 @@ dateCreated: 2026-06-08T15:43:57.203Z
 
 Choose the guide that matches your problem. The [Troubleshooting page](/troubleshooting) has the full list.
 
+- [**Missing store receipt**](/troubleshooting/missing-store-receipt) - Find out what customer service needs to locate a purchase.
 - [**Application errors**](/troubleshooting/apps) - Find help with app installation, updates and startup.
 - [**USB drives for storage**](/troubleshooting/usb-drives) - Learn why USB connections can cause storage problems.
 - [**Clear browser cache**](/troubleshooting/browser-cache) - Clear old browser data when the interface does not load correctly.
