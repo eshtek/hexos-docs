@@ -12,7 +12,8 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- There is no public download for the anywhere program yet. Step 1 of "Install the anywhere command" needs the real download and its commands.
+- The installer and the downloads are in github.com/eshtek/hexos-apps, which is private. The command in "Install the anywhere command" needs that repository public.
+- The installer was run from a local copy of the 0.5.0 release on macOS (Apple silicon) and on Ubuntu (x86-64). Run the command as written once the repository is public. Updating over an installed copy while its service runs has not been tried.
 - The commands below were run on Debian 13 against the development service. Run them again against the public service.
 - anywhere games gives a game server its address and ports. Confirm that game traffic is carried before this goes out.
 -->
@@ -31,15 +32,31 @@ It doesn't need root, and there is nothing else to install. If your system runs 
 
 ## Install the anywhere command
 
-1. Download the `anywhere` program for your system.
-2. Put it in a folder on your `PATH`, such as `/usr/local/bin`, and make it runnable.
-3. Check that it runs:
+1. Run:
+
+```
+curl -fsSL https://raw.githubusercontent.com/eshtek/hexos-apps/main/install.sh | sh
+```
+
+2. Check that it runs:
 
 ```
 anywhere version
 ```
 
 The command prints its version.
+
+The installer works on Linux and macOS, on Intel or AMD (x86-64) and on ARM64 machines such as a Raspberry Pi or an Apple silicon Mac. It downloads the program for your system and checks the download before it installs anything.
+
+The program goes in `/usr/local/bin` when your user can write there, and in `~/.local/bin` when not. If the installer says that folder is not on your `PATH`, add it, or run the program by the full path the installer prints.
+
+To choose the folder yourself, set `ANYWHERE_INSTALL_DIR`:
+
+```
+curl -fsSL https://raw.githubusercontent.com/eshtek/hexos-apps/main/install.sh | ANYWHERE_INSTALL_DIR=/opt/bin sh
+```
+
+To update, run the install command again. Your sign-in and your apps are kept.
 
 ## Sign in
 
