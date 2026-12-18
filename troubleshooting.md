@@ -21,6 +21,7 @@ Something not working? Find the area below that matches what you are seeing.
 - [**Installation issues**](/troubleshooting/installation) - USB imaging problems and installer failures
 - [**UEFI boot mode**](/troubleshooting/uefi-boot-mode) - Why HexOS needs UEFI mode, and how to switch or reinstall
 - [**Avoid USB drives**](/troubleshooting/usb-drives) - Why USB drives cause problems and what to use instead
+- [**Test memory with a USB drive**](/troubleshooting/memory-test-usb) - Run a separate memory test when HexOS returns without a result
 - [**UGREEN NAS keeps restarting**](/troubleshooting/ugreen-watchdog) - Turn off the BIOS watchdog that restarts a UGREEN NAS every few minutes
 - [**Connection issues**](/troubleshooting/connection) - Server not getting an IP address, discovery problems
 - [**Reconnect HexOS after replacing the app**](/troubleshooting/repair-hexos-catalog-replacement) - Restore access to a claimed server after installing the catalog app
