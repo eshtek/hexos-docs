@@ -61,6 +61,13 @@ Available on Windows 11 Pro and Enterprise.
 4. Double-click it, set it to **Disabled**, and click **Apply**.
 5. Restart your PC.
 
+## Windows cannot open any share
+
+If Windows cannot open any folder on your server, public or private, check these two things first.
+
+1. In the TrueNAS web interface, go to **System** > **Services**. Make sure **SMB** shows **Running** and **Start Automatically** is turned on.
+2. In the address bar of Windows File Explorer, enter `\\` followed by your server's IP address, for example `\\192.168.x.x`. If this works but the server's name does not, connect by IP address for now. The share is working, and the problem is with finding the server by name.
+
 ## Windows cannot access shares on TrueNAS 26 beta
 
 If Windows cannot open SMB shares on a server running the TrueNAS 26 beta, try these steps in order. Stop when the connection works.
