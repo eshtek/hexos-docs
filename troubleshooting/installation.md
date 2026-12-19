@@ -87,7 +87,7 @@ This change applies to this start only.
 
 ## Freeze during boot on an Intel system with an NVIDIA graphics card
 
-On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been reported with Ampere-generation cards (for example, an RTX 3050) on some Intel chipsets, such as B560. TrueNAS starts with the `iommu=pt` option, which changes how the system handles memory access from PCIe devices, and these cards can freeze with it.
+On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been reported with Ampere-generation cards (for example, an RTX 3050) on some Intel chipsets, such as B560. TrueNAS starts with the `iommu=pt` option, which changes how the system handles memory access from PCIe devices, and some of these systems freeze with it.
 
 To start once without it:
 
