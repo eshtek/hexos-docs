@@ -85,6 +85,8 @@ A little. The setting applies to every PCIe connection in the server, not only t
 **Do I also need to turn off Energy-Efficient Ethernet (EEE)?**
 No. Guides for other systems often turn off EEE as well. TrueNAS already leaves it off on these cards.
 
+If you want to turn off EEE on another network interface, add the command as an Init/Shutdown Script in TrueNAS so it runs at every boot. Set **Type** to **Command** and **When** to **Post Init**. For example, enter `ethtool --set-eee enp1s0 eee off`, and replace `enp1s0` with the name of your network interface. The form has its own **Timeout** field, so you do not need to add a `sleep 10 &&` delay before the command, although it does no harm.
+
 **Should I replace the card instead?**
 Not usually. With this setting applied, these cards are stable for most people. If the card still drops off after the fix, update your motherboard's BIOS, then ask for help below.
 
