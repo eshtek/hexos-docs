@@ -36,7 +36,7 @@ When Immich still uses Postgres 15, HexOS does these steps before the update:
 
 - Checks that it can move the database safely. If it can't, it stops and shows a message. Nothing has changed at that point.
 - Stops Immich
-- Takes a ZFS snapshot of the dataset that holds Immich's database. The snapshot name starts with `hexos-immich-pg15-`. If HexOS can't take the snapshot, it starts Immich again and stops there.
+- Takes a ZFS snapshot of the dataset that holds Immich's database. The snapshot name starts with `hexos-immich-pg15-`. If HexOS can't take the snapshot, it stops there and tries to start Immich again.
 - Moves the database to Postgres 18
 - Starts Immich on Postgres 18, then updates it
 
@@ -56,7 +56,7 @@ HexOS keeps the snapshot. It is your way back if something goes wrong later, so 
 | Immich uses Postgres 15 on a version too old to move | Leave Immich running and contact [HexOS support](mailto:support@hexos.com). Include the chart version and the message. |
 | The pool doesn't have room | Free up space on the pool that holds Immich's database, then click **Update now** again. HexOS needs about the size of the database plus 1 GB. |
 | HexOS couldn't download what it needs | Check the server's internet connection, then try again |
-| HexOS couldn't take a snapshot | Try again. If it happens again, contact support. |
+| HexOS couldn't take a snapshot | Check that Immich is running, and start it if it isn't. Then try again. If it happens again, or Immich doesn't start, contact support. |
 | The database is being moved, so Immich can't start yet | Wait for the move to finish, then click **Update now** on the app |
 | `Input should be 'vectorchord_18_image'` | In TrueNAS, check the **Version** on Immich's **Application Info** card. If it is 1.14.0 or newer, follow [Update Immich by hand](#update-immich-by-hand). |
 | Any other message | Contact [HexOS support](mailto:support@hexos.com). Don't change the database by hand. |
@@ -70,6 +70,8 @@ HexOS keeps the snapshot. It is your way back if something goes wrong later, so 
 ## Update Immich by hand
 
 HexOS can't move the database when the TrueNAS chart **Version** of Immich is already 1.14.0 or newer. Use these steps only in that case, when the update still fails with the error above. You need access to the Immich web UI.
+
+The commands below use `immich`, the name of the app on the TrueNAS **Apps** page. If your Immich app has a different name there, use that name in every path instead.
 
 ### Log in to the TrueNAS web UI
 
@@ -157,7 +159,18 @@ HexOS can't move the database when the TrueNAS chart **Version** of Immich is al
 ![9.png](/immich-pg18-guide/9.png){.align-center}
 </details>
 
-7) Take a snapshot of the database before Postgres 18 starts. Replace `<host_path>` with the path from step 5, keeping the quotes, then paste the command and press enter.
+7) Check that no other dataset sits inside the database folder. Replace `<host_path>` with the path from step 5, then paste the command and press enter.
+
+```
+findmnt -rn -o TARGET | grep -F '<host_path>/'
+```
+
+The command should print nothing. If it prints a line, stop here and contact [HexOS support](mailto:support@hexos.com): the snapshot in the next step would leave part of the database out.
+
+> **Tip:** To paste things in shell you need to press `Shift + Enter`
+{.is-tip}
+
+8) Take a snapshot of the database before Postgres 18 starts. Replace `<host_path>` with the path from step 5 again, keeping the quotes, then paste the command and press enter.
 
 ```
 sudo zfs snapshot "$(findmnt -n -o SOURCE --target '<host_path>')@before-postgres-18-$(date +%Y%m%d-%H%M)"
@@ -169,10 +182,7 @@ For example, with the host path `/mnt/pool/Applications/immich/postgres_data` th
 sudo zfs snapshot "$(findmnt -n -o SOURCE --target '/mnt/pool/Applications/immich/postgres_data')@before-postgres-18-$(date +%Y%m%d-%H%M)"
 ```
 
-> **Tip:** To paste things in shell you need to press `Shift + Enter`
-{.is-tip}
-
-8) You will be asked to enter your password.
+9) You will be asked to enter your password.
      - This is the same password used to log in to TrueNAS
      - There will be no input shown on screen as a security feature
      - When you finish entering your password you can press enter
@@ -182,18 +192,18 @@ sudo zfs snapshot "$(findmnt -n -o SOURCE --target '/mnt/pool/Applications/immic
 ![10.png](/immich-pg18-guide/10.png){.align-center}
 </details>
 
-9) Check that the snapshot exists. Paste this command and press enter:
+10) Check that the snapshot exists. Paste this command and press enter:
 
 ```
 sudo zfs list -t snapshot -o name | grep before-postgres-18
 ```
 
-The command should print one line ending in `@before-postgres-18-` and the date and time. If it prints nothing, or step 7 showed an error, stop here and contact [HexOS support](mailto:support@hexos.com).
+The command should print one line ending in `@before-postgres-18-` and the date and time. If it prints nothing, or step 8 showed an error, stop here and contact [HexOS support](mailto:support@hexos.com).
 
 > **Warning:** Don't skip the snapshot. Once Postgres 18 has started, Immich can't go back to the old Postgres 15 database. The snapshot is the only way back if the move fails. Keep it until you have checked that Immich works.
 {.is-warning}
 
-10) Modify the following command to include your Immich **version** from step 3
+11) Modify the following command to include your Immich **version** from step 3
 
 ```
 sudo nano /mnt/.ix-apps/app_configs/immich/versions/<insert_your_immich_version>/ix_values.yaml
@@ -203,23 +213,23 @@ In this example the command would be
 sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 ```
 
-11) Paste the command from step 10 and press enter. If you are asked for your password again, enter it.
+12) Paste the command from step 11 and press enter. If you are asked for your password again, enter it.
 
-12) Use your arrow keys to scroll down to the `postgres_upgrade_image` section
+13) Use your arrow keys to scroll down to the `postgres_upgrade_image` section
 <details>
   <summary> Postgres upgrade image section </summary>
   
 ![11.png](/immich-pg18-guide/11.png){.align-center}
 </details>
 
-13) Change the `tag` to `1.1.11`
+14) Change the `tag` to `1.1.11`
 <details>
   <summary> Editing the image tag </summary>
   
 ![12.png](/immich-pg18-guide/12.png){.align-center}
 </details>
 
-14) Save the changes
+15) Save the changes
 
      1) Press `Control + X` to exit
      
@@ -243,36 +253,36 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 ![15.png](/immich-pg18-guide/15.png){.align-center}
 </details>
 
-15) Return to the **Apps** tab
+16) Return to the **Apps** tab
 <details>
   <summary> Apps tab in sidebar </summary>
   
 ![5.png](/immich-pg18-guide/5.png){.align-center}
 </details>
 
-16) Click on the Immich line
+17) Click on the Immich line
 <details>
   <summary> Immich app in list </summary>
   
 ![16.png](/immich-pg18-guide/16.png){.align-center}
 </details>
 
-17) On the **Application Info** card click **Edit**
+18) On the **Application Info** card click **Edit**
 <details>
   <summary> Edit button on info card </summary>
   
 ![17.png](/immich-pg18-guide/17.png){.align-center}
 </details>
 
-18) Edit the **Postgres Image (CAUTION)** line to **Postgres 18**
+19) Edit the **Postgres Image (CAUTION)** line to **Postgres 18**
 <details>
   <summary> Postgres image selection </summary>
   
 ![18.png](/immich-pg18-guide/18.png){.align-center}
 </details>
 
-19) Scroll all the way down and click the **Update** button
-20) Start the Immich app
+20) Scroll all the way down and click the **Update** button
+21) Start the Immich app
 <details>
   <summary> Start button for Immich </summary>
   
@@ -282,13 +292,13 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 > **Info:** Starting Immich will take longer than usual this time.
 {.is-info}
 
-21) Once Immich has the **Running** status, open the web UI and make sure Immich is functioning normally
+22) Once Immich has the **Running** status, open the web UI and make sure Immich is functioning normally
 <details>
   <summary> Immich running status </summary>
   
 ![20.png](/immich-pg18-guide/20.png){.align-center}
 </details>
-22) Update the Immich app in HexOS
+23) Update the Immich app in HexOS
 <details>
   <summary> Update button in HexOS deck </summary>
   
