@@ -320,6 +320,9 @@ Before formatting starts, **Skip** leaves these drives out of the pool plan. Dri
 ![format-running.png](/complete-setup/format-running.png){.medium .framed}
 </details>
 
+> **Tip:** To check whether a format is still running on a drive, open TrueNAS in your browser and click **System** > **Shell**. Run `sudo sg_requests --progress /dev/sdX`, replacing `sdX` with the drive's device name, for example `sda`. If nothing is output, no format is still in progress on that drive.
+{.is-tip}
+
 Watch each drive's status: **Formatting…**, **Done**, **Format failed** or **Status unavailable**. **Continue** becomes available when all drives are done and the page says **All drives have been reformatted.** Do not treat an unavailable status as completion.
 
 <details>
