@@ -27,6 +27,9 @@ These are starting requirements for basic storage. Apps and Virtual Machines can
 | Installer | An 8 GB or larger USB drive that you can erase. |
 | Network | A supported wired network connection. |
 
+> **Info:** TrueNAS does not support WiFi at all, so a PCIe WiFi card cannot be configured. If your server cannot be wired to your router, use an Ethernet-to-Wi-Fi client bridge instead.
+{.is-info}
+
 These requirements follow the [HexOS hardware page](https://hexos.com/hardware). ARM processors are not supported. Virtual Machines require at least four processor cores; check the requirements for each VM before installing it.
 
 The [TrueNAS hardware guide](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalehardwareguide/) explains the underlying hardware requirements. The [installation guide](https://www.truenas.com/docs/scale/25.10/gettingstarted/install/installingscale/) covers boot-device sizing and installation.
