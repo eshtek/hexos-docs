@@ -87,16 +87,18 @@ This change applies to this start only.
 
 ## Freeze during boot on an Intel system with an NVIDIA graphics card
 
-On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been seen with Ampere-generation cards (for example, an RTX 3050) on certain Intel chipsets, such as B560. The `iommu=pt` startup option sets up passthrough mode for all PCI devices, and these cards can have problems with it.
+On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been reported with Ampere-generation cards (for example, an RTX 3050) on some Intel chipsets, such as B560. TrueNAS starts with the `iommu=pt` option, which changes how the system handles memory access from PCIe devices, and these cards can freeze with it.
 
-To start without it:
+To start once without it:
 
-1. Restart the server and watch for the GRUB boot menu.
+1. Restart the server and watch for the boot menu.
 2. Highlight the first entry and press `e` to edit it.
-3. Find `iommu=pt` and remove it. You do not need to remove `intel_iommu=on`, and you can leave any AMD options as they are.
-4. Press `Enter` to boot.
+3. Find the line that starts with `linux` and remove `iommu=pt` from it. Leave the other options, such as `intel_iommu=on` and `amd_iommu=on`, as they are.
+4. Press `Ctrl+x` or `F10` to boot.
 
-> **Info:** Adding `intel_iommu=igfx_off` did not fix this freeze.
+This change applies to this start only. If removing `iommu=pt` stops the freeze, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) before you change any startup settings permanently.
+
+> **Info:** Adding `intel_iommu=igfx_off` has not fixed this freeze in the cases reported so far.
 {.is-info}
 
 ## Server restarts a few minutes after starting
