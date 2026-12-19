@@ -85,6 +85,22 @@ If the screen goes black after you choose **Start HexOS Installation**, try star
 
 This change applies to this start only.
 
+## Freeze during boot on an Intel system with an NVIDIA graphics card
+
+On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been reported with Ampere-generation cards (for example, an RTX 3050) on some Intel chipsets, such as B560. TrueNAS starts with the `iommu=pt` option, which changes how the system handles memory access from PCIe devices, and some of these systems freeze with it.
+
+To start once without it:
+
+1. Restart the server and watch for the boot menu.
+2. Highlight the first entry and press `e` to edit it.
+3. Find the line that starts with `linux` and remove `iommu=pt` from it. Leave the other options, such as `intel_iommu=on` and `amd_iommu=on`, as they are.
+4. Press `Ctrl+x` or `F10` to boot.
+
+This change applies to this start only. If removing `iommu=pt` stops the freeze, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) before you change any startup settings permanently.
+
+> **Info:** Adding `intel_iommu=igfx_off` has not fixed this freeze in the cases reported so far.
+{.is-info}
+
 ## Server restarts a few minutes after starting
 
 If your server restarts by itself about 3 minutes after it turns on, during installation or after, check for a hardware watchdog in the BIOS. UGREEN NAS models have one turned on from the factory. See [UGREEN NAS keeps restarting](/troubleshooting/ugreen-watchdog) to turn it off.
