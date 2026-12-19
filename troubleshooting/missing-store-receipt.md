@@ -14,6 +14,6 @@ If your HexOS receipt never arrived, or you entered the wrong email at checkout,
 
 ## What to include
 
-Email [support@hexos.com](mailto:support@hexos.com) from an address where you can receive a reply. Include the purchase date, amount, currency and whether you paid by card or PayPal. If you have an order, invoice or payment reference, include it. If the checkout email is uncertain, the billing last name on the payment can also help narrow the search.
+Email [support@hexos.com](mailto:support@hexos.com) from an address where you can receive a reply. Include the email you entered at checkout, even if you are writing from a different address or think you mistyped it. Also include the purchase date, amount, currency, whether you paid by card or PayPal, and the billing last name on the payment. If you have an order, invoice or payment reference, include it too.
 
 Customer service may ask for more information to verify ownership before resending a receipt or changing an account. Keep your full card number, card security code and passwords private.
