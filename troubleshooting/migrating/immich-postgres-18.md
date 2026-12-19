@@ -1,8 +1,8 @@
 ---
 title: Updating Immich to use Postgres 18
-description: 
+description: Update an Immich app that still uses Postgres 15, from HexOS or by hand.
 published: true
-date: 2026-08-20T19:30:00.000Z
+date: 2026-12-19T12:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-06-08T15:43:47.690Z
@@ -10,23 +10,70 @@ dateCreated: 2026-06-08T15:43:47.690Z
 
 # Updating Immich to use Postgres 18
 
-## Overview
+Immich keeps its database in Postgres. Older Immich installations use Postgres 15, and newer versions of the TrueNAS Immich app only support Postgres 18. If you try to update one of these older installations in TrueNAS, you get this error:
 
-> **Warning:** If HexOS says your Immich install uses Postgres 15 on a version too old to move to Postgres 18, leave Immich running. The same advice applies if your TrueNAS chart version is older than 1.13.4 and the update asks for `vectorchord_18_image`. If a failed TrueNAS update stopped Immich, start it again from the TrueNAS **Apps** page. Contact [HexOS support](mailto:support@hexos.com) with the chart version and the update message before changing the database.
-{.is-warning}
+`[EINVAL] immich.postgres_image_selector: Input should be 'vectorchord_18_image'`
+
+In most cases HexOS moves the database to Postgres 18 for you when you update Immich from HexOS. Try that first. The steps by hand further down are only for installations HexOS can't move.
+
+## Update Immich from HexOS
+
+> **Requirement:** Immich must be running. If a failed update stopped it, start it first: open the Immich app in HexOS and click **Start**.
+{.is-success}
+
+1) Open the Immich app in HexOS
+2) Click **Update now**, then confirm with **Yes, Update now**
 
 <details>
-  <summary>Immich update notice for an older installation</summary>
+  <summary> Update button in HexOS </summary>
+
+![Immich app with the Update now button](/immich-pg18-guide/21.png =500x){.align-center}
+</details>
+
+3) Wait for the update to finish. You can follow it in the **Activity Center**.
+
+When Immich still uses Postgres 15, HexOS does these steps before the update:
+
+- Checks that it can move the database safely. If it can't, it stops and shows a message. Nothing has changed at that point.
+- Stops Immich
+- Takes a ZFS snapshot of the dataset that holds Immich's database. The snapshot name starts with `hexos-immich-pg15-`. If HexOS can't take the snapshot, it stops there and tries to start Immich again.
+- Moves the database to Postgres 18
+- Starts Immich on Postgres 18, then updates it
+
+Immich is offline while the database moves. That usually takes a few minutes, and longer for a big photo library. Don't start or stop Immich during this time.
+
+4) When the update is done, open Immich and check that your photos and albums are there
+
+HexOS keeps the snapshot. It is your way back if something goes wrong later, so don't delete it until you have checked Immich.
+
+> **Info:** Automatic updates don't do this move, because it takes Immich offline for a while. If you see a message asking you to click **Update** on the app, click **Update now** on Immich yourself.
+{.is-info}
+
+### If HexOS shows a message instead
+
+| Message says | What to do |
+|---|---|
+| Immich uses Postgres 15 on a version too old to move | Leave Immich running and contact [HexOS support](mailto:support@hexos.com). Include the chart version and the message. |
+| The pool doesn't have room | Free up space on the pool that holds Immich's database, then click **Update now** again. HexOS needs about the size of the database plus 1 GB. |
+| HexOS couldn't download what it needs | Check the server's internet connection, then try again |
+| HexOS couldn't take a snapshot | Check that Immich is running, and start it if it isn't. Then try again. If it happens again, or Immich doesn't start, contact support. |
+| The database is being moved, so Immich can't start yet | Wait for the move to finish, then click **Update now** on the app |
+| `Input should be 'vectorchord_18_image'` | In TrueNAS, check the **Version** on Immich's **Application Info** card. If it is 1.14.0 or newer, follow [Update Immich by hand](#update-immich-by-hand). |
+| Any other message | Contact [HexOS support](mailto:support@hexos.com). Don't change the database by hand. |
+
+<details>
+  <summary> Message for an installation that is too old </summary>
 
 ![Immich update notice](/immich-pg18-guide/legacy-update-notice.png){.medium .framed}
 </details>
 
-- This guide applies to users unable to update Immich and getting the following error
- `[EINVAL] immich.postgres_image_selector: Input should be 'vectorchord_18_image'`
-- This guide only applies to users that are still able to access the Immich web UI
+## Update Immich by hand
 
+HexOS can't move the database when the TrueNAS chart **Version** of Immich is already 1.14.0 or newer. Use these steps only in that case, when the update still fails with the error above. You need access to the Immich web UI.
 
-## Logging in to the TrueNAS web UI
+The commands below use `immich`, the name of the app on the TrueNAS **Apps** page. If your Immich app has a different name there, use that name in every path instead.
+
+### Log in to the TrueNAS web UI
 
 - Log in to the TrueNAS UI
    1) Navigate to [HexOS Deck](https://deck.hexos.com)
@@ -62,7 +109,7 @@ dateCreated: 2026-06-08T15:43:47.690Z
 ![4.png](/immich-pg18-guide/4.png){.align-center}
 </details>
 
-## Updating process
+### Move the database to Postgres 18
 
 1) Navigate to the **Apps** tab
 <details>
@@ -89,7 +136,9 @@ dateCreated: 2026-06-08T15:43:47.690Z
 ![8.png](/immich-pg18-guide/8.png){.align-center}
 </details>
 
-If **Version** is older than 1.13.4, leave Immich running and contact HexOS support. Stop here.
+- If **Version** is older than 1.13.4, leave Immich running and contact [HexOS support](mailto:support@hexos.com). Stop here.
+- If **Version** is 1.13.4 or newer but older than 1.14.0, stop here and [update Immich from HexOS](#update-immich-from-hexos) instead.
+- If **Version** is 1.14.0 or newer, go on to the next step.
 
 4) Stop Immich
 <details>
@@ -98,15 +147,11 @@ If **Version** is older than 1.13.4, leave Immich running and contact HexOS supp
 ![7.png](/immich-pg18-guide/7.png){.align-center}
 </details>
 
-5) Modify the following command to include your Immich **version**
+5) On the **Application Info** card click **Edit**. Under **Storage Configuration** > **Postgres Data Storage**, write down the **Host Path**. Then leave the page without clicking **Update**.
 
-```
-sudo nano /mnt/.ix-apps/app_configs/immich/versions/<insert_your_immich_version>/ix_values.yaml
-```
-In this example the command would be
-```
-sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
-```
+> **Info:** If the **Type** under **Postgres Data Storage** is **ixVolume**, there is no host path. Use `/mnt/.ix-apps/app_mounts/immich/postgres_data` instead.
+{.is-info}
+
 6) Navigate to the **System** tab and then click **Shell**
 <details>
   <summary> Shell option under System tab </summary>
@@ -114,12 +159,30 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 ![9.png](/immich-pg18-guide/9.png){.align-center}
 </details>
 
-7) Paste the command created in step 5 and press enter
+7) Check that no other dataset sits inside the database folder. Replace `<host_path>` with the path from step 5, without a `/` at the end, then paste the command and press enter.
+
+```
+findmnt -rn -o TARGET | grep -F '<host_path>/'
+```
+
+The command should print nothing. If it prints a line, stop here and contact [HexOS support](mailto:support@hexos.com): the snapshot in the next step would leave part of the database out.
 
 > **Tip:** To paste things in shell you need to press `Shift + Enter`
 {.is-tip}
 
-8) You will be asked to enter your password.
+8) Take a snapshot of the database before Postgres 18 starts. Replace `<host_path>` with the path from step 5 again, keeping the quotes, then paste the command and press enter.
+
+```
+sudo zfs snapshot "$(findmnt -n -o SOURCE --target '<host_path>')@before-postgres-18-$(date +%Y%m%d-%H%M)"
+```
+
+For example, with the host path `/mnt/pool/Applications/immich/postgres_data` the command is
+
+```
+sudo zfs snapshot "$(findmnt -n -o SOURCE --target '/mnt/pool/Applications/immich/postgres_data')@before-postgres-18-$(date +%Y%m%d-%H%M)"
+```
+
+9) You will be asked to enter your password.
      - This is the same password used to log in to TrueNAS
      - There will be no input shown on screen as a security feature
      - When you finish entering your password you can press enter
@@ -129,21 +192,44 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 ![10.png](/immich-pg18-guide/10.png){.align-center}
 </details>
 
-9) Use your arrow keys to scroll down to the `postgres_update_image` section
+10) Check that the snapshot exists. Paste this command and press enter:
+
+```
+sudo zfs list -t snapshot -o name | grep before-postgres-18
+```
+
+The command should print one line ending in `@before-postgres-18-` and the date and time. If it prints nothing, or step 8 showed an error, stop here and contact [HexOS support](mailto:support@hexos.com).
+
+> **Warning:** Don't skip the snapshot. Once Postgres 18 has started, Immich can't go back to the old Postgres 15 database. The snapshot is the only way back if the move fails. Keep it until you have checked that Immich works.
+{.is-warning}
+
+11) Modify the following command to include your Immich **version** from step 3
+
+```
+sudo nano /mnt/.ix-apps/app_configs/immich/versions/<insert_your_immich_version>/ix_values.yaml
+```
+In this example the command would be
+```
+sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
+```
+
+12) Paste the command from step 11 and press enter. If you are asked for your password again, enter it.
+
+13) Use your arrow keys to scroll down to the `postgres_upgrade_image` section
 <details>
-  <summary> Postgres update image section </summary>
+  <summary> Postgres upgrade image section </summary>
   
 ![11.png](/immich-pg18-guide/11.png){.align-center}
 </details>
 
-10) Change the `tag` to `1.1.11`
+14) Change the `tag` to `1.1.11`
 <details>
   <summary> Editing the image tag </summary>
   
 ![12.png](/immich-pg18-guide/12.png){.align-center}
 </details>
 
-11) Save the changes
+15) Save the changes
 
      1) Press `Control + X` to exit
      
@@ -167,36 +253,36 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 ![15.png](/immich-pg18-guide/15.png){.align-center}
 </details>
 
-12) Return to the **Apps** tab
+16) Return to the **Apps** tab
 <details>
   <summary> Apps tab in sidebar </summary>
   
 ![5.png](/immich-pg18-guide/5.png){.align-center}
 </details>
 
-13) Click on the Immich line
+17) Click on the Immich line
 <details>
   <summary> Immich app in list </summary>
   
 ![16.png](/immich-pg18-guide/16.png){.align-center}
 </details>
 
-14) On the **Application Info** card click **Edit**
+18) On the **Application Info** card click **Edit**
 <details>
   <summary> Edit button on info card </summary>
   
 ![17.png](/immich-pg18-guide/17.png){.align-center}
 </details>
 
-15) Edit the **Postgres Image (CAUTION)** line to **Postgres 18**
+19) Edit the **Postgres Image (CAUTION)** line to **Postgres 18**
 <details>
   <summary> Postgres image selection </summary>
   
 ![18.png](/immich-pg18-guide/18.png){.align-center}
 </details>
 
-16) Scroll all the way down and click the **Update** button
-17) Start the Immich app
+20) Scroll all the way down and click the **Update** button
+21) Start the Immich app
 <details>
   <summary> Start button for Immich </summary>
   
@@ -206,13 +292,13 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 > **Info:** Starting Immich will take longer than usual this time.
 {.is-info}
 
-18) Once Immich has the **Running** status, open the web UI and make sure Immich is functioning normally
+22) Once Immich has the **Running** status, open the web UI and make sure Immich is functioning normally
 <details>
   <summary> Immich running status </summary>
   
 ![20.png](/immich-pg18-guide/20.png){.align-center}
 </details>
-19) Update the Immich app in HexOS
+23) Update the Immich app in HexOS
 <details>
   <summary> Update button in HexOS deck </summary>
   
@@ -221,7 +307,7 @@ sudo nano /mnt/.ix-apps/app_configs/immich/versions/1.14.13/ix_values.yaml
 
 ## If you still can't update Immich
 
-If you are still having trouble updating Immich please reach out to [HexOS support](mailto:support@hexos.com).
+If you are still having trouble updating Immich please reach out to [HexOS support](mailto:support@hexos.com). If Immich doesn't start on Postgres 18, leave it stopped, keep the snapshot and tell support its name.
 
 ## Community credits 
 
