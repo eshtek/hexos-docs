@@ -63,16 +63,17 @@ For the last, a failed backup can often be repeated without data loss. Coupled w
 
 ## Copy files from a USB or external drive to your pool
 
-You can copy files from a USB or external drive straight onto a pool from the TrueNAS shell. The drive is only connected for the copy and is not added to the pool.
+You can copy files from a USB or external drive into a HexOS folder from the TrueNAS shell. The drive is only connected for the copy and is not added to the pool.
 
 1. Plug the drive into your server.
-2. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
-3. Run `lsblk` to find the drive's device name, such as `/dev/sdb1`.
-4. Create a temporary folder to mount the drive on: `sudo mkdir -p /mnt/temp_import`
-5. Mount the drive read-only: `sudo mount -o ro /dev/sdb1 /mnt/temp_import`. Replace `/dev/sdb1` with your drive's device name.
-6. Copy the files: `sudo rsync -avP /mnt/temp_import/ /mnt/your_pool/your_dataset/`. Replace `your_pool` and `your_dataset` with the names of your pool and the folder you are copying into.
-7. When the copy finishes, unmount the drive: `sudo umount /mnt/temp_import`
-8. Disconnect the drive.
+2. Open the TrueNAS web interface: in the [HexOS Deck](https://deck.hexos.com), open **Settings**, click the **TrueNAS** button, then click the **TrueNAS** launch button.
+3. Click **System** > **Shell**.
+4. Run `lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL` to find the drive. Find your USB drive by its size and model, then use the partition listed under it, such as `sdb1`. Do not pick a partition whose **FSTYPE** is `zfs_member`, because that is one of your pool's drives.
+5. Create a temporary folder to mount the drive on: `sudo mkdir -p /mnt/temp_import`
+6. Mount the drive read-only: `sudo mount -o ro /dev/sdb1 /mnt/temp_import`. Replace `sdb1` with your drive's partition name. If the shell says the filesystem type is unknown, TrueNAS cannot read that drive's format.
+7. Copy the files: `sudo rsync -rltvP /mnt/temp_import/ /mnt/your_pool/your_folder/`. Replace `your_pool` with your pool's name and `your_folder` with the HexOS folder you are copying into. Run `ls /mnt/your_pool` to see the folder names. These options leave out the drive's own owner and permission settings, so the copies take their permissions from the HexOS folder.
+8. When the copy finishes, unmount the drive: `sudo umount /mnt/temp_import`
+9. Disconnect the drive.
 
-> **Warning:** Unmount the drive before you unplug it. Check the device name carefully, because a wrong name mounts a different drive.
+> **Warning:** Unmount the drive before you unplug it. Check the drive name carefully before you mount it.
 {.is-warning}
