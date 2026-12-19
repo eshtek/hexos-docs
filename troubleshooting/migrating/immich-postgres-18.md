@@ -30,7 +30,9 @@ In most cases HexOS moves the database to Postgres 18 for you when you update Im
 ![Immich app with the Update now button](/immich-pg18-guide/21.png =500x){.align-center}
 </details>
 
-3) Wait for the update to finish. You can follow it in the **Activity Center**.
+3) Wait for the update to finish. To follow it, click the bell icon at the top of HexOS and open the **Jobs** tab.
+
+If the update fails with a notification that the Postgres image is unavailable, the image registry was probably busy. Wait a few minutes, then click **Update now** again. Nothing has changed on your server at that point.
 
 When Immich still uses Postgres 15, HexOS does these steps before the update:
 
