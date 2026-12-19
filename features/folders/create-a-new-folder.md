@@ -2,7 +2,7 @@
 title: Create a new folder
 description: Choose a folder location, access rules, storage options and encryption.
 published: true
-date: 2026-11-17T21:30:00.000Z
+date: 2026-12-18T08:00:00.000Z
 tags:
 editor: markdown
 dateCreated: 2026-06-08T15:40:20.899Z
@@ -61,10 +61,18 @@ You can also start the same folder wizard from **Settings** > **Locations** when
 </details>
 
 ## Access
-The **Access** step starts with **Public**, which allows people on your network to use the folder. Choose **Private** to limit access to selected local users, then choose **View Only** to allow reading or **Full Access** to allow writing as well. If there are no local users, use **New user**. See [Folder permissions](/features/folders#folder-permissions).
+The **Access** step starts with **Public**. File-sharing accounts can connect, as can guests when the device and server allow guest access. The permissions on the folder and its files determine what that account can open or change.
 
 <details>
-<summary> Access step </summary>
+<summary> Public network sharing </summary>
+
+![Public sharing selected with the explanation of file permissions](/create-a-new-folder/public-network-sharing.png){.medium .framed}
+</details>
+
+Choose **Private** to select the local users who can connect. **View Only** limits the connection to reading. **Full Access** also allows writing when the file permissions allow it. If there are no local users, use **New user**. See [Folder permissions](/features/folders#folder-permissions).
+
+<details>
+<summary> Private access before you add local users </summary>
 
 ![access.png](/create-a-new-folder/folder-access-private.png){.medium .framed}
 </details>

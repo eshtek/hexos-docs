@@ -2,7 +2,7 @@
 title: Folders
 description: Create folders, choose who can use them and protect their contents.
 published: true
-date: 2026-10-07T00:00:00.000Z
+date: 2026-12-18T08:00:00.000Z
 tags:
 editor: markdown
 dateCreated: 2026-06-08T15:40:34.274Z
@@ -46,7 +46,11 @@ Users with write access can add, modify or delete the contents of the folder.
 
 ### Public folders
 
-Anyone can access these folders. This will include all users you have created. This means that anyone with access to your network can view, edit or delete the contents of these folders.
+**Public** sharing allows file-sharing accounts and guests to connect. Some devices require a sign-in. The folder and each item inside have their own permissions. For example, one account can list the files while another connects to the same share and sees “Access denied.”
+
+On a standard HexOS folder, members of the local group `builtin_users` can read, change and delete files that inherit its standard permissions. An account outside it needs permission through another group or its own entry. Opening a public share does not add an account to a group.
+
+If you should have access, tell the server owner which account you used, which folder or file you tried and the message you saw. The owner can check the permissions on that item and the folders above it. See [Repair access to a folder](/features/folders/repair-access) if HexOS shows a permissions warning.
 
 ### Private folders
 
