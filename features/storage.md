@@ -212,6 +212,10 @@ The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your
 4. On the row of the current boot drive, click the three dots, then click **Attach**.
 5. In **Member Disk**, choose the new drive, then click **Save**.
 
+### Cache drives
+
+HexOS does not support adding a cache drive to a pool. TrueNAS does. To use one, create the pool directly in TrueNAS and choose the NVMe drive as the cache while you create the pool.
+
 ### Check the boot drive for checksum errors
 
 If the drive has failed and your server no longer starts, see [Recover HexOS after a boot drive fails](/troubleshooting/failed-boot-drive).
