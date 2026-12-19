@@ -38,7 +38,7 @@ This page explains each of those warnings. A warning does not mean your server i
 >
 > `ethtool --set-eee enp1s0 eee off; ethtool -K enp1s0 gro off`
 >
-> Replace `enp1s0` with the name of your network interface, shown under **Network** in TrueNAS. To undo it, delete the script and restart the server.
+> Replace `enp1s0` with the name of your network interface, shown under **System** > **Network** in TrueNAS. To undo it, delete the script and restart the server.
 {.is-tip}
 
 ## Realtek RTL8125 and RTL8126 cards
