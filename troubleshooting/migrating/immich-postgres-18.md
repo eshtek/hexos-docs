@@ -12,7 +12,7 @@ dateCreated: 2026-06-08T15:43:47.690Z
 
 ## Overview
 
-> **Warning:** If HexOS says your Immich installation is too old to update, leave Immich running. The same advice applies if your TrueNAS chart version is older than 1.13.4 and the update asks for `vectorchord_18_image`. Contact [HexOS support](mailto:support@hexos.com) with the chart version and the update message before changing the database.
+> **Warning:** If HexOS says your Immich install uses Postgres 15 on a version too old to move to Postgres 18, leave Immich running. The same advice applies if your TrueNAS chart version is older than 1.13.4 and the update asks for `vectorchord_18_image`. If a failed TrueNAS update stopped Immich, start it again from the TrueNAS **Apps** page. Contact [HexOS support](mailto:support@hexos.com) with the chart version and the update message before changing the database.
 {.is-warning}
 
 <details>
