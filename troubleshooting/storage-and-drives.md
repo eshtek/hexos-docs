@@ -40,4 +40,15 @@ Problems creating storage pools:
    - RAIDZ1 requires at least 3 drives
    - RAIDZ2 requires at least 4 drives
 
+### Drive fails to form a pool because of its block size
+
+A drive that fails to form a pool may need to be reformatted to match its native block size.
+
+1. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+2. Run `sudo sg_readcap -l /dev/sdX` to see the drive's logical block size. Replace `sdX` with your drive's device name.
+3. If the drive has a 4096-byte native block size, reformat it with `sudo sg_format --format --size=4096 --fmtpinfo=0 --pfu=0 /dev/sdX`. Use `--size=4096` instead of `--size=512`.
+
+> **Danger:** Formatting a drive erases everything on it. Check the device name carefully and copy anything you need first.
+{.is-danger}
+
 **Related:** [Drive failure](/troubleshooting/drive-failure) — replace a failed or failing drive without losing data
