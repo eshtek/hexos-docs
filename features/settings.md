@@ -69,6 +69,18 @@ To monitor a USB UPS such as the Tripp Lite SMART1500PSGLCD, click **Power**, cl
 
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
+#### If your UPS does not appear
+
+HexOS shows a UPS only after NUT, the UPS software included with TrueNAS, recognizes its USB ID. If NUT does not know the model, HexOS hides it.
+
+1. Connect the UPS to the server with its USB B data cable.
+2. In TrueNAS, click **System** > **Shell**.
+3. Run `lsusb` to see whether the server lists the UPS.
+4. Run `sudo nut-scanner -U -q` to see whether NUT recognizes it.
+
+> **Warning:** For a model NUT does not support, do not force a driver in the TrueNAS UPS settings. An older version of NUT may misread the battery state and shut your server down.
+{.is-warning}
+
 #### Set up a UPS in TrueNAS
 
 You can also set up a UPS directly in TrueNAS. The UPS needs a USB B data connection to the server.
