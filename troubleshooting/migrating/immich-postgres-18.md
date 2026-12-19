@@ -159,7 +159,7 @@ The commands below use `immich`, the name of the app on the TrueNAS **Apps** pag
 ![9.png](/immich-pg18-guide/9.png){.align-center}
 </details>
 
-7) Check that no other dataset sits inside the database folder. Replace `<host_path>` with the path from step 5, then paste the command and press enter.
+7) Check that no other dataset sits inside the database folder. Replace `<host_path>` with the path from step 5, without a `/` at the end, then paste the command and press enter.
 
 ```
 findmnt -rn -o TARGET | grep -F '<host_path>/'
