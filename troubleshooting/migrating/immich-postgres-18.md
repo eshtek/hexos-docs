@@ -12,6 +12,15 @@ dateCreated: 2026-06-08T15:43:47.690Z
 
 ## Overview
 
+> **Warning:** If HexOS says your Immich install uses Postgres 15 on a version too old to move to Postgres 18, leave Immich running. The same advice applies if your TrueNAS chart version is older than 1.13.4 and the update asks for `vectorchord_18_image`. If a failed TrueNAS update stopped Immich, start it again from the TrueNAS **Apps** page. Contact [HexOS support](mailto:support@hexos.com) with the chart version and the update message before changing the database.
+{.is-warning}
+
+<details>
+  <summary>Immich update notice for an older installation</summary>
+
+![Immich update notice](/immich-pg18-guide/legacy-update-notice.png){.medium .framed}
+</details>
+
 - This guide applies to users unable to update Immich and getting the following error
  `[EINVAL] immich.postgres_image_selector: Input should be 'vectorchord_18_image'`
 - This guide only applies to users that are still able to access the Immich web UI
@@ -69,22 +78,24 @@ dateCreated: 2026-06-08T15:43:47.690Z
 ![6.png](/immich-pg18-guide/6.png){.align-center}
     </details>
     
-3) Stop Immich
-<details>
-  <summary> Stop button for Immich </summary>
-  
-![7.png](/immich-pg18-guide/7.png){.align-center}
-</details>
+3) Check the Immich **version** on the **Application Info** card
 
-4) Determine the Immich **version** on the **Application Info** card
-
-> **Info:** Not to be confused with **App Version**
+> **Info:** Use **Version**, the TrueNAS chart version. **App Version** is the version of Immich itself.
 {.is-info}
 
 <details>
   <summary> Immich version on info card </summary>
   
 ![8.png](/immich-pg18-guide/8.png){.align-center}
+</details>
+
+If **Version** is older than 1.13.4, leave Immich running and contact HexOS support. Stop here.
+
+4) Stop Immich
+<details>
+  <summary> Stop button for Immich </summary>
+
+![7.png](/immich-pg18-guide/7.png){.align-center}
 </details>
 
 5) Modify the following command to include your Immich **version**
