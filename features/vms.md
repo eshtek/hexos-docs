@@ -422,7 +422,7 @@ The **Options** tab has:
 - **Start automatically with the server**
 - **Show on dashboard**
 - **Virtual display**: the screen the browser console shows. Turn it off when a graphics card handed to this VM drives a monitor, so the VM has only that screen. It comes off the next time you stop or start the VM from HexOS. With the virtual display off, **Console** is not offered.
-- **Nightly copy**: where HexOS offers it, whether HexOS copies this VM's disk to another pool every night. See [App backups](/features/storage/app-backups#virtual-machines).
+- **Nightly copy**: where it appears, this shows the saved choice and whether the nightly copy is running. Changes to this choice are on hold. See [App backups](/features/storage/app-backups#virtual-machines).
 - **Advanced settings in TrueNAS**, shown with Expert Mode on, for anything HexOS does not offer
 
 <details>
@@ -528,6 +528,6 @@ If your server has not reached HexOS in the last 30 days, or has not reached it 
 | Run Plex Media Server as a VM | [Plex Media Server VM](/features/vms/plex-media-server) |
 | Add folders from another pool to Plex | [Add folders to a Plex VM](/features/vms/shared-folders) |
 | Use a VM's screen from my phone | [Using a VM's console from a phone or tablet](/features/vms/console-on-a-phone) |
-| Keep a nightly copy of a VM | [App backups](/features/storage/app-backups#virtual-machines) |
+| Check an existing nightly copy of a VM | [App backups](/features/storage/app-backups#virtual-machines) |
 | Bring VMs back after the apps drive fails | [When the apps drive fails](/features/storage/apps-drive-failed#step-4-restore-your-apps) |
 | Find answers to common questions | [Virtual Machines questions and answers](/features/vms/questions) |

@@ -1,8 +1,8 @@
 ---
 title: App backups
-description: A nightly copy of the apps on a single drive, kept on a pool that can lose a drive
+description: Check when your server last copied app data and which folders that copy covers.
 published: true
-date: 2026-10-02T00:00:00.000Z
+date: 2026-12-17T00:00:00.000Z
 tags: storage, apps, backups, virtual machines
 editor: markdown
 dateCreated: 2026-10-02T00:00:00.000Z
@@ -10,61 +10,84 @@ dateCreated: 2026-10-02T00:00:00.000Z
 
 # App backups
 
-Many servers run their apps from one fast solid-state drive. It is quick, but it is alone: if that drive fails, every app on it is gone. HexOS keeps a copy of those apps every night on a pool on the same server that can lose a drive without losing data. If the drive ever fails, you can put your apps back.
+Automatic app backup setup is on hold. Finishing server setup does not start nightly copies of your apps. If your server already has a backup schedule, it can still run. Check the last successful copy before you rely on it.
+
+## What the setup plan means
+
+When a single drive will hold your apps, the storage plan may name a proposed destination on another pool. The message **Automatic Apps Pool Backup is on hold** means HexOS has not started a backup from that plan. Adding a single drive after setup does not start one either. Switching the container pool changes where apps run. It does not create a backup or move an existing backup schedule to the new pool.
+
+<details>
+<summary> Proposed destination during setup </summary>
+
+![The single-drive pool names a possible destination and says automatic backup is on hold.](/app-backups/setup-backup-on-hold.png){.medium .framed}
+</details>
+
+## Check the last successful copy
+
+On the server you want to check, open **Settings** > **Notifications** and click **All**. Look for **Apps backed up from** followed by the pool holding the app data you want to protect. Check when it finished. If you moved your apps, look for a success from the new pool after the move.
+
+<details>
+<summary> A finished copy in notification history </summary>
+
+![Example of Apps backed up from SSDs with the time of the successful run.](/app-backups/copy-finished.png){.medium .framed}
+</details>
+
+An old success confirms that earlier run. A newer failure means that later changes may be missing. If there is no recent success for the right pool, treat current coverage as unverified. Keep a separate backup of the files you need. A restore offer can refer to an older copy even if there is no active schedule.
 
 ## What gets copied
 
-- Your apps and their data, every night at 2:30 AM, server time.
-- The last 7 nights. The copy is there to bring back a drive that just failed, not to keep a long history.
-- Virtual machines whose disks are on that drive, but only the ones you say yes to. See [Virtual machines](#virtual-machines).
+An existing schedule normally runs at 2:30 AM, server time. It copies the configured **Applications** locations on its source pool to another pool on the same server. It normally keeps a week of snapshots. Previously selected virtual machine disks can also be included. See [Virtual machines](#virtual-machines).
 
-The copy holds only what is in the **Applications** folder on your apps drive. That is where HexOS puts each app's data. These are not copied:
-
-- Shared folders on the apps drive, and any other folder on it that is outside the **Applications** folder.
-- A folder outside the **Applications** folder that an app was set up to use, such as a media folder or a folder from an older install. After a restore, the app can get that folder back empty. Its contents are not in the copy.
-- A folder that an app uses on another pool. The app backup does not copy it, and a restore leaves it as it is.
-- The storage that TrueNAS manages for an app by itself, and the downloaded app images. TrueNAS downloads the images again.
-
-> **Warning:** A pool that can lose a drive is not a backup. It keeps your files when one drive fails. It does not keep them if you delete them by mistake or if you lose the whole server. To keep a separate copy of your folders on another server, use [Buddy Backups](/features/backups). See [Set up a backup](/features/backups/set-up-a-backup).
-{.is-warning}
-
-> **Info:** The app backup only reads from your apps drive. It never changes, moves or erases anything on it.
-{.is-info}
-
-## Turn it on
-
-There is nothing to switch on. When setup puts your apps on a single drive, click that pool in the setup plan: its panel names the pool where the nightly copy goes. HexOS sets up the copy when setup finishes.
+Open **Settings** > **Locations**. Under **Applications**, read the pool and folder beside **Performance** and **Capacity**. Only the locations on the pool named in the successful run count. For example, a copy from `SSDs` can cover `SSDs/Applications` while `Data/Applications` and `Data/Photos` need their own backup.
 
 <details>
-<summary> The setup plan says where the copy goes </summary>
+<summary> Application and media locations </summary>
 
-![setup-plan-app-backup-note.png](/app-backups/setup-plan-app-backup-note.png){.medium .framed}
+![The Performance and Capacity rows show the pool and folder assigned to each application location.](/app-backups/application-locations.png){.medium .framed}
 </details>
 
-> **Requirement:** The copy needs a second pool that can lose a drive, with at least a quarter more free space than your apps use. A server with only single drives has nowhere to keep the copy, and the plan says so.
-{.is-success}
+Compare each folder the app uses with those locations. A host path is the folder on the server that the app reads or writes. On supported apps, open **Apps**, choose the installed app and open **Customize** > **View folders**. Expand **Folder details**. Compare the path on the server, such as `/mnt/SSDs/Applications/example/config`, with the location in Settings. The shorter path the app sees, such as `/config`, cannot tell you which pool holds the files. After changing a folder, check for a success after the change, even if the pool stayed the same. See [Choose where an app saves files](/features/apps/app-folders#change-where-an-installed-app-saves-files). If a path is unknown, leave its coverage unverified.
+
+<details>
+<summary> Where to find an app’s folder mappings </summary>
+
+![The Folders row on an installed app offers View folders.](/app-folders/view-folders.png){.medium .framed}
+</details>
+
+<details>
+<summary> Compare the app path and the server path </summary>
+
+![Folder details show settings on the SSDs pool and media in a separate folder on Data.](/app-backups/folder-details.png){.medium .framed}
+</details>
+
+- A custom host path inside a copied Applications location is included. A custom path outside those locations needs a separate backup, even on the same drive.
+- Separately stored photos, media libraries, downloads and shared folders need their own backups. An app can recover its settings while its media folder comes back empty. A folder on another pool stays where it is.
+- TrueNAS-managed app storage in `ix-apps`, including internal app volumes, falls outside the Applications locations. Downloaded app images are also excluded.
+
+> **Warning:** A protected pool can keep working after a drive fails. A copy on the same server can be lost with the server. For folders you cannot replace, keep a separate copy on another server with [Buddy Backups](/features/backups). See [Set up a backup](/features/backups/set-up-a-backup).
+{.is-warning}
 
 ## Follow the nightly copy
 
-Each night's copy shows as one row in the activity center, **Backing up apps on** followed by your apps pool's name. It has four steps: taking a snapshot, copying to the other pool, writing a list of what is in the copy, and checking the copy.
+While an existing schedule is copying, the bell's **Jobs** tab can show **Backing up apps on** followed by the source pool. This row shows progress. Look for the successful result in **Notifications** after the run finishes.
 
 <details>
-<summary> The nightly copy in the activity center </summary>
+<summary> A copy in progress </summary>
 
-![nightly-copy-activity-row.png](/app-backups/nightly-copy-activity-row.png){.medium .framed}
+![The job shows the snapshot, copy, contents list and verification steps.](/app-backups/nightly-copy-activity-row.png){.medium .framed}
 </details>
 
-If a copy does not happen, a notice tells you why. It stays until the next good copy, then **App backup is working again** replaces it.
+If HexOS detects a problem with an existing schedule, a notice explains what happened. After a successful retry you may see **App backup is working again**. A server without a schedule can have no failure notices.
 
 | Notice | What to do |
 |---|---|
-| **App backup didn't finish** | Nothing. HexOS tries again the next night. |
+| **App backup didn't finish** | Check the failure notice. Look for a later successful copy before relying on recent changes. |
 | **App backup is overdue** | No copy has finished in more than two days. Check the activity center for the reason. |
 | **App backup is running out of room** | The pool that holds the copy is almost full. Free some room on it. |
 | **App backup is stuck** | The copy keeps failing and is filling your apps drive. Free room on the pool that holds the copy. |
 | **App backup has nowhere to go** | The pool that holds the copy is no longer on the server. |
 | **App backup: apps pool is missing** | Your apps drive is gone. See [When the apps drive fails](/features/storage/apps-drive-failed). |
-| **App backup stopped** | The copy was removed in TrueNAS. Set up the app backup again. |
+| **App backup stopped** | The copy was removed in TrueNAS. Check your separate backup before relying on this pool. |
 
 Click a notice in the activity center to read it in full.
 
@@ -79,45 +102,17 @@ Click a notice in the activity center to read it in full.
 
 ## Virtual machines
 
-A virtual machine whose disk is on a single drive is lost with that drive. Its disk can be much bigger than all your apps together, so HexOS asks you about each one. A card on the **Storage** screen and on the **VMs** screen asks **Keep a copy of** followed by the virtual machine's name.
+A saved nightly copy can include disks chosen earlier for a virtual machine. New choices are on hold. Where it appears, **Nightly copy** on the virtual machine’s **Options** tab shows the saved choice and whether the copy is running. Disks shared by two virtual machines and disks spread across multiple folders or pools are ineligible. A saved choice alone does not confirm a finished copy. A successful app backup alone does not tell you which VM disks it contains.
 
 <details>
-<summary> The question for a virtual machine </summary>
+<summary> The saved nightly copy choice </summary>
 
-![vm-copy-question.png](/app-backups/vm-copy-question.png){.medium .framed}
+![The Options tab shows the saved Nightly copy choice for a virtual machine.](/app-backups/vm-saved-choice.png){.medium .framed}
 </details>
-
-- Click **Keep a nightly copy** to copy its disk every night. This is the safest choice. The confirmation shows how much room the copy takes on the protected pool.
-- Click **No copy** to leave it out. The confirmation warns you that the virtual machine is lost if the drive fails.
-
-<details>
-<summary> Keeping a nightly copy </summary>
-
-![vm-copy-keep-dialog.png](/app-backups/vm-copy-keep-dialog.png){.medium .framed}
-</details>
-
-<details>
-<summary> Leaving a virtual machine out </summary>
-
-![vm-copy-no-dialog.png](/app-backups/vm-copy-no-dialog.png){.medium .framed}
-</details>
-
-Tick the box in the confirmation, then click **Keep a nightly copy** or **No copy** to confirm your choice.
-
-You can change your answer at any time. Open the virtual machine, click the **Options** tab, and use the **Nightly copy** switch. The line under the switch says whether the copy is running.
-
-<details>
-<summary> The nightly copy switch </summary>
-
-![vm-copy-switch.png](/app-backups/vm-copy-switch.png){.medium .framed}
-</details>
-
-> **Info:** Some virtual machines cannot be copied: one with disks on more than one pool or in more than one folder, and one that shares a disk with another virtual machine. The card says why.
-{.is-info}
 
 ## Restore your apps
 
-If your apps drive fails, you can restore your apps and the virtual machines you chose from the copy. See [When the apps drive fails](/features/storage/apps-drive-failed).
+If your apps drive fails, HexOS can offer to restore the apps and virtual machines in a usable copy. See [When the apps drive fails](/features/storage/apps-drive-failed).
 
 > **Help:** Questions about app backups? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
