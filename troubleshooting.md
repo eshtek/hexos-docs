@@ -77,6 +77,10 @@ Planned changes to a working server; moving hardware, restructuring storage, or 
 - [**Update HexOS 24.10 to 25.10**](/troubleshooting/migrating/truenas-24-to-25) - Bring an early-adopter server from the specified older TrueNAS train
 - [**Update Immich to Postgres 18**](/troubleshooting/migrating/immich-postgres-18) - Required database upgrade for Immich
 
+## Store purchases
+
+- [**Missing store receipt**](/troubleshooting/missing-store-receipt) - What to send customer service when a receipt never arrived or the checkout email was wrong
+
 ## Stuck tasks
 
 Open the bell and check **Jobs** for the task's status and error. A slow task is not necessarily stuck. Dismissing a notification does not repair the underlying operation. Save the error and ask for help before interrupting storage work.
