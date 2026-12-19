@@ -27,6 +27,9 @@ Use the arrow keys to highlight the version that last worked, then press the Ent
 
 </details>
 
+> **Warning:** If you updated to the TrueNAS 26 beta and then started an older version, TrueNAS can end up in an odd state where it does not detect your pools. Restart the server and choose the 26 beta version at the boot menu. TrueNAS then sees the pools again. HexOS does not officially support the TrueNAS 26 beta yet.
+{.is-warning}
+
 Wait for the TrueNAS console menu and its web address. If the previous version is missing, it also fails, or you are stuck at an error prompt, take a photo of the message and contact [HexOS support](mailto:support@hexos.com). Leave the drives connected as they are.
 
 ## Keep the working version for the next restart
