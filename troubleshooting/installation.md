@@ -85,6 +85,20 @@ If the screen goes black after you choose **Start HexOS Installation**, try star
 
 This change applies to this start only.
 
+## Freeze during boot on an Intel system with an NVIDIA graphics card
+
+On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been seen with Ampere-generation cards (for example, an RTX 3050) on certain Intel chipsets, such as B560. The `iommu=pt` startup option sets up passthrough mode for all PCI devices, and these cards can have problems with it.
+
+To start without it:
+
+1. Restart the server and watch for the GRUB boot menu.
+2. Highlight the first entry and press `e` to edit it.
+3. Find `iommu=pt` and remove it. You do not need to remove `intel_iommu=on`, and you can leave any AMD options as they are.
+4. Press `Enter` to boot.
+
+> **Info:** Adding `intel_iommu=igfx_off` did not fix this freeze.
+{.is-info}
+
 ## Server restarts a few minutes after starting
 
 If your server restarts by itself about 3 minutes after it turns on, during installation or after, check for a hardware watchdog in the BIOS. UGREEN NAS models have one turned on from the factory. See [UGREEN NAS keeps restarting](/troubleshooting/ugreen-watchdog) to turn it off.
