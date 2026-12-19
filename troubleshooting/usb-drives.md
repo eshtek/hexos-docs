@@ -60,3 +60,19 @@ All that said, USB attached storage does have a place with TrueNAS:
 - Backup disks attached via USB for temporary connection can be used successfully.
 
 For the last, a failed backup can often be repeated without data loss. Coupled with planning and best practices, ZFS snapshots can preserve the previous backup, limiting the loss if it can't be repeated.
+
+## Copy files from a USB or external drive to your pool
+
+You can copy files from a USB or external drive straight onto a pool from the TrueNAS shell. The drive is only connected for the copy and is not added to the pool.
+
+1. Plug the drive into your server.
+2. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+3. Run `lsblk` to find the drive's device name, such as `/dev/sdb1`.
+4. Create a temporary folder to mount the drive on: `sudo mkdir -p /mnt/temp_import`
+5. Mount the drive read-only: `sudo mount -o ro /dev/sdb1 /mnt/temp_import`. Replace `/dev/sdb1` with your drive's device name.
+6. Copy the files: `sudo rsync -avP /mnt/temp_import/ /mnt/your_pool/your_dataset/`. Replace `your_pool` and `your_dataset` with the names of your pool and the folder you are copying into.
+7. When the copy finishes, unmount the drive: `sudo umount /mnt/temp_import`
+8. Disconnect the drive.
+
+> **Warning:** Unmount the drive before you unplug it. Check the device name carefully, because a wrong name mounts a different drive.
+{.is-warning}
