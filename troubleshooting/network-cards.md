@@ -34,6 +34,13 @@ This page explains each of those warnings. A warning does not mean your server i
 
 **The recommended fix:** Consider replacing it with an Intel-based network card. See [what to buy instead](#what-to-buy-instead).
 
+> **Tip:** If the link drops or flaps, you can try software settings first. Turning off Energy-Efficient Ethernet (EEE) sometimes only partly helps. Forcing the link speed instead of auto-negotiating, and turning off GRO (a network receive feature), are also known to help with RTL8168 instability. You can combine all three in one **Post Init** command in TrueNAS:
+>
+> `ethtool --set-eee enp1s0 eee off && ethtool -s enp1s0 autoneg off speed 1000 duplex full && ethtool -K enp1s0 rx-gro off`
+>
+> Replace `enp1s0` with the name of your own network interface.
+{.is-tip}
+
 ## Realtek RTL8125 and RTL8126 cards
 
 **Which cards:** Realtek RTL8125, RTL8125A and RTL8125B (2.5 gigabit), and RTL8126 (5 gigabit). These are common on newer motherboards and on add-in 2.5 gigabit cards.
