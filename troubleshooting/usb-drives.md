@@ -60,3 +60,21 @@ All that said, USB attached storage does have a place with TrueNAS:
 - Backup disks attached via USB for temporary connection can be used successfully.
 
 For the last, a failed backup can often be repeated without data loss. Coupled with planning and best practices, ZFS snapshots can preserve the previous backup, limiting the loss if it can't be repeated.
+
+## Copy files from a USB or external drive to your pool
+
+You can copy files from a USB or external drive into a HexOS folder from the TrueNAS shell. The drive is only connected for the copy and is not added to the pool.
+
+1. Plug the drive into your server.
+2. Open the TrueNAS web interface: in the [HexOS Deck](https://deck.hexos.com), open **Settings**, click the **TrueNAS** button, then click the **TrueNAS** launch button.
+3. Click **System** > **Shell**.
+4. Run `lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL` to find the drive. Find your USB drive by its size and model, then use the partition listed under it, such as `sdb1`. Do not pick a partition whose **FSTYPE** is `zfs_member`, because that drive is part of a pool.
+5. Create a temporary folder to mount the drive on: `sudo mkdir -p /mnt/temp_import`
+6. Mount the drive read-only: `sudo mount -o ro /dev/sdb1 /mnt/temp_import`. Replace `sdb1` with your drive's partition name. If the shell says the filesystem type is unknown, TrueNAS cannot read that drive's format.
+7. Copy the files into a new subfolder: `sudo rsync -rltvP /mnt/temp_import/ /mnt/your_pool/your_folder/usb_import/`. Replace `your_pool` with your pool's name and `your_folder` with the HexOS folder you are copying into. Run `ls /mnt/your_pool/your_folder` first and if `usb_import` is already there, use a different new name, so the copy cannot replace any of your existing files.
+8. When the copy finishes, unmount the drive: `sudo umount /mnt/temp_import`
+9. Disconnect the drive.
+10. From another computer, open the folder and check that you can open and change the copied files. The copies are owned by `root`, and some can keep restrictive permissions from the drive. If you can't open them, see [Repair access to a folder](/features/folders/repair-access).
+
+> **Warning:** Unmount the drive before you unplug it. Check the drive name carefully before you mount it.
+{.is-warning}
