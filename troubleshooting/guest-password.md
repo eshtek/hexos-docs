@@ -12,7 +12,7 @@ dateCreated: 2026-12-20T00:00:00.000Z
 
 If **Set your password** in your welcome email opens an error page, you can request a fresh link from My Account. Use the email address from your purchase so you sign in to the account with your license.
 
-1. Open [My Account](https://hexos.com/account). Click **Sign in**. If My Account opens already signed in with a different email, open the account menu at the top of the page and choose **Sign out** first.
+1. Open [My Account](https://hexos.com/account). Click **Sign in**. If My Account opens already signed in with a different email, open the account menu at the top of the page and choose **Sign out**. Then open [My Account](https://hexos.com/account) again and click **Sign in**.
 
 <details>
 <summary>Sign in on My Account</summary>
