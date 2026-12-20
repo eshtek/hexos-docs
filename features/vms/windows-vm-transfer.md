@@ -18,7 +18,7 @@ We tested these steps on two Windows 11 Pro systems with the installed version o
 <details>
 <summary> The original PDF and dark toolbar on the old PC </summary>
 
-![A PDF open in SumatraPDF with a dark toolbar on the old PC](/windows-vm-transfer/original.png){.large .framed}
+![A PDF open in SumatraPDF with a dark toolbar on the old PC](/windows-vm-transfer/original.png?v=1){.large .framed}
 </details>
 
 ## Before you start
