@@ -216,7 +216,7 @@ You can finish one link without resetting an app or running the collection again
 
 If you set up a port forward on your router for your old computer, it may still point there. Plex on HexOS runs at your server's address on your home network. It normally uses port 32400. If another app already used that port when you installed Plex, HexOS chose a different one.
 
-To find the port, open the Command Deck on your home network. Click **Apps** > **Plex**, then **Launch**. If HexOS offers to set up remote access, click **Open on my network**. Look at the local address in the new browser tab. For example, in `http://192.168.1.20:32401/web`, the local port is `32401`. Use the number shown for your own server. An Anywhere address or the Plex website does not show your local port.
+To find the port, open the Command Deck on your home network. Click **Apps** > **Plex**, then **Launch**. If HexOS offers to set up remote access, click **Open on my network**. Look at the local address in the new browser tab. For example, in `http://192.168.1.20:32401/web`, the local port is `32401`. Use the number shown for your own server. An Anywhere address or the Plex website does not show your local port. You can also read the port in the Plex app details, even when you are away from home. See [How do you find an app's local web port when away from home?](#how-do-you-find-an-apps-local-web-port-when-away-from-home)
 
 
 <details>
