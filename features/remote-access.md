@@ -579,6 +579,25 @@ If you rename the address or turn **Anywhere** off later, OpenCloud follows on i
 > **Info:** If you typed your own address into OpenCloud's **Web address** setting, for your own proxy, HexOS leaves it as it is.
 {.is-info}
 
+### Forgejo says its ROOT_URL doesn't match
+
+Forgejo keeps one address for itself, its ROOT_URL. It uses that address for the links it shows, its HTTPS clone address and its emails. When you open Forgejo at a different address, its sign-in page warns that the ROOT_URL doesn't match.
+
+HexOS sets that address to Forgejo's HexOS Anywhere address while Forgejo has one:
+
+1. Open Forgejo from your dashboard and click its **Anywhere** tab.
+2. Turn on **Anywhere**, and wait until the badge reads **On**.
+3. Click the **Customize** tab, then click **Run** next to **Enable Anywhere for Forgejo**. Forgejo restarts, which takes a minute or two.
+
+After that, the warning is gone at the Anywhere address. Forgejo's links and HTTPS clone address use it too. If you rename the address, Forgejo follows on its own. If you turn **Anywhere** off, Forgejo goes back to its home address.
+
+Forgejo still works at its home address, and you can still sign in there. However, its sign-in page shows the warning there instead, because Forgejo only knows one address. To avoid it at home, use the Anywhere address there too.
+
+Cloning over SSH always uses the home address and Forgejo's SSH port, because HexOS Anywhere only carries web pages. It works only on your home network.
+
+> **Info:** If you set Forgejo's **Root URL** to an address of your own, for your own proxy, HexOS leaves it as it is.
+{.is-info}
+
 > **Help:** If something here doesn't match what you see, or an address stays stuck, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz).
 {.is-troubleshooting}
 
