@@ -63,6 +63,19 @@ TrueNAS includes a tool called `iperf3` that measures the network speed between 
 
 The client shows the speed it measured.
 
+## TrueNAS does not serve HTTPS because the default certificate is missing
+
+If the default self-signed certificate in TrueNAS has lost its private key or was removed, TrueNAS cannot serve HTTPS. You can create a new default certificate from the TrueNAS shell.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `midclt call certificate.setup_self_signed_cert_for_ui`. If it works, it prints `null` and creates a new certificate named `truenas_default`, or a numbered name such as `truenas_default_1`.
+3. In the TrueNAS GUI settings, set **GUI SSL Certificate** to that certificate and click **Save**.
+4. Accept the prompt to restart the web interface.
+
+If no restart prompt appears, switch **GUI SSL Certificate** to the original `truenas_default` certificate and click **Save**. Then switch back to the new certificate and click **Save** again.
+
+You may need to restart the whole server before HTTPS works again.
+
 ## Turn off IPv6 autoconfiguration
 
 If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
