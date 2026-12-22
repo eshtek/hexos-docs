@@ -282,6 +282,7 @@ Some phone and computer apps can't wait for approval. We turn them away, and the
 - Apps for Navidrome, such as Narjo, Substreamer and other Subsonic apps
 - Apps for Kavita and Paperless-ngx made by other developers
 - The Nextcloud apps (see [A Nextcloud phone app can't connect away from home](#a-nextcloud-phone-app-cant-connect-away-from-home))
+- The Bitwarden desktop app and the Bitwarden browser extension (read [Bitwarden on a computer](#bitwarden-on-a-computer) before you turn off sign-in for Vaultwarden)
 
 To use one of these apps away from home, turn off **Require sign-in** for the app it connects to:
 
@@ -318,6 +319,20 @@ To use it away from home, turn off **Require sign-in** for Jellyfin:
 3. In the Jellyfin app on your phone, connect to Jellyfin's HexOS Anywhere address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`.
 
 Jellyfin still asks for its own username and password, so use a strong password for every Jellyfin user. Read the warning in [Turning sign-in off](#turning-sign-in-off) before you do this.
+
+### Bitwarden on a computer
+
+The Bitwarden apps for Android and iOS wait for approval like other devices. The Bitwarden desktop app and the Bitwarden browser extension can't. They never show up under **Waiting for approval**. With **Require sign-in** on, the desktop app can't connect to Vaultwarden's HexOS Anywhere address.
+
+The browser extension can connect only while the browser it is installed in is signed in to Vaultwarden's HexOS Anywhere address. When that sign-in ends, the extension can't connect until you sign in again in the browser. Some browsers keep an extension apart from the sign-ins of the pages you open, and there the extension can't connect at all.
+
+On a computer away from home, you have two choices:
+
+- Keep **Require sign-in** on. Open Vaultwarden's HexOS Anywhere address in your browser, sign in, and use the Vaultwarden web vault there.
+- Turn off **Require sign-in** for Vaultwarden if you need the Bitwarden desktop app. Open Vaultwarden from your dashboard, click its **Anywhere** tab, and turn off **Require sign-in**. Then enter Vaultwarden's HexOS Anywhere address as the server address in the desktop app.
+
+> **Warning:** With **Require sign-in** off, anyone who knows the address can reach Vaultwarden. Unless new account sign-ups are turned off in Vaultwarden, a stranger can create an account on your server. Turn off new sign-ups first. Give every Vaultwarden user a strong master password and turn on two-step login. Read [Turning sign-in off](#turning-sign-in-off) before you do this.
+{.is-warning}
 
 ### Manage your devices
 
