@@ -56,7 +56,15 @@ To choose the folder yourself, set `ANYWHERE_INSTALL_DIR`:
 curl -fsSL https://raw.githubusercontent.com/eshtek/hexos-apps/main/install.sh | ANYWHERE_INSTALL_DIR=/opt/bin sh
 ```
 
-To update, run the install command again, then restart the service so it uses the new version. Your sign-in and your apps are kept. Your addresses can stop answering for up to a minute.
+## Update the anywhere command
+
+```
+anywhere --update
+```
+
+The command installs the latest version and restarts the service. Your sign-in and your apps are kept. Your addresses can stop answering for up to a minute.
+
+Version 0.5.4 and older don't have this command. Run the install command again, then restart the service.
 
 On Linux:
 
@@ -198,7 +206,7 @@ The folder holds this machine's sign-in and settings. `anywhere logout` deletes 
 ## When something needs attention
 
 - **A command says HexOS is taking too long to answer.** HexOS is busy. Wait a few minutes and run `anywhere list` to see whether the change was saved before you try again.
-- **A command says it can't reach HexOS, on version 0.5.3 or older.** Those versions stop waiting after 30 seconds. To update, see [Install the anywhere command](#install-the-anywhere-command).
+- **A command says it can't reach HexOS, on version 0.5.3 or older.** Those versions stop waiting after 30 seconds. To update, see [Update the anywhere command](#update-the-anywhere-command).
 - **`anywhere add` says this machine has no Anywhere license.** Run `anywhere license` to see your licenses, then `anywhere license <id>` to put one on this machine.
 - **An address stops working after you log out of the machine.** Turn on lingering for your user. See [Sign in](#sign-in).
 - **`anywhere discover` says it can't read `/var/run/docker.sock`.** Your user can't see Docker's containers. Add the app by its address with `anywhere add <ip:port>`, or look on the network with `anywhere discover --scan`.
