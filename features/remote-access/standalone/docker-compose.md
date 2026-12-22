@@ -102,6 +102,8 @@ The image is `eshtek/anywhere` on Docker Hub, and you don't need an account to p
 
 ## Update Anywhere
 
+You can update from the Anywhere page. See [Update Anywhere](/features/remote-access/standalone#update-anywhere). A container updated that way goes back to its image's version when Docker creates it again, so pull the new image as well.
+
 In the folder with `compose.yaml`, run:
 
 ```

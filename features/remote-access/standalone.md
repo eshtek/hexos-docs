@@ -206,6 +206,12 @@ When your traffic spends a lot of the week at the limit, the screen shows "You f
 - **Rename** changes the server's name.
 - **Unclaim** signs the server out of your HexOS account. Type the server's name to confirm. The Anywhere addresses for your apps stop working, and your license becomes available for another server. Your apps themselves aren't touched.
 
+### Update Anywhere
+
+When a newer version is out, **Update available** shows beside the version at the bottom of the sidebar. Click it, then click **Update to** and the version number. Click **Update** to confirm. The page reloads when the new version is running. Your Anywhere addresses can stop working for up to a minute.
+
+Anywhere checks GitHub for a new version when you open the page, at most once every 6 hours. On Unraid, update from the **Plugins** tab instead.
+
 ### License
 
 **Settings** > **License** shows whether your license is active and its speed. When a license is **Paused**, the page says why, and your Anywhere addresses don't work until that is fixed. **Manage** opens your licenses in your HexOS account. **Upgrade** opens the store with the next faster speed. It isn't shown on the fastest speed, or on a license that has no plan to change.
