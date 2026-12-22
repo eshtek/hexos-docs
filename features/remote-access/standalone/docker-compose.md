@@ -2,7 +2,7 @@
 title: Set up HexOS Anywhere with Docker Compose
 description: Run HexOS Anywhere as a container on any system with Docker, and open its web page to give your apps their own web addresses
 published: false
-date: 2026-12-18T00:00:00.000Z
+date: 2026-12-22T00:00:00.000Z
 tags: hexos anywhere, remote access, docker, docker compose, container, host networking
 editor: markdown
 dateCreated: 2026-12-18T00:00:00.000Z
@@ -12,7 +12,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The image is eshtek/anywhere on Docker Hub, public since 2026-12-18. Version 0.5.2 is there for x86-64 and ARM64. Run these exact commands once against it before this goes out.
+- The compose file was run as written against the public image, version 0.5.4, on Docker for Mac (ARM64) on 2026-12-22. The container started and reported that it was ready for setup.
 - The lab container ran with host networking. The bridge networking section is written from the program's settings and has not been run.
 -->
 
@@ -96,6 +96,10 @@ Host networking is the setup we test. If your system can't use it, replace the `
 
 Without host networking, `127.0.0.1` leads to the Anywhere container itself. Use the server's address on your network as each app's local address. See [Local address](/features/remote-access/standalone#local-address).
 
+## If Docker can't pull the image
+
+The image is `eshtek/anywhere` on Docker Hub, and you don't need an account to pull it. An earlier version of this guide used an address that starts with `ghcr.io`. If your `compose.yaml` still has it, change that line to `image: eshtek/anywhere:latest` and run `docker compose up -d` again.
+
 ## Update Anywhere
 
 In the folder with `compose.yaml`, run:
@@ -105,7 +109,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Your addresses stop answering for a few seconds while the container restarts. Your sign-in and your apps are kept.
+Your addresses can stop answering for up to a minute while the container restarts and reconnects. Your sign-in and your apps are kept.
 
 ## Use the command in the container
 

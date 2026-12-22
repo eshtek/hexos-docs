@@ -2,7 +2,7 @@
 title: Set up HexOS Anywhere in the terminal
 description: Install the anywhere command on Linux or macOS, sign in, and give your apps their own web addresses without Docker
 published: false
-date: 2026-12-18T00:00:00.000Z
+date: 2026-12-22T00:00:00.000Z
 tags: hexos anywhere, remote access, terminal, command line, cli, linux, macos, systemd
 editor: markdown
 dateCreated: 2026-12-18T00:00:00.000Z
@@ -13,8 +13,8 @@ dateCreated: 2026-12-18T00:00:00.000Z
 <!--
 Before publishing:
 - The installer and the downloads are in github.com/eshtek/hexos-apps, which is public since 2026-12-18.
-- The command in "Install the anywhere command" was run as written against release 0.5.2 on macOS (Apple silicon). Release 0.5.1 was installed the same way on Ubuntu (x86-64) and on Linux ARM64. An Intel Mac has not been tried. Updating over an installed copy while its service runs has not been tried.
-- The commands below were run on Debian 13 against the development service. Run them again against the public service.
+- The command in "Install the anywhere command" was run as written against release 0.5.2 on macOS (Apple silicon). Release 0.5.1 was installed the same way on Ubuntu (x86-64) and on Linux ARM64. An Intel Mac has not been tried.
+- The commands below were run on Debian 13 against the development service. Signing in, `status`, `list` and `doctor` were also run against the public service.
 - anywhere games gives a game server its address and ports. Confirm that game traffic is carried before this goes out.
 -->
 
@@ -48,7 +48,7 @@ The command prints its version.
 
 The installer works on Linux and macOS, on Intel or AMD (x86-64) and on ARM64 machines such as a Raspberry Pi or an Apple silicon Mac. It downloads the program for your system and checks the download before it installs anything.
 
-The program goes in `/usr/local/bin` when your user can write there, and in `~/.local/bin` when not. If the installer says that folder is not on your `PATH`, add it, or run the program by the full path the installer prints.
+The program goes in `/usr/local/bin` when your user can write there, and in `~/.local/bin` when not. If that folder is not on your `PATH`, the installer adds it for bash and zsh. Open a new terminal afterwards. In any other shell, add the folder yourself or run the program by the full path the installer prints.
 
 To choose the folder yourself, set `ANYWHERE_INSTALL_DIR`:
 
@@ -56,7 +56,19 @@ To choose the folder yourself, set `ANYWHERE_INSTALL_DIR`:
 curl -fsSL https://raw.githubusercontent.com/eshtek/hexos-apps/main/install.sh | ANYWHERE_INSTALL_DIR=/opt/bin sh
 ```
 
-To update, run the install command again. Your sign-in and your apps are kept.
+To update, run the install command again, then restart the service so it uses the new version. Your sign-in and your apps are kept. Your addresses can stop answering for up to a minute.
+
+On Linux:
+
+```
+systemctl --user restart anywhere
+```
+
+On macOS:
+
+```
+launchctl kickstart -k gui/$(id -u)/com.hexos.anywhere
+```
 
 ## Sign in
 
@@ -86,7 +98,7 @@ anywhere add 192.168.1.10:8096 --name jellyfin
 2. The first time, the command asks how visitors sign in. Choose **PIN code** or **Password** with the arrow keys and press Enter.
 3. Type the PIN code or password, then type it again. A PIN code has exactly 6 digits. A password has 8 to 128 characters.
 
-The command prints the app's address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`. The first visit can take a minute while your machine gets its certificate.
+The command prints the app's address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`. Your machine gets one certificate for all its Anywhere addresses, so the first app can take a few minutes to open.
 
 Options for `anywhere add`:
 
@@ -97,6 +109,7 @@ Options for `anywhere add`:
 | `--pin` | Gives this app a PIN code of its own. |
 | `--password` | Gives this app a password of its own. |
 | `--app-login` | Lets the app sign people in itself, with no PIN code or password page in front. Use it for apps with phone or TV apps that can't show a web page. |
+| `--no-signin` | Opens the app to anyone with its address. Anywhere sets no limit on wrong sign-ins. |
 
 To find apps you haven't added yet:
 
@@ -110,7 +123,7 @@ Each row ends with the command that adds that app.
 ## Check that it works
 
 ```
-anywhere list     # your apps, their addresses and their certificates
+anywhere list     # your apps, their addresses, their certificates and whether they answer
 anywhere status   # your account, license, connection and version
 anywhere doctor   # checks the service, the connection and each app's local address
 ```
@@ -184,6 +197,8 @@ The folder holds this machine's sign-in and settings. `anywhere logout` deletes 
 
 ## When something needs attention
 
+- **A command says HexOS is taking too long to answer.** HexOS is busy. Wait a few minutes and run `anywhere list` to see whether the change was saved before you try again.
+- **A command says it can't reach HexOS, on version 0.5.3 or older.** Those versions stop waiting after 30 seconds. To update, see [Install the anywhere command](#install-the-anywhere-command).
 - **`anywhere add` says this machine has no Anywhere license.** Run `anywhere license` to see your licenses, then `anywhere license <id>` to put one on this machine.
 - **An address stops working after you log out of the machine.** Turn on lingering for your user. See [Sign in](#sign-in).
 - **`anywhere discover` says it can't read `/var/run/docker.sock`.** Your user can't see Docker's containers. Add the app by its address with `anywhere add <ip:port>`, or look on the network with `anywhere discover --scan`.
