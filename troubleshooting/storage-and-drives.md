@@ -55,4 +55,7 @@ A drive that fails to form a pool may need to be reformatted to match its native
 > **Danger:** Formatting a drive erases everything on it. Check the device name carefully and copy anything you need first.
 {.is-danger}
 
+> **Tip:** To reformat several drives at the same time, a shell loop that runs `sg_format` in the background for each drive should work. Use each drive's real device name, with letters, such as `sda`, `sdb` and `sdc`, not numbers.
+{.is-tip}
+
 **Related:** [Drive failure](/troubleshooting/drive-failure) — replace a failed or failing drive without losing data
