@@ -27,26 +27,26 @@ Who can *open* a folder has not changed. This only changes which folder names ar
 
 ## Seeing your private folders
 
-If you connect to the server as a guest, you only see public folders. To see your private folders, connect with the username and password you created in HexOS. You can find the server address by clicking a folder on the [folders screen](https://deck.hexos.com/folders) and clicking **Browse**.
+If you connect to the server as a guest, you only see public folders. To see your private folders, connect with the username and password of a user you created in HexOS. These users are listed under **Settings** > **Local users**. The email you use to sign in to HexOS doesn't work here. You can find the server address by clicking a folder on the [folders screen](https://deck.hexos.com/folders) and clicking **Browse**.
 
 ### On macOS
 
 1. If the server is already in the Finder sidebar, click the eject button next to it to disconnect.
 2. In Finder, click **Go** > **Connect to Server**.
 3. Paste the server address, for example `smb://192.168.1.50`, and click **Connect**.
-4. Choose **Registered User**, enter your HexOS username and password, and click **Connect**.
+4. Choose **Registered User**, enter that user's username and password, and click **Connect**.
 
 ### On Windows
 
 1. Copy the address of a private folder you have access to, for example `\\192.168.1.50\Photos`.
 2. Paste it into the address bar of File Explorer and press the Enter key.
-3. When Windows asks for network credentials, enter your HexOS username and password.
+3. When Windows asks for network credentials, enter that user's username and password.
 
 If Windows opens the server without asking for a password, it has connected as a guest. Remove the saved login in **Control Panel** > **Credential Manager** > **Windows Credentials**, restart your PC, and try again.
 
 ### On phones and tablets
 
-Choose **Registered User** (iPhone and iPad) or turn off **Sign in anonymously** (Android) when you add the server, and enter your HexOS username and password. See [how to access files and folders over the network](/features/folders/how-to-access-folder-contents) for the full steps.
+Choose **Registered User** (iPhone and iPad) or turn off **Sign in anonymously** (Android) when you add the server, and enter that user's username and password. See [how to access files and folders over the network](/features/folders/how-to-access-folder-contents) for the full steps.
 
 ## After you change who can access a folder
 
