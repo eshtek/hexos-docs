@@ -79,6 +79,7 @@ Planned changes to a working server; moving hardware, restructuring storage, or 
 
 ## Store purchases
 
+- [**Set a password after guest checkout**](/troubleshooting/guest-password) - Get a fresh link if your welcome email opens an error page.
 - [**Missing store receipt**](/troubleshooting/missing-store-receipt) - What to send customer service when a receipt never arrived or the checkout email was wrong
 
 ## Stuck tasks
