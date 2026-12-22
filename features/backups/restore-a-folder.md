@@ -171,6 +171,8 @@ HexOS waits until the inner folders are unlocked before sharing the restored fol
 
 The Activity Center shows the progress. A large folder can take a long time. Click the notification bell, then open the restore under **Jobs**. Click **Stop restore** to stop an unfinished transfer.
 
+While a restore is running, its folder is not offered under **Restore folders**, and you cannot create a new folder with the same name there. The folder appears by itself when the restore finishes.
+
 <details>
 <summary> Follow or stop a restore in Backup activity </summary>
 
