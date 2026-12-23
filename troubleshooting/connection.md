@@ -44,6 +44,16 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
 
+## Dashboard shows no pools, drives, CPU or memory
+
+If your server is claimed and TrueNAS shows everything correctly, but the HexOS dashboard shows no pools, drives, CPU or memory information, check whether you can open the TrueNAS web interface over HTTPS.
+
+The HexOS app in TrueNAS connects to TrueNAS over HTTPS, because HexOS requires a secure connection. If the TrueNAS web interface cannot be reached over `https` (for example, your browser shows `ERR_CONNECTION_REFUSED`), the HexOS app cannot connect.
+
+One known cause is that the default self-signed SSL certificate in TrueNAS is missing its private key. This stops TrueNAS from listening over HTTPS.
+
+You do not need to turn on the option to redirect to HTTPS, and you should not need to reinstall. If you cannot restore HTTPS access, [contact HexOS support](mailto:support@hexos.com).
+
 ## High CPU load or fan noise from start_vendor_service
 
 `start_vendor_service` normally runs only once. For some users, a faulty IP change trigger restarts it again and again, which can cause high CPU load or fan noise.
