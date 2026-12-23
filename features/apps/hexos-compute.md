@@ -196,6 +196,12 @@ No. **How it's shared** is hidden for the B580 while HexOS Compute has it. Give 
 
 When HexOS starts again, it starts HexOS Compute again and checks that it works. You see this on the **Activity** card. If the check fails, HexOS gives the card back to your apps.
 
+### What happens during a restore?
+
+If you restore the HexOS Compute virtual machine in place, Local AI pauses while HexOS restores the disk. If the virtual machine was running before the restore, HexOS starts it again and checks the model on your graphics card.
+
+In **Settings** > **Graphics cards**, wait for **Starting again** to change to **Running Local AI** before you use Hexi. You don't need to start the virtual machine yourself.
+
 ### What happens if HexOS Compute stops answering?
 
 HexOS checks every 5 minutes that HexOS Compute answers. If it doesn't answer on two checks in a row, for example because its virtual machine stopped, HexOS starts it again and checks that it works. If that check fails, HexOS gives the card back to your apps.
