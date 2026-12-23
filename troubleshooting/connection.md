@@ -39,7 +39,14 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 {.is-warning}
 
 1. In TrueNAS, click **System** > **Shell**.
-2. Run `sudo cat /data/.vendor`. It should show `{"name": "HexOS"}`. This small file tells TrueNAS to connect to HexOS, and the service never starts without it.
+
+   <details>
+   <summary> Open Shell in TrueNAS </summary>
+
+   ![open-shell.png](/troubleshooting/connection/open-shell.png){.medium .framed}
+   </details>
+
+2. Run `sudo cat /data/.vendor`. It should show `{"name": "HexOS"}`. This small file tells TrueNAS to connect to HexOS, and the service never starts without it. A `%` after the text is normal. If Shell asks for a password, type the one you use to sign in to TrueNAS. Nothing appears while you type.
    - If it says `No such file or directory`, create the file with the command below.
    - If it shows anything else, stop and send what it shows to [HexOS support](mailto:support@hexos.com).
 
@@ -47,7 +54,26 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
    sudo bash -c 'set -C; echo "{\"name\": \"HexOS\"}" > /data/.vendor'
    ```
 
-3. Run `sudo systemctl status websocat` and look for `active (running)`.
+   <details>
+   <summary> The file is there </summary>
+
+   ![hexos-file.png](/troubleshooting/connection/hexos-file.png){.medium .framed}
+   </details>
+
+   <details>
+   <summary> The file was missing and is created </summary>
+
+   ![create-hexos-file.png](/troubleshooting/connection/create-hexos-file.png){.medium .framed}
+   </details>
+
+3. Run `sudo systemctl status websocat` and look for `active (running)`. Press the `q` key to close the status and get back to the command line.
+
+   <details>
+   <summary> The service is running </summary>
+
+   ![service-running.png](/troubleshooting/connection/service-running.png){.medium .framed}
+   </details>
+
 4. If the service is not running, restart it with `sudo systemctl restart websocat`, then check the status again. If it still does not run, run `sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py`, then check the status again. You can also start it with `sudo /usr/bin/start_vendor_service`.
 5. If it still does not run, or it shows `active (running)` but the server is still unavailable after a few minutes, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This also clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
 6. If the server is still unavailable, restart it. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
