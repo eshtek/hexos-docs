@@ -85,9 +85,15 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 | **TrueNAS keeps other graphics** | Use a processor with built-in graphics, or add a second graphics card for TrueNAS. |
 | **The card can be handed to a virtual machine** | Turn on IOMMU in your server's firmware settings. If the reason says the card shares its group with hardware TrueNAS needs, HexOS can't hand the card over safely in that slot. |
 | **No virtual machine uses the card** | Remove the card from the virtual machines the reason names. If the reason says TrueNAS has the card reserved, set **How it's shared** for the B580 back to **Keep for apps**. |
-| **No other app uses the card** | Turn off graphics for each app the reason names. If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. |
+| **No other app uses the card** | Turn off graphics for each app the reason names. If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
 | **Room on the pool that holds virtual machine disks** | Free up space until the pool has 90 GB free, or choose a folder on another pool for **Virtual Disks** in **Settings** > **Locations**. |
 | **Enough memory for the virtual machine** | Stop a virtual machine you don't need, or add memory to your server. |
+
+<details>
+<summary> Ollama has no model chosen </summary>
+
+![compute-no-model.png](/features/apps/hexos-compute/compute-no-model.png){.medium .framed}
+</details>
 
 If a reason starts with **HexOS couldn't read**, HexOS didn't get an answer from TrueNAS. Wait a few minutes, then reload the page. A check HexOS couldn't read never counts as passed.
 
@@ -162,7 +168,7 @@ When it finishes, **How it's shared** appears again. If your server still has ac
 
 ### If giving the card back stops short
 
-The row shows a warning that starts with **Giving the card back stopped while** and names the step. Click **Give the card back** again. If it keeps happening, contact HexOS support and tell them what the warning says.
+The row shows a warning that starts with **Giving the card back stopped while** and names the step. HexOS waits at least 30 minutes before trying again on its own. You can also click **Give the card back** again. If it keeps happening, contact HexOS support and tell them what the warning says.
 
 ## Common questions
 
@@ -190,13 +196,37 @@ No. **How it's shared** is hidden for the B580 while HexOS Compute has it. Give 
 
 When HexOS starts again, it starts HexOS Compute again and checks that it works. You see this on the **Activity** card. If the check fails, HexOS gives the card back to your apps.
 
-HexOS installs a recovery program on the server. If setup stops halfway and HexOS is no longer running, the program can return the card to your apps. It leaves a running Local AI virtual machine alone after a successful setup.
+### What happens if HexOS Compute stops answering?
+
+HexOS checks every 5 minutes that HexOS Compute answers. If it doesn't answer on two checks in a row, for example because its virtual machine stopped, HexOS starts it again and checks that it works. If that check fails, HexOS gives the card back to your apps.
+
+While the row says **Starting again**, wait for HexOS to finish. It can take about 10 minutes from the time Local AI stops responding.
+
+<details>
+<summary> HexOS Compute restarting automatically </summary>
+
+![compute-restarting.png](/features/apps/hexos-compute/compute-restarting.png){.medium .framed}
+</details>
+
+### What happens if HexOS itself stops?
+
+Before HexOS moves the card, it installs a recovery program on the server. The program works even when HexOS isn't running. After a server restart, it can undo an interrupted setup or return as soon as it confirms HexOS is stopped. During normal operation, it waits for two checks in a row to confirm HexOS is stopped.
+
+- If HexOS stopped while turning on HexOS Compute or giving the card back, the program gives the card back to your apps. The Ollama app starts again if it was running before.
+- If HexOS Compute is set up but its virtual machine is off, the program gives the card back too.
+- If the Local AI virtual machine is running, the program leaves it running.
+
+The program never deletes your models or other data. If the program returned the card, HexOS restores its previous sharing setting when it starts again.
+
+### Does the virtual machine update itself?
+
+No. Automatic updates are turned off inside the virtual machine. It keeps the versions HexOS tested on the B580, because a newer version could stop Local AI from working on the card.
 
 ### Why do I see a virtual machine named hexoscompute?
 
-That is the virtual machine HexOS Compute runs in. HexOS manages it.
+That is the virtual machine HexOS Compute runs in. HexOS manages it. It has no password or other way to sign in.
 
-> **Warning:** Don't change, stop or delete the hexoscompute virtual machine yourself. To stop HexOS Compute, use **Give the card back** in **Settings** > **Graphics cards**.
+> **Warning:** Don't change, stop or delete the hexoscompute virtual machine yourself. If it stops, HexOS starts it again. To stop HexOS Compute, use **Give the card back** in **Settings** > **Graphics cards**.
 {.is-warning}
 
 ### Can other devices on my network reach the virtual machine?
