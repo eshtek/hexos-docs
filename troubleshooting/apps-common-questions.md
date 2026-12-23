@@ -250,6 +250,10 @@ If ARM runs but Radarr or Sonarr cannot see its rips, see [Connect ARM to Radarr
 
 Nextcloud can update its own files from inside the app. The files are then newer than the app's program, and Nextcloud refuses to start. HexOS shows **Deploying** or **Crashed**. When an update is available that brings the program up to the version of the files, HexOS offers it as the fix. See [App stuck starting](/troubleshooting/app-stuck-starting).
 
+## All my apps disappeared after a TrueNAS update
+
+If your apps are gone from both TrueNAS and HexOS after an update, but they are still running, you can bring them back with one command in the TrueNAS shell. See [Apps missing after a TrueNAS update](/troubleshooting/apps#apps-missing-after-a-truenas-update).
+
 ## What is the hexos app in TrueNAS, and should I update it?
 
 The **hexos** app in the TrueNAS **Apps** screen is HexOS itself. You do not need to update it. HexOS installs its own updates. See the note about updates in [Settings](/features/settings).

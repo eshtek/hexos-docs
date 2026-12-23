@@ -169,6 +169,21 @@ If the settings on an app were changed in TrueNAS you can use **Reset App Curati
 </details>
 
 
+## Apps missing after a TrueNAS update
+
+After a TrueNAS update, all of your apps can disappear from both TrueNAS and HexOS even though they are still running. To make them show up again:
+
+1) In HexOS, go to **Settings** and click the **TrueNAS** button
+2) Log in to TrueNAS
+3) In the TrueNAS menu, click **System** > **Shell**
+4) Type this command and press Enter: `sudo midclt call -j docker.state.after_start_check`
+5) Type your TrueNAS admin password and press Enter. The password does not show while you type.
+
+Your apps should show up in TrueNAS again, and then in HexOS.
+
+> **Warning:** Use `-j` exactly as written. The longer `-job` form of the flag does not work.
+{.is-warning}
+
 ## Application not showing up with the bookmarked link
 
 - Open directly from HexOS Deck
