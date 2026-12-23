@@ -589,9 +589,11 @@ HexOS sets that address to Forgejo's HexOS Anywhere address while Forgejo has on
 2. Turn on **Anywhere**, and wait until the badge reads **On**.
 3. Click the **Customize** tab, then click **Run** next to **Enable Anywhere for Forgejo**. Forgejo restarts, which takes a minute or two.
 
-After that, the warning is gone at the Anywhere address. Forgejo's links and HTTPS clone address use it too. If you rename the address, Forgejo follows on its own. If you turn **Anywhere** off, Forgejo goes back to its home address.
+After that, Forgejo's links and HTTPS clone address use the Anywhere address, and its sign-in page there has no warning. When you rename the address, HexOS runs this again so Forgejo uses the new one. After a Forgejo update, HexOS sets the Anywhere address again.
 
-Forgejo still works at its home address, and you can still sign in there. However, its sign-in page shows the warning there instead, because Forgejo only knows one address. To avoid it at home, use the Anywhere address there too.
+**Signing in.** While Forgejo uses its Anywhere address, sign in at that address, at home too. The Anywhere address uses HTTPS, and Forgejo now expects sign-in over HTTPS. Its home address uses plain HTTP, and its sign-in page shows the warning there, because Forgejo only knows one address.
+
+**Going back.** To use Forgejo at its home address again, turn **Anywhere** off for Forgejo. HexOS then moves Forgejo back to its home address. If Forgejo's links still show the Anywhere address afterwards, click **Run** next to **Enable Anywhere for Forgejo** again.
 
 Cloning over SSH always uses the home address and Forgejo's SSH port, because HexOS Anywhere only carries web pages. It works only on your home network.
 
