@@ -31,6 +31,18 @@ If your drives aren't showing up:
 
 Sometimes a drive shows its vendor, model and serial number but reports a size of 0B, and the system logs a `Device not ready` error. This means the drive's controller answers basic identification requests but does not accept the commands it needs to read or write data. The drive is effectively dead. Try a different cable and port to rule out a connection problem. If the drive still shows 0B, it likely needs a warranty replacement.
 
+### Drive is detected but cannot be read
+
+A drive can be detected and identify itself on the bus but still be broken inside. Suspect an internal failure if all of these are true:
+
+- The drive cannot read its first block (logical block 0) or its partition table.
+- Every read fails with a `Not Ready` error that says a power cycle is required.
+- The errors continue after a full power cycle.
+
+This points to a fault inside the drive, such as the heads, the preamp, the servo or corrupted system-area data. It cannot be fixed in place, and it is not a cable problem. The drive needs a warranty replacement.
+
+If the failed drive was a new drive you were only adding, your existing pool and its data are not affected.
+
 ## Pool creation issues
 
 Problems creating storage pools:
