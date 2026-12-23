@@ -20,6 +20,7 @@ The hosted Command Deck is updated by the HexOS team. Reload the page if you hav
 
 <!-- auto-generated-year-sections-start -->
 ## 2026 releases
+- [**2026-12-23**](/release-notes/command-deck/2026-12-23) - Faster Windows VM installs, move your apps to another pool, and more
 - [**2026-12-18**](/release-notes/command-deck/2026-12-18) - Five new apps, plus improvements to virtual machines, folders, and more
 - [**2026-12-15**](/release-notes/command-deck/2026-12-15) - Improvements to HexOS Anywhere, folders, storage, and more
 - [**2026-12-11**](/release-notes/command-deck/2026-12-11) - Grow a mirror into RAIDZ1, clearer drive health warnings, and more
