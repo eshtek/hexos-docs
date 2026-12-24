@@ -161,6 +161,15 @@ When it finishes, the row lists anything you need to do yourself, such as an app
 > **Warning:** Some virtual machines are restored but not started, and do not start by themselves: for example one with a device passed to it from your server, or one with disks from two different days. The Activity Center names each one. Check it, then start it yourself.
 {.is-warning}
 
+### Set lost settings again
+
+HexOS keeps some of its own settings on the apps drive. They are not part of the app backup, so they can be lost with the drive. When the restore finishes, the row in the Activity Center names the settings to set again, such as the nightly app backup, the VPN, restore point schedules or automatic app updates.
+
+An app that used your VPN is not set up again while no VPN is set up, because it would use your home internet connection instead. Its data is still restored. To get the app back:
+
+1. Set up your VPN again in **Settings** > **Network**.
+2. Install the app again. HexOS remembers that the app used the VPN and sends its traffic through it.
+
 ## Optional: Go back to your old apps drive
 
 If you moved apps to another pool, HexOS can offer to switch back once the original pool is online, usable, and still holds its apps. A line at the top of **Storage** says **Your apps drive is back.** The same message shows as a notification. Follow any restart guidance first if the original pool has not started.
