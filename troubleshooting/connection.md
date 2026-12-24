@@ -44,6 +44,35 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
 
+## Why did HexOS disappear after a router or internet problem?
+
+The server needs DNS, the service that looks up internet names, to download the HexOS app. If your router stops answering DNS requests, that download can fail, and HexOS can stay unavailable while TrueNAS still opens.
+
+You do not need to start a repair yourself. While HexOS Cloud can still reach your server, it keeps trying to bring the app back, with longer waits between tries. After your router works again, wait at least an hour. If HexOS does not return, follow the steps above and contact [HexOS support](mailto:support@hexos.com). Do not reinstall HexOS for this.
+
+## Why can one computer reach the server and another cannot?
+
+If one computer can open your server, the server is running. Check the computer that cannot:
+
+1. Connect it to the same home network as the server, not a guest network.
+2. Pause any VPN on it.
+3. In its browser, open your server's IP address.
+4. On Windows, type `\\` and the IP address in the File Explorer address bar, for example `\\192.168.1.50`.
+
+If the IP address works but the server's name does not, the problem is how your network looks up the name. Use the IP address. You do not need to reset the server or remove your mapped drives for this test.
+
+## Does changing network settings rename my server?
+
+No. Changing network settings in HexOS, such as switching to a static IP address, keeps your server's name. Versions before [October 16, 2026](/release-notes/command-deck/2026-10-16) could replace it with the TrueNAS hostname, or show a NetBIOS name error when that hostname was longer than 15 characters. Update HexOS if you see this.
+
+To rename your server, open **Settings** > **Preferences** > **Personalization** and click the pencil beside the server's name. A name has 1 to 15 characters, starts with a letter, and contains only letters, numbers or hyphens.
+
+## Why does saving a gateway in TrueNAS show an error?
+
+You may see `NetlinkError (22, Invalid argument)`. TrueNAS saves the new settings before it applies the network routes. So the error does not mean your old settings are still in place.
+
+In TrueNAS, open **System** > **Network** and check the gateway under **Global Configuration**. Then check that HexOS and your apps still connect. If they do not, send [HexOS support](mailto:support@hexos.com) a screenshot of the error and of your network settings. Do not try other values without knowing what they do.
+
 ## High CPU load or fan noise from start_vendor_service
 
 `start_vendor_service` normally runs only once. For some users, a faulty IP change trigger restarts it again and again, which can cause high CPU load or fan noise.
