@@ -38,6 +38,18 @@ Fine-tune your HexOS experience with dashboard controls.
 - Choose how dates and temperatures are written. See [Personalization](/features/settings/personalization).
 - Enable [experimental features](/features/settings/experimental-features/).
 
+#### Reorder network cards
+
+Click **Settings**, then **Preferences**, then **Customize dashboard**. Under **System**, click the up or down arrow beside a network to move its card. Use the switch to hide or show the card.
+
+<details>
+<summary> Network 2 moved above Network 1 </summary>
+
+![Network cards with up and down arrows and visibility switches](/settings/network-card-order.png){.medium .framed}
+</details>
+
+HexOS remembers the order for your account on this server. Moving a card only changes where it appears on your dashboard. It leaves your network settings alone.
+
 ### First-time setup
 
 Show the welcome banner again for the server you have open. See [Show the welcome banner again](/getting-started/setup/CompleteSetup#show-the-welcome-banner-again).
