@@ -165,13 +165,17 @@ When it finishes, the row lists anything you need to do yourself, such as an app
 
 HexOS keeps some of its own settings on the apps drive. They are not part of the app backup, so they can be lost with the drive. When the restore finishes, the row in the Activity Center names the settings to set again, such as the nightly app backup, the VPN, restore point schedules or automatic app updates.
 
-> **Warning:** An app that used your VPN starts on your home internet connection after the restore. If its traffic must not use your home connection, stop the app until the VPN is back.
-{.is-warning}
+### Apps that used your VPN
 
-To send the app through the VPN again:
+HexOS puts an app that used your VPN back on the VPN. The app cannot use your home internet connection while HexOS sets it up.
+
+Your VPN sign-in is one of the settings that can be lost with the drive. If the VPN is not working for the app, HexOS sets the app up and leaves it turned off. The row in the Activity Center says so. To use the app again:
 
 1. Set up your VPN again in **Settings** > **Network**.
-2. Turn on the VPN for that app.
+2. Start the app.
+
+> **Warning:** Set up the VPN before you start the app. Without a VPN, the app uses your home internet connection.
+{.is-warning}
 
 ## Optional: Go back to your old apps drive
 
