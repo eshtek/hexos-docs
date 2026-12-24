@@ -224,6 +224,21 @@ The server is then a standard TrueNAS system. It no longer connects to HexOS and
 > **Info:** Unclaim the server and remove the HexOS app before you run the command. While the HexOS app runs on a claimed server, HexOS puts the file back to keep the server connected.
 {.is-info}
 
+## Convert an existing TrueNAS system to HexOS
+
+You can turn an existing TrueNAS SCALE system into a HexOS system from the TrueNAS Shell.
+
+1. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+2. Run this command:
+
+   ```
+   echo '{"name": "HexOS"}' | sudo tee /data/.vendor
+   ```
+
+3. If you are prompted, enter your password.
+4. Restart the server.
+5. After the restart, claim the system. See [Find your server](/getting-started/setup/CompleteSetup#find-your-server).
+
 ## Frequently asked questions
 
 **Does Unclaim erase anything?**
