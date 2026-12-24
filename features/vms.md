@@ -41,8 +41,6 @@ What this means for you:
 
 We know about these and are working on fixes. This list changes as fixes ship.
 
-- **The Power menu does not ask first.** **Reboot**, **Shut down** and **Force off** act as soon as you click them. **Shut down** and **Reboot** turn the VM off if it has not shut down in time. Meanwhile, save your work inside the VM first, or use the power button in the [console](/features/vms#the-console), which asks before each action.
-- **A Reboot that cannot start the VM again says nothing.** The VM stays off. Meanwhile, after a **Reboot**, check that **Status** reads **Running**. If it does not, click **Power on**.
 - **Resize lets a disk grow past the free space on its pool.** Meanwhile, check the free space on the **Storage** screen before you make a disk larger. A full pool stops VMs and apps from saving anything.
 - **Resize on a running VM says the change waits for the next start.** The disk usually grows straight away. Meanwhile, extend the partition inside the VM right away. If the extra space does not show, restart the VM.
 - **An ISO in a folder inside Install Media is refused.** You can pick it, but HexOS says **Choose an ISO file from Install Media.** Meanwhile, put ISO files directly in the Install Media folder, not in a folder inside it.
@@ -445,7 +443,9 @@ The **Options** tab has:
 
 A running VM shows the **Power** menu. A stopped VM shows **Power on** instead.
 
-> **Warning:** **Reboot**, **Shut down** and **Force off** act as soon as you click them, with no question first. If the operating system has not shut down in time, **Shut down** and **Reboot** turn the VM off anyway. Save your work inside the VM first. The power button in the console asks before each action.
+**Reboot**, **Shut down** and **Force off** each ask you to confirm before anything happens.
+
+> **Warning:** Save your work inside the VM first. If the operating system has not shut down in time, **Shut down** and **Reboot** turn the VM off anyway.
 {.is-warning}
 
 <details>
