@@ -140,13 +140,34 @@ After the pause, Notifications shows **App backup paused for** followed by the s
 
 ## Virtual machines
 
-A saved nightly copy can include disks chosen earlier for a virtual machine. New choices are on hold. Where it appears, **Nightly copy** on the virtual machine’s **Options** tab shows the saved choice and whether the copy is running. Disks shared by two virtual machines and disks spread across multiple folders or pools are ineligible. A saved choice alone does not confirm a finished copy. A successful app backup alone does not tell you which VM disks it contains.
+A saved nightly copy can include disks chosen earlier for a virtual machine. Where it appears, **Nightly copy** on the virtual machine’s **Options** tab shows the saved choice and whether the copy is running. You can turn a copy off there. You cannot turn a copy on at this time. Disks shared by two virtual machines and disks spread across multiple folders or pools are ineligible. A saved choice alone does not confirm a finished copy. A successful app backup alone does not tell you which VM disks it contains.
 
 <details>
 <summary> The saved nightly copy choice </summary>
 
 ![The Options tab shows the saved Nightly copy choice for a virtual machine.](/app-backups/vm-saved-choice.png){.medium .framed}
 </details>
+
+### Turn off a virtual machine’s nightly copy
+
+1. Open the virtual machine and click the **Options** tab.
+2. Click the **Nightly copy** switch.
+3. Read the question, then click **Turn off**.
+
+<details>
+<summary> The question before the copy is turned off </summary>
+
+![turn-off-nightly-copy.png](/app-backups/turn-off-nightly-copy.png){.medium .framed}
+</details>
+
+HexOS leaves the virtual machine’s disks out of the next copies. Your apps and other virtual machines are still copied.
+
+> **Warning:** After the next nightly copy, HexOS cannot restore this virtual machine. The copy you already have stays, but you can only get it back in TrueNAS. You cannot turn the nightly copy back on at this time.
+{.is-warning}
+
+You cannot turn off the copy while a nightly copy is running. Wait until it finishes, then try again.
+
+HexOS also keeps the snapshots of the virtual machine’s disks. If those snapshots use space, the **Options** tab can show how much. You can delete the older snapshots in TrueNAS. TrueNAS does not let you delete the newest snapshot that both pools have.
 
 ## Restore your apps
 
