@@ -128,6 +128,7 @@ Keep the received data and the backup connection in place. Received bytes alone 
 | "Backups to [name] are working again" | A backup finished after problems. You are protected again. |
 | "Part of your backup on [name] can't be read" | The other server had a drive problem. See [A damaged copy](#a-damaged-copy). You also get an email. |
 | "[name] is repairing your backup" | The server storing your backup lost part of it, so your server is sending it again. Your backups keep running. |
+| "Backup cleanup is waiting" | Your server stored a backup that was removed, and HexOS could not finish the cleanup. See [Backup cleanup is waiting](#backup-cleanup-is-waiting). |
 | "[name] removed your backup connection" | The other side removed the connection, and its copies are deleted. Set up a new backup if you need one. |
 | "Your connection to [name]'s server was moved to [server]" | The backup was recovered onto another of your servers. None of this server's folders or restore points were deleted. |
 | "[folder]" is waiting for its passphrase | A restore finished copying and needs the folder's passphrase. See [A restore is waiting for a passphrase](#a-restore-is-waiting-for-a-passphrase). |
@@ -159,6 +160,25 @@ If encryption finished but the folder was not added, HexOS says so. Add it again
 If you removed a folder, or deleted a backed-up folder, while the other server was offline, its copy is deleted when that server is back online. A copy left by a removal made before this fix stays: add the folder back to that backup and remove it again while both servers are online, or remove the whole connection.
 
 While that copy is still owed, moving the backup to another pool or server says "A removed folder's copy is still being deleted. Try the move again in a few minutes." Wait until the other server is online, then try the move again.
+
+## Backup cleanup is waiting
+
+You see this notice on a server that stored a backup which has since been removed. HexOS could not finish removing that backup and will try again. The usual reason is that the pool that stored the copy is disconnected or gone.
+
+If the pool that stored the copy is only disconnected, connect it again. HexOS will finish the cleanup without your help.
+
+If that pool is gone for good, for example because its drives failed, tell HexOS:
+
+1. Open the TrueNAS web interface and look at **Storage**. If the lost pool is not listed there, go to step 2. If it is still listed, remove it from the list without deleting its data:
+   - On TrueNAS 25.10, click **Export/Disconnect** and leave **Destroy data on this pool?** unchecked.
+   - On TrueNAS 27.0, click **Disconnect** and choose **Export Pool**. Do not choose **Delete Pool**.
+2. In HexOS, open the **Backup cleanup is waiting** notice and click **The pool is gone for good**.
+3. Read the message, check the box, then click **Finish cleanup**.
+
+HexOS removes the account that the backup used on your server and closes the notice. If HexOS finds the pool, or cannot check every pool on your server, it says so and removes nothing.
+
+> **Warning:** Do not do this when the drives are only unplugged. HexOS will stop looking for the stored copy. If the drives come back later, the copy is still on them and you have to delete it yourself.
+{.is-warning}
 
 ## SSH is still on after your server stopped storing backups
 
