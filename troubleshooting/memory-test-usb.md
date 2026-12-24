@@ -18,6 +18,9 @@ If your server comes back quickly from a HexOS memory test with no verified resu
 ![Report showing the three choices for the original test](/memory-test-usb/report.png){.medium .framed}
 </details>
 
+> **Info:** On some motherboards and BIOSes, the HexOS memory test can lock up at the end of a pass or at the end of the test, so the server does not restart on its own. The cause can be how the test saves its result or how it shows the finished notice and restarts. A stability fix for these boards shipped in a later HexOS release, so update HexOS before you test again. If your server still hangs, the USB drive test below is another way to check your memory.
+{.is-info}
+
 > **Requirement:** Use a server with a 64-bit Intel or AMD processor, a display, a keyboard and a one-time UEFI boot menu. You also need a computer and an empty USB drive already formatted as FAT32. Pick a time when everyone can be without the server and its apps.
 {.is-success}
 
