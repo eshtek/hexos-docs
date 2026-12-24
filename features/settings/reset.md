@@ -219,6 +219,9 @@ You can turn the server back into a standard TrueNAS system without reinstalling
 
 4. Restart the server.
 
+> **Info:** If you are already signed in as root, `sudo` does not ask for a password.
+{.is-info}
+
 The server is then a standard TrueNAS system. It no longer connects to HexOS and no longer shows up in **Find my server**.
 
 > **Info:** Unclaim the server and remove the HexOS app before you run the command. While the HexOS app runs on a claimed server, HexOS puts the file back to keep the server connected.
