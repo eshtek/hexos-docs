@@ -897,6 +897,15 @@ Click **Restore folders**. In the dialog, encrypted folders that are locked show
 - A folder with a passphrase asks for it. Typing it selects the folder.
 - A folder encrypted with a key file made in TrueNAS **Cannot be restored** here, because its key was stored on the previous system. Unlock it in TrueNAS first, as described in "Import keys for encrypted data and set up SMB share (if necessary)" above.
 
+A folder that is set to read-only in TrueNAS says it **Can't be restored**, and names the folder or the pool that is read-only. This is often a copy that another server made as a backup. Leave it as it is if you want to keep the copy protected. To use it as a normal folder:
+
+1. In TrueNAS, click **Datasets** and select the folder or pool that the message names.
+2. Next to its details, click **Edit**, then click **Advanced Options**.
+3. Set **Read-only** to **Off** and save.
+4. In HexOS, open **Folders** and click **Restore folders** again.
+
+If one folder can't be restored, HexOS still restores the others and names the one that failed.
+
 Then click **Restore**. The dialog says: "HexOS gives each restored folder the permissions it needs to be shared. Files and folders inside keep the permissions they had on the previous system. If your computers can't open them, use Repair access on the folder." Set each folder's access afterwards. [Repair access to a folder](/features/folders/repair-access) explains how to fix files your computers can't open.
 
 <details>
