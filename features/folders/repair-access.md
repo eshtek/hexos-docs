@@ -48,7 +48,7 @@ When you open a folder on the **Folders** screen, HexOS checks the folder and so
 ![folder-access-warning.png](/repair-access/folder-access-warning.png){.medium .framed}
 </details>
 
-The message has a **Repair access** button and a **How Repair access works** link to this page.
+The message has a **Check access** button and a **How Repair access works** link to this page.
 
 > **Info:** The yellow message comes from a sample of the files. If your computers still can't open some files and you see no message, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-info}
@@ -57,7 +57,7 @@ HexOS doesn't show the message for a locked folder. Unlock the folder first. It 
 
 ## HexOS checks every file first
 
-When you click **Repair access**, HexOS reads the permissions of every file and folder inside before it changes anything. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
+When you click **Check access**, a dialog opens and HexOS reads the permissions of every file and folder inside. The dialog says **Nothing has been changed yet.** HexOS changes permissions only after you click **Repair access** in that dialog. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
 
 <details>
 <summary> HexOS checks permissions on each item </summary>
@@ -78,10 +78,10 @@ If an app uses the folder, the dialog says **Stop the app that uses this folder 
 ## Repair access
 
 1. On the **Folders** screen, click the folder.
-2. In the yellow message, click **Repair access**. If you hold the pointer over the button, a short tip says what it does.
+2. In the yellow message, click **Check access**. If you hold the pointer over the button, a short tip says what it does.
 
 <details>
-<summary> Repair access button and its tip </summary>
+<summary> Check access button and its tip </summary>
 
 ![repair-access-hover-tip.png](/repair-access/repair-access-hover-tip.png){.medium .framed}
 </details>
@@ -187,7 +187,7 @@ Before it changes anything, HexOS saves a snapshot of the folder. A snapshot rec
 
 ## If something goes wrong
 
-- If the repair can't finish, the Activity Center shows **Failed to repair access to folder** and says why. Click **Repair access** again.
+- If the repair can't finish, the Activity Center shows **Failed to repair access to folder** and says why. Click **Check access** and try again.
 - If some files still can't be opened after the repair, the Activity Center says so. Ask in the HexOS Discord Community.
 - If your server or HexOS restarts during the repair, HexOS carries on by itself when it starts again.
 
