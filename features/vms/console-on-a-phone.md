@@ -10,7 +10,7 @@ dateCreated: 2026-09-21T20:51:33.000Z
 
 # Using a VM's console from a phone or tablet
 
-> **Info:** Virtual Machines is in beta. Everyone can use it. Beta means we are still finishing it, so screens may change and you may find a rough edge. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Beta means we are still finishing it, so screens may change and you may find a rough edge. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 You can open a VM's console, its screen, on a phone or tablet and use it with your fingers. This is most useful when nothing else can reach the VM: while an operating system is installing, at a startup or firmware screen, or when the VM has no network connection.

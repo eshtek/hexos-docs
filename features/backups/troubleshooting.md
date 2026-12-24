@@ -10,7 +10,7 @@ dateCreated: 2026-08-21T12:00:00.000Z
 
 # Backup troubleshooting
 
-> **Info:** Buddy Backups is in beta. Everyone can use it, and every backup it makes is a real copy you can restore. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
+> **Info:** Buddy Backups is in beta and requires access to the Buddy Backups feature. Only a finished backup can be restored. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
 {.is-info}
 
 When something goes wrong, HexOS tells you in three places:

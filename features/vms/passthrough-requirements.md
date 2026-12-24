@@ -10,7 +10,7 @@ dateCreated: 2026-09-21T22:47:06.000Z
 
 # Passthrough requirements for VMs
 
-> **Info:** Virtual Machines is in beta. Everyone can use it. Beta means we are still finishing it, so screens may change and you may find a rough edge. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Beta means we are still finishing it, so screens may change and you may find a rough edge. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 Passthrough hands a piece of your server's hardware, such as a graphics card, directly to one VM. With a graphics card, a USB controller, and a monitor, keyboard, and mouse plugged into them, a VM behaves like a physical PC on your desk, with close to the performance of one.
