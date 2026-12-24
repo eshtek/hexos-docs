@@ -225,5 +225,21 @@ A restore that failed or was stopped can leave a copy behind. The backup's page 
 
 HexOS does not email your buddy. Ask them to click **Backups** in the sidebar, then **Requests**. If the email address has no HexOS account, the request waits until someone signs in with it. To fix a wrong address, withdraw the request and send a new one.
 
+## Common questions
+
+### Why do two places show different backup percentages?
+
+HexOS now shows the same percentage for a folder on the backup's page and in the Activity Center. Older versions could show two different numbers. If yours differ, check that HexOS is up to date on the server that sends the backup.
+
+At the start of a backup, the percentage can jump. Until HexOS has measured the folder, it shows the progress that TrueNAS reports. After that, it shows how much of the folder's size is on the other server. A percentage does not mean the backup finished. Wait until the backup completes.
+
+### Does a backup of the Applications folder include my app data?
+
+Only the app data that is stored inside that folder. Buddy Backups copies the folders you choose. It does not copy TrueNAS's own app storage, called **ix-apps**, which holds some app settings and internal app storage. Folders your apps use outside **Applications**, such as **Photos**, need to be added too.
+
+Restoring the folder brings back its files. It does not install your apps again. To see where an app saves its files, see [Choose where an app saves files](/features/apps/app-folders#change-where-an-installed-app-saves-files).
+
+A folder sent to a buddy must be encrypted. To encrypt the **Applications** folder, you must stop the apps that use it. See [Turn on encryption for a folder](/features/folders/turn-on-encryption).
+
 > **Help:** Still stuck? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz). Say what the folder's row or the notice says, and whether you send the backup or store it.
 {.is-troubleshooting}
