@@ -422,7 +422,7 @@ The **Options** tab has:
 - **Start automatically with the server**
 - **Show on dashboard**
 - **Virtual display**: the screen the browser console shows. Turn it off when a graphics card handed to this VM drives a monitor, so the VM has only that screen. It comes off the next time you stop or start the VM from HexOS. With the virtual display off, **Console** is not offered.
-- **Nightly copy**: where it appears, this shows the saved choice and whether the nightly copy is running. Changes to this choice are on hold. See [App backups](/features/storage/app-backups#virtual-machines).
+- **Nightly copy**: where it appears, this shows the saved choice and whether the nightly copy is running. You can turn a copy off, but you cannot turn one on at this time. See [App backups](/features/storage/app-backups#virtual-machines).
 - **Advanced settings in TrueNAS**, shown with Expert Mode on, for anything HexOS does not offer
 
 <details>
