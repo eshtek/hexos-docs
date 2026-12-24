@@ -155,6 +155,37 @@ The output should include `Good signature from "IX SecTeam <security-officer@ixs
 
 </details>
 
+## Questions about HexOS Imager
+
+### Do I need a license to create the USB drive?
+
+No. You can download HexOS Imager and create the USB drive before you buy a license. You need a license to claim the server and use HexOS.
+
+### Does HexOS Imager work on Windows 7?
+
+No. HexOS Imager needs Windows 10 or later. Create the USB drive on a newer computer.
+
+### Where is the HexOS Imager log?
+
+In HexOS Imager, click **Help** > **Show log file**. On Windows and Linux, press the Alt key to show the menu. If you cannot open the app, look for `hexos-imager.log` here:
+
+| Your computer | Folder |
+|---|---|
+| Windows | `%APPDATA%\HexOS Imager\logs` |
+| Mac | `~/Library/Logs/HexOS Imager` |
+| Linux | `~/.config/HexOS Imager/logs` |
+
+On Linux, `.config` is a hidden folder. Turn on hidden files in your file manager to see it.
+
+### What should I send if creating the USB drive fails on a Mac?
+
+We do not know one cause for every Mac error. Send [HexOS support](mailto:support@hexos.com) these details:
+
+- A screenshot of the full error
+- Your Mac model and macOS version
+- The HexOS Imager version, and the step where it failed
+- The log file
+
 ## Installation process
 
 - Insert the USB into your server and power it on.
