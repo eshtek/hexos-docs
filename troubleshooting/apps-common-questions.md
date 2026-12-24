@@ -111,6 +111,17 @@ What HexOS backups cover:
 > **Warning:** A copy on the same server does not protect your photos if the whole server is lost. Keep a copy of both the photos and the database on another device.
 {.is-warning}
 
+## Why does my Immich external library show copies of my own photos?
+
+On a new HexOS install, Immich saves your uploads and thumbnails in the **immich** folder inside your **Photos** folder. If an Immich external library scans the whole **Photos** folder, it also scans that folder and adds those files again.
+
+Keep the photos for an external library in a different folder. If the library has to scan the **Photos** folder, add the exclusion pattern `**/immich/**` before you scan it. In Immich, open **Administration** > **External Libraries**, open the library and click **Add** under **Exclusion Patterns**. This pattern skips every folder named **immich**, so keep no other photos in a folder with that name.
+
+> **Danger:** If Immich already added these copies, adding the pattern marks them as offline on the next scan, and Immich moves them to its trash. Make a separate backup of your photos and the Immich database first. Do not empty the trash or delete files until you know your originals are safe. If you are not sure, ask [HexOS support](mailto:support@hexos.com) before you change anything.
+{.is-danger}
+
+See the [Immich external library guide](https://docs.immich.app/features/libraries/#exclusion-patterns).
+
 ## An app update failed and says there were too many downloads
 
 An app's program is downloaded from a website that limits how many downloads it allows in a short time. An update or start can fail when the server needs to download part of the app and the website refuses the download. HexOS may then say **Too many downloads from the image site right now.** and **Wait an hour, then try again.** Some errors show the words `toomanyrequests` or `pull rate limit` instead.
