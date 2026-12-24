@@ -301,6 +301,8 @@ If setup cannot tell yet how an import went, for example because the connection 
 
 ### If an imported pool is locked
 
+If you left setup after importing your pools, click **Continue** on the **System** step when you return. HexOS checks the pools you already imported. If you see **Check again**, click it to retry the check. You don't need to import the same pool twice.
+
 An encrypted pool can come in locked, because the key that opened it stayed with your previous system. Its card says **Imported, but locked. Nothing on it can be read until it's unlocked.** Your files are still on the pool.
 
 <details>
@@ -325,6 +327,8 @@ An encrypted pool can come in locked, because the key that opened it stayed with
    </details>
 
 3. Click **Unlock**.
+
+A folder can have its own key. If that key is in the file you chose, HexOS can unlock the folder along with the pool. If the key is missing, the folder stays locked. Keep a copy of any separate folder keys.
 
 A pool that uses a key file opens by itself after that. A pool that uses a passphrase locks again each time the server restarts.
 
