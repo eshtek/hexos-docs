@@ -603,6 +603,11 @@ If you rename the address later, Forgejo follows on its own. If you turn **Anywh
 
 **Git over SSH.** SSH works only on your home network, with your server's home address and Forgejo's SSH port. HexOS Anywhere carries web traffic only.
 
+**Passkeys and security keys.** You can add these in Forgejo once it uses its HexOS Anywhere address. Each one works only at the address where you added it. It stops working if you rename the address, turn **Anywhere** off or move Forgejo back to its home address, and you then add it again.
+
+> **Warning:** If you use a passkey or security key as the second step of your Forgejo sign-in, also set up an authenticator app in Forgejo. Without one, you can't sign in after the address changes.
+{.is-warning}
+
 **Going back.** On the **Customize** tab, click **Run** next to **Use its home address**. You can then sign in at home again.
 
 > **Info:** If you typed your own address into Forgejo's **Web address** setting, for your own proxy, HexOS leaves it as it is.
