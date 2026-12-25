@@ -2,7 +2,7 @@
 title: Reset
 description: Unclaim a server and keep its data, or erase everything on it with System wipe
 published: true
-date: 2026-10-09T00:00:00.000Z
+date: 2026-12-23T20:05:40.000Z
 tags: settings, reset, unclaim, system wipe
 editor: markdown
 dateCreated: 2026-10-08T00:00:00.000Z
@@ -220,6 +220,8 @@ You can turn the server back into a standard TrueNAS system without reinstalling
 4. Restart the server.
 
 The server is then a standard TrueNAS system. It no longer connects to HexOS and no longer shows up in **Find my server**.
+
+To use HexOS on this server again, put the file back and start the service. Follow [Server unavailable or unreachable](/troubleshooting/connection#server-unavailable-or-unreachable), then claim the server.
 
 > **Info:** Unclaim the server and remove the HexOS app before you run the command. While the HexOS app runs on a claimed server, HexOS puts the file back to keep the server connected.
 {.is-info}

@@ -2,7 +2,7 @@
 title: Complete server setup
 description: Log in, find your server, check its hardware, choose how to use your drives and finish setup
 published: true
-date: 2026-11-17T21:30:00.000Z
+date: 2026-12-23T21:10:00.000Z
 tags: setup, storage, pools, getting started
 editor: markdown
 dateCreated: 2026-06-08T15:41:10.493Z
@@ -298,6 +298,41 @@ If setup cannot tell yet how an import went, for example because the connection 
 
 ![import-check-again.png](/complete-setup/import-check-again.png){.medium .framed}
 </details>
+
+### If an imported pool is locked
+
+If you left setup after importing your pools, click **Continue** on the **System** step when you return. HexOS checks the pools you already imported. If you see **Check again**, click it to retry the check. You don't need to import the same pool twice.
+
+An encrypted pool can come in locked, because the key that opened it stayed with your previous system. Its card says **Imported, but locked. Nothing on it can be read until it's unlocked.** Your files are still on the pool.
+
+<details>
+<summary> An imported pool that is locked </summary>
+
+![import-locked.png](/complete-setup/import-locked.png){.medium .framed}
+</details>
+
+1. Click the pool.
+2. Enter its **Passphrase**, or choose its **Key file**. The key file is the `.json` file TrueNAS asked you to save when the pool was made, or one from **Export Keys** on the previous system.
+
+   <details>
+   <summary> Unlock with a passphrase </summary>
+
+   ![unlock-pool-passphrase.png](/complete-setup/unlock-pool-passphrase.png){.medium .framed}
+   </details>
+
+   <details>
+   <summary> Unlock with a key file </summary>
+
+   ![unlock-pool-key-file.png](/complete-setup/unlock-pool-key-file.png){.medium .framed}
+   </details>
+
+3. Click **Unlock**.
+
+A folder can have its own key. If that key is in the file you chose, HexOS can unlock the folder along with the pool. If the key is missing, the folder stays locked. Keep a copy of any separate folder keys.
+
+A pool that uses a key file opens by itself after that. A pool that uses a passphrase locks again each time the server restarts.
+
+You can continue with a pool still locked, but setup can't finish while every pool is locked. If setup stops with **Every pool on this server is encrypted and locked**, unlock a pool in TrueNAS under **Datasets**, then try again.
 
 ## Drives that need formatting
 

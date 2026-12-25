@@ -2,7 +2,7 @@
 title: Connection issues
 description: Server not getting an IP address, discovery problems
 published: true
-date: 2026-08-20T19:30:00.000Z
+date: 2026-12-23T20:05:40.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-08-20T18:00:00.000Z
@@ -35,11 +35,50 @@ If the server stopped starting after a TrueNAS update, see [Server did not come 
 
 If your server shows as unavailable or unreachable, or setup keeps showing **Looking for servers...** while you can open TrueNAS, check the service that connects it to HexOS. It is called `websocat`.
 
+> **Warning:** Repair the connection before you unclaim the server. HexOS repairs this service by itself only while the server is on your account, and you can't claim the server again until the service works.
+{.is-warning}
+
 1. In TrueNAS, click **System** > **Shell**.
-2. Run `sudo systemctl status websocat` and look for `active (running)`.
-3. If the service is not running, restart it with `sudo systemctl restart websocat`, then check the status again. If it still does not run, run `sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py`, then check the status again. You can also start it with `sudo /usr/bin/start_vendor_service`.
-4. If it still does not run, or it shows `active (running)` but the server is still unavailable after a few minutes, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This also clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
-5. If the server is still unavailable, restart it. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
+
+   <details>
+   <summary> Open Shell in TrueNAS </summary>
+
+   ![open-shell.png](/troubleshooting/connection/open-shell.png){.medium .framed}
+   </details>
+
+2. Run `sudo cat /data/.vendor`. It should show `{"name": "HexOS"}`. This small file tells TrueNAS to connect to HexOS, and the service never starts without it. A `%` after the text is normal. If Shell asks for a password, type the one you use to sign in to TrueNAS. Nothing appears while you type.
+   - If it says `No such file or directory`, create the file with the command below.
+   - If it shows anything else, stop and send what it shows to [HexOS support](mailto:support@hexos.com).
+
+   ```
+   sudo bash -c 'set -C; echo "{\"name\": \"HexOS\"}" > /data/.vendor'
+   ```
+
+   <details>
+   <summary> The file is there </summary>
+
+   ![hexos-file.png](/troubleshooting/connection/hexos-file.png){.medium .framed}
+   </details>
+
+   <details>
+   <summary> The file was missing and is created </summary>
+
+   ![create-hexos-file.png](/troubleshooting/connection/create-hexos-file.png){.medium .framed}
+   </details>
+
+3. Run `sudo systemctl status websocat` and look for `active (running)`. Press the `q` key to close the status and get back to the command line.
+
+   <details>
+   <summary> The service is running </summary>
+
+   ![service-running.png](/troubleshooting/connection/service-running.png){.medium .framed}
+   </details>
+
+4. If the service is not running, restart it with `sudo systemctl restart websocat`, then check the status again. If it still does not run, run `sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py`, then check the status again. You can also start it with `sudo /usr/bin/start_vendor_service`.
+5. If it still does not run, or it shows `active (running)` but the server is still unavailable after a few minutes, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This also clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
+6. If the server is still unavailable, restart it. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
+
+If you already unclaimed the server, open [Find your server](/getting-started/setup/CompleteSetup#find-your-server) once the service is running and claim it again. Keep your pools switched on when setup lists them.
 
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
