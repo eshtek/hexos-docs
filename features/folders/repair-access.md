@@ -57,7 +57,7 @@ HexOS doesn't show the message for a locked folder. Unlock the folder first. It 
 
 ## HexOS checks every file first
 
-When you click **Check access**, a dialog opens and HexOS reads the permissions of every file and folder inside. The dialog says **Nothing has been changed yet.** HexOS changes permissions only after you click **Repair access** in that dialog. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
+When you click **Check access**, a dialog opens and HexOS reads the permissions of every file and folder inside. The dialog says **This check doesn't change anything.** HexOS changes permissions only after you click **Repair access** in that dialog. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
 
 <details>
 <summary> HexOS checks permissions on each item </summary>
