@@ -18,6 +18,32 @@ Sometimes your computers can't open a folder on your server, or some of the file
 ![An illustration of a server with a full folder, and a laptop that shows the same folder empty.](/repair-access/why-files-cant-be-opened.png){.medium}
 </details>
 
+## Fix an app that cannot read a folder
+
+If Jellyfin can see a folder but can't play older files, check whether it can read them. **Repair app access** lets apps read existing files without giving them new permission to change or delete files. The separate **Repair access** steps below are for computers that can't open a shared folder.
+
+1. Pause downloads, imports and other changes to the folder. In **Folders**, click the folder your app uses, such as **Movies**.
+2. Click **Check app access** if it appears. If the button is missing or HexOS says the apps can already read the files, check that the app uses the right folder before changing any permissions.
+
+<details>
+<summary> Check whether apps can open existing files </summary>
+
+![Check app access on the folder screen](/repair-access/app-read-check.png){.medium}
+</details>
+
+3. Review the apps in the list. The change applies to every app using the same account, including stopped apps. If the list looks wrong, close the dialog without making changes.
+4. Check **Let these apps read this folder and its contents**, then click **Repair app access**.
+
+<details>
+<summary> Review the apps before you allow access </summary>
+
+![Jellyfin listed in the confirmation for the Movies folder](/repair-access/app-read-confirm.png){.medium}
+</details>
+
+When HexOS confirms that your apps can read the files, try opening an older file. If it's missing from Jellyfin, rescan the library and try again.
+
+If the repair stops partway through, run **Check app access** again. Some files may already have changed. If the folder contains another dataset or too many items to check, HexOS can't offer this repair. Contact support before resetting permissions.
+
 ## When this happens
 
 Every file and folder on your server carries a set of permissions. The permissions say who can open it. HexOS sets these permissions for you when you create a folder.
