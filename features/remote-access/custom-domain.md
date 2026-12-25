@@ -88,16 +88,18 @@ The `*` record also lets your server get one certificate that covers all your ap
 
 This works only while `_acme-challenge` has no other records at your provider. An `_acme-challenge` TXT record, often left behind by an older SSL setup, stops your server from getting a certificate, and your addresses show a certificate error. The **Custom domain** tab then says **Your addresses can't get a security certificate yet**.
 
+> **Warning:** Another service, such as your web host, may use the `_acme-challenge` record to renew its own certificate. Check that before you delete it. If a service still uses it, keep the record and use a subdomain that you don't use for anything else, such as `home.example.com`, as your domain in HexOS.
+{.is-warning}
+
 To fix it:
 
 1. At your DNS provider, delete the `_acme-challenge` TXT records.
 2. Add the `_acme-challenge` CNAME record that the Command Deck shows.
 3. In the Command Deck, click **Re-check**.
 
-Keep the `_acme-challenge` CNAME after that. HexOS uses it when it renews the certificate.
+If HexOS says that the DNS check didn't get through, it could not read your records. Click **Re-check** again after a few minutes. If your addresses open, you don't need to do anything.
 
-> **Warning:** Before you delete a TXT record, check that no other service still uses it to renew its own certificate. If one does, use a subdomain that you don't use for anything else, such as `home.example.com`, as your domain in HexOS.
-{.is-warning}
+Keep the `_acme-challenge` CNAME after that. HexOS uses it when it renews the certificate.
 
 ### If your DNS provider does not accept the asterisk
 
