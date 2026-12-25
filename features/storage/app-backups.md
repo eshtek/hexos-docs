@@ -82,6 +82,7 @@ If HexOS detects a problem with an existing schedule, a notice explains what hap
 | Notice | What to do |
 |---|---|
 | **App backup didn't finish** | Check the failure notice. Look for a later successful copy before relying on recent changes. |
+| **App backup needs a new starting point** | [Check the failed copy and choose whether to pause it](#when-a-nightly-copy-cannot-continue). |
 | **App backup is overdue** | No copy has finished in more than two days. Check the activity center for the reason. |
 | **App backup is running out of room** | The pool that holds the copy is almost full. Free some room on it. |
 | **App backup is stuck** | The copy keeps failing and is filling your apps drive. Free room on the pool that holds the copy. |
@@ -98,6 +99,43 @@ Click a notice in the activity center to read it in full.
 </details>
 
 > **Warning:** HexOS never deletes anything to make room. When space runs short, you get a notice instead. Free room on the protected pool so the copy can finish.
+{.is-warning}
+
+## When a nightly copy cannot continue
+
+If **Settings** > **Notifications** shows **App backup needs a new starting point**, open the notice. Part of the backup no longer has a snapshot that both pools recognize. New copies are failing. The schedule can still retry and remove older restore points from the backup pool.
+
+<details>
+<summary> Failed app backup in Notifications </summary>
+
+![The notice identifies the two pools and offers Pause this backup and Contact support.](/app-backups/app-backup-missing-snapshot.png){.medium .framed}
+</details>
+
+To leave the backup settings as they are, click **Contact support**. If you keep seeing **App backup didn't finish** and there is no support button, you can ask for help in the [HexOS Hub](https://hub.hexos.com/). Give Support the names of the two pools, the time of the failure and the message you saw. Mention any low-space warning.
+
+<details>
+<summary> Support options in the Command Deck </summary>
+
+![The Get support dialog lists the available support channels.](/app-backups/get-support.png){.medium .framed}
+</details>
+
+To stop retries, sign in to the Command Deck with the HexOS account that owns the server. A local sign-in cannot pause this backup. Click **Pause this backup**. Check that the confirmation names the correct pools. Select the checkbox and click **Pause this backup** to confirm. Closing the dialog before you confirm leaves the settings as they are. If HexOS cannot confirm the pause, retries may still be active. Check the latest notice and contact Support.
+
+<details>
+<summary> Confirm the pause for this backup </summary>
+
+![The pause confirmation names the source and backup pools and requires a checkbox.](/app-backups/pause-failed-backup.png){.medium .framed}
+</details>
+
+After the pause, Notifications shows **App backup paused for** followed by the source pool name. HexOS protects the remaining backup snapshots from cleanup before it turns off this backup’s schedules. Those snapshots still use space on the backup pool. Other backups keep their own schedules. This backup stays paused, even if you restore an app from a usable copy. Choose **Contact support** for help getting new backups running again.
+
+<details>
+<summary> Paused app backup in Notifications </summary>
+
+![The paused backup notice offers Contact support.](/app-backups/app-backup-paused.png){.medium .framed}
+</details>
+
+> **Warning:** Leave this backup’s replication and snapshot tasks as they are in TrueNAS. Contact Support before you change them or try a full copy. Keep the remaining snapshots and any holds on them. Pausing cannot bring back a restore point that TrueNAS already removed.
 {.is-warning}
 
 ## Virtual machines

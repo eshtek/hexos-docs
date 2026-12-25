@@ -55,4 +55,16 @@ A drive that fails to form a pool may need to be reformatted to match its native
 > **Danger:** Formatting a drive erases everything on it. Check the device name carefully and copy anything you need first.
 {.is-danger}
 
+### Used SAS drive fails because of DIF formatting
+
+A used SAS drive can fail to provision because it is formatted with DIF (data integrity field, also called protection information). To fix it, do a full low-level reformat in TrueNAS. This can take up to half a day, depending on the drive size.
+
+1. Open TrueNAS in your browser and sign in. Click **System** > **Advanced**.
+2. Under **Access**, click **Configure**. Set **Session Timeout** to `86400`, then click **Save**. This keeps your session from expiring while the format runs.
+3. Click **System** > **Shell**.
+4. Run `sudo sg_format --format --size=512 --fmtpinfo=0 --pfu=0 /dev/sdX`. Replace `sdX` with your drive's device name.
+
+> **Danger:** This reformat erases everything on the drive. Check the device name carefully before you run the command.
+{.is-danger}
+
 **Related:** [Drive failure](/troubleshooting/drive-failure) — replace a failed or failing drive without losing data

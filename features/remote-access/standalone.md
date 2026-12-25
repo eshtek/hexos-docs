@@ -2,7 +2,7 @@
 title: HexOS Anywhere on other systems
 description: Run HexOS Anywhere on a server that doesn't run HexOS, and use its web page to give your apps their own web addresses
 published: false
-date: 2026-12-18T00:00:00.000Z
+date: 2026-12-22T00:00:00.000Z
 tags: hexos anywhere, remote access, docker, unraid, umbrelos, zimaos, terminal, local address, pin code, password, usage
 editor: markdown
 dateCreated: 2026-12-18T00:00:00.000Z
@@ -12,10 +12,9 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The store repository github.com/eshtek/hexos-apps is public since 2026-12-18, with release 0.5.2. The installer, the downloads and the Unraid plugin file are in it. The image ghcr.io/eshtek/anywhere is still private, so the Docker, ZimaOS and Umbrel guides wait on it.
-- Signing in needs the host API deployed on production. Release 0.5.2 signs in at prod.hexos.com.
+- The store repository github.com/eshtek/hexos-apps is public since 2026-12-18, and holds release 0.5.4. The installer, the downloads and the Unraid plugin file are in it. The image is eshtek/anywhere on Docker Hub, public since 2026-12-18.
+- Signing in works on production. Checked on 2026-12-22 with a Linux server on release 0.5.3.
 - The three screenshots were taken on Anywhere 0.4.1 in dark mode with sample data. The Apps screen has gained a Status column since. Retake all three in light mode, which the style guide asks for.
-- Check the example address against the base address a real server gets at launch.
 - The Games section describes the screen. Confirm that game traffic is carried before this goes out.
 -->
 
@@ -52,6 +51,8 @@ Choose the guide for your system.
 
 If the page says "You do not have a license for HexOS Anywhere", click **Buy a license**. The store opens in a new tab. After you buy a license, return to the Anywhere page and click **Check again**.
 
+If the page says "You do not have any licenses that can be assigned to this application", every license you own is in use. Each one shows which server uses it. Click **Manage licenses** to open them in your HexOS account.
+
 The next time you open the page, it asks you to sign in. Click **Sign in with HexOS** and use the account that set up the server.
 
 ## Find your way around
@@ -83,13 +84,13 @@ Click your email address at the bottom of the sidebar to change the theme or the
 6. Under **Authentication method**, choose what a visitor enters before they reach the app (see [Authentication](#authentication)), and click **Continue**.
 7. Under **Review**, check the addresses and click **Add an app**.
 
-The app appears on the **Apps** screen. The first visit to a new address can take a minute while your server gets its certificate.
+The app appears on the **Apps** screen. Your server gets one certificate for all its Anywhere addresses, so the first app you add can take a few minutes to open. Its **Status** shows **Starting** until then. On your own domain, each address gets its own certificate.
 
 ### If your app isn't in the list
 
 The list shows apps that run in Docker on this server. There are two ways to add any other app.
 
-- **Scan your network.** Click **Scan your network** under the list. Anywhere looks for web pages on other machines on your network and lists them under **On your network**. A scan takes up to a minute. Apps that Anywhere doesn't recognize are hidden at first. Click **Show all apps** to see everything the scan found.
+- **Scan your network.** Click **Scan your network** under the list. Anywhere looks for web pages on other machines on your network and lists them under **On your network**. A scan takes up to a minute. Apps that Anywhere doesn't recognize are hidden at first. Click **Show all apps** to see everything the scan found. The scan leaves out pages on ports 80 and 443, so set those up manually.
 - **Set up manually.** Click **Set up manually**, then type the Anywhere address and the local address yourself.
 
 The scan only looks at your own network, and only when you ask. Nothing it finds leaves your server.
@@ -117,6 +118,15 @@ Three more things can apply:
 To change a local address later, open the app from the **Apps** screen and click **Edit**.
 
 ## Manage an app
+
+The **Status** column shows whether your server can reach each app.
+
+| Status | What it means |
+| --- | --- |
+| **Online** | The app answers at its local address. |
+| **Starting** | The app's certificate isn't ready yet. |
+| **Not responding** | Nothing answers at the app's local address. |
+| **Unknown** | Your server can't tell. Some game servers show this while they work normally. |
 
 Click an app on the **Apps** screen to open its details.
 
@@ -196,9 +206,15 @@ When your traffic spends a lot of the week at the limit, the screen shows "You f
 - **Rename** changes the server's name.
 - **Unclaim** signs the server out of your HexOS account. Type the server's name to confirm. The Anywhere addresses for your apps stop working, and your license becomes available for another server. Your apps themselves aren't touched.
 
+### Update Anywhere
+
+When a newer version is out, **Update available** shows beside the version at the bottom of the sidebar. Click it, then click **Update to** and the version number. Click **Update** to confirm. The page reloads when the new version is running. Your Anywhere addresses can stop working for up to a minute.
+
+Anywhere checks GitHub for a new version when you open the page, at most once every 6 hours. On Unraid, update from the **Plugins** tab instead.
+
 ### License
 
-**Settings** > **License** shows your license's speed. **Manage** opens your licenses in your HexOS account. **Upgrade** opens the store with the next faster speed.
+**Settings** > **License** shows whether your license is active and its speed. When a license is **Paused**, the page says why, and your Anywhere addresses don't work until that is fixed. **Manage** opens your licenses in your HexOS account. **Upgrade** opens the store with the next faster speed. It isn't shown on the fastest speed, or on a license that has no plan to change.
 
 ### Limit where visitors come from
 
@@ -218,6 +234,7 @@ If you own a domain, your apps can use it: Jellyfin answers at `jellyfin.example
 ## When something needs attention
 
 - **The sidebar says Connecting.** The server hasn't reached the relay. Check that the server can reach the internet. The page keeps trying.
-- **An app's address shows a connection error.** Open the app at its local address from a device at home. If it doesn't open there, the app is stopped or its local address is wrong. See [Local address](#local-address).
-- **A new address shows a certificate error.** The first visit can take a minute while your server gets its certificate. Wait a minute and reload.
+- **An app shows Not responding, or its address shows a connection error.** Open the app at its local address from a device at home. If it doesn't open there, the app is stopped or its local address is wrong. See [Local address](#local-address).
+- **A new address shows a certificate error.** Your server is still getting its certificate. Wait a few minutes and reload.
+- **The page says HexOS is taking too long to answer.** HexOS is busy. Wait a few minutes. Check whether your change was saved before you try again.
 - **Your apps open at home but not from somewhere else.** Check **Geo-restrictions** first. A mobile network or a VPN can make you appear to be in another country.
