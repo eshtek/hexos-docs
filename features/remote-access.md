@@ -608,9 +608,9 @@ If you rename the address later, Forgejo follows on its own. If you turn **Anywh
 > **Warning:** If you use a passkey or security key as the second step of your Forgejo sign-in, also set up an authenticator app in Forgejo. Without one, you can't sign in after the address changes.
 {.is-warning}
 
-**Going back.** On the **Customize** tab, click **Run** next to **Use its home address**. You can then sign in at home again.
+**Going back.** On the **Customize** tab, click **Run** next to **Use its home address**. You can then sign in at home again. Click it too if your server gets a new address on your home network.
 
-> **Info:** If you typed your own address into Forgejo's **Web address** setting, for your own proxy, HexOS leaves it as it is.
+> **Info:** If you typed your own address into Forgejo's **Web address** setting, for your own proxy, HexOS leaves it as it is. Only **Use its home address** replaces it.
 {.is-info}
 
 ### Use OpenCloud away from home
