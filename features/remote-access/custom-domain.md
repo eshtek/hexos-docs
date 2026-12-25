@@ -86,9 +86,20 @@ The `*` record sends every name under your domain to us, except names that alrea
 
 The `*` record also lets your server get one certificate that covers all your apps. Certificates are listed in public logs that anyone can search, so one certificate for `*.example.com` keeps names like `jellyfin.example.com` out of them.
 
-This works only while `_acme-challenge` has no other records at your provider. Keep the `_acme-challenge` CNAME if you added it from the Command Deck. HexOS uses it when renewing the certificate. If the Command Deck shows that record now, add it to get the same single certificate.
+This works only while `_acme-challenge` has no other records at your provider. An `_acme-challenge` TXT record, often left behind by an older SSL setup, stops your server from getting a certificate, and your addresses show a certificate error. The **Custom domain** tab then says **Your addresses can't get a security certificate yet**.
 
-An `_acme-challenge` TXT record, often left behind by an older SSL setup, makes your server fall back to a separate certificate for each app, and each one shows up in those logs. If you [limit where visitors come from](/features/remote-access#limit-where-visitors-come-from), those certificates can fail to renew. Delete the TXT records you no longer use. If another service still renews certificates with them, keep them, and your apps keep their separate certificates.
+> **Warning:** Another service, such as your web host, may use the `_acme-challenge` record to renew its own certificate. Check that before you delete it. If a service still uses it, keep the record and use a subdomain that you don't use for anything else, such as `home.example.com`, as your domain in HexOS.
+{.is-warning}
+
+To fix it:
+
+1. At your DNS provider, delete the `_acme-challenge` TXT records.
+2. Add the `_acme-challenge` CNAME record that the Command Deck shows.
+3. In the Command Deck, click **Re-check**.
+
+If HexOS says that the DNS check didn't get through, it could not read your records. Click **Re-check** again after a few minutes. If your addresses open, you don't need to do anything.
+
+Keep the `_acme-challenge` CNAME after that. HexOS uses it when it renews the certificate.
 
 ### If your DNS provider does not accept the asterisk
 
@@ -97,18 +108,18 @@ Some DNS providers, such as Wix, don't accept `*` as a host. You can still use y
 | Type | Host | Value |
 |---|---|---|
 | CNAME | `validation` | The value the Command Deck shows |
+| CNAME | `_acme-challenge` | The same value |
 | CNAME | The name of each app you share, such as `mealie` | The same value |
 | CNAME | Your Command Deck name, such as `deck`, if you set one up | The same value |
 
 - **Re-check** looks for the `validation` record. Without it, your domain stays **Pending**.
+- Your server needs the `_acme-challenge` record to get a certificate. Without it, your addresses show a certificate error. If the Command Deck shows a different value for this record, use that value.
 - An app's name is the first part of its address, shown in the app's **Anywhere** tab. For `mealie.k7pqm4tz.relay.hexos.com`, the name is `mealie`.
 - Click the copy button next to **Value** and paste the value as it is. Don't add the app's name or anything else in front of it.
 - Type each host yourself. The copy button next to **Host** copies `*.example.com`, which these providers refuse.
 
 > **Warning:** An app can only be reached once its name has a record. When you share another app later, or change an app's address, add a record for the new name first.
 {.is-warning}
-
-With one record for each name, your server gets a separate certificate for each app, as described in [One certificate for all your apps](#one-certificate-for-all-your-apps). To get one certificate for all of them, also add a CNAME record with the host `_acme-challenge`, if your provider accepts it. Use the same value as the other records. If the Command Deck shows an `_acme-challenge` record of its own, use the value it shows instead.
 
 ### If your domain has CAA records
 
@@ -228,6 +239,8 @@ For an app, first look under **Settings** > **Anywhere** > **Overview** > **Apps
 **Verified** means HexOS checked your DNS record and registered the domain with the relay. Your browser also needs a valid certificate for the exact address you open.
 
 First check your Geo-restrictions in **Settings** > **Anywhere** > **Security**. When they leave out the country you're connecting from, the relay turns you away and the browser shows `ERR_SSL_PROTOCOL_ERROR`. See [What a blocked visitor sees](/features/remote-access#what-a-blocked-visitor-sees).
+
+Next, open **Settings** > **Anywhere** > **Custom domain**. If it says **Your addresses can't get a security certificate yet**, follow the steps in [One certificate for all your apps](#one-certificate-for-all-your-apps).
 
 Then open your custom Command Deck or app address in a private browser window. If you see the same warning, leave your DNS records in place and send HexOS support a private message with the hostname (for example, `deck.example.com`) and the exact error shown in your browser (for example, `ERR_SSL_PROTOCOL_ERROR`).
 
