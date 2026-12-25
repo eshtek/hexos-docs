@@ -135,13 +135,35 @@ The **Install Media** location shows the folder path you chose.
 
 On a server with one pool, turn on **Expert mode** in **Settings** > **Preferences** > **Advanced settings** to see the custom folder choices during setup. Application storage and virtual disks also require **Expert mode** for a custom folder during setup. **Create Default** keeps those folders unshared.
 
+Changing a location does not change who can open the old folder or the new one. It only tells HexOS which folder to use. When you later install or update an app that uses the new files or media folder, HexOS can add access for that app. It keeps the access that is already there.
+
 Choosing a location is not a procedure for moving an existing library. Read the confirmation and any **Used by** restrictions before changing it. Use the appropriate migration guide when existing data must move.
 
 > **Info:** A location cannot be changed while apps or VMs are using it. The **Used by** list on each location shows what is using it. A location saved as a whole pool on an earlier version is the exception. It shows a notice, and you can change it to a folder after you confirm.
 {.is-info}
 
+#### Stop using a media folder
 
+HexOS can make folders such as **Music** or **Shows** for apps that use them. If you do not want one of these folders, turn off its location.
 
+1. Open **Settings** > **Locations**.
+2. Under **Media**, click the location, for example **Shows**.
+3. Turn off **Use this location**.
+4. If apps use the folder, HexOS names them and asks you to confirm. Click **Turn Off** to continue.
+
+<details>
+<summary> Use this location switch </summary>
+
+![use-this-location.png](/settings/use-this-location.png){.medium .framed}
+</details>
+
+The location now shows **Off**. HexOS does not make the folder again when you install or update an app. An app that already uses the folder keeps it until the app's next update. Most apps work without the folder. If an app needs it, HexOS asks you to turn on the location before you install the app.
+
+Turning off a location does not delete the folder or your files. To use the location again, turn on **Use this location**. If the folder no longer exists, click **Create Default**.
+
+If you delete a media folder on the **Folders** screen, HexOS turns off its location for you.
+
+Only the locations under **Media** have this switch. HexOS makes the other folders, such as **Downloads**, again when an app or a virtual machine needs them.
 
 ### Health check
 
