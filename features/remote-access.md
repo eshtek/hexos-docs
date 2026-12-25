@@ -510,6 +510,7 @@ When an address needs attention, we try again every few minutes on our own. To t
 | **This app has multiple saved addresses. Contact HexOS support to rename one.** | Tell [HexOS support](mailto:support@hexos.com) which address you want to rename. |
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |
+| OpenCloud shows "Not logged in" in your browser after you signed in | Click **Re-run** next to **Enable Anywhere for OpenCloud**. See [If OpenCloud shows "Not logged in"](#if-opencloud-shows-not-logged-in). |
 | A TV, phone or Plex desktop app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
 | Too many attempts. Try again in 15 minutes. | Wait 15 minutes, then sign in with the right password or PIN code. |
 
@@ -568,11 +569,13 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 > **Warning:** Phones and computers you set up with OpenCloud's home address stop syncing when you move it. Add the server to them again with the new address. Your files stay on the server and on your devices.
 {.is-warning}
 
-**Editing with a PIN.** If you need **Require sign-in** on both OpenCloud and Euro-Office, keep it on and edit documents at home using OpenCloud’s home address. With a PIN on both apps, you can get past the Anywhere PIN screen and still see “Access denied” in OpenCloud. OpenCloud can also fail to connect to Euro-Office. If you already moved OpenCloud to its Anywhere address, see **Going back** below before using the home address.
+**Sign-in and PIN codes.** In a web browser, OpenCloud works with **Require sign-in** on or off. OpenCloud's phone and computer apps only work with it off. Documents that open in ONLYOFFICE, Euro-Office or Collabora away from home need it off for the office app too. To keep it on for the office app, edit your documents at home, with OpenCloud on its home address. See **Going back** below.
 
 1. Open OpenCloud from your dashboard and click its **Anywhere** tab.
 2. Turn on **Anywhere**, and wait until the badge reads **On**.
-3. Turn off **Require sign-in**. OpenCloud's apps sign in with OpenCloud's own sign-in, and ours blocks them. OpenCloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
+3. Choose what to do with **Require sign-in**:
+   - If you only use OpenCloud in a web browser, leave it on. You sign in to HexOS Anywhere first, then to OpenCloud.
+   - If you use OpenCloud's phone or computer apps, turn it off. The apps can't get past the HexOS Anywhere sign-in. OpenCloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
 
 <details>
 <summary> OpenCloud's Anywhere tab </summary>
@@ -601,6 +604,22 @@ If you rename the address or turn **Anywhere** off later, OpenCloud follows on i
 
 > **Info:** If you typed your own address into OpenCloud's **Web address** setting, for your own proxy, HexOS leaves it as it is.
 {.is-info}
+
+#### If OpenCloud shows "Not logged in"
+
+If you moved OpenCloud to its HexOS Anywhere address some time ago and **Require sign-in** is on, your browser can show "Not logged in" after you sign in to OpenCloud. HexOS now fixes this when you run **Enable Anywhere for OpenCloud** once more.
+
+<details>
+<summary> OpenCloud's "Not logged in" page </summary>
+
+![opencloud-not-logged-in.png](/features/remote-access/opencloud-not-logged-in.png){.medium .framed}
+</details>
+
+1. Open OpenCloud from your dashboard and click its **Customize** tab.
+2. Click **Re-run** next to **Enable Anywhere for OpenCloud**. OpenCloud restarts, which takes a minute or two.
+3. Open OpenCloud with **Launch** and sign in. You now see your files.
+
+Your files and OpenCloud's settings stay as they are.
 
 > **Help:** If something here doesn't match what you see, or an address stays stuck, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz).
 {.is-troubleshooting}
