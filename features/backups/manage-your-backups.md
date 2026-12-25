@@ -174,6 +174,28 @@ A scheduled restore point becomes eligible for cleanup after the window you choo
 
 If you shorten the window, HexOS shows how many points are older than the new window when it can reach the other server. Click **Shorten window** to confirm. Some points may still be needed for backups.
 
+### Set a different time for one folder
+
+Every folder keeps its restore points for the time set on the backup. You can give one folder a different time. For example, keep Documents for 3 months and the other folders for 2 weeks.
+
+1. On the server sending the backup, click the **Schedule** tile.
+2. Click **Set a different time for one folder**.
+3. Choose the folder. Then choose how long to keep its restore points.
+4. Click **Save folder**.
+
+<details>
+<summary> Set a different time for one folder </summary>
+
+![folder-retention-form.png](/features/backups/images/folder-retention-form.png){.medium .framed}
+</details>
+
+If the new time is shorter, HexOS shows how many restore points are older when it can reach the other server. Click **Shorten window** to confirm.
+
+> **Warning:** Shortening the time for a folder can permanently remove its older restore points on both servers.
+{.is-warning}
+
+**Schedule & Retention** lists the folders that have their own time. When you change the time for the whole backup, those folders keep theirs. To use the time set on the backup again, choose **Same as this backup** for that folder and click **Save folder**.
+
 ### Review older restore points
 
 HexOS keeps the shared restore point it needs for the next backup. If it cannot confirm that point on both servers, it leaves all restore points in place.
