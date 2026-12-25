@@ -188,5 +188,17 @@ If you moved apps to another pool, HexOS can offer to switch back once the origi
 
 If the drive has failed for good, replace it, then restore your apps from the copy. See [Drive failure](/troubleshooting/drive-failure).
 
+If your apps already run from another pool, you can move them to the new drive:
+
+1. Install the new drive and create a pool on it in **Storage**.
+2. Open the pool your apps run from now, and click **Move apps**.
+3. Choose the new pool and click **Move apps**. Your apps stop during the move, and the Command Deck may disconnect.
+4. Check the result in the Activity Center, then open your apps and check their files.
+
+**Move apps** appears when another pool is online and unlocked. Your server needs TrueNAS 25.10 or newer.
+
+> **Warning:** The move takes your apps and their built-in storage. Folders that your apps use, such as **Applications**, stay on the pool they are on now. Keep that pool.
+{.is-warning}
+
 > **Help:** Stuck at any step? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
