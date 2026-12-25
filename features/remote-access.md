@@ -121,6 +121,19 @@ An app with no web page listed usually has **Host Network** turned on in TrueNAS
 > **Warning:** AdGuard Home, Kodi, Pi-hole and Scrypted need **Host Network**, and HexOS installs them with it on. Leave it on for these apps. Turning it off for AdGuard Home or Pi-hole can stop the internet working for every device in your home.
 {.is-warning}
 
+A custom app that you added with your own Compose file needs a list of its web pages. Add a top-level `x-portals` section to the file, with the port that the app publishes on your server:
+
+```yaml
+x-portals:
+  - name: Web UI
+    scheme: http
+    host: 0.0.0.0
+    port: 8096
+    path: /
+```
+
+Change `8096` to your app's published port. A published port alone does not tell TrueNAS which page is the web page.
+
 To turn **Host Network** off for an app:
 
 1. In the Command Deck, open **Settings** > **TrueNAS** and click the **TrueNAS** button. Sign in with the username `truenas_admin` and your server password.
@@ -486,6 +499,21 @@ If you run your own reverse proxy, you can serve the Command Deck from it instea
 - **Plain http.** A visitor who types an address with `http://` is sent on to `https://`.
 - **One set of rules per server.** The sign-in, the regions and the blocked addresses belong to the server. There are no separate passwords or rules for each app.
 - **Certificate alerts.** Your server watches the public logs where certificates are listed. If a certificate appears for one of your addresses that your server didn't ask for, you get a notification, such as "A certificate for `jellyfin.example.com` was issued outside HexOS". If you or someone you trust asked for it, you can ignore it. If not, contact us.
+
+## Matrix servers and other ports
+
+You can run a Matrix server as a custom app and give its web address HexOS Anywhere. HexOS does not include a Matrix server in its app list.
+
+- **Only HTTPS on port 443.** An address does not open an app's other ports. Matrix servers talk to each other on port 8448 by default, so federation needs [delegation to port 443](https://spec.matrix.org/latest/server-server-api/#server-discovery).
+- **Sign-in.** Matrix apps and other Matrix servers cannot pass the Anywhere sign-in page. They need **Require sign-in** off. Read [Turning sign-in off](#turning-sign-in-off) first.
+- **Speed.** The relay speed limit applies. See [Good to know](#good-to-know).
+- **Several servers.** Each app gets its own address. With your own domain, each one is a name under it. See [Can I use more than one domain?](/features/remote-access/custom-domain#can-i-use-more-than-one-domain).
+
+## Why is Plex slow or limited away from home?
+
+Two limits can apply. Visits through the relay are limited to your server's relay speed (see [Good to know](#good-to-know)). Plex also has its own **Internet upload speed** setting, and uses only 80% of the value you enter for streams. With 10 Mbps entered, about 8 Mbps is expected. Many of Plex's bandwidth settings need Plex Pass. See [Plex's bandwidth guide](https://support.plex.tv/articles/227715247-server-settings-bandwidth-and-transcoding-limits/).
+
+**Direct Play** means Plex sends the file without converting it. It does not show that Plex treats your connection as local.
 
 ## When something needs attention
 

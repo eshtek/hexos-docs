@@ -10,7 +10,7 @@ dateCreated: 2026-09-21T21:29:04.000Z
 
 # Install media for VMs
 
-> **Info:** Virtual Machines is in beta. Everyone can use it. Beta means we are still finishing it, so screens may change and you may find a rough edge. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Beta means we are still finishing it, so screens may change and you may find a rough edge. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 Install media are the ISO files a VM boots from: an operating system installer, a rescue disc, or a disc of drivers. HexOS keeps them in one place on your server, the **Install Media** location, and VMs can only boot ISOs stored there.

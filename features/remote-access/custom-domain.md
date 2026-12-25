@@ -70,6 +70,12 @@ Once your domain is verified, the apps you share answer only at their addresses 
 
 Copy each value with its copy button in the Command Deck. They are unique to your account. Most setups need only the `*` record.
 
+Leave **TTL** at your provider's default.
+
+### Can I use more than one domain?
+
+Each server can have one domain of its own, and every app on that server gets a name under it. A domain can belong to only one server. If you have two servers, each one can use a different domain.
+
 ### Type only the first part of the host
 
 The Command Deck shows the full name, such as `*.example.com`, but most providers add your domain to the host for you. Type only `*` (and `_acme-challenge` if the Command Deck shows that record). If you type the full name, the record ends up at `*.example.com.example.com` and we won't find it.
@@ -151,6 +157,8 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 - Name: `*`, and `_acme-challenge` if the Command Deck shows that record.
 - If you turned on **CNAME flattening** for all records, turn it off: a flattened record hides the CNAME we look for.
 - An older SSL setup can leave `_acme-challenge` TXT records behind that don't always appear in the dashboard. To check, look up the TXT records for `_acme-challenge.example.com` with a DNS lookup tool. See [One certificate for all your apps](#one-certificate-for-all-your-apps) for what to do with them.
+- Cloudflare can warn that your root domain (`example.com`) has no address record. HexOS does not need one: your app names come from the `*` record. Add a root record only if you want `example.com` itself to open a website.
+- You may not see a **Flatten** switch on a record. Cloudflare offers it only on paid plans, and you do not need it for HexOS Anywhere.
 - Changes take effect within about 5 minutes.
 
 [Cloudflare: wildcard DNS records](https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/) · [Proxy status](https://developers.cloudflare.com/dns/proxy-status/)

@@ -172,6 +172,27 @@ A network share is how your computer reaches a folder. Your files can still be t
 ![Start button for an imported app](/complete-setup/imported-app-start.png){.medium .framed}
 </details>
 
+## Common questions
+
+### Can I move to a smaller boot SSD?
+
+Do not count on swapping in a smaller drive with the installation on it. ZFS refuses a replacement drive that is too small for the pool. Instead, install HexOS on the smaller drive and restore your settings with the steps on this page. The new drive must meet the [system requirements](/getting-started/overview#system-requirements).
+
+Before you start, [save your TrueNAS configuration and encryption keys](/troubleshooting/migrating/import-existing-pools#exporting-truenas-configuration-and-keys). The configuration file does not contain your files.
+
+> **Danger:** Keep a separate backup of your files. Do not erase or reuse the old boot drive until you have checked your files, apps and virtual machines on the new one. Using the old drive for storage erases it.
+{.is-danger}
+
+### Why does HexOS say the server is healthy when the boot pool is degraded?
+
+The **Server is healthy** line on the Activity card checks things such as your storage pools, their drives and temperatures. It does not check the boot pool, which is the storage that HexOS starts from. A degraded pool can keep working, but it has a problem.
+
+To check the boot drive, open **Settings** > **Health & Capabilities**, click **Run diagnostics** and read the **Boot drive** result. To see whether ZFS knows of damaged files, see [Check the boot drive for checksum errors](/features/storage#check-the-boot-drive-for-checksum-errors). **No known data errors** does not prove that the drive is healthy.
+
+### What if TrueNAS says there is no space left on the device?
+
+This message means something could not be saved because the space it needed was full. The message alone does not tell you the cause. Do not reinstall, and do not delete files to make room until you know what is full. Take a photo of the message and contact [HexOS support](mailto:support@hexos.com). If TrueNAS still opens, check **System** > **Boot** to see how full the boot pool is.
+
 ## Prepare for next time
 
 [Save your TrueNAS configuration and encryption keys](/troubleshooting/migrating/import-existing-pools#exporting-truenas-configuration-and-keys). Include the **Password Secret Seed** and store the backup securely away from the server. Keep a separate backup of your files too.

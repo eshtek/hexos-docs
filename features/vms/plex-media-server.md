@@ -10,7 +10,7 @@ dateCreated: 2026-10-07T00:00:00.000Z
 
 # Plex Media Server VM
 
-> **Info:** Virtual Machines is in beta. Everyone can use it. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues at the end of this page. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues at the end of this page. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 Plex Media Server is in the VM catalog under **Appliances**. HexOS sets up a small VM that runs Plex and reads the media in your HexOS folders. You do not need to install anything inside the VM.

@@ -53,6 +53,17 @@ Best practice is to:
 2.  Verify they still work
 3.  Try to copy a small set of files to be sure the data is accessible.
 
+## Can I import a pool from a newer TrueNAS version?
+
+Not always. A newer version can turn on ZFS pool features that an older version does not know. An older version may then refuse to import the pool, or open it only for reading. The TrueNAS version in the HexOS installer can be older than the one you use now.
+
+Before you install HexOS over TrueNAS, compare the two versions. If yours is newer, keep your current system and ask [HexOS support](mailto:support@hexos.com) first. Encrypted data also needs its original key or passphrase, as described [below](#download-keys-for-encrypted-datasets).
+
+> **Danger:** Keep a separate backup of your data before you change the installation.
+{.is-danger}
+
+See the [OpenZFS pool features](https://openzfs.github.io/openzfs-docs/man/master/7/zpool-features.7.html).
+
 ## Process
 
 1.  Export TrueNAS configuration
