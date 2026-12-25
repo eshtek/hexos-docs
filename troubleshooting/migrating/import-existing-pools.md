@@ -897,7 +897,7 @@ Click **Restore folders**. In the dialog, encrypted folders that are locked show
 - A folder with a passphrase asks for it. Typing it selects the folder.
 - A folder encrypted with a key file made in TrueNAS **Cannot be restored** here, because its key was stored on the previous system. Unlock it in TrueNAS first, as described in "Import keys for encrypted data and set up SMB share (if necessary)" above.
 
-Then click **Restore**. The dialog says: "HexOS gives each restored folder the permissions it needs to be shared. Files and folders inside keep the permissions they had on the previous system. If your computers can't open them, use Repair access on the folder." Set each folder's access afterwards. [Repair access to a folder](/features/folders/repair-access) explains how to fix files your computers can't open.
+Then click **Restore**. The dialog says: "HexOS gives each restored folder the permissions it needs to be shared. Files and folders inside keep the permissions they had on the previous system. If your computers can't open them, use Check access on the folder." Set each folder's access afterwards. [Repair access to a folder](/features/folders/repair-access) explains how to fix files your computers can't open.
 
 <details>
 <summary> Restore folders dialog with encrypted folders </summary>

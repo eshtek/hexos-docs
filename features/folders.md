@@ -193,7 +193,7 @@ A hard link makes one file appear in two places without using extra space. Hard 
 
 ## Repair access
 
-If your computers can't open a folder or some of the files in it, but HexOS shows the files are there, the folder's info panel offers **Repair access**. See [Repair access to a folder](/features/folders/repair-access).
+If your computers can't open a folder or some of the files in it, but HexOS shows the files are there, the folder's info panel offers **Check access**, which opens the repair. See [Repair access to a folder](/features/folders/repair-access).
 
 ## Shared copies
 
