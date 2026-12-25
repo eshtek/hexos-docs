@@ -28,6 +28,18 @@ The Folders screen shows your folders, not their contents. To look inside one, c
 
 To make a folder, see [How to create a new folder](/features/folders/create-a-new-folder).
 
+### Datasets from TrueNAS
+
+TrueNAS stores files in datasets, and each HexOS folder is a dataset that is shared on your network. If you made a dataset in TrueNAS and did not share it, the Folders screen shows it after your folders, with **TrueNAS dataset on** and the name of its pool.
+
+- Click the dataset to look at its files. You cannot change or download files there.
+- Showing a dataset does not share it and does not change its files or permissions.
+- **Locked** means that the dataset is encrypted and locked. Unlock it in TrueNAS to see its files.
+- **Not mounted** means that TrueNAS has not made its files available.
+- The Folders screen does not show the storage that TrueNAS and HexOS use for apps, virtual machines and backups, or a dataset inside another dataset. Open the outer dataset to find the inner one. If the inner one is locked, it looks empty.
+
+To use a dataset as a HexOS folder, [create a new folder](/features/folders/create-a-new-folder) with exactly the same name on the same pool. The files stay in place, and HexOS shares the folder with the access you choose.
+
 ## Folder permissions
 
 ### Permission types
