@@ -59,6 +59,8 @@ Your server and your VM have different addresses. An address shown as four numbe
 
 On some network setups, the VM cannot reach its own server at the address your other computers use. It can still reach other devices or the internet. The **Address inside this VM** value provides an address to try for the server's shared folders.
 
+When the server has VMs and no network bridge, HexOS adds a small network connection on the server so its VMs can reach it. **Address inside this VM** is that connection's address. Your router may list it as a device named `hexos-vm-gateway-` followed by six characters. This device is part of HexOS, not an unknown device on your network.
+
 This extra address is for the server's VMs. On a separate computer, use the server's normal address for shared folders and apps. An app installed on the server should not be opened through **Address inside this VM** from another computer on your network.
 
 To connect to the VM itself, use its **IP Address** or **Web UI** link. The [VM console and remote access guide](/features/vms/remote-access#reaching-a-vm-through-a-vpn) explains how this differs from reaching the server.

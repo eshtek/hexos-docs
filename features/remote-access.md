@@ -14,9 +14,12 @@ HexOS Anywhere gives an app on your server its own web address, such as `https:/
 
 You choose which apps get an address. Every other app, and the rest of your server, stays reachable only at home.
 
+> **Info:** This guide is for a server that runs HexOS. For Unraid, umbrelOS, ZimaOS or any other system, see [HexOS Anywhere on other systems](/features/remote-access/standalone).
+{.is-info}
+
 ## How it works
 
-1. A visitor opens your app's address. It leads to our relay, not to your home.
+1. A visitor away from home opens your app's address. The visit goes through our relay.
 2. The relay passes the visit on to your server over a private, encrypted link. It doesn't decrypt anything: the connection stays encrypted from the visitor's browser all the way to your server.
 3. Your server holds the certificate for the address. It shows the sign-in page and decides who gets in.
 4. A visitor who gets in reaches the app's own web page, just as they would at home.
@@ -172,7 +175,7 @@ To turn **Host Network** off for an app:
 
 ### Change an address
 
-Click **Edit address** next to the address, type a new name, and click **Save**. Use lowercase letters, numbers and hyphens. Press Escape to keep the old name.
+If the app already has several addresses, the **Anywhere** tab shows a section for each one. Find the address you want to change. Click **Edit address** next to it, type a new name, and click **Save**. Use lowercase letters, numbers and hyphens. Press Escape to keep the old name.
 
 <details>
 <summary> Editing an address </summary>
@@ -193,7 +196,7 @@ Uninstalling an app turns its address off too. If you install the app again and 
 
 ## Sign-in
 
-With **Require sign-in** on, anyone who opens the address in a browser sees our sign-in page first. They enter your server's password or PIN code, and then they reach the app. If the app has a login of its own, it still asks for it.
+With **Require sign-in** on, a visitor opening the address through the relay sees the Anywhere sign-in page if their browser hasn't already signed in. They enter your server's password or PIN code, and then they reach the app. If the app has a login of its own, it still asks for it.
 
 - **One password or PIN code for the whole server.** Every app with sign-in on asks for the same one. A password has at least 8 characters. A PIN code has exactly 6 digits.
 - **Signed in for 30 days.** A browser that signs in stays signed in on that address for 30 days. Each address is separate: signing in to Jellyfin doesn't sign you in to Immich.
@@ -223,7 +226,7 @@ When you turn sign-in back on, the Command Deck asks you to confirm, because TV 
 
 ## TV and phone apps
 
-Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-in page. The first time one connects to an address with sign-in on, we turn it away, and it waits for you to approve it.
+Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-in page. Neither can the Plex app for Windows, Mac and Linux. The first time one connects to an address with sign-in on, we turn it away, and it waits for you to approve it.
 
 1. You get a notification, such as "A device is waiting to use Jellyfin". Click **Review devices**.
 
@@ -245,9 +248,27 @@ Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-i
 
 Approve only a device you just tried to connect. If you don't recognize one, click **Ban**. A device you leave waiting is dropped after 7 days.
 
+If the request says **Applies to this app session**, approve the phone you just signed in on. It can then use Wi-Fi or cellular. A second phone needs its own approval, even if it uses the same account. If the phones look alike, finish connecting the first before signing in on the second.
+
+After you approve a phone, ask the person to close and reopen the app. Some apps, such as Immich for Android, finish setting up only when they start again.
+
+<details>
+<summary> Two Immich sessions in the Anywhere tab </summary>
+
+![An Immich phone waiting for approval above another approved phone](/features/remote-access/anywhere-session-approval.png){.medium .framed}
+</details>
+
+If the row says **Applies to all devices using this app login**, approval covers every client using that credential. Removing that approval affects those clients together.
+
+If a row says **Open the app again to request approval for its current sign-in**, HexOS can't tell which sign-in the request belongs to, so you can't approve it. Ask the person to close and reopen the app, then approve the new sign-in that shows up under **Waiting for approval**.
+
+If the request shows none of these lines, two phones of the same model, with the same app, on the same Wi-Fi look alike to HexOS. After you approve one, the other may connect for up to a day while it is still listed under **Waiting for approval**. Approve it too, so it keeps working away from home and after that day.
+
 Once approved, the device works from any network. An approval covers one app: a TV you approved for Jellyfin still needs approval for Plex.
 
-Some apps show our sign-in page inside the app. Signing in there is enough: the device gets in without a separate approval, and it is listed as **Signed in**.
+If you use Moonfin with Remux from the TrueNAS app catalog, leave **Require sign-in** on. Enter the full Remux Anywhere address in Moonfin and try to sign in. In the Command Deck, open the **Anywhere** tab for Remux and approve the device you just used. Then try signing in to Moonfin again with your Remux username and password.
+
+Some apps show the Anywhere sign-in page inside the app. If Anywhere recognizes the device and grants it access through that sign-in, its entry says **Signed in**.
 
 With sign-in off, TV and phone apps go straight to the app and need no approval.
 
@@ -261,6 +282,7 @@ Some phone and computer apps can't wait for approval. We turn them away, and the
 - Apps for Navidrome, such as Narjo, Substreamer and other Subsonic apps
 - Apps for Kavita and Paperless-ngx made by other developers
 - The Nextcloud apps (see [A Nextcloud phone app can't connect away from home](#a-nextcloud-phone-app-cant-connect-away-from-home))
+- The Bitwarden desktop app and the Bitwarden browser extension (read [Bitwarden on a computer](#bitwarden-on-a-computer) before you turn off sign-in for Vaultwarden)
 
 To use one of these apps away from home, turn off **Require sign-in** for the app it connects to:
 
@@ -298,18 +320,40 @@ To use it away from home, turn off **Require sign-in** for Jellyfin:
 
 Jellyfin still asks for its own username and password, so use a strong password for every Jellyfin user. Read the warning in [Turning sign-in off](#turning-sign-in-off) before you do this.
 
+### Bitwarden on a computer
+
+The Bitwarden apps for Android and iOS wait for approval like other devices. The Bitwarden desktop app and the Bitwarden browser extension can't. They never show up under **Waiting for approval**. With **Require sign-in** on, the desktop app can't connect to Vaultwarden's HexOS Anywhere address.
+
+The browser extension can connect only while the browser it is installed in is signed in to Vaultwarden's HexOS Anywhere address. When that sign-in ends, the extension can't connect until you sign in again in the browser. Some browsers keep an extension apart from the sign-ins of the pages you open, and there the extension can't connect at all.
+
+On a computer away from home, you have two choices:
+
+- Keep **Require sign-in** on. Open Vaultwarden's HexOS Anywhere address in your browser, sign in, and use the Vaultwarden web vault there.
+- Turn off **Require sign-in** for Vaultwarden if you need the Bitwarden desktop app. Open Vaultwarden from your dashboard, click its **Anywhere** tab, and turn off **Require sign-in**. Then enter Vaultwarden's HexOS Anywhere address as the server address in the desktop app.
+
+> **Warning:** With **Require sign-in** off, anyone who knows the address can reach Vaultwarden. Unless new account sign-ups are turned off in Vaultwarden, a stranger can create an account on your server. Turn off new sign-ups first. Give every Vaultwarden user a strong master password and turn on two-step login. Read [Turning sign-in off](#turning-sign-in-off) before you do this.
+{.is-warning}
+
 ### Manage your devices
 
-**Settings** > **Anywhere** > **Devices** lists every device in three groups: **Waiting for approval**, **Devices** you let in, and **Banned**.
+**Settings** > **Anywhere** > **Devices** shows the access requests, approvals and bans saved for this server. **Waiting for approval** comes first. Below it, each app has its own list of devices that have access or are banned. An app's **Anywhere** tab shows the entries for that app's selected web address.
 
 <details>
-<summary> Anywhere devices list </summary>
+<summary> A waiting phone and approvals grouped by app </summary>
 
-![settings-devices.png](/features/remote-access/settings-devices.png){.medium .framed}
+![A phone waiting for Immich approval above the saved approvals for Immich and Plex](/features/remote-access/settings-devices.png){.medium .framed}
 </details>
 
 
-- **Remove** takes a device's access away. It waits for you again the next time it connects.
+A saved approval can still appear after the app disconnects. For current sessions, check the app's own activity or sessions screen, if it has one. For example, the Plex Dashboard shows current streams under **Now Playing**. [Plex Dashboard guide](https://support.plex.tv/articles/200871837-status-and-dashboard/)
+
+**Why can a phone connect without appearing here?** On cellular, a browser can sign in with your Anywhere password or PIN code and open the app. The browser keeps a cookie for that address. That sign-in alone doesn't add a row. The Plex app on the same phone can ask for approval separately. The phone can appear again for another app. Some apps, such as Immich, can also ask again after a fresh sign-in on that phone.
+
+When **Require sign-in** is off, a visit doesn't create an approval request. At home, a direct connection can skip Anywhere sign-in and leave the list unchanged. An app that still requires approval at home can appear here. Devices on home Wi-Fi that connect through the relay follow the same rules as visitors away from home. See [TV and phone apps](#tv-and-phone-apps) for clients that can ask for approval.
+
+**Can I sign out one browser here?** The Devices list has no control for ending one browser's Anywhere session. Changing the server's Anywhere password or PIN code ends all Anywhere browser sessions on that server. It also ends access granted through **Signed in**. Approvals you granted yourself stay in place. **Remove** or **Ban** lets you withdraw a listed approval separately. See [Sign-in](#sign-in).
+
+- **Remove** takes away the selected app approval. A supported app can ask for access again.
 - **Ban** turns a device away for good. It isn't told it's banned, and it doesn't show up as waiting again.
 - **Unban** lets a banned device ask to connect again.
 
@@ -318,6 +362,8 @@ Remove and Ban are in the menu next to a device you let in.
 ## Limit where visitors come from
 
 **Settings** > **Anywhere** > **Security** has two more ways to keep visitors out. Both apply to every address on the server, and to your Command Deck address. The relay checks them before a visitor reaches your server.
+
+On a server that doesn't run HexOS, they are **Settings** > **Geo-restrictions** and **Settings** > **Blocked IP addresses** on the Anywhere page.
 
 - **Geo-restrictions.** Click **Select regions**, choose the regions you and your people connect from, and click **Apply**. From then on, only those regions can reach your apps. Everyone else is turned away, and that includes you when you travel somewhere else. To take a region off the list, click the X on its chip. With no regions listed, every region can connect. You can list up to 50.
 
@@ -331,7 +377,7 @@ Remove and Ban are in the menu next to a device you let in.
 
 Regions follow where the relay thinks a visitor's internet address is. A visitor using a VPN can appear to be somewhere else.
 
-A change stops new connections. A device that is already connected stays connected until it reconnects. To turn a device away at once, ban it in the **Devices** tab.
+A change stops new connections. A device that is already connected stays connected until it reconnects. A listed app device can be banned in the **Devices** tab. For a browser without an entry, see [Manage your devices](#manage-your-devices).
 
 ### What a blocked visitor sees
 
@@ -343,8 +389,18 @@ When your apps open from home but not from somewhere else, check your Geo-restri
 
 When Geo-restrictions turn visitors away, HexOS tells you. The alert shows in the app's **Anywhere** tab, in **Settings** > **Anywhere**, and in the notifications under **Needs attention**. It names the app and the country, for example "Geo-restrictions blocked at least 12 connections to Immich from United States."
 
+Open the notification bell and click **Notifications**. Under **Needs attention**, click **View** on the alert for your app.
+
 <details>
-<summary> A blocked region alert </summary>
+<summary> View a blocked region alert in Notifications </summary>
+
+![View link on a blocked region alert](/features/remote-access/blocked-region-notification.png){.medium .framed}
+</details>
+
+**View** opens the installed app's **Anywhere** tab. If HexOS is still loading the app list or the app is no longer installed, **View** opens **Settings** > **Anywhere** > **Overview**, where you can review the same alert. Opening the alert leaves your country restrictions in place.
+
+<details>
+<summary> Blocked region alerts in Anywhere Overview </summary>
 
 ![geo-alert-overview.png](/features/remote-access/geo-alert-overview.png){.medium .framed}
 </details>
@@ -425,7 +481,7 @@ If you run your own reverse proxy, you can serve the Command Deck from it instea
 
 ## Good to know
 
-- **Speed.** Each server's HexOS Anywhere traffic is limited to 10 Mbit/s in each direction, because every visit crosses a relay that all owners share. Large downloads and very high-quality video can be slower than at home.
+- **Speed.** Visits through the relay share your server's speed limit. The default is 10 Mbit/s in each direction. A direct connection at home uses your home network's speed. Large downloads and very high-quality video can be slower than at home.
 - **VPN.** An app whose internet traffic goes through a VPN can have a HexOS Anywhere address too. Visits still reach it.
 - **Plain http.** A visitor who types an address with `http://` is sent on to `https://`.
 - **One set of rules per server.** The sign-in, the regions and the blocked addresses belong to the server. There are no separate passwords or rules for each app.
@@ -447,12 +503,14 @@ When an address needs attention, we try again every few minutes on our own. To t
 
 | You see | What to do |
 |---|---|
+| **This address has conflicting settings. Contact HexOS support to recover it.** | Keep the address and its sign-in settings as they are. Tell [HexOS support](mailto:support@hexos.com) which app and server show the message. |
 | The relay could not be updated | Wait a few minutes, or turn **Anywhere** off and on in the app's **Anywhere** tab. |
 | The relay holds an entry for this address that this HexOS did not make | Choose another address, or contact support to have it released. |
 | Jellyfin on old-nas uses this address. Pick another. | Choose another name. A server you still own keeps its names, even while it's offline, until you unclaim it or change its address. |
+| **This app has multiple saved addresses. Contact HexOS support to rename one.** | Tell [HexOS support](mailto:support@hexos.com) which address you want to rename. |
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |
-| A TV or phone app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
+| A TV, phone or Plex desktop app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
 | Too many attempts. Try again in 15 minutes. | Wait 15 minutes, then sign in with the right password or PIN code. |
 
 ### An address that never finishes connecting
@@ -464,7 +522,28 @@ If it still says **Connecting** after a few hours:
 1. Check that your server is turned on and shows as online in the Command Deck. An address can't connect while its server is offline.
 2. Leave the **Anywhere** switch on. We keep trying on our own, and wait longer between tries each time one fails, so there's nothing to restart. Don't reinstall the app or HexOS.
 
-If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name. The badge doesn't show a reason in this case, so we need to look at it from our side.
+If HexOS saved the same app address more than once with the same settings, Anywhere uses one copy automatically. Your address and its sign-in setting stay the same. You can keep using your bookmark.
+
+If the app also had another name, an old public address might still be saved from a rename. Anywhere leaves that public address off until you choose to share it again.
+
+1. Open **Apps**, choose the app and click **Anywhere**.
+2. Find the public address you still use and turn on its switch. Anyone with that address can reach the app without signing in to Anywhere. Leave an old address off.
+
+<details>
+<summary> A public address paused during recovery </summary>
+
+![The public address has its own switch, which is off until you choose to share it again](/features/remote-access/anywhere-address-confirmation.png){.medium .framed}
+</details>
+
+If the saved settings disagree about which app to open or whether to ask for sign-in, Anywhere keeps that address closed and shows **Needs attention**. Other addresses can still work.
+
+<details>
+<summary> An app address with conflicting settings </summary>
+
+![Anywhere shows Needs attention for an app address with conflicting settings](/features/remote-access/anywhere-address-conflict.png){.medium .framed}
+</details>
+
+If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name and the affected app. Keep its address and sign-in settings as they are so support can check them.
 
 ### A Nextcloud phone app can't connect away from home
 
@@ -489,6 +568,8 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 > **Warning:** Phones and computers you set up with OpenCloud's home address stop syncing when you move it. Add the server to them again with the new address. Your files stay on the server and on your devices.
 {.is-warning}
 
+**Editing with a PIN.** If you need **Require sign-in** on both OpenCloud and Euro-Office, keep it on and edit documents at home using OpenCloud’s home address. With a PIN on both apps, you can get past the Anywhere PIN screen and still see “Access denied” in OpenCloud. OpenCloud can also fail to connect to Euro-Office. If you already moved OpenCloud to its Anywhere address, see **Going back** below before using the home address.
+
 1. Open OpenCloud from your dashboard and click its **Anywhere** tab.
 2. Turn on **Anywhere**, and wait until the badge reads **On**.
 3. Turn off **Require sign-in**. OpenCloud's apps sign in with OpenCloud's own sign-in, and ours blocks them. OpenCloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
@@ -499,12 +580,12 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 ![opencloud-anywhere-tab.png](/features/remote-access/opencloud-anywhere-tab.png){.medium .framed}
 </details>
 
-4. Click the **Customize** tab, then click **Run** next to **Use its Anywhere address**. OpenCloud restarts, which takes a minute or two.
+4. Click the **Customize** tab, then click **Run** next to **Enable Anywhere for OpenCloud**. OpenCloud restarts, which takes a minute or two.
 
 <details>
-<summary> Use its Anywhere address </summary>
+<summary> Enable Anywhere for OpenCloud after the action has run </summary>
 
-![opencloud-use-anywhere-address.png](/features/remote-access/opencloud-use-anywhere-address.png){.medium .framed}
+![Enable Anywhere for OpenCloud showing Done and Re-run](/features/remote-access/opencloud-enable-anywhere.png){.medium .framed}
 </details>
 
 5. Open OpenCloud with **Launch**. It now opens at its HexOS Anywhere address, at home too.
@@ -512,9 +593,9 @@ OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhe
 
 If you rename the address or turn **Anywhere** off later, OpenCloud follows on its own. Turning it off moves OpenCloud back to its home address.
 
-**Documents.** To open documents away from home, the office app linked to OpenCloud (ONLYOFFICE, Euro-Office or Collabora) needs its own HexOS Anywhere address too. Turn on **Anywhere** for the office app with **Require sign-in** off, then click **Run** next to **Use its Anywhere address** on OpenCloud again. Do the same if you rename the office app's address later. We suggest ONLYOFFICE or Euro-Office for this: they share a secret with OpenCloud. Collabora has no sign-in of its own, so its address is open to anyone who finds it.
+**Documents.** To open documents away from home, the office app linked to OpenCloud (ONLYOFFICE, Euro-Office or Collabora) needs its own HexOS Anywhere address too. Turn on **Anywhere** for the office app with **Require sign-in** off, then click **Run** next to **Enable Anywhere for OpenCloud** on OpenCloud again (**Re-run** if it already shows **Done**). Do the same if you rename the office app's address later. We suggest ONLYOFFICE or Euro-Office for this: they share a secret with OpenCloud. Collabora has no sign-in of its own, so its address is open to anyone who finds it.
 
-**Speed.** Every visit to the Anywhere address crosses our relay, at home too, so OpenCloud is limited to 10 Mbit/s each way (see [Good to know](#good-to-know)). For full speed at home, set up a [direct connection at home](/features/remote-access/direct-connection): devices at home then reach the same address straight at your server.
+**Speed.** OpenCloud uses your server's relay speed limit when the connection goes through the relay (see [Good to know](#good-to-know)). For full speed at home, set up a [direct connection at home](/features/remote-access/direct-connection): devices at home then reach the same address straight at your server.
 
 **Going back.** To use OpenCloud at home only, click **Run** next to **Use its home address** on the **Customize** tab. Do this also when HexOS Anywhere stops for your server, for example when your license ends: the Anywhere address then stops working, and OpenCloud would open nowhere until it is back on its home address.
 

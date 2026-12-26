@@ -10,13 +10,33 @@ dateCreated: 2026-11-04T00:00:00.000Z
 
 # Local access to your server
 
+## Which sign-in should I use?
+
+**If you're setting up HexOS for the first time, use your HexOS account.** Open [deck.hexos.com](https://deck.hexos.com) and sign in with the email address you used to buy HexOS. This is the account that holds your server license.
+
+Once your server is set up, you can also open its own Command Deck on your home network. If you see two buttons, **Sign in with HexOS** uses your HexOS account. **Sign in with TrueNAS** uses the administrator username and password for that server. Both open the HexOS Command Deck. Some choices depend on which account you used.
+
+| What you want to do | HexOS account | TrueNAS administrator |
+| --- | --- | --- |
+| Manage storage, folders and installed apps on this server | Yes | Yes |
+| Encrypt a new folder with a passphrase you choose | Yes | Yes |
+| Let HexOS generate the key for a new encrypted folder | Yes, when managed encryption is available and the server can reach HexOS Cloud | Passphrase only |
+| Choose the default folder for downloads or media in **Settings** > **Locations** | Yes, once a pool is available | Requires a HexOS sign-in |
+| Add a server to your account or manage a license | Yes | Requires a HexOS sign-in |
+
+Your server's license still applies with either sign-in. The **Direct** badge describes how your browser connects to the server. You can see it while signed in with your HexOS account.
+
+**Already signed in?** If the new-folder wizard goes straight to **Encryption password**, or **Locations** takes you back to the dashboard, open [deck.hexos.com](https://deck.hexos.com) in a new tab and choose the same server using your HexOS account. You can leave the local tab open. Switching accounts keeps your pools and folders in place.
+
+## How local access works
+
 Your server has an address of its own on your home network. When the Command Deck talks to your server at that address, your files and pages stay on your own network instead of travelling through the internet, which is faster.
 
 When you open the Command Deck at [deck.hexos.com](https://deck.hexos.com), it checks whether your browser can reach that address. When it can, the deck stays where it is and loads your server's pages straight from the server. A purple **Direct** badge appears beside your server's name at the top, and uploads and downloads in the file browser work.
 
 ![The Direct badge beside the server's name](/local-access/server-dropdown-on-your-network.png)
 
-When the check does not succeed, no badge shows and everything keeps working through HexOS Cloud, a little slower. A check that does not succeed does not mean the address is unreachable: your browser may simply not allow the deck to look for your server. You can still open the address yourself.
+When the check does not succeed, no badge shows and everything keeps working through HexOS Cloud, a little slower. You do not need to update anything to get local access. The usual causes are a browser that blocks the check, or a router with DNS rebind protection turned on. To tell which one it is, open [deck.hexos.com](https://deck.hexos.com) in another browser. If the **Direct** badge shows there, the first browser is blocking the check. If it does not, see [DNS rebind protection](/troubleshooting/dns-rebind-protection). A check that does not succeed does not mean the address is unreachable: your browser may simply not allow the deck to look for your server. You can still open the address yourself.
 
 ## Find your server's local address
 

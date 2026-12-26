@@ -52,6 +52,7 @@ We know about these and are working on fixes. This list changes as fixes ship.
 - **HexOS has no snapshot choice right now.** New VMs get no daily snapshots. Systems from the catalog get one snapshot of the fresh install. Meanwhile, take and restore snapshots in TrueNAS. See [Storage and snapshots](/features/vms#storage-and-snapshots).
 - **The Plex Media Server page does not say which folders it can read.** The VM gets read access to your Media, Movies, Shows, Music, Photos and Videos folders, but only the **Review** step says so. Meanwhile, read the **Review** step before you click **Create VM**. See [Plex Media Server VM](/features/vms/plex-media-server).
 - **A server offline for a long time hides VMs on its own deck.** See [When your server is offline](/features/vms#when-your-server-is-offline).
+- **Some servers allow only one virtual CPU per VM.** See [One virtual CPU per VM](/features/vms/one-cpu-limit).
 - **VM setup: a step that failed reads "Skipped".** It looks the same as a step you skipped. See [VM setup known issues](/features/vms/vm-setup#known-issues).
 - **VM setup: Run setup on a Plex VM can do nothing.** If **Sign in to Plex** was off when you installed it, there is nothing for **Run setup** to do, and you cannot turn the sign-in on later. See [VM setup known issues](/features/vms/vm-setup#known-issues).
 - **VM setup: Retry on the media scan row always fails.** See [VM setup known issues](/features/vms/vm-setup#known-issues).
@@ -154,6 +155,8 @@ See [Install media for VMs](/features/vms/installation-media).
 </details>
 
 **Account.** The **Username** and **Password** you will sign in to the VM with for the first time, and **Confirm password**. Passwords need at least 8 characters. Linux systems also take an **SSH public key (optional)**. On Linux servers it can replace the password. You can add more users later from inside the VM. A few systems come with a built-in account, so they ask for a password but no username. Appliances skip this step.
+
+For a new Linux Mint or Zorin OS VM, add your public key here if you want to sign in over SSH. HexOS installs the SSH server during setup. Connect to the VM's **IP Address** with the username you chose and the matching private key. Keep the private key on your computer. SSH on the VM then accepts keys only, for every user, so a password won't work over SSH. If you lose the key, sign in from the VM's [console](/features/vms#the-console) instead. If you leave the field empty, HexOS skips SSH setup.
 
 <details>
 <summary> Account </summary>
@@ -419,7 +422,7 @@ The **Options** tab has:
 - **Start automatically with the server**
 - **Show on dashboard**
 - **Virtual display**: the screen the browser console shows. Turn it off when a graphics card handed to this VM drives a monitor, so the VM has only that screen. It comes off the next time you stop or start the VM from HexOS. With the virtual display off, **Console** is not offered.
-- **Nightly copy**: where HexOS offers it, whether HexOS copies this VM's disk to another pool every night. See [App backups](/features/storage/app-backups#virtual-machines).
+- **Nightly copy**: where it appears, this shows the saved choice and whether the nightly copy is running. Changes to this choice are on hold. See [App backups](/features/storage/app-backups#virtual-machines).
 - **Advanced settings in TrueNAS**, shown with Expert Mode on, for anything HexOS does not offer
 
 <details>
@@ -525,5 +528,7 @@ If your server has not reached HexOS in the last 30 days, or has not reached it 
 | Run Plex Media Server as a VM | [Plex Media Server VM](/features/vms/plex-media-server) |
 | Add folders from another pool to Plex | [Add folders to a Plex VM](/features/vms/shared-folders) |
 | Use a VM's screen from my phone | [Using a VM's console from a phone or tablet](/features/vms/console-on-a-phone) |
-| Keep a nightly copy of a VM | [App backups](/features/storage/app-backups#virtual-machines) |
+| Check an existing nightly copy of a VM | [App backups](/features/storage/app-backups#virtual-machines) |
 | Bring VMs back after the apps drive fails | [When the apps drive fails](/features/storage/apps-drive-failed#step-4-restore-your-apps) |
+| Move a PDF and reader preferences to a Windows VM | [Move PDF reader settings to a fresh Windows VM](/features/vms/windows-vm-transfer) |
+| Find answers to common questions | [Virtual Machines questions and answers](/features/vms/questions) |

@@ -18,9 +18,9 @@ The memory test in HexOS runs [Memtest86+](https://memtest.org), licensed under 
 
 | | |
 | --- | --- |
-| Version | 9.00-hexos.6 |
-| Source code | [memtest86plus-9.00-hexos.6-source.tar.gz](https://downloads.hexos.com/memtest/memtest86plus-9.00-hexos.6-source.tar.gz) |
-| SHA-256 | `01836ce49ff04451f8314d0789e68fd85444b12f5a6322089c42ad75a102d5cb` |
-| Repository | [github.com/eshtek/memtest86plus](https://github.com/eshtek/memtest86plus), tag `v9.00-hexos.6` |
+| Version | 9.00-hexos.7 |
+| Source code | [memtest86plus-9.00-hexos.7-source.tar.gz](https://downloads.hexos.com/memtest/memtest86plus-9.00-hexos.7-source.tar.gz) |
+| SHA-256 | `dae39f375bee263e53708085a4a840a2c829085bdba6242f73939a8ccb9b4926` |
+| Repository | [github.com/eshtek/memtest86plus](https://github.com/eshtek/memtest86plus), tag `v9.00-hexos.7` |
 
-The archive is the output of `git archive v9.00-hexos.6` from that repository. The original, unmodified Memtest86+ is available from [memtest.org](https://memtest.org).
+The archive is the output of `git archive v9.00-hexos.7` from that repository. The original, unmodified Memtest86+ is available from [memtest.org](https://memtest.org).

@@ -61,5 +61,27 @@ Available on Windows 11 Pro and Enterprise.
 4. Double-click it, set it to **Disabled**, and click **Apply**.
 5. Restart your PC.
 
+## Windows cannot open any share
+
+If Windows cannot open any folder on your server, public or private, check these two things first.
+
+1. In the TrueNAS web interface, go to **System** > **Services**. Make sure **SMB** shows **Running** and **Start Automatically** is turned on.
+2. In the address bar of Windows File Explorer, enter `\\` followed by your server's IP address, for example `\\192.168.x.x`. If this works but the server's name does not, connect by IP address for now. The share is working, and the problem is with finding the server by name.
+
+## Windows cannot access shares on TrueNAS 26 beta
+
+If Windows cannot open SMB shares on a server running the TrueNAS 26 beta, try these steps in order. Stop when the connection works.
+
+1. In [Command Deck](https://deck.hexos.com), open **Folders** and make sure a local user account exists. Create a new test folder, set its **Access** to **Private** and assign it to that user. Try connecting to this folder.
+2. If Windows still shows an error, open the TrueNAS web interface and go to **System** > **Services** > **SMB**. Click the pencil icon to edit. Open **Advanced Settings**, change **Transport Encryption Behavior** from **Default** to **Desired**, and save.
+3. If sign-in still fails, go to **Credentials** > **Users** in TrueNAS and click **Edit** for the SMB user. Enter the user's password again and save.
+4. On Windows 11, open PowerShell as Administrator and run the command below. Restart Windows if the connection still fails.
+
+```
+Set-SmbClientConfiguration -RequireSecuritySignature $false
+```
+
+The warning at the top of this page about lowering SMB security also applies to this command.
+
 > **Help:** Still cannot connect after rebooting? Check that the folder is shared and that you are using the server's IP address, then ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}

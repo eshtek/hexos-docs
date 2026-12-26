@@ -114,6 +114,14 @@ HexOS's key line is in `~/.ssh/authorized_keys` in the home folder of the accoun
 
 When HexOS copies from a network share or from a drive plugged into your HexOS server, it doesn't change anything on the source. There is nothing to put back. You can unplug a drive once its last folder is finished or cancelled.
 
+Bring over opens a drive plugged into your HexOS server read-only and copies the folders you pick. It can read drives formatted as:
+
+- **Windows:** NTFS, exFAT or FAT32
+- **Mac:** APFS or HFS+
+- **Linux:** ext2, ext3, ext4, XFS or Btrfs
+
+It can't read encrypted drives, such as BitLocker, LUKS or encrypted APFS, or a drive that was part of a RAID array, LVM or a ZFS pool. A Mac drive with more than one volume of files isn't supported either.
+
 ### Cloud accounts
 
 HexOS has read-only access to your account until the last folder is finished or cancelled. If HexOS can't take its access back, check your HexOS server's internet connection and click **End access to {name}** again in **Settings** > **Bring over**.

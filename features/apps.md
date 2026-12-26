@@ -25,3 +25,5 @@ Install and manage applications on your HexOS server with multiple options to fi
 - Learn about [install scripts](/features/apps/install-scripts) for custom setups
 - [Contribute](/features/apps/install-scripts/contributing) your own app curations
 - Check which [graphics cards can run Local AI](/features/apps/local-ai-graphics-cards)
+- [**App Folders**](/features/apps/app-folders) - Choose where an app saves files.
+- [**Uninstall an app**](/features/apps/uninstall-an-app) - What uninstalling removes and what stays on your server.

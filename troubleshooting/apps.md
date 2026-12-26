@@ -1,6 +1,6 @@
 ---
 title: Application Troubleshooting Guide
-description: 
+description: Find help with installing, updating, and running apps in HexOS.
 published: true
 date: 2026-08-20T19:30:00.000Z
 tags: 
@@ -10,6 +10,8 @@ dateCreated: 2026-06-08T15:43:29.316Z
 
 # Application troubleshooting guide
 
+For short answers to questions people often ask, see [Common questions about apps](/troubleshooting/apps-common-questions).
+
 ## Installation
 
 - If installation fails once, try again immediately
@@ -18,6 +20,7 @@ dateCreated: 2026-06-08T15:43:29.316Z
     - If HexOS shows an unknown error you can find more details by entering TrueNAS and clicking the clipboard icon
 <details> 
 <summary> How to view the error in TrueNAS </summary>
+
 1. Log in to HexOS Deck and go to **Settings**
  
 2. Click the **TrueNAS** button
@@ -68,7 +71,34 @@ An app can show **Needs attention** even when TrueNAS says the app is **Running*
 
 ### If an app update fails
 
-Sometimes an update fails with an error like this:
+To find out why an update failed, open **Settings** > **Notifications** in HexOS. Click the failed update notice for your app. Its title starts with **Failed to upgrade** or **Automatic update failed for**, followed by the app name.
+
+<details>
+<summary>Find the failed update in Notifications</summary>
+
+![Failed Immich update in Notifications](/app-troubleshooting-guide/upgrade-validation-row.png){.medium .framed}
+
+</details>
+
+If the notice names a problem, follow the guidance it gives. If it says a setting was rejected, click **Show technical details**.
+
+<details>
+<summary>Open the error code for an app update</summary>
+
+![Failed app update with Show technical details](/app-troubleshooting-guide/upgrade-validation.png){.medium .framed}
+
+</details>
+
+The code **EINVAL** means TrueNAS rejected an input. If you need help, tell support the app name, the code and any setting name shown beside it.
+
+<details>
+<summary>Read the validation code</summary>
+
+![Expanded technical details showing EINVAL](/app-troubleshooting-guide/upgrade-validation-details.png){.medium .framed}
+
+</details>
+
+If the update reached the point where TrueNAS tried to start the app, you might see this error:
 
 `Failed 'up' action for 'sonarr' app. Please check /var/log/app_lifecycle.log for more details`
 
@@ -132,6 +162,7 @@ If the settings on an app were changed in TrueNAS you can use **Reset App Curati
 
 <details> 
   <summary> How to Reset App Curation </summary>
+
 1) Open the HexOS Deck application section
 
 2) Click the app
@@ -154,6 +185,7 @@ Motherboard changed: Try opening the app from HexOS Deck as your server IP addre
 GPU changed: Try disabling GPU pass-through and disable using a GPU in the application configuration to troubleshoot <br>
 <details> 
   <summary> How to turn off GPU pass-through </summary>
+
  1. Click the app in HexOS Deck
   
 2) Click the **options** button on the application info card
@@ -170,6 +202,7 @@ GPU changed: Try disabling GPU pass-through and disable using a GPU in the appli
 
 <details> 
   <summary> Immich </summary>
+
 ## Immich
 
 > **Warning:** Do not uninstall Immich as a troubleshooting step unless explicitly instructed to or you are planning to start again fresh
@@ -269,6 +302,7 @@ The model of the CPU in your server can be found by
 
 <details> 
   <summary> Model of GPU </summary>
+
 1. Log in to HexOS Deck and go to **Settings** 
   
 2) Click the **TrueNAS** button

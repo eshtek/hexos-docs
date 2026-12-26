@@ -44,6 +44,8 @@ Click **View all** in the bell, or open **Settings** > **Notifications**. The hi
 
 Click a tab to filter the history. **Mark all read** on this page marks the open unread messages as read. Running work is shown in the bell's **Jobs** tab; history is for reviewing earlier activity.
 
+A pool deletion notice can move to history automatically. If its outcome is unclear, see [Delete an extra pool](/features/storage#delete-an-extra-pool).
+
 ## Types of notification
 
 | Type | What to check |
@@ -54,4 +56,6 @@ Click a tab to filter the history. **Mark all read** on this page marks the open
 | Storage or hardware warning | Open the affected item and follow the relevant troubleshooting guide. |
 | Achievement | Read the message about the feature you used. |
 
-A drive health warning needs investigation. It does not by itself prove that the drive must be replaced. See [drive failure troubleshooting](/troubleshooting/drive-failure) for the checks and replacement guidance.
+When a drive’s own health report or a completed test confirms it needs replacement, HexOS emails the server owner. If a drive already reports a failure at upgrade and HexOS has no earlier healthy reading, it checks that drive again before sending the email. The message identifies the drive by model and serial number. Open **Storage** and match that serial number before replacing anything. A stable count of sectors the drive has already repaired does not trigger a replacement email.
+
+A message asking you to check a connection means HexOS saw errors and needs you to check the drive cable, its port, or the health of the pool. Keep the drive connected and back up important files if the pool has lost protection. It does not by itself prove that the drive must be replaced. See [drive failure troubleshooting](/troubleshooting/drive-failure) for the checks and replacement guidance.

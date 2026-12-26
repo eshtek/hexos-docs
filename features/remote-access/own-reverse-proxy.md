@@ -12,7 +12,7 @@ dateCreated: 2026-11-25T00:00:00.000Z
 
 If you already run a reverse proxy, such as Nginx Proxy Manager, Caddy, Traefik, Pangolin or a Cloudflare Tunnel, you can serve your server's Command Deck from it at an address on your own domain, such as `https://nas.example.net`. You sign in there with your HexOS account.
 
-> **Info:** This doesn't need HexOS Anywhere. Anywhere is only needed when HexOS serves the address through its own relay. If your proxy carries the traffic, the address is free on HexOS Lifetime.
+> **Info:** This doesn't need HexOS Anywhere. Anywhere is only needed when HexOS serves the address through its own relay. If your proxy carries the traffic, the address is free.
 {.is-info}
 
 You set the address up once in the Command Deck and prove the domain is yours with a TXT record. After that, signing in at the address works like signing in at deck.hexos.com.
@@ -91,6 +91,10 @@ Some proxies add their own sign-in, such as Pangolin's authentication, Cloudflar
 
 The simplest fix is to turn the proxy's sign-in off for this address. The Command Deck still asks for your HexOS account, so it stays protected. If you keep the proxy's sign-in, it has to let every request from a signed-in browser through, including `/api/` and the return from HexOS to `/auth/custom-callback`.
 
+### Over a VPN
+
+If your custom address shows a certificate warning over VPN, do not continue past the warning. The VPN may reach the server directly and bypass your HTTPS reverse proxy. Open the server's own `https://<server-id>.local.hexos.com:43705` address instead. The server has a certificate for that name, not for the domain your proxy serves. Your VPN must route to the server's local network. [Find your server's local address](/troubleshooting/local-access#find-your-servers-local-address). If the name does not resolve, check the DNS resolver used by your VPN and [DNS rebind protection](/troubleshooting/dns-rebind-protection). If your custom address still reaches your proxy over the VPN, you can keep using it.
+
 ### A domain you also use for HexOS Anywhere
 
 If you have verified a domain for HexOS Anywhere, a name on that domain is served through the HexOS relay, not your proxy. That name needs HexOS Anywhere. To use your own proxy without Anywhere, use a name on a different domain.
@@ -105,6 +109,7 @@ If you have verified a domain for HexOS Anywhere, a name on that domain is serve
 | An "HTTPS required" page | Your proxy connects to port `43706` without sending `X-Forwarded-Proto: https`. Add the header. |
 | The status went back to **Pending** | HexOS couldn't find a matching TXT record when it checked again. Make sure the record is still there and its value hasn't changed, then click **Re-check**. |
 | You land on your proxy's own sign-in page after the HexOS sign-in | See [A sign-in page in front of your proxy](#a-sign-in-page-in-front-of-your-proxy). |
+| A **Sign-in needs another try** page | If the button says **Return to** your server's name, use it and start again in the same browser window. Otherwise, open the Command Deck and find your server's address. If you switched between a normal and private window, use one window for the whole sign-in. |
 
 If none of these match, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz). Mention which proxy you use and which upstream port it points at.
 

@@ -18,6 +18,8 @@ To use it away from your home network, your browser needs a route to the server.
 
 A VPN can let you reach a VM's own address from another network. It must already be configured to carry traffic to your home network. The VM's firewall must allow the connection. HexOS does not configure your VPN or grant access to its users.
 
+When the server has VMs and no network bridge, HexOS adds a small network connection on the server, called the VM gateway, so the server and its VMs can reach each other. On the server it is named `mac-hexos-shim`, and TrueNAS does not list it on its network screen. It gets its own address from your router, which may list it as a device named `hexos-vm-gateway-` followed by six characters. If you add a network bridge, HexOS removes the VM gateway, because VMs on a bridge can already reach the server.
+
 On servers using HexOS's VM gateway, HexOS verifies the current IPv4 addresses of running guests. It adds a route so the server can reach each verified guest. This also helps a VPN running on the server forward traffic to that guest. HexOS keeps administrator-created routes intact. If another network interface already provides the route to a guest, HexOS leaves that route unchanged.
 
 Address verification can take time after a VM starts or its address changes. A guest that does not report an address or answer the network check may remain unreachable from the server. This automatic routing applies to IPv4 addresses on the server's local network. It does not configure IPv6 access or the return route required by a VPN that preserves remote clients' original addresses.

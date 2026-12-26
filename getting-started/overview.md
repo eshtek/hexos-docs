@@ -12,6 +12,8 @@ dateCreated: 2026-06-08T15:41:06.152Z
 
 Start by checking the hardware you want to use and deciding how to protect your files. Then follow the [installation guide](/getting-started/installation/InstallGuide) and [server setup guide](/getting-started/setup/CompleteSetup).
 
+You can [secure your HexOS account](/getting-started/setup/account-security) before installing a server.
+
 ## System requirements
 
 These are starting requirements for basic storage. Apps and Virtual Machines can need more memory, processor capacity or graphics hardware.
@@ -24,6 +26,9 @@ These are starting requirements for basic storage. Apps and Virtual Machines can
 | Data storage | At least one data drive, separate from the boot SSD. One drive has no redundancy. Two drives can form a mirror; start with at least three for an expandable RAIDZ pool. |
 | Installer | An 8 GB or larger USB drive that you can erase. |
 | Network | A supported wired network connection. |
+
+> **Info:** TrueNAS does not support WiFi at all, so a PCIe WiFi card cannot be configured. If your server cannot be wired to your router, use an Ethernet-to-Wi-Fi client bridge instead.
+{.is-info}
 
 These requirements follow the [HexOS hardware page](https://hexos.com/hardware). ARM processors are not supported. Virtual Machines require at least four processor cores; check the requirements for each VM before installing it.
 
@@ -39,6 +44,8 @@ The [TrueNAS hardware guide](https://www.truenas.com/docs/scale/25.10/gettingsta
 Check the processor, memory, network controller and storage connections before reusing or buying a computer. Meeting a minimum does not establish that every app will run well. Check the requirements of the apps you intend to install.
 
 For questions about a particular hardware configuration, include the exact part models when asking in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
+
+If HexOS staff prepare a parts list for you, see [Read a Hardware Advisor build](/features/hardware-advisor-builds) before ordering.
 
 ### Buy a prebuilt server
 
@@ -61,7 +68,7 @@ A pool combines drives. Its layout determines usable capacity, protection and th
 
 | Starting layout | Protection and growth |
 |---|---|
-| One data drive | No redundancy. Adding a mirror can add protection, not usable capacity. |
+| One data drive | No redundancy. You can add a drive to make it a mirror, which keeps your apps and data intact. The new drive must be the same size or larger. A mirror adds protection, not usable capacity. |
 | Two-drive mirror | Keeps duplicate data across two drives. An eligible mirror may offer a separate conversion to a three-drive pool when that feature is enabled. |
 | RAIDZ pool | Uses parity for drive-failure protection. Supported single-group layouts can add capacity through the pool's expansion action. |
 

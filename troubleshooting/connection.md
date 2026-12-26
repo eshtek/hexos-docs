@@ -29,6 +29,65 @@ Network connectivity problems after installation:
    - Check if your network uses static IP assignments
    - Verify network subnet and DHCP range
 
+## Server unavailable or unreachable
+
+If the server stopped starting after a TrueNAS update, see [Server did not come back after an update](/troubleshooting/start-after-update).
+
+If your server shows as unavailable or unreachable, or setup keeps showing **Looking for servers...** while you can open TrueNAS, check the service that connects it to HexOS. It is called `websocat`.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `sudo systemctl status websocat` and look for `active (running)`.
+3. If the service is not running, restart it with `sudo systemctl restart websocat`, then check the status again. If it still does not run, run `sudo python /usr/lib/python3/dist-packages/middlewared/scripts/vendor_service.py`, then check the status again. You can also start it with `sudo /usr/bin/start_vendor_service`.
+4. If it still does not run, or it shows `active (running)` but the server is still unavailable after a few minutes, run `sudo systemctl stop websocat`, then `sudo /usr/bin/start_vendor_service` again. This also clears an old copy of the service that blocks a new start, for example when the start reports `websocat.service` as already loaded.
+5. If the server is still unavailable, restart it. If that does not help, copy what the status command shows and send it to [HexOS support](mailto:support@hexos.com).
+
+> **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
+{.is-info}
+
+## High CPU load or fan noise from start_vendor_service
+
+`start_vendor_service` normally runs only once. For some users, a faulty IP change trigger restarts it again and again, which can cause high CPU load or fan noise.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `top` and check whether `start_vendor_service` is at the top of the list.
+3. If it is, click **System** > **General** > **Save Debug** and send the saved debug file to [HexOS support](mailto:support@hexos.com). Staff can review it.
+
+## Test network speed to your server
+
+TrueNAS includes a tool called `iperf3` that measures the network speed between your server and another computer.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `iperf3 -s`. The server now waits for a test.
+3. On another computer on the same network, install an `iperf3` client. Clients are available for download for Windows and macOS.
+4. On that computer, run `iperf3 -c <truenas-ip>`. Replace `<truenas-ip>` with your server's IP address.
+
+The client shows the speed it measured.
+
+## TrueNAS does not serve HTTPS because the default certificate is missing
+
+If the default self-signed certificate in TrueNAS has lost its private key or was removed, TrueNAS cannot serve HTTPS. You can create a new default certificate from the TrueNAS shell.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `midclt call certificate.setup_self_signed_cert_for_ui`. If it works, it prints `null` and creates a new certificate named `truenas_default`, or a numbered name such as `truenas_default_1`.
+3. In the TrueNAS GUI settings, set **GUI SSL Certificate** to that certificate and click **Save**.
+4. Accept the prompt to restart the web interface.
+
+If no restart prompt appears, switch **GUI SSL Certificate** to the original `truenas_default` certificate and click **Save**. Then switch back to the new certificate and click **Save** again.
+
+You may need to restart the whole server before HTTPS works again.
+
+## Turn off IPv6 autoconfiguration
+
+If IPv6 autoconfiguration on the TrueNAS network interface causes connection problems, you can turn it off in TrueNAS:
+
+1. Open TrueNAS and click **System** > **Network**.
+2. Under **Interfaces**, click the edit (pencil) icon on your network interface, for example `ens18`.
+3. Clear the **Autoconfigure IPv6** box and click **Save**.
+4. If TrueNAS asks for a default gateway, check the address shown and click **Register**. Close any error about not reaching the gateway.
+5. Click **Test Changes**, then click **Save Changes**.
+
+If TrueNAS shows a change still waiting, see [TrueNAS has network changes waiting](/troubleshooting/truenas-network-changes-waiting).
+
 ## Server discovery problems
 
 If deck.hexos.com can't find your server:

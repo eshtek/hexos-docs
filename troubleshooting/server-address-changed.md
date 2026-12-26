@@ -88,6 +88,15 @@ A folder you opened as a network drive on your computer keeps the old address.
 
 Some apps saved your server's address inside their own settings when HexOS installed them. Plex is one. See [Apps still use your server's old address](/troubleshooting/apps-old-server-address) to update them.
 
+### The HexOS app on your server
+
+If the local HexOS app is out of sync after the address changed, set the new address in the hexos app in TrueNAS.
+
+1. In TrueNAS, click **Apps**.
+2. Click the **hexos** app, then click **Edit**.
+3. Scroll to **LOCAL_LAN_IP** and enter your server's new address.
+4. Click **Update**.
+
 ## Keep the address from changing
 
 You can ask your router to give your server the same address every time. Routers call this an **address reservation**, a **DHCP reservation** or a **static lease**.

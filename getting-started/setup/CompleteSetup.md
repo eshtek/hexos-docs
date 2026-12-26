@@ -17,14 +17,16 @@ After installation, find your server, give it a name, assign a license, review i
 
 You need:
 
-- Your **HexOS email and password**.
-- The **admin password** you chose when you installed HexOS.
+- Your **HexOS account email and password** to sign in to the Command Deck.
+- The **TrueNAS administrator password** you chose during installation. The setup wizard asks for it after you find your server.
 - Your **server connected to your router** with a network cable.
 - A **computer on the same network** as your server.
 
 ## Log in to HexOS
 
-Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, and click **Sign In**. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
+**First-time setup requires your HexOS account.** Open [deck.hexos.com](https://deck.hexos.com) and sign in with the email and password you used to buy HexOS. If you see two buttons, click **Sign in with HexOS**. Do not choose **Sign in with TrueNAS** for setup. A TrueNAS sign-in cannot claim the server or assign its license.
+
+If you already signed in with TrueNAS, open [deck.hexos.com](https://deck.hexos.com) in a new tab and sign in with your HexOS account to continue. If you do not have an account yet, [sign up on the HexOS hub](https://hub.hexos.com/).
 
 <details>
 <summary> The sign in page </summary>
@@ -32,8 +34,7 @@ Go to [deck.hexos.com](https://deck.hexos.com). Enter your email and password, a
 ![log-in.png](/complete-setup/log-in.png){.medium .framed}
 </details>
 
-> **Info:** This is the email and password you used when you bought HexOS. It is not the admin password you chose when you installed HexOS.
-{.is-info}
+After setup, you can also use a TrueNAS administrator account for local server tasks. See [what each sign-in lets you do](/troubleshooting/local-access#which-sign-in-should-i-use).
 
 ## What every screen looks like
 
@@ -64,13 +65,22 @@ Each server that HexOS finds is one row:
 
 ### If your server does not show up
 
-Click **Having problems?**. It lists the things to check first. If your network is set up in a custom way, click **entering the server IP manually** and type your network's public IP address.
+Click **Having problems?**. It lists the things to check first.
 
-<details>
-<summary> Having problems </summary>
+If your computer is on a different network from your server, you can enter the public IP address of the server's network:
 
-![having-problems.png](/complete-setup/having-problems.png){.medium .framed}
-</details>
+1. In **Having problems?**, click **entering the server IP manually**.
+2. Type the public (WAN) IP address of the network your server is on, then click **Continue**. A private address, such as 192.168.1.10, is not accepted.
+3. Sign in with the server's TrueNAS administrator account. For a regular HexOS install, that's the `truenas_admin` password. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog** and type the account name too.
+4. Click **Find my server**. After a few seconds, HexOS opens the next step for the server that accepted your sign-in, with the password already filled in.
+
+If no server matches, HexOS shows one message for every case: a wrong password, a wrong address and no server at that address all look the same. HexOS also shows that message when more than one unclaimed HexOS server shares the address. In that case, or if your network is set up in a custom way, use the server's ID instead:
+
+1. In the same window, click **Use server ID instead**.
+2. Open TrueNAS in your browser and sign in. Click **System** > **Shell** and run `sha256sum /etc/hostid`.
+3. Copy only the first 64 characters of the output, the letters and numbers before the space.
+4. Paste them into **Server ID**. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog**.
+5. Click **Continue to sign in**.
 
 If HexOS cannot look for servers at all, the card says **We could not look for servers. Check this device's internet connection.** Check the internet connection of the computer you are using, then click **Try again**. While this message shows, the buttons on the server rows, such as **Claim**, cannot be clicked.
 
@@ -127,6 +137,9 @@ After claiming the server, review the license shown for it. If a suitable licens
 
 ![license.png](/complete-setup/license.png){.medium .framed}
 </details>
+
+> **Info:** The Personal plan covers up to four drives in storage pools. Only drives in a pool count. The boot drive and unused drives do not, and a spare drive counts only once it takes the place of a failed drive.
+{.is-info}
 
 ## Health and capabilities
 
@@ -190,6 +203,8 @@ If a drive or part is missing from the list, click **Something missing?**. It li
 </details>
 
 ## Import existing pools
+
+Replacing a failed boot drive? Start with [Recover HexOS after a boot drive fails](/troubleshooting/failed-boot-drive) before you continue setup.
 
 You only see this screen when your drives already hold storage pools. It lists two kinds of pools:
 
@@ -304,6 +319,9 @@ Before formatting starts, **Skip** leaves these drives out of the pool plan. Dri
 
 ![format-running.png](/complete-setup/format-running.png){.medium .framed}
 </details>
+
+> **Tip:** To check whether a format is still running on a drive, open TrueNAS in your browser and click **System** > **Shell**. Run `sudo sg_requests --progress /dev/sdX`, replacing `sdX` with the drive's device name, for example `sda`. If nothing is output, no format is still in progress on that drive.
+{.is-tip}
 
 Watch each drive's status: **Formatting…**, **Done**, **Format failed** or **Status unavailable**. **Continue** becomes available when all drives are done and the page says **All drives have been reformatted.** Do not treat an unavailable status as completion.
 
@@ -518,11 +536,31 @@ Tick any consent boxes shown, then click **Finish setup**. **Finish setup** wait
 > **Info:** If a drive for a new pool is unplugged or swapped after you saw the summary, setup stops before it changes anything and asks you to check the plan again.
 {.is-info}
 
+## Imported pool location
+
+A pool you bring from another NAS can have a different folder location. For example, HexOS expects a pool named **Media** at `/mnt/Media`. An imported pool might be at `/mnt/mnt/Media`. Your files can still be on the disks even when HexOS cannot reach them.
+
+If setup stops on the pool used for apps, leave the pool and its files in place. Send [HexOS support](mailto:support@hexos.com) the pool name and the message shown in setup. Support can help you check which shares and apps use that location before you change it. Once the pool is available at the expected location, click **Try again**.
+
+<details>
+<summary> Setup stopped on the Apps pool </summary>
+
+![Setup shows where the Apps pool was found and where HexOS expects it](/complete-setup/imported-pool-location-required.png){.medium .framed}
+</details>
+
+If setup says it can continue, finish setup. HexOS can use the other pools. For help with the pool named in the message, send its name to [HexOS support](mailto:support@hexos.com).
+
+<details>
+<summary> Setup can continue with another pool unavailable </summary>
+
+![Setup identifies the pool HexOS cannot access](/complete-setup/imported-pool-location-optional.png){.medium .framed}
+</details>
+
 ## After setup
 
 Hardware checks are recommended and do not lock storage. You can create folders, install apps and create virtual machine disks without passing or skipping them. The server is unavailable while it restarts and runs a memory test. See [New server checklist](/getting-started/setup/new-server-checklist).
 
-If your apps run on a single drive, HexOS can keep a nightly copy of them on a protected pool. See [App backups](/features/storage/app-backups).
+Automatic app backup setup is on hold. A proposed destination in your storage plan does not start nightly copies. If you already have a schedule, check the last successful copy and which folders it covers. See [App backups](/features/storage/app-backups).
 
 > **Help:** Something not working during setup? See [Troubleshooting](/troubleshooting) or ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}

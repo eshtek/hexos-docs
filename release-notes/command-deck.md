@@ -20,6 +20,13 @@ The hosted Command Deck is updated by the HexOS team. Reload the page if you hav
 
 <!-- auto-generated-year-sections-start -->
 ## 2026 releases
+- [**2026-12-23**](/release-notes/command-deck/2026-12-23) - Faster Windows VM installs, move your apps to another pool, and more
+- [**2026-12-18**](/release-notes/command-deck/2026-12-18) - Five new apps, plus improvements to virtual machines, folders, and more
+- [**2026-12-15**](/release-notes/command-deck/2026-12-15) - Improvements to HexOS Anywhere, folders, storage, and more
+- [**2026-12-11**](/release-notes/command-deck/2026-12-11) - Grow a mirror into RAIDZ1, clearer drive health warnings, and more
+- [**2026-12-09**](/release-notes/command-deck/2026-12-09) - Faster HexOS Anywhere speeds, up to 100 Mbps, and more
+- [**2026-12-08**](/release-notes/command-deck/2026-12-08) - Seven more games in Arcade, Steam Workshop mods, and more
+- [**2026-12-04**](/release-notes/command-deck/2026-12-04) - Arcade, a managed way to host your own game servers, and more
 - [**2026-12-01**](/release-notes/command-deck/2026-12-01) - Background thumbnails, smarter Anywhere country limits, and more
 - [**2026-11-27**](/release-notes/command-deck/2026-11-27) - Phone and TV apps with HexOS Anywhere, app startup order, easier VM setup, and more
 - [**2026-11-24**](/release-notes/command-deck/2026-11-24) - Buddy Backups and VMs out of beta, encrypted Bring over, clearer app errors, and more

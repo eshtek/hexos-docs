@@ -27,6 +27,10 @@ If your drives aren't showing up:
    - Ensure adequate power supply capacity for all drives
    - Check that all power connectors are secure
 
+### Drive shows its name and serial number but 0B size
+
+Sometimes a drive shows its vendor, model and serial number but reports a size of 0B, and the system logs a `Device not ready` error. This means the drive's controller answers basic identification requests but does not accept the commands it needs to read or write data. The drive is effectively dead. Try a different cable and port to rule out a connection problem. If the drive still shows 0B, it likely needs a warranty replacement.
+
 ## Pool creation issues
 
 Problems creating storage pools:
@@ -39,5 +43,28 @@ Problems creating storage pools:
    - Mirror pools require at least 2 drives
    - RAIDZ1 requires at least 3 drives
    - RAIDZ2 requires at least 4 drives
+
+### Drive fails to form a pool because of its block size
+
+A drive that fails to form a pool may need to be reformatted to match its native block size.
+
+1. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+2. Run `sudo sg_readcap -l /dev/sdX` to see the drive's logical block size. Replace `sdX` with your drive's device name.
+3. If the drive has a 4096-byte native block size, reformat it with `sudo sg_format --format --size=4096 --fmtpinfo=0 --pfu=0 /dev/sdX`. Use `--size=4096` instead of `--size=512`.
+
+> **Danger:** Formatting a drive erases everything on it. Check the device name carefully and copy anything you need first.
+{.is-danger}
+
+### Used SAS drive fails because of DIF formatting
+
+A used SAS drive can fail to provision because it is formatted with DIF (data integrity field, also called protection information). To fix it, do a full low-level reformat in TrueNAS. This can take up to half a day, depending on the drive size.
+
+1. Open TrueNAS in your browser and sign in. Click **System** > **Advanced**.
+2. Under **Access**, click **Configure**. Set **Session Timeout** to `86400`, then click **Save**. This keeps your session from expiring while the format runs.
+3. Click **System** > **Shell**.
+4. Run `sudo sg_format --format --size=512 --fmtpinfo=0 --pfu=0 /dev/sdX`. Replace `sdX` with your drive's device name.
+
+> **Danger:** This reformat erases everything on the drive. Check the device name carefully before you run the command.
+{.is-danger}
 
 **Related:** [Drive failure](/troubleshooting/drive-failure) — replace a failed or failing drive without losing data

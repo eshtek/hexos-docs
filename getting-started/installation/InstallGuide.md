@@ -191,6 +191,7 @@ Once you see this screen, you are ready to boot into HexOS and install it:
 
 - Choose **Start HexOS Installation** (the default option).
 - The installer continues automatically if you leave this option selected.
+- If the screen goes black after this step, see [Black screen after starting the installer](/troubleshooting/installation#black-screen-after-starting-the-installer).
 
 <details>
 <summary> HexOS installer boot screen </summary>
@@ -308,7 +309,9 @@ The console shows startup messages. Wait for the **Console setup** screen to lis
 
 ## Next step
 
-- Open a browser window on your laptop and go to [https://deck.hexos.com/](https://deck.hexos.com/) to configure your server
+Open [deck.hexos.com](https://deck.hexos.com) on a computer on the same network as your server. **First-time setup requires your HexOS account.** If you see two sign-in buttons, click **Sign in with HexOS**. Do not choose **Sign in with TrueNAS** for setup. Keep the administrator password you just created handy. The wizard asks for it after you find your server.
+
+Continue with [Complete server setup](/getting-started/setup/CompleteSetup).
 
 > **Help:** Installer will not boot, or stuck partway? See [Installation issues](/troubleshooting/installation) or ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}

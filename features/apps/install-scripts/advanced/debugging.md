@@ -96,4 +96,6 @@ Do not copy another app's database owner or change ownership across a shared fol
 
 Include the app name, TrueNAS version, app and script versions, the action you took and the full error with private values removed. Explain whether the app installed, whether any containers are running and which check failed.
 
+The support team may also ask for a debug file. In TrueNAS, click **System** > **General Settings**, then click **Save Debug** and **Proceed**. TrueNAS can take a few minutes to prepare it, then your browser downloads a `.tgz` file that you can send to the support team.
+
 Use the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) for help. For a catalog-script change, follow [Contribute an app install script](/features/apps/install-scripts/contributing).

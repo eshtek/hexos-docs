@@ -20,6 +20,8 @@ This screen allows you to
 
 A pool combines drives into storage. Its layout determines how much space is available and how many drive failures it can tolerate. A single drive has no redundancy; a mirror adds protection, while supported RAIDZ layouts also allow later capacity growth.
 
+**New pool** does not ask you to choose an encryption key. To encrypt a folder, create the pool first, then open **Folders**. The **Encryption** step in the new-folder wizard applies to that folder. See [Encrypted folders](/features/folders/encryption) for the available choices.
+
 > **Danger:** Creating a pool erases the selected drives. Check their identities and keep a separate backup of anything you need before continuing.
 {.is-danger}
 
@@ -154,7 +156,10 @@ This procedure applies to a supported RAIDZ pool with **Add drive** available. A
 
 ### Add protection to a single-drive pool
 
-A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. The pool gains that protection only after rebuilding completes.
+A single-drive pool has no redundancy. Where offered, **Add redundancy** opens **Mirror this drive**. This adds another copy of the data rather than increasing usable capacity. You do not need to recreate the pool, and your apps and data stay intact. The pool gains that protection only after rebuilding completes.
+
+> **Requirement:** The drive you add must be the same size as the existing drive or larger.
+{.is-success}
 
 > **Danger:** The added drive will be erased. Confirm its serial number and keep a separate backup before continuing.
 {.is-danger}
@@ -190,6 +195,42 @@ A single-drive pool has no redundancy. Where offered, **Add redundancy** opens *
 
 ![The completed two-drive mirror](/storage/pool-mirrored.png){.medium .framed}
 </details>
+
+### Add a mirror to the boot drive
+
+The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your storage pools, and your apps and files are on a storage pool, not on the boot drive. You can add a second drive to the boot drive so it becomes a mirror. HexOS cannot do this yet, so you do it in TrueNAS.
+
+> **Requirement:** The new drive must be the same size as the boot drive or larger. Use a drive that is not in a pool.
+{.is-success}
+
+> **Danger:** TrueNAS erases the drive you attach.
+{.is-danger}
+
+1. Turn off the server, install the new drive, and turn the server on again.
+2. Open TrueNAS in your browser and sign in.
+3. Click **System** > **Boot**, then click **Boot Pool Status**.
+4. On the row of the current boot drive, click the three dots, then click **Attach**.
+5. In **Member Disk**, choose the new drive, then click **Save**.
+
+### Cache drives
+
+HexOS does not support adding a cache drive to a pool. TrueNAS does. To use one, create the pool directly in TrueNAS and choose the NVMe drive as the cache while you create the pool.
+
+### Check the boot drive for checksum errors
+
+If the drive has failed and your server no longer starts, see [Recover HexOS after a boot drive fails](/troubleshooting/failed-boot-drive).
+
+TrueNAS may show checksum errors (**CKSUM**) on the boot pool. You can check whether the boot drive's data is still readable from the TrueNAS shell.
+
+1. Run `sudo zpool scrub boot-pool` to read all the data on the boot pool.
+2. When the scrub is done, run `sudo zpool status -v boot-pool` to see the result.
+
+A scrub that finishes with 0 errors means the data is readable. The **CKSUM** counts are a history of past errors. They stay until you clear them with `sudo zpool clear boot-pool`.
+
+After you clear the counts, check again later:
+
+- If the counts climb again, the boot drive is wearing out. Replace it.
+- If they stay at zero, it was most likely a one-time event.
 
 ### Expanding drives 
 
@@ -275,9 +316,23 @@ You cannot delete your only pool or the pool currently used for Apps. These also
 
 Each message names what is using the pool. Remove it or move it to another pool, then try again. If HexOS can't check one of these, it won't delete the pool. Try again later.
 
-If deletion fails, read its **Activity Center** entry and check whether the pool is still listed in **Storage**. Keep the drives connected while you investigate. If the result is unclear, contact support with the pool name and a screenshot of the error.
+### If HexOS can't confirm the deletion
 
-If HexOS cannot confirm the result, the **Activity Center** entry explains when a server restart is needed before another attempt. HexOS does not automatically repeat an unconfirmed deletion.
+While the deletion is running, you can follow it in the bell under **Jobs**. If the bell lists it under **Notifications** in **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
+
+Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
+
+### Unlock storage settings after a deletion
+
+If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
+
+<details>
+<summary> Unlock storage settings after a pool deletion </summary>
+
+![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
+</details>
+
+After HexOS confirms the unlock, return to **Storage** to continue. Unlocking does not change your drives. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
 
 ## Critical errors
 
@@ -300,7 +355,7 @@ File sizes and pool usage can differ because of compression, redundancy, metadat
 | Test one drive and understand its report | [Drive Certification](/features/storage/drive-certification) |
 | Know what the deep check does to my drives | [Deep check](/features/storage/deep-check) |
 | Understand a notice about drive errors | [Drive errors](/features/storage/drive-errors) |
-| Keep a nightly copy of apps on a single drive | [App backups](/features/storage/app-backups) |
+| Check when app data was last backed up | [App backups](/features/storage/app-backups) |
 | Get my apps back after the apps drive fails | [When the apps drive fails](/features/storage/apps-drive-failed) |
 | Grow a two-drive mirror into a three-drive pool or reclaim space after expanding | [Grow a mirror and reclaim space](/features/storage/growing-a-mirror) |
 

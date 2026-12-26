@@ -17,11 +17,15 @@ Something not working? Find the area below that matches what you are seeing.
 
 ## Setting up
 
+- [**Recover HexOS after a boot drive fails**](/troubleshooting/failed-boot-drive) - Get back to your files with or without saved server settings
 - [**Installation issues**](/troubleshooting/installation) - USB imaging problems and installer failures
 - [**UEFI boot mode**](/troubleshooting/uefi-boot-mode) - Why HexOS needs UEFI mode, and how to switch or reinstall
 - [**Avoid USB drives**](/troubleshooting/usb-drives) - Why USB drives cause problems and what to use instead
+- [**Test memory with a USB drive**](/troubleshooting/memory-test-usb) - Run a separate memory test when HexOS returns without a result
 - [**UGREEN NAS keeps restarting**](/troubleshooting/ugreen-watchdog) - Turn off the BIOS watchdog that restarts a UGREEN NAS every few minutes
 - [**Connection issues**](/troubleshooting/connection) - Server not getting an IP address, discovery problems
+- [**Reconnect HexOS after replacing the app**](/troubleshooting/repair-hexos-catalog-replacement) - Restore access to a claimed server after installing the catalog app
+- [**Reconnect after reinstalling TrueNAS**](/troubleshooting/reinstalled-truenas) - Reconnect your existing HexOS server after reinstalling TrueNAS and importing its apps pool
 - [**TrueNAS access restrictions**](/troubleshooting/truenas-access-restrictions) - Check an existing allowed list that may block HexOS discovery
 - [**Network ports**](/troubleshooting/network-ports) - What ports 43705 and 43706 are for, and whether it is safe to block them
 - [**DNS rebind protection**](/troubleshooting/dns-rebind-protection) - Your router is blocking local access to your server
@@ -40,6 +44,7 @@ Something not working? Find the area below that matches what you are seeing.
 - [**App stuck starting**](/troubleshooting/app-stuck-starting) - Update an app that keeps showing Deploying or Crashed
 - [**Apps still use your server's old address**](/troubleshooting/apps-old-server-address) - Update apps that can't be found after your server's address on your home network changed
 - [**Connect ARM to Radarr or Sonarr**](/troubleshooting/arm-folder-access) - Restore access to completed rips after changing an app's download folders
+- [**Common questions about apps**](/troubleshooting/apps-common-questions) - Short answers about Reset App Curation, Immich backups, failed updates, shared folders and what to send to support
 
 ## Storage and drives
 
@@ -53,6 +58,7 @@ Something not working? Find the area below that matches what you are seeing.
 - [**Ryzen idle freezes**](/troubleshooting/ryzen-idle-freeze) - Fix random idle freezes on Ryzen 1000–3000 systems with one BIOS setting
 - [**Network cards with known issues**](/troubleshooting/network-cards) - What the network warning means and which cards work well with TrueNAS
 - [**Intel I225 and I226 cards that drop off the network**](/troubleshooting/intel-i225-i226-link-loss) - Stop a 2.5 gigabit Intel card from disconnecting when idle
+- [**Intel X520 cards and SFP+ modules**](/troubleshooting/intel-x520-sfp-modules) - Why an X520 port stays down with some SFP+ modules, and the setting that lets it use them
 - [**USB network adapters**](/troubleshooting/usb-network-adapters) - Why a USB adapter is a poor fit for a server and what to use instead
 - [**SSDs for pool data**](/troubleshooting/ssds-for-pool-data) - Why QLC and DRAM-less SSDs are flagged as pool data and which SSDs to choose
 - [**Slow drive warning**](/troubleshooting/slow-drive) - Why HexOS warns that one drive writes much more slowly than the others in its pool, and what to do
@@ -70,6 +76,11 @@ Planned changes to a working server; moving hardware, restructuring storage, or 
 - [**Immich storage migration**](/troubleshooting/migrating/immich-storage) - Move Immich photos to a new storage configuration
 - [**Update HexOS 24.10 to 25.10**](/troubleshooting/migrating/truenas-24-to-25) - Bring an early-adopter server from the specified older TrueNAS train
 - [**Update Immich to Postgres 18**](/troubleshooting/migrating/immich-postgres-18) - Required database upgrade for Immich
+
+## Store purchases
+
+- [**Set a password after guest checkout**](/troubleshooting/guest-password) - Get a fresh link if your welcome email opens an error page.
+- [**Missing store receipt**](/troubleshooting/missing-store-receipt) - What to send customer service when a receipt never arrived or the checkout email was wrong
 
 ## Stuck tasks
 

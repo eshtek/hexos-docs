@@ -2,7 +2,7 @@
 title: Release notes
 description: Read about updates to the Command Deck and supported TrueNAS releases.
 published: true
-date: 2026-10-28T19:28:05.316Z
+date: 2026-12-15T17:52:48.960Z
 tags: 
 editor: markdown
 dateCreated: 2026-06-08T15:43:24.662Z
@@ -18,11 +18,11 @@ The Command Deck is the HexOS web interface. The hosted interface is updated by 
 
 ### Recent updates
 
-- [**2026-12-01**](/release-notes/command-deck/2026-12-01) - Background thumbnails, smarter Anywhere country limits, and more
-- [**2026-11-27**](/release-notes/command-deck/2026-11-27) - Phone and TV apps with HexOS Anywhere, app startup order, easier VM setup, and more
-- [**2026-11-24**](/release-notes/command-deck/2026-11-24) - Buddy Backups and VMs out of beta, encrypted Bring over, clearer app errors, and more
-- [**2026-11-20**](/release-notes/command-deck/2026-11-20) - HexOS Anywhere improvements, Automatic Ripping Machine, VM installs from your own ISO files, and more
-- [**2026-11-17**](/release-notes/command-deck/2026-11-17) - A faster Command Deck at home, Stardew Valley and Rust servers, and more
+- [**2026-12-23**](/release-notes/command-deck/2026-12-23) - Faster Windows VM installs, move your apps to another pool, and more
+- [**2026-12-18**](/release-notes/command-deck/2026-12-18) - Five new apps, plus improvements to virtual machines, folders, and more
+- [**2026-12-15**](/release-notes/command-deck/2026-12-15) - Improvements to HexOS Anywhere, folders, storage & more
+- [**2026-12-11**](/release-notes/command-deck/2026-12-11) - Grow a mirror into RAIDZ1, clearer drive health warnings, and more
+- [**2026-12-09**](/release-notes/command-deck/2026-12-09) - Faster HexOS Anywhere speeds, up to 100 Mbps, and more
 
 **[View all Command Deck release notes](/release-notes/command-deck/)**
 

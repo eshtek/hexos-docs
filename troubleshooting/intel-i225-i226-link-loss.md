@@ -88,6 +88,15 @@ No. Guides for other systems often turn off EEE as well. TrueNAS already leaves 
 **Should I replace the card instead?**
 Not usually. With this setting applied, these cards are stable for most people. If the card still drops off after the fix, update your motherboard's BIOS, then ask for help below.
 
+**How do I run a network command, such as turning off EEE, at every startup?**
+You do not need this for an I225 or I226 card, but you might for another network card. Add the command as an Init/Shutdown Script in TrueNAS:
+
+1. Click **System** > **Advanced Settings**. In the **Init/Shutdown Scripts** card, click **Add**.
+2. Leave **Type** set to **Command** and enter the command, for example `ethtool --set-eee enp1s0 eee off`. Replace `enp1s0` with the name of your network interface, shown under **System** > **Network** in TrueNAS.
+3. Set **When** to **Post Init** and click **Save**.
+
+The command runs at the next startup and every one after, once the network is up. You do not need `sudo` or a `sleep` delay in it. **Timeout** is how long TrueNAS waits for the command before it moves on, 10 seconds by default.
+
 **How do I undo the fix?**
 Run the command from step 2 of [The fix](#the-fix) with the value you had before (use `""` if it was empty), then restart.
 
