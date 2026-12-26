@@ -65,6 +65,10 @@ It is good practice to update apps regularly.
 ![4.png](/app-troubleshooting-guide/4.png =400x){.align-center}
 </details>
 
+### If HexOS says an app needs attention
+
+An app can show **Needs attention** even when TrueNAS says the app is **Running**. This means one of the app's services keeps restarting. Open the app in TrueNAS and check the affected container's logs. See [how to read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs).
+
 ### If an app update fails
 
 To find out why an update failed, open **Settings** > **Notifications** in HexOS. Click the failed update notice for your app. Its title starts with **Failed to upgrade** or **Automatic update failed for**, followed by the app name.
