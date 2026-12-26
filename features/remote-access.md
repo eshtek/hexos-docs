@@ -312,7 +312,7 @@ The Jellyfin app for Android phones shows the Anywhere sign-in page inside the a
 
 The phone stays signed in for 30 days. After that, the app shows the sign-in page again.
 
-> **Info:** To stop a phone that signed in this way, click **Ban** next to it, or change your server's Anywhere password or PIN code. If you only click **Remove**, the phone can get back in until its 30 days end.
+> **Info:** If you lose a phone that signed in this way, click **Ban** next to it. Then change your server's Anywhere password or PIN code, which ends the sign-in the phone still holds. Everyone else signs in again with the new one. If you only click **Remove**, the phone can get back in until its 30 days end.
 {.is-info}
 
 If the app says **Connection cannot be established** and never shows the sign-in page, your server needs the latest version of HexOS.
