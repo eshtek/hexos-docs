@@ -226,7 +226,7 @@ When you turn sign-in back on, the Command Deck asks you to confirm, because TV 
 
 ## TV and phone apps
 
-Apps on a TV or a phone, such as the Plex and Jellyfin apps, can't show a sign-in page. Neither can the Plex app for Windows, Mac and Linux. The first time one connects to an address with sign-in on, we turn it away, and it waits for you to approve it.
+Most apps on a TV or a phone, such as the Plex app and the Jellyfin TV apps, can't show a sign-in page. Neither can the Plex app for Windows, Mac and Linux. The first time one connects to an address with sign-in on, we turn it away, and it waits for you to approve it.
 
 1. You get a notification, such as "A device is waiting to use Jellyfin". Click **Review devices**.
 
@@ -303,22 +303,19 @@ The app still asks for its own username and password, so use a strong password f
 
 ### The Jellyfin app on an Android phone
 
-The Jellyfin app for Android phones can't show our sign-in page, and it never shows up under **Waiting for approval**. With **Require sign-in** on, it can't connect.
+The Jellyfin app for Android phones shows the Anywhere sign-in page inside the app. It doesn't wait for approval.
 
-To use it away from home, turn off **Require sign-in** for Jellyfin:
+1. Make sure your phone has the latest version of the Jellyfin app.
+2. In the app, connect to Jellyfin's HexOS Anywhere address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`.
+3. When the HexOS sign-in page opens, enter your server's Anywhere password or PIN code and click **Sign in**.
+4. Sign in with your Jellyfin username and password.
 
-1. Open Jellyfin from your dashboard and click its **Anywhere** tab.
-2. Turn off **Require sign-in**.
+The phone stays signed in for 30 days. After that, the app shows the sign-in page again.
 
-<details>
-<summary> Require sign-in switch </summary>
+> **Info:** To stop a phone that signed in this way, click **Ban** next to it, or change your server's Anywhere password or PIN code. If you only click **Remove**, the phone can get back in until its 30 days end.
+{.is-info}
 
-![anywhere-tab-turned-on.png](/features/remote-access/anywhere-tab-turned-on.png){.medium .framed}
-</details>
-
-3. In the Jellyfin app on your phone, connect to Jellyfin's HexOS Anywhere address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`.
-
-Jellyfin still asks for its own username and password, so use a strong password for every Jellyfin user. Read the warning in [Turning sign-in off](#turning-sign-in-off) before you do this.
+If the app says **Connection cannot be established** and never shows the sign-in page, your server needs the latest version of HexOS.
 
 ### Bitwarden on a computer
 
