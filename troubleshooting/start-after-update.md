@@ -56,4 +56,15 @@ Choosing a version at the boot menu can get you online for one session. Check wh
 
 </details>
 
+## Remove failed versions after a failed update
+
+A failed update can leave broken versions in the boot environment list. After the server is running on a working version, you can remove them.
+
+> **Requirement:** Check that the boot pool has free space before you start.
+{.is-success}
+
+1. In TrueNAS, open **System** > **Boot**. Click **Scrub Boot Pool**, then click **Confirm & Start Scrub**.
+2. When the scrub is done, stay in **System** > **Boot**. Select the failed versions in the list. For example, select `25.10.2.1` and `25.10.3` if those are the ones that failed.
+3. Click **Delete** above the list.
+
 The TrueNAS screenshots are from the [TrueNAS boot environment guide](https://www.truenas.com/docs/scale/25.10/scaletutorials/systemsettings/managebootenvironscale/). They are reproduced unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Version numbers on your server will differ.
