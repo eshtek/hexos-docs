@@ -403,6 +403,16 @@ The Immich app locks the field while its own machine learning is on. Follow [Poi
 
 Not yet. While HexOS Compute runs, the Ollama app is stopped, and HexOS refuses changes that need it. Give the card back first, make the change, then turn HexOS Compute on again.
 
+Other apps can't change your models either. For example, if you try to download a model from Open WebUI, it shows **HexOS Compute only answers questions. Give the card back in HexOS to add or remove a model.** This also protects you: no app on your network can delete your models or fill your pool with downloads.
+
+### What happens when Hexi and another app ask at the same time?
+
+HexOS Compute answers one question at a time. Hexi goes ahead of the other apps that are waiting. If an app's answer is already on its way, Hexi waits for that one to finish.
+
+### How much text can an app send at once?
+
+HexOS Compute limits the context, which is the amount of text a model works with at one time, to 32K tokens. A token is a word or part of a word. An app that asks for more gets 32K. More than that can stop Local AI on the B580.
+
 ### Can I change how the B580 is shared while HexOS Compute runs?
 
 No. **How it's shared** is hidden for the B580 while HexOS Compute has it. Give the card back first, then change it.
