@@ -32,6 +32,14 @@ Use the arrow keys to highlight the version that last worked, then press the Ent
 
 Wait for the TrueNAS console menu and its web address. If the previous version is missing, it also fails, or you are stuck at an error prompt, take a photo of the message and contact [HexOS support](mailto:support@hexos.com). Leave the drives connected as they are.
 
+## If the update failed because the boot pool is full
+
+An update can fail if the boot pool is running out of space. The new version may then show a `checksum verification failed` error or a kernel panic such as `VFS unable to mount root fs` after the restart, while the older version still starts. To check how full the boot pool is:
+
+1. Start the older version and sign in to the TrueNAS web interface.
+2. Open **System** > **Boot**.
+3. Click **Stats/Settings** to see how much of the boot pool is used.
+
 ## Keep the working version for the next restart
 
 Choosing a version at the boot menu can get you online for one session. Check which version TrueNAS will use after a restart or power outage.
