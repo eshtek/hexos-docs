@@ -413,6 +413,10 @@ HexOS Compute answers one question at a time. Hexi goes ahead of the other apps 
 
 HexOS Compute limits the context, which is the amount of text a model works with at one time, to 32K tokens. A token is a word or part of a word. An app that asks for more gets 32K. More than that can stop Local AI on the B580.
 
+### An app says HexOS Compute can't use this model here. What does that mean?
+
+The model was saved with a setting that HexOS Compute doesn't allow. For example, someone saved it in Open WebUI with a larger context. The message names the setting. In some apps the model still works, because HexOS uses the allowed value instead. In apps where HexOS can't change the value, you see this message. Use a model without that setting, or give the card back, save the model again without the setting, and turn HexOS Compute on again.
+
 ### Can I change how the B580 is shared while HexOS Compute runs?
 
 No. **How it's shared** is hidden for the B580 while HexOS Compute has it. Give the card back first, then change it.
