@@ -92,7 +92,7 @@ The other pictures on this page show an Intel Arc B580. The steps are the same f
 Check these in order:
 
 1. One of the [supported cards](#supported-cards) is in the server.
-2. The server has only one card tested on its TrueNAS version. If it has two, for example two B580 cards on TrueNAS 27, the row may not show. Turn the server off and leave only one of them in it.
+2. The server has only one card tested on its TrueNAS version. If it has two, for example two B580 cards on TrueNAS 27, the row may not show. The same can happen if it has two supported cards and neither is tested on its TrueNAS version. Turn the server off and leave only one of them in it.
 3. IOMMU is turned on in your server's firmware settings. When it is off, HexOS may not be able to tell which card it is, and the row may not show. [What you need](#what-you-need) explains IOMMU.
 4. Reload the page.
 
@@ -217,7 +217,7 @@ Open Hexi and ask it a short question. If Hexi answers, Local AI is working thro
 
 HexOS only calls setup done after it checks, inside the virtual machine, that the model runs on the card and gives a correct answer. If any step fails, HexOS tries to undo everything it did. Look at the **HexOS Compute** row to see how that ended.
 
-**If the undo worked,** the card is back with your apps, and the Ollama app starts again if it was running before. The row says which step stopped the setup, for example **The last setup stopped while checking that Local AI answers on the card (model-not-on-card). HexOS undid it, and the card is back with your apps.** You can click **Turn on** to try again. If it stops at the same step again, contact HexOS support and tell them what the row says.
+**If the undo worked,** the card is back with your apps, and the Ollama app starts again if it was running before. The row usually says which step stopped the setup, for example **The last setup stopped while checking that Local AI answers on the card (model-not-on-card). HexOS undid it, and the card is back with your apps.** If the server restarted during setup, the row may show only **Turn on**, without a reason. You can click **Turn on** to try again. If it stops at the same step again, contact HexOS support and tell them what the row says.
 
 <details>
 <summary> A setup that stopped and was undone </summary>
@@ -226,6 +226,8 @@ HexOS only calls setup done after it checks, inside the virtual machine, that th
 </details>
 
 **If the undo stopped too,** the row shows a warning that starts with **Giving the card back stopped while** and says **The card may not be back with your apps yet.** The Ollama app may still be stopped. Follow [If giving the card back stops short](#if-giving-the-card-back-stops-short), and check the row again afterwards. If the card stays unavailable, contact HexOS support and tell them what the warning says.
+
+**If the row shows neither of these** and still says that HexOS is setting up or giving the card back after an hour, reload the page. If nothing changed, contact HexOS support. In rare cases HexOS can't save its progress, and then the card can stay unavailable without a warning.
 
 ## Let Immich use the card
 
@@ -423,9 +425,13 @@ Give the card back before you turn the server off to change it. HexOS makes the 
 
 The old virtual machine stays on your server, turned off. The **Activity** card names it. To free its space:
 
-1. On the **Activity** card, find the name of the old virtual machine.
-2. Open **VMs** > **Installed VMs** and click the virtual machine with exactly that name. Don't pick one by its place in the list, because the new one has a similar name.
-3. Uninstall it. [Uninstall](/features/vms#uninstall) explains the steps. Its disk only frees space if it is checked in the dialog.
+1. On the **Activity** card, find the name of the old virtual machine. Write down the 12 letters and numbers after the last underscore (`_`). Each virtual machine HexOS Compute made has a different ending.
+2. Open **VMs** > **Installed VMs**. The names look a little different there, because HexOS shows a space or a period in place of each underscore. For example, `hexoscompute_rtx3080_3f9a1c7e52bd` shows as `hexoscompute rtx3080.3f9a1c7e52bd`.
+3. Click the virtual machine whose name starts with **hexoscompute** and has the same ending you wrote down. Check that it is turned off.
+4. Uninstall it. [Uninstall](/features/vms#uninstall) explains the steps. Its disk only frees space if it is checked in the dialog.
+
+> **Danger:** If you aren't sure which virtual machine is the old one, don't remove any virtual machine or disk. Contact HexOS support instead. Removing the wrong one deletes the disks you check.
+{.is-danger}
 
 ### Do I need to set up Hexi or Open WebUI again?
 
