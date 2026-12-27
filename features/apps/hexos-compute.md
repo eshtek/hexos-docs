@@ -12,7 +12,7 @@ dateCreated: 2026-12-23T00:00:00.000Z
 
 This page shows you how to turn on HexOS Compute, so your Local AI apps can use an Intel Arc B580 graphics card. It also shows you how to let Immich use the same card, and how to give the card back.
 
-> **Info:** HexOS Compute is new. HexOS is turning it on for a few servers at a time. If you don't see a **HexOS Compute** row in **Settings** > **Graphics cards**, your server doesn't have it yet. There is nothing you need to do.
+> **Info:** HexOS Compute is new. HexOS is turning it on for a few servers at a time. If you don't see a **HexOS Compute** row in **Settings** > **Graphics cards**, check two things first. Exactly one Intel Arc B580 must be in the server, and IOMMU must be turned on in the server's firmware. [What you need](#what-you-need) explains IOMMU. HexOS can't show the row without both. If both are right and there is still no row, your server doesn't have HexOS Compute yet, and there is nothing you need to do.
 {.is-info}
 
 ## What HexOS Compute does
@@ -82,9 +82,9 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 | Check | What to do |
 |---|---|
 | **TrueNAS 27** | Update TrueNAS to version 27. On TrueNAS 25.10, the reason says **HexOS Compute isn't tested on TrueNAS 25.10 yet. Today it needs TrueNAS 27.** |
-| **An Intel Arc B580 on the Xe driver** | Make sure exactly one Intel Arc B580 is in the server. |
+| **An Intel Arc B580 on the Xe driver** | The card isn't using the driver TrueNAS has for it. Restart your server. If the check still doesn't pass, contact HexOS support. If you have more than one B580, the **HexOS Compute** row doesn't show at all. Leave only one in the server. |
 | **TrueNAS keeps other graphics** | Use a processor with built-in graphics, or add a second graphics card for TrueNAS. |
-| **The card can be handed to a virtual machine** | Turn on IOMMU in your server's firmware settings. If the reason says the card shares its group with hardware TrueNAS needs, HexOS can't hand the card over safely in that slot. |
+| **The card can be handed to a virtual machine** | The card shares its group with hardware TrueNAS needs, so HexOS can't hand it over safely in that slot. If your server has another slot that fits the card, try it there. If IOMMU is off, the **HexOS Compute** row doesn't show at all. Turn IOMMU on in your server's firmware settings. |
 | **No virtual machine uses the card** | Remove the card from the virtual machines the reason names. If the reason says TrueNAS has the card reserved, set **How it's shared** for the B580 back to **Keep for apps**. |
 | **No other app uses the card** | Turn off graphics for each app the reason names. For Immich, follow [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app). If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
 | **Room on the pool that holds virtual machine disks** | Free up space until the pool has 90 GB free, or choose a folder on another pool for **Virtual Disks** in **Settings** > **Locations**. |
@@ -288,7 +288,7 @@ The Immich app has its own machine learning, which runs on your processor. While
 ![immich-settings-saved.png](/features/apps/hexos-compute/immich-settings-saved.png){.medium .framed}
 </details>
 
-To check that it works, click **Search your photos** in Immich. Type a word that describes one of your photos, such as `beach`, and press Enter. If photos come back, Immich is using the card. The photos that match the word best come first. If Immich shows **No results** for every word, check the address you typed.
+To check that it works, click **Search your photos** in Immich. Type a word that describes one of your photos, such as `beach`, and press Enter. Pick a word you haven't searched for since Immich last restarted, because Immich remembers the answers to words you searched before. If photos come back, Immich is using the card. The photos that match the word best come first. If Immich shows **No results** for every word, check the address you typed.
 
 <details>
 <summary> A search for the word red, with sample pictures </summary>
@@ -409,7 +409,9 @@ No. **How it's shared** is hidden for the B580 while HexOS Compute has it. Give 
 
 ### What happens if my server restarts?
 
-When HexOS starts again, it starts HexOS Compute again and checks that it works. You see this on the **Activity** card. If the check fails, HexOS gives the card back to your apps. Immich's part starts again by itself a few minutes later.
+When HexOS starts again, it starts HexOS Compute again and checks that it works. You see this on the **Activity** card. When the check passes, Immich's part starts again by itself a few minutes later.
+
+If the check fails, HexOS gives the card back to your apps. If you pointed Immich at the card, photo search and face detection stop then. Follow [Turn Immich's own machine learning on again](#turn-immichs-own-machine-learning-on-again).
 
 ### What happens during a restore?
 
@@ -419,7 +421,7 @@ In **Settings** > **Graphics cards**, wait for **Starting again** to change to *
 
 ### What happens if HexOS Compute stops answering?
 
-HexOS checks every 5 minutes that HexOS Compute answers. If it doesn't answer on two checks in a row, for example because its virtual machine stopped, HexOS starts it again and checks that it works. If that check fails, HexOS gives the card back to your apps.
+HexOS checks every 5 minutes that HexOS Compute answers. If it doesn't answer on two checks in a row, for example because its virtual machine stopped, HexOS starts it again and checks that it works. If that check fails, HexOS gives the card back to your apps. If you pointed Immich at the card, photo search and face detection stop then. Follow [Turn Immich's own machine learning on again](#turn-immichs-own-machine-learning-on-again).
 
 While the row says **Starting again**, wait for HexOS to finish. It can take about 10 minutes from the time Local AI stops responding.
 
@@ -441,15 +443,17 @@ Before HexOS moves the card, it installs a recovery program on the server. The p
 
 The program never deletes your models or other data. If the program returned the card, HexOS restores its previous sharing setting when it starts again.
 
+If you pointed Immich at the card and the program returned it, photo search and face detection stop. Follow [Turn Immich's own machine learning on again](#turn-immichs-own-machine-learning-on-again).
+
 ### Does the virtual machine update itself?
 
 No. Automatic updates are turned off inside the virtual machine. It keeps the versions HexOS tested on the B580, because a newer version could stop Local AI from working on the card.
 
-### Why do I see a virtual machine named hexoscompute?
+### Why do I see a virtual machine whose name starts with hexoscompute?
 
 That is the virtual machine HexOS Compute runs in. HexOS manages it. It has no password or other way to sign in.
 
-> **Warning:** Don't change, stop or delete the hexoscompute virtual machine yourself. If it stops, HexOS starts it again. To stop HexOS Compute, use **Give the card back** in **Settings** > **Graphics cards**.
+> **Warning:** Don't change, stop or delete this virtual machine yourself. If it stops, HexOS starts it again. To stop HexOS Compute, use **Give the card back** in **Settings** > **Graphics cards**.
 {.is-warning}
 
 ### Can other devices on my network reach the virtual machine?
