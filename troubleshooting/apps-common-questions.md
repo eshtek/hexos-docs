@@ -49,6 +49,30 @@ When another app asks for a port to connect to a web interface on your server, u
 
 Use the number from your own server. **Launch** can open an Anywhere address when you are away. Looking up the port does not turn on remote access. The field only appears when HexOS can read the app's details and identify a local web page.
 
+## Palworld respawn settings
+
+In **Arcade**, open Palworld, click **Settings** and search for `respawn`. **Player respawn delay** sets the starting wait in seconds after a player dies. **Resource respawn time** controls how quickly trees and rocks return.
+
+If you see only **Resource respawn time**, leave it unchanged. Arcade shows **Player respawn delay** only when it can read that value from your server.
+
+<details>
+<summary>Palworld settings for players and resources</summary>
+
+![The search results show a player delay of 0 seconds and a separate setting for resources.](/apps-common-questions/player-and-resource.png){.medium .framed}
+
+</details>
+
+For a one-second delay, enter `1` in **Player respawn delay**. Enter `0` to remove the starting delay. Clearing the search keeps your edits. **Reset changes** discards all unsaved edits, including ones hidden by the search.
+
+<details>
+<summary>A one-second delay with changes pending</summary>
+
+![Player respawn delay set to 1 with Reset changes and Save and restart below it.](/apps-common-questions/player-delay.png){.medium .framed}
+
+</details>
+
+**Save and restart** interrupts play on a running server. If the server is stopped, **Save** applies the change the next time it starts.
+
 ## Does resetting app curation move or delete my files?
 
 No. A curation is the set of settings HexOS prepares for an app. **Reset App Curation** applies the newest HexOS settings to the app. It does not move, copy or delete files.
