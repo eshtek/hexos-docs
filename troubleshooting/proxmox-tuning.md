@@ -17,6 +17,9 @@ The fix is a few settings on the Proxmox host. The most important one takes abou
 > **Info:** This page only matters if HexOS itself runs inside Proxmox **and** you run VMs on HexOS. If HexOS is installed directly on your server's hardware, none of this applies to you.
 {.is-info}
 
+> **Requirement:** Set the HexOS virtual machine's CPU type (also called the processor type or mode) to `host`. If you use the custom `hexos` type from Step 1, it is already based on `host`.
+{.is-success}
+
 ## What is actually happening
 
 When HexOS runs inside Proxmox, every VM on HexOS is a virtual machine inside a virtual machine (called *nested virtualization*). Each time the inner VM needs help from the system underneath it, the request has to pass through both HexOS and Proxmox. That round trip is much slower than on real hardware, so the fewer of them the better.
