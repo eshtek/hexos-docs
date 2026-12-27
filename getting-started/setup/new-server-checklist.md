@@ -70,7 +70,7 @@ You can also click the **Memory** card on the dashboard. Its info panel recommen
 ![memory-recommendation.png](/new-server-checklist/memory-recommendation.png){.medium .framed}
 </details>
 
-Choose **Standard** or **Deep**, then click **Start**. **Standard** is a quick pass, then a full one. **Deep** is a quick pass, then three full ones. The dialog estimates how long the server will be offline; the time varies with your hardware.
+Choose **Standard** or **Deep**, then click **Start**. **Standard** is a quick pass, then a full one. **Deep** is a quick pass, then three full ones. The dialog estimates how long the server will be offline; the time varies with your hardware. The estimate assumes modern memory speeds, about 30 GB/s. Older or slower memory, such as DDR3-1066, moves data at roughly a third of that rate, so each pass can take about 3 times longer than estimated.
 
 <details>
 <summary> Choosing a memory test </summary>
