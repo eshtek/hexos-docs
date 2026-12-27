@@ -21,11 +21,14 @@ Local AI means an AI model that runs on your server's graphics card. An app call
 > **Requirement:** Local AI must already work on your server. Open Hexi and ask it a short question. If Hexi answers, you are ready.
 {.is-success}
 
+> **Warning:** Local AI has no sign-in. Any device on your home network can use its address. With the Ollama app, such a device can also add and delete models. With HexOS Compute, it can only use the models you have. Never forward this port on your router or open it to the internet. Your questions and documents travel over your home network without encryption.
+{.is-warning}
+
 You need three things. Write them down before you start.
 
 | What | Where to find it |
 |---|---|
-| **The address of Local AI** | Your server's address on your home network, with `http://` in front of it and `:30068` after it. If your server's address is `192.168.1.50`, type `http://192.168.1.50:30068`. Yours is different. |
+| **The address of Local AI** | Your server's address on your home network, with `http://` in front of it and `:30068` after it. If your server's address is `192.168.1.50`, type `http://192.168.1.50:30068`. Yours is different. The number `30068` is the usual port. If you changed it, see [Find the port](#find-the-port). |
 | **The name of the model** | In HexOS, open **Settings** > **Hexi settings**. The name is next to **Model**. |
 | **The context window** | On the same screen, next to **Context window**. This is how much text the model can work with at once. |
 
@@ -39,8 +42,25 @@ Home Assistant and Paperless-ngx need the context window as a full number:
 
 If HexOS shows another size, multiply it by 1024.
 
+If HexOS shows **Not known yet**, click it and choose a size first. If you can't choose one, type `8192`.
+
+> **Info:** Do you use HexOS Compute? Always type `16384`, even if **Hexi settings** shows another size. HexOS Compute runs models at 16K tokens. The size on that screen belongs to the Ollama app, which is stopped while HexOS Compute runs. To check, open **Settings** > **Graphics cards**. If you see **Running Local AI** under **HexOS Compute**, you use it.
+{.is-info}
+
 > **Tip:** Use the same number in every app. When two apps ask for different sizes, Ollama has to load the model again each time you change between them, and you wait longer for answers.
 {.is-tip}
+
+### Find the port
+
+Most servers use port `30068`. You only need these steps if you changed the port of the Ollama app, or if an app can't connect.
+
+1. Open TrueNAS and sign in.
+2. Click **Apps** in the sidebar, then click **ollama** in the list.
+3. On the **Application Info** card, click **Edit**.
+4. Find **API Port** and read the number in **Port Number**.
+5. Leave the screen without saving.
+
+If the number isn't `30068`, use your number in every address on this page.
 
 ## How long answers take
 
@@ -202,11 +222,11 @@ Three dots show while the model works. If an answer comes back, Home Assistant i
 
 | What you see | What to do |
 |---|---|
-| Home Assistant can't connect | Check the address. It starts with `http://` and ends with `:30068`. Then check that Hexi answers. If Hexi doesn't answer either, Local AI isn't running. |
+| Home Assistant can't connect | Check the address. It starts with `http://` and ends with `:` and the port, usually `:30068`. If it still fails, [check the port](#find-the-port). Then check that Hexi answers. If Hexi doesn't answer either, Local AI isn't running. |
 | **Model downloading failed** in Home Assistant | Choose a model marked **(downloaded)**. |
 | **AI backend request timed out.** in Paperless-ngx | Check that **LLM Request Timeout** is `1800`, then click **Suggest** again. |
 | Paperless-ngx shows another error | Check that **LLM Model** is exactly the name HexOS shows. |
-| Answers are slow every time | Check that both apps use the same context window number as HexOS. |
+| Answers are slow every time | Check that both apps use the same context window number, the one from [Before you start](#before-you-start). |
 | It stopped working after you changed the model in HexOS | Choose the new model in Home Assistant, and type its name in **LLM Model** in Paperless-ngx. |
 
 > **Help:** If it still doesn't work, ask in the [HexOS Discord](https://discord.gg/fCW2htvYdz).
@@ -214,6 +234,5 @@ Three dots show while the model works. If an answer comes back, Home Assistant i
 
 ## Good to know
 
-- Any device on your home network can reach the address on port 30068. It has no sign-in.
 - Local AI answers Hexi and your apps with the same graphics card. When several ask at once, each one can wait longer.
 - We tested these steps with Home Assistant 2026.12.3 and Paperless-ngx 3.6.3. Other versions can look different.
