@@ -119,7 +119,7 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 | **No virtual machine uses the card** | Remove the card from the virtual machines the reason names. If the reason says TrueNAS has the card reserved, set **How it's shared** for the card back to **Keep for apps**. |
 | **No other app uses the card** | Turn off graphics for each app the reason names. For Immich, follow [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app). If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
 | **Room on the pool that holds virtual machine disks** | Free up space until the pool has 90 GB free, or choose a folder on another pool for **Virtual Disks** in **Settings** > **Locations**. |
-| **Enough memory for the virtual machine** | If the reason says how much memory is free now, stop an app or a virtual machine you don't need. The reason names the apps that use the most memory. Ollama counts too, so stopping Ollama can also help. Wait a minute, then open the page again. If the reason doesn't give that number, the server is too small for what it already runs. Stop a virtual machine you don't need and turn off its automatic start, or add memory to your server. |
+| **Enough memory for the virtual machine** | See [If your server doesn't have enough memory](#if-your-server-doesnt-have-enough-memory). |
 
 <details>
 <summary> An Intel Arc B580 on TrueNAS 25.10 </summary>
@@ -134,6 +134,24 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 </details>
 
 If a reason starts with **HexOS couldn't read**, HexOS didn't get an answer from TrueNAS. Wait a few minutes, then reload the page. A check HexOS couldn't read never counts as passed.
+
+### If your server doesn't have enough memory
+
+The reason under **Enough memory for the virtual machine** is one of these three:
+
+| Reason | What it means | What to do |
+|---|---|---|
+| **HexOS couldn't read the server's memory.** | HexOS didn't get an answer from TrueNAS. It doesn't mean that your server has too little memory. | Wait a few minutes, then reload the page. |
+| **The server needs more free memory for an 8 GB virtual machine after what TrueNAS and your other virtual machines use.** | The memory installed in your server is too small for HexOS Compute together with your other virtual machines. Stopping apps doesn't help. | Stop a virtual machine you don't need and turn off its automatic start, or add memory to your server. |
+| **HexOS Compute needs 8 GB of free server memory.** The reason also says how much is free now. | Your server has enough memory installed, but too much of it is in use now. | Stop an app or a virtual machine you don't need. Wait a minute, then open the page again. |
+
+A virtual machine that is stopped still counts in the last two cases if it starts with the server. To use its memory, turn off **Start automatically with the server** in its settings.
+
+When too much memory is in use, the reason usually names up to three apps that use the most. HexOS leaves the names out if it couldn't measure the apps, or if each app uses very little.
+
+Ollama counts as an app that uses memory, so stopping it can help. If you stop Ollama yourself before you turn on HexOS Compute, it stays stopped after a setup that fails, and after you give the card back. HexOS only starts Ollama again if it was running when the setup began. To use Ollama without HexOS Compute again, open **Apps** > **Ollama** and start it.
+
+HexOS checks the free memory again right before the virtual machine starts. If another app took the memory in the meantime, the setup stops and HexOS undoes it. The row then says **The last setup stopped while starting the virtual machine (memory-in-use).** Free up memory as described above, then turn HexOS Compute on again. If it says **memory-unread** instead, wait a few minutes and try again.
 
 ## Turn off graphics for the Immich app
 
