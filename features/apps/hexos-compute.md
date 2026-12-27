@@ -12,7 +12,7 @@ dateCreated: 2026-12-23T00:00:00.000Z
 
 This page shows you how to turn on HexOS Compute, so your Local AI apps can use an Intel Arc B580 graphics card. It also shows you how to give the card back.
 
-> **Info:** HexOS Compute is new. HexOS is turning it on for a few servers at a time. If you don't see a **HexOS Compute** row in **Settings** > **Graphics cards**, check two things first. Exactly one Intel Arc B580 must be in the server, and IOMMU must be turned on in the server's firmware. [What you need](#what-you-need) explains IOMMU. HexOS can't show the row without both. If both are right and there is still no row, your server doesn't have HexOS Compute yet, and there is nothing you need to do.
+> **Info:** HexOS Compute is new. HexOS is turning it on for a few servers at a time. If you don't see a **HexOS Compute** row in **Settings** > **Graphics cards**, check two things first. Exactly one Intel Arc B580 must be in the server, and IOMMU must be turned on in the server's firmware. [What you need](#what-you-need) explains IOMMU. HexOS can't show the row without both. If both are right and there is still no row, reload the page. If it still doesn't show, your server most likely doesn't have HexOS Compute yet. HexOS support can check that for you.
 {.is-info}
 
 ## What HexOS Compute does
@@ -83,7 +83,7 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 | **TrueNAS 27** | Update TrueNAS to version 27. |
 | **An Intel Arc B580 on the Xe driver** | The card isn't using the driver TrueNAS has for it. Restart your server. If the check still doesn't pass, contact HexOS support. If you have more than one B580, the **HexOS Compute** row doesn't show at all. Leave only one in the server. |
 | **TrueNAS keeps other graphics** | Use a processor with built-in graphics, or add a second graphics card for TrueNAS. |
-| **The card can be handed to a virtual machine** | The card shares its group with hardware TrueNAS needs, so HexOS can't hand it over safely in that slot. If your server has another slot that fits the card, try it there. If IOMMU is off, the **HexOS Compute** row doesn't show at all. Turn IOMMU on in your server's firmware settings. |
+| **The card can be handed to a virtual machine** | If the reason says IOMMU is off, turn it on in your server's firmware settings. With IOMMU off, the **HexOS Compute** row may not show at all. If the reason says the card shares its group with hardware TrueNAS needs, HexOS can't hand the card over safely in that slot. If your server has another slot that fits the card, try it there. |
 | **No virtual machine uses the card** | Remove the card from the virtual machines the reason names. If the reason says TrueNAS has the card reserved, set **How it's shared** for the B580 back to **Keep for apps**. |
 | **No other app uses the card** | Turn off graphics for each app the reason names. If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
 | **Room on the pool that holds virtual machine disks** | Free up space until the pool has 90 GB free, or choose a folder on another pool for **Virtual Disks** in **Settings** > **Locations**. |
