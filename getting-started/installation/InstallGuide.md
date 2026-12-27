@@ -106,7 +106,7 @@ All downloads, including a `SHA256SUMS.txt` file for checking them, are on the [
 > **Warning:** If Windows asks to format the USB drive after flashing, cancel. Formatting it would erase the installer.
 {.is-warning}
 
-> **Tip:** If you already have a HexOS ISO file, you can use **Flash from file** instead of **Download HexOS**. The rest of the steps are the same.
+> **Tip:** If you already have a HexOS ISO file, you can use **Flash from file** instead of **Download HexOS**. The rest of the steps are the same. This also works if HexOS Imager fails to download the installer: [download the ISO yourself](#alternative-use-your-own-imaging-tool), then select it with **Flash from file**.
 {.is-tip}
 
 ### Alternative: use your own imaging tool
