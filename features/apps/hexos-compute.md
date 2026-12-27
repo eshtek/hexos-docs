@@ -12,7 +12,7 @@ dateCreated: 2026-12-23T00:00:00.000Z
 
 This page shows you how to turn on HexOS Compute, so your Local AI apps can use an Intel Arc B580 or an NVIDIA GeForce RTX 3080 12 GB graphics card. It also shows you how to let Immich use the B580, and how to give the card back.
 
-> **Info:** HexOS Compute is new. HexOS is turning it on for a few servers at a time. If you don't see a **HexOS Compute** row in **Settings** > **Graphics cards**, first check that one of the [supported cards](#supported-cards) is in the server. If it is and there is still no row, reload the page. If it still doesn't show, your server most likely doesn't have HexOS Compute yet. HexOS support can check that for you.
+> **Info:** HexOS Compute is new. HexOS is turning it on for a few servers at a time. If you don't see a **HexOS Compute** row in **Settings** > **Graphics cards**, see [If you don't see the HexOS Compute row](#if-you-dont-see-the-hexos-compute-row).
 {.is-info}
 
 ## Supported cards
@@ -48,7 +48,7 @@ While HexOS Compute runs:
 HexOS checks your server before it lets you turn HexOS Compute on. It needs all of these:
 
 - **The TrueNAS version tested with your card.** This is TrueNAS 27 for the B580 and TrueNAS 25.10 for the RTX 3080.
-- **Exactly one supported card.** HexOS Compute takes one card for now. If your server has a B580 and an RTX 3080, HexOS uses the one tested on your TrueNAS version.
+- **Exactly one card tested on your TrueNAS version.** HexOS Compute takes one card for now. If your server has a B580 and an RTX 3080, HexOS uses the one tested on your TrueNAS version. If it has two cards tested on the same version, for example two B580 cards on TrueNAS 27, leave only one in it.
 - **Other graphics for TrueNAS.** This can be the graphics built into your processor or a second graphics card. TrueNAS needs graphics of its own while HexOS Compute has the card.
 - **IOMMU turned on.** IOMMU is a setting in your server's firmware, the setup screen you can open while the server starts. It is often called VT-d on Intel processors and AMD-Vi on AMD processors. It lets a graphics card be handed to a virtual machine.
 - **The card free for HexOS Compute.** No virtual machine and no app other than Ollama can use the card. This includes the Immich app. See [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app).
@@ -86,6 +86,17 @@ With an RTX 3080, Hexi's Local AI setup installs Ollama for you. If a B580 is th
 </details>
 
 The other pictures on this page show an Intel Arc B580. The steps are the same for the RTX 3080, except where this page says so.
+
+### If you don't see the HexOS Compute row
+
+Check these in order:
+
+1. One of the [supported cards](#supported-cards) is in the server.
+2. The server has only one card tested on its TrueNAS version. If it has two, for example two B580 cards on TrueNAS 27, the row may not show. Turn the server off and leave only one of them in it.
+3. IOMMU is turned on in your server's firmware settings. When it is off, HexOS may not be able to tell which card it is, and the row may not show. [What you need](#what-you-need) explains IOMMU.
+4. Reload the page.
+
+If the row still doesn't show, your server most likely doesn't have HexOS Compute yet. HexOS support can check that for you.
 
 ## When your server isn't ready yet
 
@@ -144,20 +155,20 @@ HexOS has no button for this yet. You turn it off in the TrueNAS web interface, 
 ![truenas-immich-edit.png](/features/apps/hexos-compute/truenas-immich-edit.png){.small .framed}
 </details>
 
-5. Scroll down to **Resources Configuration**, at the bottom of the screen. Under **GPU Configuration**, find the **Passthrough available (non-NVIDIA) GPUs** checkbox. It has a check mark.
+5. Scroll down to **Resources Configuration**, at the bottom of the screen. Under **GPU Configuration**, find the checkbox for your card. It has a check mark.
+   - **Intel Arc B580:** the **Passthrough available (non-NVIDIA) GPUs** checkbox.
+   - **NVIDIA GeForce RTX 3080:** the **Use this GPU** checkbox for **NVIDIA GeForce RTX 3080**, under **Select NVIDIA GPU(s)**. Leave the **Passthrough available (non-NVIDIA) GPUs** checkbox as it is.
 
 <details>
-<summary> Passthrough available (non-NVIDIA) GPUs with a check mark </summary>
+<summary> With a B580: Passthrough available (non-NVIDIA) GPUs with a check mark </summary>
 
 ![truenas-immich-graphics-on.png](/features/apps/hexos-compute/truenas-immich-graphics-on.png){.medium .framed}
 </details>
 
-   With an RTX 3080, look under **Select NVIDIA GPU(s)** instead. Find **NVIDIA GeForce RTX 3080** and use its **Use this GPU** checkbox.
-
-6. Click the checkbox so the check mark goes away.
+6. Click the checkbox for your card so the check mark goes away.
 
 <details>
-<summary> Passthrough available (non-NVIDIA) GPUs without a check mark </summary>
+<summary> With a B580: Passthrough available (non-NVIDIA) GPUs without a check mark </summary>
 
 ![truenas-immich-graphics-off.png](/features/apps/hexos-compute/truenas-immich-graphics-off.png){.medium .framed}
 </details>
@@ -204,15 +215,17 @@ Open Hexi and ask it a short question. If Hexi answers, Local AI is working thro
 
 ### If setup doesn't finish
 
-HexOS only calls setup done after it checks, inside the virtual machine, that the model runs on the card and gives a correct answer. If any step fails, HexOS undoes everything it did. The card goes back to your apps, and the Ollama app starts again if it was running before.
+HexOS only calls setup done after it checks, inside the virtual machine, that the model runs on the card and gives a correct answer. If any step fails, HexOS tries to undo everything it did. Look at the **HexOS Compute** row to see how that ended.
 
-The **HexOS Compute** row then says which step stopped it, for example **The last setup stopped while checking that Local AI answers on the card (model-not-on-card). HexOS undid it, and the card is back with your apps.** You can click **Turn on** to try again. If it stops at the same step again, contact HexOS support and tell them what the row says.
+**If the undo worked,** the card is back with your apps, and the Ollama app starts again if it was running before. The row says which step stopped the setup, for example **The last setup stopped while checking that Local AI answers on the card (model-not-on-card). HexOS undid it, and the card is back with your apps.** You can click **Turn on** to try again. If it stops at the same step again, contact HexOS support and tell them what the row says.
 
 <details>
 <summary> A setup that stopped and was undone </summary>
 
 ![compute-setup-stopped.png](/features/apps/hexos-compute/compute-setup-stopped.png){.medium .framed}
 </details>
+
+**If the undo stopped too,** the row shows a warning that starts with **Giving the card back stopped while** and says **The card may not be back with your apps yet.** The Ollama app may still be stopped. Follow [If giving the card back stops short](#if-giving-the-card-back-stops-short), and check the row again afterwards. If the card stays unavailable, contact HexOS support and tell them what the warning says.
 
 ## Let Immich use the card
 
@@ -408,7 +421,11 @@ Yes, with an NVIDIA GeForce RTX 3080 12 GB. An Intel Arc B580 needs TrueNAS 27. 
 
 Give the card back before you turn the server off to change it. HexOS makes the virtual machine for one kind of card. When you turn on HexOS Compute with a different supported card, HexOS makes a new virtual machine and doesn't use the old one again. The new one needs 90 GB free.
 
-The old virtual machine stays on your server, turned off. The **Activity** card names it. You can delete that one on the **Virtual Machines** page to free its space.
+The old virtual machine stays on your server, turned off. The **Activity** card names it. To free its space:
+
+1. On the **Activity** card, find the name of the old virtual machine.
+2. Open **VMs** > **Installed VMs** and click the virtual machine with exactly that name. Don't pick one by its place in the list, because the new one has a similar name.
+3. Uninstall it. [Uninstall](/features/vms#uninstall) explains the steps. Its disk only frees space if it is checked in the dialog.
 
 ### Do I need to set up Hexi or Open WebUI again?
 
@@ -466,7 +483,7 @@ In **Settings** > **Graphics cards**, wait for **Starting again** to change to *
 
 ### What happens if HexOS Compute stops answering?
 
-HexOS checks every 5 minutes that HexOS Compute answers. If it doesn't answer on two checks in a row, for example because its virtual machine stopped, HexOS starts it again and checks that it works. If that check fails, HexOS gives the card back to your apps. If you pointed Immich at the card, photo search and face detection stop then. Follow [Turn Immich's own machine learning on again](#turn-immichs-own-machine-learning-on-again).
+HexOS checks every 5 minutes that HexOS Compute answers. If it doesn't answer on two checks in a row, for example because its virtual machine stopped, HexOS starts it again and checks that it works. If that check fails, HexOS gives the card back to your apps. If you have a B580 and pointed Immich at the card, photo search and face detection stop then. Follow [Turn Immich's own machine learning on again](#turn-immichs-own-machine-learning-on-again).
 
 While the row says **Starting again**, wait for HexOS to finish. It can take about 10 minutes from the time Local AI stops responding.
 
@@ -476,7 +493,7 @@ While the row says **Starting again**, wait for HexOS to finish. It can take abo
 ![compute-restarting.png](/features/apps/hexos-compute/compute-restarting.png){.medium .framed}
 </details>
 
-HexOS checks Immich's part the same way. If it doesn't answer on two checks in a row, HexOS starts it again. Local AI keeps running, and the card stays with HexOS Compute.
+If you have a B580, HexOS checks Immich's part the same way. If it doesn't answer on two checks in a row, HexOS starts it again. Local AI keeps running, and the card stays with HexOS Compute.
 
 ### What happens if HexOS itself stops?
 
