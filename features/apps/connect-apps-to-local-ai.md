@@ -32,7 +32,12 @@ You need three things. Write them down before you start.
 | **The name of the model** | In HexOS, open **Settings** > **Hexi settings**. The name is next to **Model**. |
 | **The context window** | On the same screen, next to **Context window**. This is how much text the model can work with at once. |
 
-Home Assistant and Paperless-ngx need the context window as a full number:
+> **Info:** Do you use HexOS Compute? Always type `16384`, even if **Hexi settings** shows another size or **Not known yet**. HexOS Compute runs models at 16K tokens. The size on that screen belongs to the Ollama app, which is stopped while HexOS Compute runs.
+>
+> To check, click **Apps**, then click **Installed apps**. If **Ollama** shows **Stopped** and Hexi still answers, you use HexOS Compute.
+{.is-info}
+
+If you don't use HexOS Compute, use the size HexOS shows. Home Assistant and Paperless-ngx need the context window as a full number:
 
 | HexOS shows | Type this |
 |---|---|
@@ -42,10 +47,7 @@ Home Assistant and Paperless-ngx need the context window as a full number:
 
 If HexOS shows another size, multiply it by 1024.
 
-If HexOS shows **Not known yet**, click it and choose a size first. If you can't choose one, type `8192`.
-
-> **Info:** Do you use HexOS Compute? Always type `16384`, even if **Hexi settings** shows another size. HexOS Compute runs models at 16K tokens. The size on that screen belongs to the Ollama app, which is stopped while HexOS Compute runs. To check, open **Settings** > **Graphics cards**. If you see **Running Local AI** under **HexOS Compute**, you use it.
-{.is-info}
+If you don't use HexOS Compute and HexOS shows **Not known yet**, choose a size first. Start the Ollama app if it is stopped. Then open **Hexi settings**, click **Not known yet** and choose a size. Use that size here.
 
 > **Tip:** Use the same number in every app. When two apps ask for different sizes, Ollama has to load the model again each time you change between them, and you wait longer for answers.
 {.is-tip}
