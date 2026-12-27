@@ -53,7 +53,7 @@ HexOS checks your server before it lets you turn HexOS Compute on. It needs all 
 - **IOMMU turned on.** IOMMU is a setting in your server's firmware, the setup screen you can open while the server starts. It is often called VT-d on Intel processors and AMD-Vi on AMD processors. It lets a graphics card be handed to a virtual machine.
 - **The card free for HexOS Compute.** No virtual machine and no app other than Ollama can use the card. This includes the Immich app. See [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app).
 - **Room for the virtual machine's disk.** The pool that holds virtual machine disks must be healthy and have 90 GB free.
-- **Enough memory.** HexOS Compute uses 8 GB of memory. After that, and after your other virtual machines, TrueNAS must still have at least 8 GB or a quarter of the server's memory, whichever is more.
+- **Enough memory.** HexOS Compute uses 8 GB of memory. After that, and after your other virtual machines, TrueNAS must still have at least 8 GB or a quarter of the server's memory, whichever is more. The 8 GB must also be free when you turn HexOS Compute on, so your other apps keep the memory they use.
 
 > **Requirement:** Install the Ollama app on this server before you turn on HexOS Compute. HexOS Compute takes over the Ollama app's address and uses its models folder, so it can't start without it.
 {.is-success}
@@ -119,7 +119,7 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 | **No virtual machine uses the card** | Remove the card from the virtual machines the reason names. If the reason says TrueNAS has the card reserved, set **How it's shared** for the card back to **Keep for apps**. |
 | **No other app uses the card** | Turn off graphics for each app the reason names. For Immich, follow [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app). If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
 | **Room on the pool that holds virtual machine disks** | Free up space until the pool has 90 GB free, or choose a folder on another pool for **Virtual Disks** in **Settings** > **Locations**. |
-| **Enough memory for the virtual machine** | Stop a virtual machine you don't need, or add memory to your server. |
+| **Enough memory for the virtual machine** | If the reason says how much memory is free now, stop an app or a virtual machine you don't need. The reason names the apps that use the most memory. Ollama counts too, so stopping Ollama can also help. Wait a minute, then open the page again. If the reason doesn't give that number, the server is too small for what it already runs. Stop a virtual machine you don't need and turn off its automatic start, or add memory to your server. |
 
 <details>
 <summary> An Intel Arc B580 on TrueNAS 25.10 </summary>
