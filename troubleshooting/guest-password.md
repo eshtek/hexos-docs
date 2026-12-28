@@ -12,7 +12,7 @@ dateCreated: 2026-12-20T00:00:00.000Z
 
 If **Set your password** in your welcome email opens an error page, you can request a fresh link from My Account. Use the email address from your purchase so you sign in to the account with your license.
 
-1. Open [My Account](https://hexos.com/account). Click **Sign in**. If My Account opens already signed in with a different email, open the account menu at the top of the page and choose **Sign out**. Then open [My Account](https://hexos.com/account) again and click **Sign in**.
+1. Open [My Account](https://hexos.com/account/servers). Click **Sign in**. If My Account opens already signed in with a different email, open the account menu at the top of the page and choose **Sign out**. Then open [My Account](https://hexos.com/account/servers) again and click **Sign in**.
 
 <details>
 <summary>Sign in on My Account</summary>
@@ -57,7 +57,7 @@ If **Set your password** in your welcome email opens an error page, you can requ
 
 </details>
 
-6. Return to [My Account](https://hexos.com/account). Sign in with your checkout email and new password if prompted. Your license count appears below your account details.
+6. Return to [My Account](https://hexos.com/account/servers). Sign in with your checkout email and new password if prompted. Your license is under **Unassigned licenses**, or on the server that uses it.
 
 <details>
 <summary>One available license in My Account</summary>
