@@ -75,6 +75,14 @@ That address works only from a device that can reach your home network. If the p
 
 If **Connect** is gray, see [Why can I see the preview but not connect to my VM?](#why-can-i-see-the-preview-but-not-connect-to-my-vm) above.
 
+### Why does the mouse pointer freeze in a Windows VM's console?
+
+The pointer stops moving in the console, but the keyboard and Remote Desktop still work. This is a bug in the Windows SPICE guest agent, not in the VM's virtual mouse. The agent is the **Spice Agent** service that the VirtIO guest tools install. The console sends mouse movement through it.
+
+When the Windows VM also has another graphics card, such as an NVIDIA GPU, the agent stops handling the mouse. Windows Update can install or update NVIDIA drivers by itself, so the problem can appear after an update.
+
+Reinstalling the VirtIO guest tools does not fix it, because they still include the same older version of the agent. Until that changes, use **Remote Desktop** to reach the VM. See [Connecting](/features/vms#connecting).
+
 ## Networking
 
 ### Why can my VM reach the internet but not my server's shared folders?
