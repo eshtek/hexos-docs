@@ -12,11 +12,11 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The plugin was installed, updated, removed and installed again on Unraid 7.4.1 with Unraid's `plugin` command, which is what the Install Plugin box runs. It also came up by itself after a reboot. The Install Plugin box, the Plugins list and the Settings page have not been seen in a browser, so this guide has no screenshots of them yet.
-- The store repo is public since 2026-12-18, and the plugin file at the address below installs release 0.5.4. Its checksum was checked against the public download. Nobody has pasted the address into the Install Plugin box yet.
+- The plugin was installed, updated, removed and installed again on Unraid 7.4.1 with Unraid's `plugin` command, which is what the Install Plugin box runs. It also came up by itself after a reboot. A tester installed it on Unraid 7.4.1 from the Install Plugin box, and the screenshots of the install come from that run. That run installed release 0.5.3.
+- The store repo is public since 2026-12-18, and the plugin file at the address below installs release 0.5.4. Its checksum was checked against the public download.
 - A first sign-in on a fresh plugin install has not been run. The test install carried a sign-in over from the container.
 - The custom network row under "Add your apps" has not been run.
-- The screenshot shows sample values: a server named tower and the account alex@example.com. It was taken on Anywhere 0.4.4 from the container install. Retake it on the plugin.
+- The Add an app screenshot shows sample values: a server named tower and the account alex@example.com. It was taken on Anywhere 0.4.4 from the container install. Retake it on the plugin.
 -->
 
 HexOS Anywhere installs on Unraid as a plugin. This guide installs it and opens its page.
@@ -37,9 +37,33 @@ Anywhere is not listed in Community Applications, so you won't find it on the **
     https://raw.githubusercontent.com/eshtek/hexos-apps/main/unraid/hexos-anywhere.plg
     ```
 
-3. Wait for "plugin: hexos-anywhere.plg installed" and click **Done**.
+3. Wait for "plugin: hexos-anywhere.plg installed" and click **Dismiss**.
 4. Open **Settings** > **Network Services** > **HexOS Anywhere** and click **Open Anywhere**. The Anywhere page opens at `http://<your server's address>:43710` and shows **Welcome**.
 5. Follow [Set up your server](/features/remote-access/standalone#set-up-your-server) to sign in and choose your license.
+
+<details>
+<summary> The Install Plugin box </summary>
+
+![The Install Plugin tab with the HexOS Anywhere address pasted in and the Install button](/features/remote-access/standalone/unraid-install-plugin.png){.medium .framed}
+</details>
+
+<details>
+<summary> A finished install </summary>
+
+![The Install Plugin window showing that hexos-anywhere.plg is installed, with the Dismiss button](/features/remote-access/standalone/unraid-install-finished.png){.medium .framed}
+</details>
+
+<details>
+<summary> HexOS Anywhere in Settings </summary>
+
+![The HexOS Anywhere settings page showing Running, its address, Open Anywhere and Restart](/features/remote-access/standalone/unraid-settings.png){.medium .framed}
+</details>
+
+<details>
+<summary> The Welcome page </summary>
+
+![The Anywhere page showing Welcome and Get started](/features/remote-access/standalone/unraid-welcome.png){.medium .framed}
+</details>
 
 Anywhere opens no ports to the internet, and you don't forward anything on your router.
 
@@ -78,6 +102,12 @@ An app on a custom network can only be reached when **Host access to custom netw
 ## Update Anywhere
 
 Open the **Plugins** tab. When an update is ready, Unraid offers it next to **HexOS Anywhere**. Your sign-in and your apps are kept.
+
+<details>
+<summary> HexOS Anywhere in the Plugins list </summary>
+
+![The HexOS Anywhere row in the Plugins list, marked up-to-date](/features/remote-access/standalone/unraid-plugins-list.png){.medium .framed}
+</details>
 
 ## Remove Anywhere
 
