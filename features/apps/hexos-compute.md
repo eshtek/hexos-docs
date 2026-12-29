@@ -177,7 +177,7 @@ Jellyfin uses a graphics card to convert films for phones, tablets and other dev
 4. Before you go on, check that films still play. In Jellyfin, play a film, open the player's settings and choose a lower quality, so Jellyfin has to convert it. If it stops or stutters, see [If your other graphics don't work for Jellyfin](#if-your-other-graphics-dont-work-for-jellyfin).
 5. Go back to **Settings** > **Graphics cards**. Once Jellyfin is set to its new graphics, the check no longer names it. If the check names other apps too, it stays until you have moved those as well.
 
-When you turn on HexOS Compute, Jellyfin restarts once more if your card is an Intel Arc B580. The dialog says so before you start.
+If your card is an Intel Arc B580 and Jellyfin now uses Intel or AMD graphics, Jellyfin restarts once more when you turn on HexOS Compute. The dialog says so before you start.
 
 <details>
 <summary> Turn on HexOS Compute dialog, with Jellyfin restarting </summary>
