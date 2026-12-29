@@ -113,7 +113,7 @@ Options for `anywhere add`:
 | Option | What it does |
 | --- | --- |
 | `--name <name>` | Sets the first part of the app's web address. Only lowercase letters, numbers, and hyphens are allowed. |
-| `--https` | Use this when the app answers over HTTPS only. Typing `https://` in front of the address does the same. |
+| `--https` | Try HTTPS first. You rarely need this, because Anywhere finds out by itself whether the app answers over HTTP or HTTPS. |
 | `--pin` | Gives this app a PIN code of its own. |
 | `--password` | Gives this app a password of its own. |
 | `--app-login` | Lets the app sign people in itself, with no PIN code or password page in front. Use it for apps with phone or TV apps that can't show a web page. |

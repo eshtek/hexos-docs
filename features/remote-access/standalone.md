@@ -111,7 +111,7 @@ Every install guide here sets Anywhere up so that `127.0.0.1` reaches your serve
 
 Three more things can apply:
 
-- **An app that answers over HTTPS only.** Type `https://` in front of the address, such as `https://192.168.1.10:8443`. Anywhere accepts the app's certificate as it is, so a self-signed certificate works.
+- **An app that answers over HTTPS.** You don't have to type `https://`. When you save an app, Anywhere checks whether it answers over HTTP or HTTPS. If the app is off at that moment, save it again once it's running. A self-signed certificate works.
 - **An app whose container publishes no port.** Some systems, such as umbrelOS, don't give an app a port on the server. Anywhere lists those apps at their container's own address, such as `172.18.0.4:8096`. Docker can change that address when the container restarts. Anywhere checks every 30 seconds and follows the container to its new address.
 - **A server whose address changes.** If you use the server's address on your network, give the server a reserved IP address in your router. Otherwise the app stops answering when the address changes.
 
@@ -208,9 +208,11 @@ When your traffic spends a lot of the week at the limit, the screen shows "You f
 
 ### Update Anywhere
 
-When a newer version is out, **Update available** shows beside the version at the bottom of the sidebar. Click it, then click **Update to** and the version number. Click **Update** to confirm. The page reloads when the new version is running. Your Anywhere addresses can stop working for up to a minute.
+When a newer version is out, it shows on the server card in the sidebar and under **Settings** > **Server**. Click **Update**, then click **Update** again to confirm. Your app addresses stop working for up to a minute, and the page reloads when the new version is running.
 
 Anywhere checks GitHub for a new version when you open the page, at most once every 6 hours. On Unraid, update from the **Plugins** tab instead.
+
+If a new version doesn't come back online within five minutes, Anywhere goes back to the version you had. This works for updates from version 1.0.0 on.
 
 ### License
 

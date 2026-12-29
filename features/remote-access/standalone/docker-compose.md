@@ -75,6 +75,7 @@ Add a setting under `environment:` in `compose.yaml`.
 | `ANYWHERE_UI_ADDR` | The port the web page uses. The default is `:43710`. |
 | `ANYWHERE_NAME` | The server name the page suggests during setup. The default is the server's host name. |
 | `ANYWHERE_HOST_ADDR` | The server's address on your network. Set it only when the container doesn't use host networking. |
+| `ANYWHERE_URL` | The web page's own address, when you open it through your reverse proxy or tunnel. |
 
 This fragment moves the web page to port 8088. Add it to the `anywhere` service.
 
@@ -82,6 +83,22 @@ This fragment moves the web page to port 8088. Add it to the `anywhere` service.
     environment:
       ANYWHERE_UI_ADDR: ":8088"
 ```
+
+## Open the page at your own address
+
+If your reverse proxy or tunnel already leads an address to the Anywhere page, you can sign in there too.
+
+1. Open the page at its local address, such as `http://192.168.1.10:43710`, and finish the setup.
+2. Add your address to the `anywhere` service. It has to start with `https://`.
+
+```yaml
+    environment:
+      ANYWHERE_URL: "https://anywhere.example.com"
+```
+
+3. Run `docker compose up -d` again.
+
+This needs Anywhere 1.0.0 or later.
 
 ## Without host networking
 
