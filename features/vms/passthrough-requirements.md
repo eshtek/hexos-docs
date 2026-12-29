@@ -49,6 +49,9 @@ Once a VM is using a real graphics card, its picture appears on the monitor plug
 
 Most motherboards have more than one USB controller. A small PCIe USB card is an inexpensive way to add one that is easy to set aside.
 
+> **Warning:** Before you hand over a USB controller, check its IOMMU group and everything else connected to it. The VM takes over all of the controller's ports, including any devices your server currently needs.
+{.is-warning}
+
 ### A monitor, keyboard, and mouse
 
 Plug the monitor into the graphics card you hand over, and the keyboard and mouse into ports on the USB controller you hand over.
