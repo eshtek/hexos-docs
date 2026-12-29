@@ -51,7 +51,7 @@ HexOS checks your server before it lets you turn HexOS Compute on. It needs all 
 - **Exactly one card tested on your TrueNAS version.** HexOS Compute takes one card for now. If your server has a B580 and an RTX 3080, HexOS uses the one tested on your TrueNAS version. If it has two cards tested on the same version, for example two B580 cards on TrueNAS 27, leave only one in it.
 - **Other graphics for TrueNAS.** This can be the graphics built into your processor or a second graphics card. TrueNAS needs graphics of its own while HexOS Compute has the card.
 - **IOMMU turned on.** IOMMU is a setting in your server's firmware, the setup screen you can open while the server starts. It is often called VT-d on Intel processors and AMD-Vi on AMD processors. It lets a graphics card be handed to a virtual machine.
-- **The card free for HexOS Compute.** No virtual machine and no app other than Ollama can use the card. This includes the Immich app. See [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app).
+- **The card free for HexOS Compute.** No virtual machine and no app other than Ollama can use the card. This includes the Immich app. See [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app). Jellyfin can move to your server's other graphics. See [Move Jellyfin to your other graphics](#move-jellyfin-to-your-other-graphics).
 - **Room for the virtual machine's disk.** The pool that holds virtual machine disks must be healthy and have 90 GB free.
 - **Enough memory.** HexOS Compute uses 8 GB of memory. After that, and after your other virtual machines, TrueNAS must still have at least 8 GB or a quarter of the server's memory, whichever is more. The 8 GB must also be free when you turn HexOS Compute on, so your other apps keep the memory they use.
 
@@ -117,7 +117,7 @@ Fix each item in the list, then open **Settings** > **Graphics cards** again. Th
 | **TrueNAS keeps other graphics** | Use a processor with built-in graphics, or add a second graphics card for TrueNAS. |
 | **The card can be handed to a virtual machine** | If the reason says IOMMU is off, turn it on in your server's firmware settings. [What you need](#what-you-need) explains IOMMU. If the reason says the card shares its group with hardware TrueNAS needs, HexOS can't hand the card over safely in that slot. If your server has another slot that fits the card, try it there. |
 | **No virtual machine uses the card** | Remove the card from the virtual machines the reason names. If the reason says TrueNAS has the card reserved, set **How it's shared** for the card back to **Keep for apps**. |
-| **No other app uses the card** | Turn off graphics for each app the reason names. For Immich, follow [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app). If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
+| **No other app uses the card** | Move each app the reason names to other graphics, or turn its graphics off. For Jellyfin, follow [Move Jellyfin to your other graphics](#move-jellyfin-to-your-other-graphics). For Immich, follow [Turn off graphics for the Immich app](#turn-off-graphics-for-the-immich-app). If the reason says Ollama isn't installed, install the Ollama app from the **Apps** screen. If **Ollama has no model chosen** appears, open **Apps** > **Ollama**, choose a model and wait for the download to finish. |
 | **Room on the pool that holds virtual machine disks** | Free up space until the pool has 90 GB free, or choose a folder on another pool for **Virtual Disks** in **Settings** > **Locations**. |
 | **Enough memory for the virtual machine** | See [If your server doesn't have enough memory](#if-your-server-doesnt-have-enough-memory). |
 
@@ -153,9 +153,42 @@ Ollama counts as an app that uses memory, so stopping it can help. If you stop O
 
 HexOS checks the free memory again right before the virtual machine starts. If another app took the memory in the meantime, the setup stops and HexOS undoes it. The row then says **The last setup stopped while starting the virtual machine (memory-in-use).** Free up memory as described above, then turn HexOS Compute on again. If it says **memory-unread** instead, wait a few minutes and try again.
 
+## Move Jellyfin to your other graphics
+
+Jellyfin uses a graphics card to convert films for phones, tablets and other devices that can't play the original. If Jellyfin uses the card you want for HexOS Compute, move it to the graphics built into your processor. Your films, users and watch history stay as they are.
+
+1. In **Settings** > **Graphics cards**, find **What still needs to change**. Under **No other app uses the card**, click **Open Jellyfin**.
+
+<details>
+<summary> Jellyfin uses the card, with the Open Jellyfin link </summary>
+
+![compute-jellyfin-uses-card.png](/features/apps/hexos-compute/compute-jellyfin-uses-card.png){.medium .framed}
+</details>
+
+2. The **Customize** tab opens. Under **Graphics card**, choose your other graphics.
+3. Click **Restart**. Jellyfin restarts, and anyone watching may need to press **Play** again.
+4. Go back to **Settings** > **Graphics cards**. The check goes away by itself once Jellyfin is set to its new graphics.
+
+When you turn on HexOS Compute, Jellyfin restarts once more if your card is an Intel Arc B580. The dialog says so before you start.
+
+<details>
+<summary> Turn on HexOS Compute dialog, with Jellyfin restarting </summary>
+
+![compute-turn-on-dialog-jellyfin.png](/features/apps/hexos-compute/compute-turn-on-dialog-jellyfin.png){.medium .framed}
+</details>
+
+Built-in graphics convert fewer films at the same time than a graphics card. In our test, the graphics in an AMD Ryzen 9 9950X converted three 4K HDR films at once without a pause, and three was the limit. Other processors can do more or less.
+
+> **Info:** After you give the card back, Jellyfin stays on the graphics you chose. To move it back, choose the card again under **Graphics card**.
+{.is-info}
+
+If your server was restarted while the internet was down, films may not play until the internet is back. HexOS checks Jellyfin's graphics after each restart and needs the internet for that.
+
+Plex and Emby also have a **Graphics card** setting, but on a server with an Intel Arc B580 they can't be moved to other Intel or AMD graphics this way. Choose **None** instead. They then convert films on the processor, which can be very slow.
+
 ## Turn off graphics for the Immich app
 
-HexOS installs Immich with graphics turned on when a graphics card is free. If Immich was on your server before you turn on HexOS Compute, the **No other app uses the card** check names Immich and says **Turn their graphics off first.**
+HexOS installs Immich with graphics turned on when a graphics card is free. If Immich was on your server before you turn on HexOS Compute, the **No other app uses the card** check names Immich.
 
 HexOS has no button for this yet. You turn it off in the TrueNAS web interface, which is the control screen of the system HexOS runs on. This change doesn't touch your photos. Immich restarts once, and it is back in about a minute.
 
