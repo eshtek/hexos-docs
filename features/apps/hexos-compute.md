@@ -155,7 +155,7 @@ HexOS checks the free memory again right before the virtual machine starts. If a
 
 ## Move Jellyfin to your other graphics
 
-Jellyfin uses a graphics card to convert films for phones, tablets and other devices that can't play the original. If Jellyfin uses the card you want for HexOS Compute, move it to the graphics built into your processor. Your films, users and watch history stay as they are.
+Jellyfin uses a graphics card to convert films for phones, tablets and other devices that can't play the original. If Jellyfin uses the card you want for HexOS Compute, move it to the graphics built into your processor, or to a second graphics card that Jellyfin can use. Your films, users and watch history stay as they are.
 
 1. In **Settings** > **Graphics cards**, find **What still needs to change**. Under **No other app uses the card**, click **Open Jellyfin**.
 
@@ -174,7 +174,8 @@ Jellyfin uses a graphics card to convert films for phones, tablets and other dev
 </details>
 
 3. Click **Restart**. Jellyfin restarts, and anyone watching may need to press **Play** again.
-4. Go back to **Settings** > **Graphics cards**. The check goes away by itself once Jellyfin is set to its new graphics.
+4. Before you go on, check that films still play. In Jellyfin, play a film, open the player's settings and choose a lower quality, so Jellyfin has to convert it. If it stops or stutters, see [If your other graphics don't work for Jellyfin](#if-your-other-graphics-dont-work-for-jellyfin).
+5. Go back to **Settings** > **Graphics cards**. Once Jellyfin is set to its new graphics, the check no longer names it. If the check names other apps too, it stays until you have moved those as well.
 
 When you turn on HexOS Compute, Jellyfin restarts once more if your card is an Intel Arc B580. The dialog says so before you start.
 
@@ -189,9 +190,21 @@ Built-in graphics convert fewer films at the same time than a graphics card. In 
 > **Info:** After you give the card back, Jellyfin stays on the graphics you chose. To move it back, choose the card again under **Graphics card**.
 {.is-info}
 
-If your server was restarted while the internet was down, films may not play until the internet is back. HexOS checks Jellyfin's graphics after each restart and needs the internet for that.
+If Jellyfin uses Intel or AMD graphics and your server restarts while the internet is down, films that Jellyfin has to convert may not play until the internet is back. HexOS checks which graphics Jellyfin uses after each restart, and it needs the internet for that. Films that play without being converted aren't affected.
 
-Plex and Emby also have a **Graphics card** setting, but on a server with an Intel Arc B580 they can't be moved to other Intel or AMD graphics this way. Choose **None** instead. They then convert films on the processor, which can be very slow.
+### If your other graphics don't work for Jellyfin
+
+If the **Customize** tab says that hardware transcoding couldn't be set up, click **Try again**. If it fails again, or if films stop or stutter, your other graphics can't convert films for Jellyfin. You then have two choices:
+
+- Set **Graphics card** back to the card Jellyfin had, and click **Restart**. Jellyfin works as before, and you can't turn on HexOS Compute with that card.
+- Set **Graphics card** to **None**, and click **Restart**. You can then turn on HexOS Compute, but Jellyfin converts films on the processor, which can be very slow.
+
+### Plex and Emby
+
+Plex and Emby also have a **Graphics card** setting. What you can choose depends on the card you want for HexOS Compute:
+
+- With an NVIDIA GeForce RTX 3080 12 GB, choose your other graphics, as for Jellyfin.
+- With an Intel Arc B580, choose an NVIDIA card if your server has one. Otherwise choose **None**, and films are converted on the processor. Other Intel or AMD graphics don't clear the check, because TrueNAS gives these apps every Intel and AMD card at once, the B580 included.
 
 ## Turn off graphics for the Immich app
 
