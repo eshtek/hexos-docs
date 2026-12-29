@@ -166,6 +166,13 @@ Jellyfin uses a graphics card to convert films for phones, tablets and other dev
 </details>
 
 2. The **Customize** tab opens. Under **Graphics card**, choose your other graphics.
+
+<details>
+<summary> Graphics card set to the processor's graphics, with the Restart button </summary>
+
+![jellyfin-graphics-card.png](/features/apps/hexos-compute/jellyfin-graphics-card.png){.medium .framed}
+</details>
+
 3. Click **Restart**. Jellyfin restarts, and anyone watching may need to press **Play** again.
 4. Go back to **Settings** > **Graphics cards**. The check goes away by itself once Jellyfin is set to its new graphics.
 
