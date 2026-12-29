@@ -81,6 +81,15 @@ HexOS shows a UPS only after NUT, the UPS software included with TrueNAS, recogn
 > **Warning:** For a model NUT does not support, do not force a driver in the TrueNAS UPS settings. An older version of NUT may misread the battery state and shut your server down.
 {.is-warning}
 
+#### View NUT logs
+
+The NUT logs can show why a UPS is not working. Reading them does not change any settings.
+
+1. In TrueNAS, click **System** > **Shell**.
+2. Run `sudo journalctl -b -u nut-monitor -u nut-server -u nut-driver@ups.service --no-pager -n 100`.
+
+The command shows the last 100 log lines from the current boot.
+
 #### Set up a UPS in TrueNAS
 
 You can also set up a UPS directly in TrueNAS. The UPS needs a USB B data connection to the server.
