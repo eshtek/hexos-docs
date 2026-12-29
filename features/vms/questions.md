@@ -127,7 +127,7 @@ If a device you gave to a VM is unplugged later, the VM may not start until you 
 Read this before you hand over a USB controller:
 
 - **Your server loses every port on that controller while the VM runs.** That can include the port your server's own keyboard is plugged into.
-- **You cannot tell from the outside which ports share a controller.** The shape of a port, such as USB-C, and its speed do not tell you. The manual for your motherboard or add-in card may. If you cannot tell, hand over each device by itself.
+- **You cannot tell from the outside which ports share a controller.** The shape of a port, such as USB-C, and its speed do not tell you. The manual for your motherboard or add-in card may. You can also check in TrueNAS. See [How do I find which USB controller a device is on?](#how-do-i-find-which-usb-controller-a-device-is-on) below. If you cannot tell, hand over each device by itself.
 - **HexOS leaves out a controller that your server needs,** such as one with a USB drive from one of your pools, or a USB network adapter that your server uses, plugged into it. HexOS cannot know about everything else you rely on. Before you hand over a controller that HexOS offers, check what is plugged into its ports.
 
 > **Warning:** On some servers, handing a USB controller to a VM makes the whole server restart or freeze when the VM starts or stops. Everything running on the server stops with it. This can happen even when HexOS offers the controller. If your server restarts or freezes when the VM starts or stops, leave that VM off. Before you start it again, ask for help in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) or [contact HexOS support](mailto:support@hexos.com).
@@ -142,6 +142,20 @@ HexOS marks a device **May crash server** when that kind of hardware has taken s
 </details>
 
 For everything a VM needs before it can use a graphics card and a USB controller, see [Passthrough requirements for VMs](/features/vms/passthrough-requirements).
+
+### How do I find which USB controller a device is on?
+
+You can match a USB device to its controller from the TrueNAS shell.
+
+1. Stop the VM. Leave the device plugged into the port you want to check.
+2. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+3. Run these commands one at a time:
+   - `lsusb`
+   - `lsusb -t`
+   - `readlink -f /sys/bus/usb/devices/usb*`
+   - `lspci -nn | grep -i usb`
+
+Together, the results let you match the device's USB bus to the PCI controller it is attached to. Use that to choose the controller you hand to the VM.
 
 ### Where do I pick my graphics card's own USB controller?
 
