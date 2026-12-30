@@ -24,11 +24,23 @@ You also need two things. Write them down before you start.
 
 | What | Where to find it |
 |---|---|
-| **The address of Ollama** | `http://`, your server's address on your home network, then `:30068/v1`. If your server's address is `192.168.1.50`, use `http://192.168.1.50:30068/v1`. |
-| **The name of the model** | In HexOS, open **Settings** > **Hexi settings**. The name is next to **Model**. |
+| **The address of Ollama** | `http://`, your server's address on your home network, then `:30068/v1`. If your server's address is `192.168.1.50`, use `http://192.168.1.50:30068/v1`. The number `30068` is the usual port. To check yours, see [Find the port](#find-the-port). |
+| **The name of the model** | In HexOS, click **Apps**, then click **Installed apps** and open **Ollama**. Click the **Settings** tab. The name is under **Model**. If no name is there, click **Change** next to **Model** and open the list. Use a name marked **Installed**, then close the window without saving. |
 
 > **Warning:** Ollama has no sign-in. Any device on your home network can use it. Never forward its port on your router or open it to the internet.
 {.is-warning}
+
+### Find the port
+
+Most servers use port `30068`. Follow these steps if you changed the port, or if Mealie can't connect.
+
+1. Open TrueNAS and sign in.
+2. Click **Apps** in the sidebar, then click **ollama** in the list.
+3. On the **Application Info** card, click **Edit**.
+4. Find **API Port** and read the number in **Port Number**.
+5. Leave the screen without saving.
+
+If the number isn't `30068`, use your number in the address.
 
 ## Connect Mealie to Ollama
 
@@ -40,7 +52,7 @@ You also need two things. Write them down before you start.
 | Field | What to type |
 |---|---|
 | **Provider Name** | `Ollama` |
-| **Model** | The name of the model, exactly as HexOS shows it. For example, `qwen3.5:9b-q4_K_M`. |
+| **Model** | The name of the model, exactly as Ollama's **Settings** tab shows it. For example, `qwen3.5:9b-q4_K_M`. |
 | **API Key** | `ollama`. Ollama doesn't use a key, but Mealie needs something here. |
 | **Base URL** | The address of Ollama, with `/v1` at the end. |
 | **Request Timeout (seconds)** | `600` |
@@ -50,7 +62,7 @@ You also need two things. Write them down before you start.
 7. Under **AI Provider Settings**, choose **Ollama** as the **Default Provider** and as the **Image Provider**.
 8. Click **Update** below these settings.
 
-When you choose another model for Ollama in HexOS, change it in Mealie too. Open the same page, click **Edit** next to **Ollama**, and type the new name under **Model**.
+When you choose another model on Ollama's **Settings** tab in HexOS, change it in Mealie too. In Mealie, open **Group Settings** again, click **Edit** next to **Ollama**, and type the new name under **Model**.
 
 ## Read a photo
 
@@ -77,7 +89,8 @@ One photo can take a few minutes, because many models think before they answer.
 
 - Check that Ollama is running in HexOS.
 - Check that the address starts with `http://` and ends with `/v1`.
-- Check that the model's name is the same as in HexOS, including the part after the colon.
+- Check the port. See [Find the port](#find-the-port).
+- Check that the model's name is the same as on Ollama's **Settings** tab in HexOS, including the part after the colon.
 
 ### The test says the model is text-only
 
