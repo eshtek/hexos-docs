@@ -152,7 +152,7 @@ A saved nightly copy can include disks chosen earlier for a virtual machine. New
 
 If your apps drive fails, HexOS can offer to restore the apps and virtual machines in a usable copy. See [When the apps drive fails](/features/storage/apps-drive-failed).
 
-> **Info:** After a restore, the next nightly copy keeps the restore point you used and adds a new one. It removes the other restore points from the backup pool. If you need one of them, contact Support before the next nightly copy runs.
+> **Info:** When you replace a failed apps drive and restore your apps, HexOS keeps the older restore points that are still in the backup. Versions before [December 30, 2026](/release-notes/command-deck/2026-12-30) could remove them. Nightly copies can stay off after the restore, so [check for a new successful copy](#check-the-last-successful-copy). If you need files from an older restore point, contact Support.
 {.is-info}
 
 > **Help:** Questions about app backups? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
