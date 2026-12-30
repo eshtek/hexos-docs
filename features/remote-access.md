@@ -89,7 +89,7 @@ Click the address to open it, or click the copy button next to it (**Copy addres
 </details>
 
 
-> **Tip:** When you're away from home, an app's **Launch** button opens its HexOS Anywhere address. If the app doesn't have one yet, the Command Deck offers to turn it on with **Turn on and open**.
+> **Tip:** Away from home, **Launch** opens the app's HexOS Anywhere address or offers **Turn on and open** if you haven't set one up. Apps that only work on your home network always open their local address. Connect to your home network to use them.
 {.is-tip}
 
 ### Your address
