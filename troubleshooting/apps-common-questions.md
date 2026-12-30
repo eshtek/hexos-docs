@@ -152,14 +152,10 @@ If the same message comes back, wait longer before the next try.
 
 HexOS makes its own folders for each app. The message means that an ordinary folder with the same name is already there, so HexOS stopped. Nothing in that folder was changed. The error names the folder.
 
-If this happens when you **install** an app:
-
-1. Stop any app that uses the folder.
-2. In the file browser, rename the folder. Your files stay in the renamed folder.
-3. Install the app again.
-
-> **Warning:** If this happens when you **update** an app, do not rename or move the folder. The app's files are in it. Contact HexOS support to finish the update.
+> **Warning:** Do not rename or move the folder. Apps, virtual machines or shares may use it.
 {.is-warning}
+
+Contact [HexOS support](mailto:support@hexos.com). Send the name of the folder and say what you were doing, such as installing or updating an app.
 
 ## Can two apps use the same folder?
 
