@@ -221,7 +221,7 @@ An older server can keep showing a broader warning until its software is updated
 
 ## Run diagnostics
 
-Diagnostics checks your server's storage, memory, network, apps and hardware, and points out anything that needs your attention. It runs on the server itself and takes about a minute.
+Diagnostics checks your server's storage, memory, network, apps and hardware, and points out anything that needs your attention. It runs on the server itself and usually takes about a minute. If your server is busy or has a problem, it can take 15 minutes or more. Let it finish. You can leave the page while it runs.
 
 1. Open **Settings** > **Health & Capabilities**.
 2. Click **Run diagnostics**. The button reads **Running...** and shows when the run started.

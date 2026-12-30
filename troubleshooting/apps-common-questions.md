@@ -49,6 +49,30 @@ When another app asks for a port to connect to a web interface on your server, u
 
 Use the number from your own server. **Launch** can open an Anywhere address when you are away. Looking up the port does not turn on remote access. The field only appears when HexOS can read the app's details and identify a local web page.
 
+## Palworld respawn settings
+
+In **Arcade**, open Palworld, click **Settings** and search for `respawn`. **Player respawn delay** sets the starting wait in seconds after a player dies. **Resource respawn time** controls how quickly trees and rocks return.
+
+If you see only **Resource respawn time**, leave it unchanged. Arcade shows **Player respawn delay** only when it can read that value from your server.
+
+<details>
+<summary>Palworld settings for players and resources</summary>
+
+![The search results show a player delay of 0 seconds and a separate setting for resources.](/apps-common-questions/player-and-resource.png){.medium .framed}
+
+</details>
+
+For a one-second delay, enter `1` in **Player respawn delay**. Enter `0` to remove the starting delay. Clearing the search keeps your edits. **Reset changes** discards all unsaved edits, including ones hidden by the search.
+
+<details>
+<summary>A one-second delay with changes pending</summary>
+
+![Player respawn delay set to 1 with Reset changes and Save and restart below it.](/apps-common-questions/player-delay.png){.medium .framed}
+
+</details>
+
+**Save and restart** interrupts play on a running server. If the server is stopped, **Save** applies the change the next time it starts.
+
 ## Does resetting app curation move or delete my files?
 
 No. A curation is the set of settings HexOS prepares for an app. **Reset App Curation** applies the newest HexOS settings to the app. It does not move, copy or delete files.
@@ -139,7 +163,7 @@ If the same message comes back, wait longer before the next try.
 
 ## An app says it is running but does not work
 
-**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database, or it can keep restarting.
+**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database. When a part keeps restarting, HexOS shows **Needs attention** on the app's card instead.
 
 1. Wait a few minutes after the app starts. Some apps need time before their page opens.
 2. If the app still does not work, read its logs. See [Read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs). Look for an error from the time the problem started, even if it appears only once.
@@ -172,6 +196,15 @@ If HexOS names a port conflict, check the port number and the other app named in
 
 A folder such as `world-26.4` holds the world saved by that version when Arcade moved it aside for an older version. Keep the folder. Its presence does not say whether the new server started.
 
+## What does "A folder is in the way" mean?
+
+HexOS makes its own folders for each app. The message means that an ordinary folder with the same name is already there, so HexOS stopped. Nothing in that folder was changed. The error names the folder.
+
+> **Warning:** Do not rename or move the folder. Apps, virtual machines or shares may use it.
+{.is-warning}
+
+Contact [HexOS support](mailto:support@hexos.com). Send the name of the folder and say what you were doing, such as installing or updating an app.
+
 ## Can two apps use the same folder?
 
 Yes, two apps can use the same shared folder. For example, with the default HexOS settings, Paperless-ngx uses a **paperless** folder inside **Documents**, and OpenCloud uses an **opencloud** folder inside **Documents**. Each app has its own place to store files. Both apps also keep other data in **Applications**. Some apps, such as Plex, use a whole shared folder, such as **Movies**.
@@ -184,7 +217,7 @@ When you install or update an app through the Command Deck, current HexOS versio
 
 Older HexOS versions could replace custom permissions on a shared folder during an app update. HexOS cannot bring back permissions that were removed then. If you set custom permissions in TrueNAS and they are gone, set them again in TrueNAS.
 
-If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
+If an app cannot read the files in a folder, see [Fix an app that cannot read a folder](/features/folders/repair-access#fix-an-app-that-cannot-read-a-folder). If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
 
 ## Media library skipped a connection
 

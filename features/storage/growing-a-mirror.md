@@ -22,6 +22,8 @@ Keep a separate backup of files you cannot replace before starting. Growing chan
 
 HexOS offers this on a healthy two-drive mirror with a suitable unused drive, on TrueNAS 25.10 or later. Other work on the pool, a drive problem or insufficient room can prevent it from starting. The dialog explains what needs attention.
 
+For **Grow in place**, choose an unused drive of the same kind, such as another hard drive for a hard-drive mirror. It must be at least as large as the smaller mirror drive. For example, an 18 TB hard drive meets the size requirement for a mirror with 16 TB and 18 TB hard drives. HexOS bases its space estimate on the 16 TB drive. The extra space on the larger drives adds no usable capacity to this three-drive layout.
+
 ## Choose a method
 
 Open **Storage**, click the mirror's pool card, then click **Add drive**. When both methods are available, the first step lets you choose between them.
@@ -98,6 +100,8 @@ These actions are available only while HexOS can take that way back. During a la
 ### If growing stops
 
 Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
+
+If **Put the mirror back** stops and says the surviving partition is too large for the original mirror drive, leave all three drives connected and contact HexOS support. Include the message and the name of the pool.
 
 If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder on the mirror from a connected computer, once for each kind of sharing the mirror uses, such as SMB or NFS. When they open, click **Try again** once the pool's info panel offers it. If a folder does not open, or the same message returns after **Try again**, leave both pools connected and contact support. Include the step shown in the pool's info panel. Click the bell, open the **Notifications** tab, select the mirror growth message, and include its text.
 
