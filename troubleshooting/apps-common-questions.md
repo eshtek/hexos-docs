@@ -246,6 +246,29 @@ If ARM has not started after that, do not delete its folders. Send HexOS support
 
 If ARM runs but Radarr or Sonarr cannot see its rips, see [Connect ARM to Radarr or Sonarr](/troubleshooting/arm-folder-access).
 
+## Where does ARM save the CDs I rip?
+
+ARM saves ripped CDs in your Downloads folder, under `arm/completed/music`.
+
+Earlier versions of the HexOS setup kept ripped CDs inside the app, where you could not see them in your folders. You can copy those CDs to Downloads.
+
+> **Warning:** Copy them before you stop, restart, update or uninstall ARM. Ripped CDs that are only inside the app can be deleted when it stops. HexOS cannot bring them back.
+{.is-warning}
+
+To copy them:
+
+1. Wait until ARM has finished ripping. Leave the app running.
+2. In the Command Deck, click **Automatic Ripping Machine** to open it, then click the **Customize** tab.
+3. Next to **Pre-configure Automatic Ripping Machine**, click **Run** or **Re-run**. If HexOS cannot copy all of the music, it shows a message with the reason.
+
+## ARM cannot use a disc drive I just plugged in
+
+ARM can use only the disc drives that were connected when the app started. After you plug in another drive:
+
+1. Wait until ARM has finished ripping.
+2. In the Command Deck, click **Automatic Ripping Machine** to open it, then click the **Customize** tab.
+3. Next to **Pre-configure Automatic Ripping Machine**, click **Run** or **Re-run**. HexOS restarts the app if the new drive needs it.
+
 ## Nextcloud does not start after it updated itself
 
 Nextcloud can update its own files from inside the app. The files are then newer than the app's program, and Nextcloud refuses to start. HexOS shows **Deploying** or **Crashed**. When an update is available that brings the program up to the version of the files, HexOS offers it as the fix. See [App stuck starting](/troubleshooting/app-stuck-starting).
