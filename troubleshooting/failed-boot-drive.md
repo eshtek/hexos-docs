@@ -185,9 +185,11 @@ Before you start, [save your TrueNAS configuration and encryption keys](/trouble
 
 ### Why does HexOS say the server is healthy when the boot pool is degraded?
 
-The **Server is healthy** line on the Activity card checks things such as your storage pools, their drives and temperatures. It does not check the boot pool, which is the storage that HexOS starts from. A degraded pool can keep working, but it has a problem.
+Versions before [December 30, 2026](/release-notes/command-deck/2026-12-30) did not check the boot pool, which is the storage that your server starts from. They could show **Server is healthy** on the Activity card while the boot pool had a problem. Update HexOS if you see this.
 
-To check the boot drive, open **Settings** > **Health & Capabilities**, click **Run diagnostics** and read the **Boot drive** result. To see whether ZFS knows of damaged files, see [Check the boot drive for checksum errors](/features/storage#check-the-boot-drive-for-checksum-errors). **No known data errors** does not prove that the drive is healthy.
+HexOS now checks the boot pool. If it is degraded, the Activity card shows **Action required!** instead of **Server is healthy**. Click the card to read what is wrong and what to do. HexOS also tells you when the boot pool is getting full. A degraded pool can keep working, but it has a problem.
+
+To check the boot drive yourself, open **Settings** > **Health & Capabilities**, click **Run diagnostics** and read the **Boot drive** result. To see whether ZFS knows of damaged files, see [Check the boot drive for checksum errors](/features/storage#check-the-boot-drive-for-checksum-errors). **No known data errors** does not prove that the drive is healthy.
 
 ### What if TrueNAS says there is no space left on the device?
 
