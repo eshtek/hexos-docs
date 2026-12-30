@@ -250,7 +250,7 @@ If ARM runs but Radarr or Sonarr cannot see its rips, see [Connect ARM to Radarr
 
 ARM saves ripped CDs in your Downloads folder, under `arm/completed/music`.
 
-Earlier versions of the HexOS setup kept ripped CDs inside the app, where you could not see them in your folders. You can copy those CDs to Downloads.
+Earlier versions of the HexOS setup kept ripped CDs inside the app, where you could not see them in your folders. If you installed ARM with an earlier version, follow the steps below once. They copy those CDs to Downloads, and ARM then saves new CDs there too. You do not need to update the app first.
 
 > **Warning:** Copy them before you stop, restart, update or uninstall ARM. Ripped CDs that are only inside the app can be deleted when it stops. HexOS cannot bring them back.
 {.is-warning}
@@ -259,7 +259,8 @@ To copy them:
 
 1. Wait until ARM has finished ripping. Leave the app running.
 2. In the Command Deck, click **Automatic Ripping Machine** to open it, then click the **Customize** tab.
-3. Next to **Pre-configure Automatic Ripping Machine**, click **Run** or **Re-run**. If HexOS cannot copy all of the music, it shows a message with the reason.
+3. Next to **Pre-configure Automatic Ripping Machine**, click **Run** or **Re-run**. HexOS copies the CDs to Downloads first. Only then does it restart the app, if a restart is needed. If HexOS cannot copy all of the music, it shows a message with the reason and does not restart the app.
+4. Before you stop, restart, update or uninstall ARM yourself, open your Downloads folder. Check that your CDs are in `arm/completed/music`.
 
 ## ARM cannot use a disc drive I just plugged in
 
@@ -267,7 +268,7 @@ ARM can use only the disc drives that were connected when the app started. After
 
 1. Wait until ARM has finished ripping.
 2. In the Command Deck, click **Automatic Ripping Machine** to open it, then click the **Customize** tab.
-3. Next to **Pre-configure Automatic Ripping Machine**, click **Run** or **Re-run**. HexOS restarts the app if the new drive needs it.
+3. Next to **Pre-configure Automatic Ripping Machine**, click **Run** or **Re-run**. HexOS first copies any ripped CDs that are only inside the app to Downloads. It then restarts the app if the new drive needs it. If the copy fails, HexOS does not restart the app. See [Where does ARM save the CDs I rip?](#where-does-arm-save-the-cds-i-rip)
 
 ## Nextcloud does not start after it updated itself
 
