@@ -162,6 +162,9 @@ The output should include `Good signature from "IX SecTeam <security-officer@ixs
 
 - Insert the USB into your server and power it on.
 
+> **Tip:** Installing HexOS on more than one server? Leave the network cable unplugged until the installation finishes. Plug it in when you remove the USB drive and restart. Otherwise, your router can give two servers the same address.
+{.is-tip}
+
 ### Getting to the boot screen
 
 If you do not see the boot screen (shown in the next section) right away, the following are common issues:
