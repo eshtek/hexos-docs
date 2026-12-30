@@ -78,7 +78,7 @@ If the IP address works but the server's name does not, the problem is how your 
 
 No. Changing network settings in HexOS, such as switching to a static IP address, keeps your server's name. Versions before [October 16, 2026](/release-notes/command-deck/2026-10-16) could replace it with the TrueNAS hostname, or show a NetBIOS name error when that hostname was longer than 15 characters. Update HexOS if you see this.
 
-To rename your server, open **Settings** > **Preferences** > **Personalization** and click the pencil beside the server's name. A name has 1 to 15 characters, starts with a letter, and contains only letters, numbers or hyphens.
+To rename your server, open **Settings** > **Preferences** > **Personalization** and click the pencil beside the server's name. A name has 2 to 15 characters, starts with a letter, ends with a letter or number, and contains only letters, numbers and hyphens.
 
 ## Why does saving a gateway in TrueNAS show an error?
 
