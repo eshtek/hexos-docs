@@ -116,6 +116,9 @@ When HexOS finds a usable [app backup](/features/storage/app-backups) it can res
 ![apps-can-be-restored.png](/apps-drive-failed/apps-can-be-restored.png){.medium .framed}
 </details>
 
+> **Warning:** If you create a new pool before you restore, do not give it the name of the failed pool. TrueNAS can then start the old nightly copy again and remove older restore points from your backup. Use a different name.
+{.is-warning}
+
 1. Click **Restore apps**, **Restore apps and virtual machines**, or **Restore virtual machines**, depending on the offer.
 2. Check the list of apps and virtual machines that are restored.
 3. Tick the box to confirm that changes made after the date of the copy are not included.
