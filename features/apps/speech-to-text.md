@@ -24,7 +24,7 @@ The app turns what you say into text. Home Assistant reads the text and does wha
 
 You don't need a graphics card.
 
-> **Warning:** Speech to Text has no sign-in. Any device on your home network can use it. Never forward its port on your router or open it to the internet. Your voice travels over your home network without encryption.
+> **Warning:** Speech to Text and Wyoming Piper have no sign-in. Any device on your home network can use them. Never forward their ports on your router or open them to the internet. Your voice travels over your home network without encryption.
 {.is-warning}
 
 ## Install Speech to Text
@@ -81,7 +81,11 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 2. Click the assistant you use. To make a new one, click **Add assistant** and type a name.
 3. In the **Language** field, choose the same language you chose for the app.
 4. In the **Speech-to-text** field, choose **crispasr**. This is the name of the software inside the app.
-5. Click **Update**, or click **Create** if the assistant is new.
+5. In the **Text-to-speech** field, choose **None** for now. You can add a voice later.
+6. Click **Update**, or click **Create** if the assistant is new.
+
+> **Warning:** The **Text-to-speech** field can also show **Google Translate**. That choice sends every answer to Google.
+{.is-warning}
 
 > **Info:** Speech to Text only listens. Home Assistant answers in text until you add a voice. See [Hear spoken answers](#hear-spoken-answers).
 {.is-info}
@@ -124,7 +128,7 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 1. Follow the steps in [Add the app to Home Assistant](#add-the-app-to-home-assistant) again. This time, type the port of Wyoming Piper, normally `10200`.
 2. Click **Settings** in the sidebar, then click **Voice assistants**.
 3. Click your assistant.
-4. In the **Text-to-speech** field, choose **piper**.
+4. In the **Text-to-speech** field, choose **piper**. It keeps answers on your own server.
 5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English.
 6. Click **Try voice** to hear it, then click **Update**.
 
@@ -135,9 +139,6 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 </details>
 
 The app downloads a voice the first time you use it, so the first answer takes longer. After that, the voice works without the internet.
-
-> **Warning:** The list can also show **Google Translate**. That choice sends every answer to Google. Choose **piper** to keep answers on your own server.
-{.is-warning}
 
 ## Change the language
 
@@ -161,7 +162,7 @@ The app downloads a voice the first time you use it, so the first answer takes l
 - Check that the app is running in HexOS.
 - Wait a few minutes after the first start. The app doesn't answer until the speech model is downloaded.
 - Check the address. Type only the address, without `http://`.
-- Check the port. See [Check the port](#check-the-port).
+- Check the port. For Speech to Text, see [Check the port](#check-the-port). For Wyoming Piper, see [Check its port](#check-its-port).
 
 ### The app keeps stopping
 
