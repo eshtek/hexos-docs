@@ -31,6 +31,13 @@ If your drives aren't showing up:
 
 Sometimes a drive shows its vendor, model and serial number but reports a size of 0B, and the system logs a `Device not ready` error. This means the drive's controller answers basic identification requests but does not accept the commands it needs to read or write data. The drive is effectively dead. Try a different cable and port to rule out a connection problem. If the drive still shows 0B, it likely needs a warranty replacement.
 
+### Adding a drive fails with "Logical unit not ready, power cycle required"
+
+Sometimes adding a drive to a pool fails shortly after a success message, and the system log shows `Logical unit not ready, power cycle required`. This means the drive's firmware has hung. The drive refuses all reads and writes until it loses power. A restart does not fix it, because the drive stays powered during a restart.
+
+1. Shut down the server completely and wait about 30 seconds. You can also unplug the whole machine.
+2. Turn the server on and try adding the drive again.
+
 ## Pool creation issues
 
 Problems creating storage pools:
