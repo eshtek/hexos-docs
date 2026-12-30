@@ -38,7 +38,7 @@ TrueNAS stores files in datasets, and each HexOS folder is a dataset that is sha
 - **Not mounted** means that TrueNAS has not made its files available.
 - The Folders screen does not show the storage that TrueNAS and HexOS use for apps, virtual machines and backups, or a dataset inside another dataset. Open the outer dataset to find the inner one. If the inner one is locked, it looks empty.
 
-To use a dataset as a HexOS folder, [create a new folder](/features/folders/create-a-new-folder) with exactly the same name on the same pool. The files stay in place, and HexOS shares the folder with the access you choose.
+To use a dataset as a HexOS folder, [create a new folder](/features/folders/create-a-new-folder) with exactly the same name on the same pool. On the **Encryption** step, choose **Don't encrypt**, because HexOS cannot add encryption to an existing dataset this way. This choice does not change the encryption the dataset already has: an encrypted dataset stays encrypted. The files stay in place, and HexOS shares the folder with the access you choose.
 
 ## Folder permissions
 
