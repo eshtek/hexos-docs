@@ -15,6 +15,9 @@ If you installed HexOS from the TrueNAS app catalog, the app may say **Use a new
 > **Info:** HexOS does not officially support the TrueNAS 26 beta yet, although some people run it.
 {.is-info}
 
+> **Info:** To check whether your TrueNAS version is new enough, open **Activity** in HexOS. If it shows **Server is healthy**, the server is running a new enough TrueNAS version.
+{.is-info}
+
 You can leave the app installed and wait for HexOS to approve your version. You can also continue with the warning. You can keep your current TrueNAS installation either way.
 
 ## Allow setup for your installed version
