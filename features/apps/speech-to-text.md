@@ -57,8 +57,22 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 2. Click **Settings** in the sidebar, then click **Devices & services**.
 3. Click **Add integration**.
 4. Type `wyoming` in the search field, then click **Wyoming Protocol**. Wyoming is the way Home Assistant talks to voice apps.
+
+<details>
+<summary> Wyoming Protocol in the search results </summary>
+
+![wyoming-search.png](/features/apps/speech-to-text/wyoming-search.png){.medium .framed}
+</details>
+
 5. In the **Host** field, type your server's address on your home network, for example `192.168.1.50`. Yours is different. Don't put `http://` in front of it.
 6. In the **Port** field, type the port you wrote down, normally `10300`.
+
+<details>
+<summary> Host and Port </summary>
+
+![wyoming-host-and-port.png](/features/apps/speech-to-text/wyoming-host-and-port.png){.medium .framed}
+</details>
+
 7. Click **Submit**, then click **Finish**.
 
 ### Choose it for your assistant
@@ -69,7 +83,7 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 4. In the **Speech-to-text** field, choose **crispasr**. This is the name of the software inside the app.
 5. Click **Update**, or click **Create** if the assistant is new.
 
-> **Info:** Speech to Text only listens. To hear spoken answers, you also need to choose something in the **Text-to-speech** field. Without it, Home Assistant answers in text.
+> **Info:** Speech to Text only listens. Home Assistant answers in text until you add a voice. See [Hear spoken answers](#hear-spoken-answers).
 {.is-info}
 
 ### Check that it works
@@ -83,12 +97,59 @@ Your words show on the screen, and the light turns on.
 > **Info:** In a web browser, the microphone only works when you open Home Assistant with an address that starts with `https://`. The browser blocks it on other addresses. Use the phone app instead.
 {.is-info}
 
+## Hear spoken answers
+
+The Wyoming Piper app gives Home Assistant a voice. Like Speech to Text, it runs on your server's processor. It needs 1 GB of memory and 1 GB of free space.
+
+### Install Wyoming Piper
+
+1. In HexOS, click **Apps** in the sidebar.
+2. Search for `Wyoming Piper` and click it.
+3. Click **Install** and wait until the app is running.
+
+### Check its port
+
+The app normally uses port `10200`. If another app already used that port, HexOS gave it a different one.
+
+1. Open TrueNAS and sign in.
+2. Click **Apps** in the sidebar, then click **wyoming-piper** in the list.
+3. On the **Application Info** card, click **Edit**.
+4. Find **Wyoming Port** and write down the number in **Port Number**.
+5. Leave the screen without saving.
+
+### Add the voice to Home Assistant
+
+1. Follow the steps in [Add the app to Home Assistant](#add-the-app-to-home-assistant) again. This time, type the port of Wyoming Piper, normally `10200`.
+2. Click **Settings** in the sidebar, then click **Voice assistants**.
+3. Click your assistant.
+4. In the **Text-to-speech** field, choose **piper**.
+5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English.
+6. Click **Try voice** to hear it, then click **Update**.
+
+<details>
+<summary> Speech-to-text and Text-to-speech in the assistant's settings </summary>
+
+![assistant-voice-settings.png](/features/apps/speech-to-text/assistant-voice-settings.png){.medium .framed}
+</details>
+
+The app downloads a voice the first time you use it, so the first answer takes longer. After that, the voice works without the internet.
+
+> **Warning:** The list can also show **Google Translate**. That choice sends every answer to Google. Choose **piper** to keep answers on your own server.
+{.is-warning}
+
 ## Change the language
 
 1. In HexOS, click **Apps**, then click **Speech to Text**.
 2. Click the **Customize** tab and change **Language you speak**.
 3. When the app is running again, open Home Assistant and click **Settings** > **Devices & services** > **Wyoming Protocol**.
 4. Click the three dots next to **crispasr**, then click **Reload**.
+
+<details>
+<summary> The three dots next to crispasr </summary>
+
+![wyoming-services.png](/features/apps/speech-to-text/wyoming-services.png){.medium .framed}
+</details>
+
 5. Choose the new language in your assistant, as in [Choose it for your assistant](#choose-it-for-your-assistant).
 
 ## If something doesn't work
