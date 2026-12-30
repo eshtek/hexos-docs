@@ -132,4 +132,15 @@ The original six folders keep their existing sharing method. Additional folders 
 
 The VM keeps its current Plex settings and libraries. HexOS does not replace an existing sharing password. A VM using direct folder access gets a separate account for its additional network folders.
 
-Remove extra folder access before updating or reinstalling HexOS. An older HexOS version may not understand the added access. Turning off this feature stops new additions; **Check again** and **Remove access** remain available.
+## Update HexOS with folders connected
+
+Leave added folders connected when HexOS updates or is reinstalled. An update waits while a folder is still being added.
+
+HexOS versions from December 22, 2026 or earlier can't update themselves while added folders are connected. If your server is on one of those versions, stop and start HexOS in TrueNAS. First check **Activity Center**: no folder should still be connecting, and no other task should be running.
+
+1. In TrueNAS, open **Apps** and find the **hexos** row. Under **Controls**, click **Stop**. Wait for **Stopped**.
+2. Click **Start**. TrueNAS downloads the current HexOS version and starts it.
+
+The Command Deck is unavailable until the app is running again. Your VM keeps running and the folders stay connected.
+
+If Shared folders is turned off for your server, the whole section leaves the **Disks** tab, including **Check again** and **Remove access**.
