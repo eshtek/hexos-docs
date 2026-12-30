@@ -140,7 +140,7 @@ A network share is how your computer reaches a folder. Your files can still be t
 > **Tip:** After a restart, the dashboard can open before file sharing is ready. If your usual sign-in fails right away, give the server a few minutes and try again before changing passwords or permissions.
 {.is-tip}
 
-1. Open **Folders**. If HexOS found folders on the pool, click **Restore folders**. Review each folder before clicking **Restore**. HexOS shares restored folders as private folders. Folders you leave unchecked may disappear from this list. Leave the original folders in place.
+1. Open **Folders**. If HexOS found folders on the pool, click **Restore folders**. Review each folder before clicking **Restore**. HexOS shares restored folders as private folders. Folders you switch off are skipped. Click **Offer again** at the bottom of the **Folders** screen to see them in the list again. Leave the original folders in place.
 
 <details>
 <summary> Restore folders found on your storage pool </summary>
