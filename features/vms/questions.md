@@ -143,6 +143,20 @@ HexOS marks a device **May crash server** when that kind of hardware has taken s
 
 For everything a VM needs before it can use a graphics card and a USB controller, see [Passthrough requirements for VMs](/features/vms/passthrough-requirements).
 
+### How do I find which USB controller a device is on?
+
+You can match a USB device to its controller from the TrueNAS shell.
+
+1. Stop the VM. Leave the device plugged into the port you want to check.
+2. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+3. Run these commands one at a time:
+   - `lsusb`
+   - `lsusb -t`
+   - `readlink -f /sys/bus/usb/devices/usb*`
+   - `lspci -nn | grep -i usb`
+
+Together, the results let you match the device's USB bus to the PCI controller it is attached to. Use that to choose the controller you hand to the VM.
+
 ### Where do I pick my graphics card's own USB controller?
 
 Usually you do not need to pick it. Some graphics cards have a USB-C port. The controller for that port is part of the card, like the card's sound. When HexOS finds such a controller on the card, the VM has to take it together with the card.
