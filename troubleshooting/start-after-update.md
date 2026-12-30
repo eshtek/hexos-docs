@@ -14,6 +14,15 @@ The Command Deck can show that your server is offline while TrueNAS is starting.
 
 If the console shows the usual TrueNAS menu with a web address, the server has started. Open that address in your browser. If TrueNAS opens but the Command Deck still shows the server offline, follow [Connection troubleshooting](/troubleshooting/connection).
 
+## How long should I wait before I restart the server?
+
+We cannot give a safe time limit. Connect a monitor first. If the screen shows that the update or startup is still moving, leave the server running.
+
+If there is no picture and you cannot reach the server, contact [HexOS support](mailto:support@hexos.com) before you cut the power. If you cannot wait, press the power button once, briefly. This asks the server to shut down. Do not hold the button and do not pull the power cable.
+
+> **Warning:** Cutting the power during an update can damage the installation. Keep a separate backup of your files.
+{.is-warning}
+
 ## Start the last working version
 
 If the updated version fails to start, restart the server and watch for the boot menu. Press an arrow key as soon as it appears to stop the countdown. The menu has one entry for each installed version, with the version number in its name. The version set to start next is at the top, so after an update the new version comes first.

@@ -297,6 +297,17 @@ Delete a pool when you want to erase its storage and make its drives available f
 ![Remaining pools after deletion](/storage/delete-pool-finished.png){.medium .framed}
 </details>
 
+### Before you delete a temporary backup pool
+
+A finished migration does not mean the temporary copy can go. Before you delete the pool, check these:
+
+- Where each app saves its files. See [Choose where an app saves files](/features/apps/app-folders#change-where-an-installed-app-saves-files).
+- Which folders and shares are on the temporary pool.
+- Which pool your default locations use, under **Settings** > **Locations**.
+- That you have another current backup of everything you need, on a different device or a healthy pool.
+
+Do not keep your only copy on a pool that reports drive errors. An app that opens does not show that all its files are somewhere else.
+
 ### Why is an empty pool still in use?
 
 An app can be configured to access a pool even when that pool has no files. Empty storage does not mean that nothing uses it.

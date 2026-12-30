@@ -10,7 +10,7 @@ dateCreated: 2026-08-21T11:37:43.366Z
 
 # VMs
 
-> **Info:** Virtual Machines is in beta. Everyone can use it, and every VM it makes is a real computer on your server. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues before you rely on a VM. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Every VM it makes is a real computer on your server. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues before you rely on a VM. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 A VM (virtual machine) is a complete computer that runs inside your HexOS server. It has its own operating system, storage, and memory, and it shares your server's hardware. You can run Windows for a program that needs it, a Linux desktop, or a small appliance system such as Home Assistant OS, without buying another machine.
