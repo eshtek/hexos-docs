@@ -129,4 +129,5 @@ The files stay on your server. Click the switch again to turn the add-on back on
 | **No Minecraft add-on or world was found in this file.** | Download the file again. If you see the same message, the file isn't an add-on. |
 | **Another version of this add-on is already installed. Remove that one first.** | Remove the old version, then add the new one. |
 | **This add-on needs Minecraft** and a version number | Change the Minecraft version on the **Server** tab, then add the add-on again. |
-| **Not enough free space** | Free some space on your server, then try again. |
+| **These files are too big for the server** | Free some space on your server, then try again. One upload can hold up to 50,000 files and 500 packs. If yours has more, add fewer files at a time. |
+| **The world couldn't be backed up, so nothing was changed** | Free some space on your server or turn on restore points, then try again. |
