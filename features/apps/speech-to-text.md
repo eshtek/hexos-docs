@@ -107,6 +107,8 @@ The Wyoming Piper app gives Home Assistant a voice. Like Speech to Text, it runs
 2. Search for `Wyoming Piper` and click it.
 3. Click **Install** and wait until the app is running.
 
+The first start needs an internet connection, because the app downloads its first voice.
+
 ### Check its port
 
 The app normally uses port `10200`. If another app already used that port, HexOS gave it a different one.
