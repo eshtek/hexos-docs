@@ -2,7 +2,7 @@
 title: Set up HexOS Anywhere on ZimaOS
 description: Add the HexOS app store to ZimaOS or CasaOS, install HexOS Anywhere, and give your apps their own web addresses
 published: false
-date: 2026-12-18T00:00:00.000Z
+date: 2026-12-22T00:00:00.000Z
 tags: hexos anywhere, remote access, zimaos, casaos, zima, app store
 editor: markdown
 dateCreated: 2026-12-18T00:00:00.000Z
@@ -12,7 +12,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 
 <!--
 Before publishing:
-- The store at github.com/eshtek/hexos-apps is public and holds the listing for version 0.5.2. The image is still private, and the install needs it public.
+- The store at github.com/eshtek/hexos-apps is public and holds the listing for version 0.5.4. The image is eshtek/anywhere on Docker Hub, which is public.
 - On ZimaOS 1.8.1 the store was added and the app installed through the API, from a LAN-only store. The app reached its setup page on port 43710. Nobody has used the App Store's own dialog, so walk the steps on a box and correct the names of the controls.
 - The source address for ZimaOS before 1.8 and for CasaOS has never been tried.
 - Add screenshots of the add-source dialog and the installed app.

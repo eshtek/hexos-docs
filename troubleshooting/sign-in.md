@@ -12,6 +12,8 @@ dateCreated: 2026-08-20T18:00:00.000Z
 
 For first-time setup, use your HexOS account email at [deck.hexos.com](https://deck.hexos.com). If you see two sign-in buttons on your server, see [which sign-in to use and what each account can do](/troubleshooting/local-access#which-sign-in-should-i-use).
 
+If your welcome email opens an error page after a guest purchase, see [Set a password after guest checkout](/troubleshooting/guest-password).
+
 ## Problems claiming your server
 
 If you can't claim your server on deck.hexos.com:

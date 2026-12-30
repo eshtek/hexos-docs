@@ -2,7 +2,7 @@
 title: Set up HexOS Anywhere on Unraid
 description: Install the HexOS Anywhere plugin on Unraid, and give your Docker apps their own web addresses
 published: false
-date: 2026-12-18T00:00:00.000Z
+date: 2026-12-22T00:00:00.000Z
 tags: hexos anywhere, remote access, unraid, plugin, docker
 editor: markdown
 dateCreated: 2026-12-18T00:00:00.000Z
@@ -13,7 +13,7 @@ dateCreated: 2026-12-18T00:00:00.000Z
 <!--
 Before publishing:
 - The plugin was installed, updated, removed and installed again on Unraid 7.4.1 with Unraid's `plugin` command, which is what the Install Plugin box runs. It also came up by itself after a reboot. The Install Plugin box, the Plugins list and the Settings page have not been seen in a browser, so this guide has no screenshots of them yet.
-- The store repo is public since 2026-12-18, and the plugin file at the address below installs release 0.5.2. Its checksum was checked against the public download. Nobody has pasted the address into the Install Plugin box yet.
+- The store repo is public since 2026-12-18, and the plugin file at the address below installs release 0.5.4. Its checksum was checked against the public download. Nobody has pasted the address into the Install Plugin box yet.
 - A first sign-in on a fresh plugin install has not been run. The test install carried a sign-in over from the container.
 - The custom network row under "Add your apps" has not been run.
 - The screenshot shows sample values: a server named tower and the account alex@example.com. It was taken on Anywhere 0.4.4 from the container install. Retake it on the plugin.

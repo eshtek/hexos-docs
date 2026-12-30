@@ -206,8 +206,9 @@ GPU changed: Try disabling GPU pass-through and disable using a GPU in the appli
 
 ### Installation
 
-If you uninstalled Immich and it is no longer re-installing, 
-consider deleting the old datasets and starting over fresh
+If you uninstalled Immich and it is no longer re-installing, first check your folder locations. This is especially useful if the error says the parent dataset does not exist. Go to **Settings** > **Locations** and make sure the folder paths are mapped correctly, then try installing Immich again.
+
+If it still does not install, consider deleting the old datasets and starting over fresh
 
 > **Danger:** Deleting the old datasets will also delete the copy of your media on the server
 {.is-danger}

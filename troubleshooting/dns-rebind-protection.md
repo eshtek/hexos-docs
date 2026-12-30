@@ -22,6 +22,15 @@ DNS rebind protection is a security feature in many routers. It blocks any inter
 
 HexOS checks for this automatically every six hours, and again a few minutes after your server starts. When it finds the block, it shows the warning.
 
+## Test whether your router is the cause
+
+You can check this yourself from a computer on your home network:
+
+1. Open `https://<server-IP>:43705` in your browser. Replace `<server-IP>` with your server's IP address, and accept the browser warning. The local HexOS sign-in page should open. This confirms your server is serving the page on your network.
+2. Open `https://<server-id>.local.hexos.com:43705`. Replace `<server-id>` with the first part of your server's local address, such as `abc123`.
+
+If the IP address link works but the `local.hexos.com` link does not, your router is the problem. Its DNS rebind protection or DNS settings are blocking the address.
+
 ## How to fix it
 
 There are two ways to fix it:

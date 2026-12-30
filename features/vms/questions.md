@@ -127,7 +127,7 @@ If a device you gave to a VM is unplugged later, the VM may not start until you 
 Read this before you hand over a USB controller:
 
 - **Your server loses every port on that controller while the VM runs.** That can include the port your server's own keyboard is plugged into.
-- **You cannot tell from the outside which ports share a controller.** The shape of a port, such as USB-C, and its speed do not tell you. The manual for your motherboard or add-in card may. If you cannot tell, hand over each device by itself.
+- **You cannot tell from the outside which ports share a controller.** The shape of a port, such as USB-C, and its speed, such as USB 3.2, do not tell you. A USB-C port or a fast port is not necessarily on its own controller, and one controller can provide separate USB 2 and USB 3 ports. The manual for your motherboard or add-in card may tell you. If you cannot tell, hand over each device by itself.
 - **HexOS leaves out a controller that your server needs,** such as one with a USB drive from one of your pools, or a USB network adapter that your server uses, plugged into it. HexOS cannot know about everything else you rely on. Before you hand over a controller that HexOS offers, check what is plugged into its ports.
 
 > **Warning:** On some servers, handing a USB controller to a VM makes the whole server restart or freeze when the VM starts or stops. Everything running on the server stops with it. This can happen even when HexOS offers the controller. If your server restarts or freezes when the VM starts or stops, leave that VM off. Before you start it again, ask for help in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) or [contact HexOS support](mailto:support@hexos.com).
