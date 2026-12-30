@@ -3,7 +3,7 @@ title: Common questions about apps
 description: Short answers to questions people often ask HexOS support about apps, updates, folders and backups.
 published: true
 isPublished: true
-date: 2026-12-18T06:32:54.309Z
+date: 2026-12-18T08:00:00.000Z
 tags: apps, troubleshooting
 editor: markdown
 dateCreated: 2026-12-11T00:00:00.000Z
@@ -15,6 +15,39 @@ This page answers questions that people often ask HexOS support about apps. Each
 
 > **Warning:** Do not uninstall an app or delete its folders to fix a problem unless HexOS support asks you to. Deleting a folder removes the files in it. Keep the app and its folders in place while you check the error or contact HexOS support.
 {.is-warning}
+
+## How do you find an app's local web port when away from home?
+
+When another app asks for a port to connect to a web interface on your server, use the number shown in the installed app's details. You can look it up from home or away.
+
+1. In the Command Deck, click **Apps**, then click **Installed apps**.
+
+<details>
+<summary> The Installed apps button in Apps </summary>
+
+![Installed apps button](/apps-common-questions/installed-apps-link.png){.small .framed}
+
+</details>
+
+2. Click the app you want to connect to.
+
+<details>
+<summary> HandBrake in the installed apps list </summary>
+
+![HandBrake in the installed apps list](/apps-common-questions/installed-app.png){.small .framed}
+
+</details>
+
+3. Read **Local web port** in the app details. If you see **Local web ports**, use the number beside the web page you want.
+
+<details>
+<summary> HandBrake shows its local web port in its details </summary>
+
+![HandBrake details with the local web port](/apps-common-questions/local-web-port.png){.medium .framed}
+
+</details>
+
+Use the number from your own server. **Launch** can open an Anywhere address when you are away. Looking up the port does not turn on remote access. The field only appears when HexOS can read the app's details and identify a local web page.
 
 ## Does resetting app curation move or delete my files?
 
@@ -153,9 +186,68 @@ Older HexOS versions could replace custom permissions on a shared folder during 
 
 If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
 
+## Media library skipped a connection
+
+You can leave a skipped connection as it is. To finish one later:
+
+1. In the Command Deck, click **Settings** > **Notifications**. Open the message for your Media library run. Click **Configuring apps** to see which connection was skipped. Older runs may show only **Skipped**.
+
+<details>
+<summary> A Media library run with skipped connections </summary>
+
+![media-library-links.png](/apps-common-questions/media-library-links.png){.medium .framed}
+</details>
+
+2. Click **Apps** and open each app in the link. Check that each shows **Running** under its name. If a connection already works, including one you set up yourself, leave it as it is.
+
+<details>
+<summary> Running under the app name </summary>
+
+![plex-running.png](/apps-common-questions/plex-running.png){.medium .framed}
+</details>
+
+3. If the missing link is from Plex to Seerr, click **Apps** > **Plex** > **Connections**. Find **Connect to Seerr**. Click **Connect** only if you want that link. Sign in with the Plex account that owns the server.
+
+<details>
+<summary> The Seerr connection in Plex </summary>
+
+![plex-connections.png](/apps-common-questions/plex-connections.png){.medium .framed}
+</details>
+
+4. If Seerr says it still needs setup, open **Apps** > **Seerr** and click **Launch**. On the welcome screen, choose your media server, such as **Configure Plex**. Sign in and finish the setup screens.
+
+<details>
+<summary> Choosing a media server in Seerr </summary>
+
+![seerr-choose-server.png](/apps-common-questions/seerr-choose-server.png){.medium .framed}
+</details>
+
+A Radarr or Sonarr install you already had keeps its profiles. If HexOS installed the manager fresh and it has all six Profilarr profiles, connecting Seerr can remove unused, unchanged starter profiles. A Seerr default that alone uses one of those profiles can move to Profilarr's everyday profile.
+
+5. Return to **Seerr** > **Connections**. Choose **Connect** beside the missing manager, such as Radarr. If you have multiple copies, check the name before you connect it.
+
+<details>
+<summary> The Radarr connection in Seerr </summary>
+
+![seerr-connections.png](/apps-common-questions/seerr-connections.png){.medium .framed}
+</details>
+
+**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in an empty local network setting. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. You can skip setup if you want to keep your preferences as they are.
+
+You can finish one link without resetting an app or running the collection again.
+
 ## Plex remote access stopped working after I moved Plex to HexOS
 
 If you set up a port forward on your router for your old computer, it may still point there. Plex on HexOS runs at your server's address on your home network. It normally uses port 32400. If another app already used that port when you installed Plex, HexOS chose a different one.
+
+To find the port, open the Command Deck on your home network. Click **Apps** > **Plex**, then **Launch**. If HexOS offers to set up remote access, click **Open on my network**. Look at the local address in the new browser tab. For example, in `http://192.168.1.20:32401/web`, the local port is `32401`. Use the number shown for your own server. An Anywhere address or the Plex website does not show your local port. You can also read the port in the Plex app details, even when you are away from home. See [How do you find an app's local web port when away from home?](#how-do-you-find-an-apps-local-web-port-when-away-from-home)
+
+
+<details>
+<summary> Launch in the installed Plex app </summary>
+
+![plex-launch.png](/apps-common-questions/plex-launch.png){.medium .framed}
+</details>
 
 Plex can ask some routers to open the port automatically. This does not work on every network. If Plex says your server is not available outside your network, set the port forward on your router yourself:
 
@@ -181,6 +273,10 @@ If ARM runs but Radarr or Sonarr cannot see its rips, see [Connect ARM to Radarr
 ## Nextcloud does not start after it updated itself
 
 Nextcloud can update its own files from inside the app. The files are then newer than the app's program, and Nextcloud refuses to start. HexOS shows **Deploying** or **Crashed**. When an update is available that brings the program up to the version of the files, HexOS offers it as the fix. See [App stuck starting](/troubleshooting/app-stuck-starting).
+
+## All my apps disappeared after a TrueNAS update
+
+If your apps are gone from both TrueNAS and HexOS after an update, but they are still running, you can bring them back with one command in the TrueNAS shell. See [Apps missing after a TrueNAS update](/troubleshooting/apps#apps-missing-after-a-truenas-update).
 
 ## What is the hexos app in TrueNAS, and should I update it?
 

@@ -48,12 +48,16 @@ If you are having trouble creating a bootable USB drive:
    - [HexOS Imager](/getting-started/installation/InstallGuide#install-hexos-imager) downloads and verifies the installer for you, then writes it to the USB drive. It is the recommended tool and removes most imaging problems.
    - If you prefer another tool, use [Balena Etcher](https://etcher.balena.io/#download-etcher). Do not use Rufus, which has produced unbootable installers.
 
-2. **Try a different USB drive**
+2. **If HexOS Imager fails to download the installer**
+   - Download the ISO yourself from the [Install HexOS](/getting-started/installation/InstallGuide#alternative-use-your-own-imaging-tool) guide.
+   - Open HexOS Imager, click **Flash from file**, select the ISO you downloaded and flash it to the USB drive.
+
+3. **Try a different USB drive**
    - Use a high-quality USB 3.0+ drive (minimum 8GB)
    - Some older or damaged USB drives can cause imaging problems
    - Avoid using cheap or no-name USB drives
 
-3. **Download the ISO again**
+4. **Download the ISO again**
    - Sometimes download corruption can cause imaging issues
    - Verify the ISO checksum if provided
 
@@ -73,6 +77,33 @@ Installation problems can happen for various reasons:
 3. **Memory issues**
    - Run a memory test (memtest86+) if the installer crashes
    - Try installing with minimal RAM configuration
+
+## Black screen after starting the installer
+
+If the screen goes black after you choose **Start HexOS Installation**, try starting the installer with the `nomodeset` option. This can help on very new hardware or graphics cards.
+
+1. Restart the server and boot from the installation USB drive.
+2. In the boot menu, highlight **Start HexOS Installation** and press `e` to edit it.
+3. Find the line that starts with `linux`. Add `nomodeset` at the end of that line.
+4. Press `Ctrl+x` or `F10` to boot.
+
+This change applies to this start only.
+
+## Freeze during boot on an Intel system with an NVIDIA graphics card
+
+On some Intel systems with an NVIDIA graphics card, HexOS can freeze while it starts. This has been reported with Ampere-generation cards (for example, an RTX 3050) on some Intel chipsets, such as B560. TrueNAS starts with the `iommu=pt` option, which changes how the system handles memory access from PCIe devices, and some of these systems freeze with it.
+
+To start once without it:
+
+1. Restart the server and watch for the boot menu.
+2. Highlight the first entry and press `e` to edit it.
+3. Find the line that starts with `linux` and remove `iommu=pt` from it. Leave the other options, such as `intel_iommu=on` and `amd_iommu=on`, as they are.
+4. Press `Ctrl+x` or `F10` to boot.
+
+This change applies to this start only. If removing `iommu=pt` stops the freeze, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) before you change any startup settings permanently.
+
+> **Info:** Adding `intel_iommu=igfx_off` has not fixed this freeze in the cases reported so far.
+{.is-info}
 
 ## Server restarts a few minutes after starting
 

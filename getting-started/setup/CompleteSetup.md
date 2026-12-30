@@ -120,6 +120,9 @@ Enter a name for your server, pick your time zone, and type the admin password y
 ![server-basics.png](/complete-setup/server-basics.png){.medium .framed}
 </details>
 
+> **Info:** Claiming needs the default `truenas_admin` user and its password. If your server only has the `root` user, for example after upgrading from an older TrueNAS version, open TrueNAS and add a new user named `truenas_admin`. Give it the **Full Admin** role and a password, then use that password here.
+{.is-info}
+
 If the password is refused, click **Change keyboard layout**, choose the keyboard you typed the password on when you installed HexOS, and click **Confirm**.
 
 <details>
@@ -319,6 +322,9 @@ Before formatting starts, **Skip** leaves these drives out of the pool plan. Dri
 
 ![format-running.png](/complete-setup/format-running.png){.medium .framed}
 </details>
+
+> **Tip:** To check whether a format is still running on a drive, open TrueNAS in your browser and click **System** > **Shell**. Run `sudo sg_requests --progress /dev/sdX`, replacing `sdX` with the drive's device name, for example `sda`. If nothing is output, no format is still in progress on that drive.
+{.is-tip}
 
 Watch each drive's status: **Formatting…**, **Done**, **Format failed** or **Status unavailable**. **Continue** becomes available when all drives are done and the page says **All drives have been reformatted.** Do not treat an unavailable status as completion.
 
@@ -557,7 +563,7 @@ If setup says it can continue, finish setup. HexOS can use the other pools. For 
 
 Hardware checks are recommended and do not lock storage. You can create folders, install apps and create virtual machine disks without passing or skipping them. The server is unavailable while it restarts and runs a memory test. See [New server checklist](/getting-started/setup/new-server-checklist).
 
-If your apps run on a single drive, HexOS can keep a nightly copy of them on a protected pool. See [App backups](/features/storage/app-backups).
+Automatic app backup setup is on hold. A proposed destination in your storage plan does not start nightly copies. If you already have a schedule, check the last successful copy and which folders it covers. See [App backups](/features/storage/app-backups).
 
 > **Help:** Something not working during setup? See [Troubleshooting](/troubleshooting) or ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}

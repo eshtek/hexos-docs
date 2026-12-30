@@ -21,7 +21,7 @@ New to HexOS Anywhere? [HexOS Anywhere](/features/remote-access) covers the rest
 
 ## Add your domain
 
-1. In the Command Deck, open **Settings** > **Anywhere** > **Custom domain**.
+1. In the Command Deck, open **Settings** > **Anywhere** > **Custom domain**. On a server that doesn't run HexOS, open **Settings** > **Custom domain** on the Anywhere page.
 2. Type your domain, such as `example.com`, and select **Continue**.
 
 <details>
@@ -152,6 +152,7 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 - If you turned on **CNAME flattening** for all records, turn it off: a flattened record hides the CNAME we look for.
 - An older SSL setup can leave `_acme-challenge` TXT records behind that don't always appear in the dashboard. To check, look up the TXT records for `_acme-challenge.example.com` with a DNS lookup tool. See [One certificate for all your apps](#one-certificate-for-all-your-apps) for what to do with them.
 - Changes take effect within about 5 minutes.
+- After you turn on HexOS Anywhere with your domain, Cloudflare may show warnings about certificates issued outside Cloudflare. These warnings are a false positive and are safe to ignore. You don't need to turn off HexOS Anywhere because of them.
 
 [Cloudflare: wildcard DNS records](https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/) · [Proxy status](https://developers.cloudflare.com/dns/proxy-status/)
 

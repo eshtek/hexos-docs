@@ -2,7 +2,7 @@
 title: Repair access to a folder
 description: What to do when other computers can't open a folder, or some of the files in it, and how Repair access fixes it
 published: true
-date: 2026-10-03T00:00:00.000Z
+date: 2026-12-18T08:00:00.000Z
 tags: folders, permissions, smb, network
 editor: markdown
 dateCreated: 2026-10-03T00:00:00.000Z
@@ -12,7 +12,11 @@ dateCreated: 2026-10-03T00:00:00.000Z
 
 Sometimes your computers can't open a folder on your server, or some of the files in it, even though HexOS shows the files are there. This page explains why that happens and how **Repair access** fixes it.
 
+<details>
+<summary> A share can connect while its files stay out of reach </summary>
+
 ![An illustration of a server with a full folder, and a laptop that shows the same folder empty.](/repair-access/why-files-cant-be-opened.png){.medium}
+</details>
 
 ## When this happens
 
@@ -53,9 +57,13 @@ HexOS doesn't show the message for a locked folder. Unlock the folder first. It 
 
 ## HexOS checks every file first
 
-When you click **Repair access**, HexOS reads the permissions of every file and folder inside before it changes anything. For each account on your server, and for your apps, it checks what that account can open now, and what it could open after the repair.
+When you click **Repair access**, HexOS reads the permissions of every file and folder inside before it changes anything. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
+
+<details>
+<summary> HexOS checks permissions on each item </summary>
 
 ![An illustration of a magnifying glass that checks a row of files and folders one by one.](/repair-access/hexos-checks-every-file.png){.medium}
+</details>
 
 This takes a few seconds. HexOS never takes away access that a person already has. It asks before it changes what your apps can open.
 
@@ -100,7 +108,7 @@ If an app uses the folder, the dialog says **Stop the app that uses this folder 
 ![repair-access-in-progress.png](/repair-access/repair-access-in-progress.png){.medium .framed}
 </details>
 
-8. When the repair is done, HexOS checks every file again, and the message goes away. Your computers can open the folder and everything in it again.
+8. When the repair is done, HexOS checks every file again, and the message goes away. Accounts that can connect to the folder and have the standard permissions can open what the repair changed. See [What the repair changes](#what-the-repair-changes).
 
 <details>
 <summary> The folder after the repair </summary>
@@ -120,7 +128,11 @@ Repair access gives every file in the folder the same permissions. That would re
 - **Let my apps read and change everything in this folder**, when your apps also change them.
 - **Let my apps fully manage everything in this folder**, when your apps could also change who can open the files. HexOS gives apps this on their own folders when you install them, so you see this one most often.
 
+<details>
+<summary> Permissions for apps </summary>
+
 ![An illustration of three app icons connected to one large folder, and a hand that checks a box.](/repair-access/apps-keep-working.png){.medium}
+</details>
 
 The **Repair access** button stays off until you check the box. HexOS gives your apps only what they had before, now for the whole folder. Each app still sees only the folders you set up for it.
 
@@ -130,24 +142,28 @@ If you don't want to give your apps the whole folder, close the dialog. Nothing 
 
 Sometimes a person's account has its own access to some files in the folder, for example a folder that only one family member can change. Repair access would take that away, so HexOS doesn't run it.
 
-The dialog shows **Some accounts would lose access, so this can't run**, and lists each account with the number of files it would lose. Under the list, it says that these accounts have their own access to files in the folder, and that Repair access would replace it. The **Repair access** button stays off. Nothing changes.
+The dialog lists each account and the number of items where the repair would remove permissions. An account might have permission to read a subfolder even though it can't open the folder above it. If the folder above it becomes accessible later, the account can use that permission. Repair would remove it, so HexOS keeps it. The **Repair access** button stays off. You can close the dialog without changing anything.
 
 <details>
-<summary> An account would lose access </summary>
+<summary> Repair would remove an account’s permissions </summary>
 
 ![repair-access-blocked.png](/repair-access/repair-access-blocked.png){.medium .framed}
 </details>
 
 HexOS also doesn't run the repair when it can't read some of the files, or when files keep changing while it checks (for example, an app that is busy with the folder). Stop the apps that use the folder, then try again.
 
+<details>
+<summary> A grant on a subfolder is protected </summary>
+
 ![An illustration of a person who holds the key to one folder, and a hand that signals stop.](/repair-access/no-one-loses-access.png){.medium}
+</details>
 
 > **Help:** If an account would lose access and you still need your computers to open the folder, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
 
 ## What the repair changes
 
-Repair access sets the permissions on the folder and on everything in it back to the way HexOS sets them. After the repair, everyone who can connect to the folder can open everything in it.
+Repair access sets the permissions on the folder and on everything in it back to the way HexOS sets them. For example, the standard permissions give members of `builtin_users` access to the repaired contents. An account outside that group still needs permission from another entry. Repair access keeps each account's group memberships.
 
 > **Warning:** Repair access replaces restrictions that were set on files outside HexOS, for example in TrueNAS. It also removes accounts that aren't on this server.
 {.is-warning}
@@ -163,7 +179,11 @@ Repair access doesn't change:
 
 Before it changes anything, HexOS saves a snapshot of the folder. A snapshot records the folder as it is at that moment, including the old permissions. It uses almost no space at first. HexOS keeps it, so the folder can be put back if something goes wrong.
 
+<details>
+<summary> The snapshot preserves the old permissions </summary>
+
 ![An illustration of a server with a saved copy of its folder on a shelf beside it.](/repair-access/snapshot-first.png){.medium}
+</details>
 
 ## If something goes wrong
 
