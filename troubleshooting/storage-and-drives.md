@@ -55,6 +55,9 @@ A drive that fails to form a pool may need to be reformatted to match its native
 > **Danger:** Formatting a drive erases everything on it. Check the device name carefully and copy anything you need first.
 {.is-danger}
 
+> **Tip:** To reformat several drives at the same time, a shell loop that runs `sg_format` in the background for each drive should work. Use each drive's real device name, with letters, such as `sda`, `sdb` and `sdc`, not numbers.
+{.is-tip}
+
 ### Used SAS drive fails because of DIF formatting
 
 A used SAS drive can fail to provision because it is formatted with DIF (data integrity field, also called protection information). To fix it, do a full low-level reformat in TrueNAS. This can take up to half a day, depending on the drive size.
