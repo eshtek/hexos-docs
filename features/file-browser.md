@@ -2,7 +2,7 @@
 title: File Browser
 description: Browse, upload, download, and organize the files in your folders from the Command Deck
 published: true
-date: 2026-10-09T00:00:00.000Z
+date: 2026-12-26T00:00:00.000Z
 tags: files, upload, download, usb
 editor: markdown
 dateCreated: 2026-08-20T21:00:00.000Z
@@ -57,14 +57,17 @@ In list view you can drag the dividers between column headers to resize them, an
 - Use the checkbox in the header to select everything
 - Use the up and down arrow keys to move through the list, and hold Shift to extend the selection
 
-On a phone, press and hold a file to start selecting, then tap others to add them. Each row also has a **⋮** button for actions.
+On a phone, press and hold a file to start selecting, then tap others to add them. The bar at the bottom shows the most common actions. Open **More** for everything else you can do with your selection, such as **Rename**. You only see **More** when there is something else to show. Each row also has a **⋮** button for actions.
+
+<details>
+<summary> More actions on a phone </summary>
+
+![phone-more.png](/features/file-browser/phone-more.png){.medium .framed}
+</details>
 
 The panel on the right shows details about whatever you have selected, and the buttons for working with it.
 
 ### Using the right-click menu
-
-> **Info:** The right-click menu is being tried out with some accounts first. If right-clicking shows your browser's own menu, it has not reached your account yet. Everything in the panel works as before.
-{.is-info}
 
 Right-click a file or folder to see what you can do with it, right where you clicked. The menu offers the same actions as the panel on the right.
 
@@ -103,9 +106,6 @@ To open the menu from the keyboard, select an item and press Shift+F10, or the M
 On a tablet, press and hold a file or folder for half a second to open the same menu. On a phone, press and hold still starts selecting files.
 
 ### Dragging files onto a folder
-
-> **Info:** Dragging files onto a folder is being tried out with some accounts first, together with the right-click menu. If you can't drag files, it has not reached your account yet. **Copy to** and **Move to** in the panel work as before.
-{.is-info}
 
 Select one or more files, then drag them onto a folder in the list. You can also drop them on a folder above the one you are in, using the path buttons at the top of the window. When you let go, a menu asks what to do: **Move here**, **Copy here** or **Cancel**. Nothing happens until you choose. **Cancel** is selected to start with, so pressing Enter does nothing.
 
