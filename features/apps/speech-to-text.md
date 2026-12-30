@@ -108,6 +108,9 @@ Your words show on the screen, and the light turns on.
 
 The Wyoming Piper app gives Home Assistant a voice. Like Speech to Text, it runs on your server's processor. It needs 1 GB of memory and 1 GB of free space.
 
+> **Info:** Wyoming Piper may not have a voice in your language. For example, it has no Japanese voice. In that case, skip this whole section. Keep the voice your assistant already has, or leave **Text-to-speech** on **None** and get no spoken replies. Speech to Text still understands your commands.
+{.is-info}
+
 ### Install Wyoming Piper
 
 1. In HexOS, click **Apps** in the sidebar.
@@ -128,13 +131,10 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 
 ### Add the voice to Home Assistant
 
-> **Info:** Wyoming Piper may not have a voice in your language. For example, it has no Japanese voice. Speech to Text still understands your commands without one. If you choose **None** in the **Text-to-speech** field, you get no spoken replies.
-{.is-info}
-
 1. Follow the steps in [Add the app to Home Assistant](#add-the-app-to-home-assistant) again. This time, type the port of Wyoming Piper, normally `10200`.
 2. Click **Settings** in the sidebar, then click **Voice assistants**.
 3. Click your assistant.
-4. If Wyoming Piper has a voice in your language, choose **piper** in the **Text-to-speech** field. It keeps answers on your own server.
+4. In the **Text-to-speech** field, choose **piper**. It keeps answers on your own server.
 5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English.
 6. Make sure your server is connected to the internet. The app downloads each voice the first time you use it.
 7. Click **Try voice** to hear it. The first time takes longer. Then click **Update**.
