@@ -196,19 +196,11 @@ The three choices mean:
 
 ## Plex VM
 
-### How does Plex get updates in a VM when I cannot sign in to the VM?
+### How does Plex get updates in a VM, and why does Plex say "An update is available. Please install manually."?
 
-You do not need to sign in to the VM. HexOS sets up the Plex VM to get new versions of Plex from Plex's own download service and to install them by itself. The VM checks about once a day. Plex restarts when an update is installed. The VM also installs security updates for its own operating system.
+HexOS does not currently update Plex inside the Plex VM. On first boot, the VM installs one fixed version of Plex (1.43.4.10903). It does not add Plex's update repository, so nothing downloads newer versions of Plex.
 
-After Plex releases a new version, Plex's settings page may ask you to install the update yourself. You do not need to do that. The VM installs a new version by itself once Plex's download service offers it, normally within a day or two. It can take longer if the download service cannot be reached.
-
-A Plex VM that was installed before HexOS added this gets the same setup later. HexOS adds it while the VM is running and **VMs** is open in the Command Deck. To give HexOS the chance, go to **VMs** > **Installed VMs** while the VM is running and click the VM.
-
-<details>
-<summary> A Plex VM's details </summary>
-
-![plex-media-folders.png](/features/vms/images/plex-media-folders.png){.medium .framed}
-</details>
+Plex shows the **An update is available. Please install manually.** banner on every Linux install, because Plex cannot update itself there. The banner does not mean something is wrong with your VM.
 
 For everything else about this VM, see [Plex Media Server VM](/features/vms/plex-media-server).
 
