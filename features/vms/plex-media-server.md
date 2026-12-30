@@ -50,6 +50,10 @@ When setup is done, go to **VMs** > **Installed VMs**, click the VM, and click *
 
 If you left **Sign in to Plex** off, Plex's own setup page asks you to sign in and claim the server, and to add your libraries.
 
+## Plex updates
+
+HexOS does not currently update Plex inside the VM. On first boot, the VM installs one fixed version of Plex (1.43.4.10903) and does not add Plex's update repository, so newer versions are not downloaded. Plex shows **An update is available. Please install manually.** on every Linux install, because it cannot update itself there.
+
 ## Add more media folders
 
 Use **Disks** > **Shared folders** in an installed Plex VM to connect more folders, including folders on another pool. Follow [Add folders to a Plex VM](/features/vms/shared-folders).

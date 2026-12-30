@@ -29,6 +29,19 @@ Network connectivity problems after installation:
    - Check if your network uses static IP assignments
    - Verify network subnet and DHCP range
 
+## Red and amber ethernet port light
+
+On most network cards, a red and amber port light, instead of solid green, usually means a degraded link. The port is connected, but at a lower speed than expected (for example 100 Mbps instead of 1 Gbps), or it cannot set up a stable link.
+
+To check:
+
+1. Connect a keyboard and monitor directly to the server.
+2. On the console, choose option **8** to open a shell.
+3. Run `dmesg | grep -i eth`. If your card uses the Intel I226-V, also run `dmesg | grep -i igc`, because `igc` is the driver for that card.
+4. Look for errors about negotiation or resets. These mean the network card keeps dropping and restoring its link.
+
+Try a different ethernet cable or a different port on your router or switch, as described above.
+
 ## Server unavailable or unreachable
 
 If the server stopped starting after a TrueNAS update, see [Server did not come back after an update](/troubleshooting/start-after-update).
@@ -43,6 +56,16 @@ If your server shows as unavailable or unreachable, or setup keeps showing **Loo
 
 > **Info:** HexOS uses an API key in TrueNAS named `HexOS2`. Servers set up before January 2026 can also have an older key named `HexOS`. Do not delete either key.
 {.is-info}
+
+## Dashboard shows no pools, drives, CPU or memory
+
+If your server is claimed and TrueNAS shows everything correctly, but the HexOS dashboard shows no pools, drives, CPU or memory information, check whether you can open the TrueNAS web interface over HTTPS.
+
+The HexOS app in TrueNAS connects to TrueNAS over HTTPS, because HexOS requires a secure connection. If the TrueNAS web interface cannot be reached over `https` (for example, your browser shows `ERR_CONNECTION_REFUSED`), the HexOS app cannot connect.
+
+One known cause is that the default self-signed SSL certificate in TrueNAS is missing its private key. This stops TrueNAS from listening over HTTPS.
+
+You do not need to turn on the option to redirect to HTTPS, and you should not need to reinstall. If you cannot restore HTTPS access, [contact HexOS support](mailto:support@hexos.com).
 
 ## High CPU load or fan noise from start_vendor_service
 
