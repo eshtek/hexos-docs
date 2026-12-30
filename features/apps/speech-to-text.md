@@ -41,6 +41,16 @@ You can choose Arabic, Chinese, Dutch, English, French, German, Greek, Italian, 
 
 ## Connect Home Assistant
 
+### Check the port
+
+The app normally uses port `10300`. If another app already used that port, HexOS gave Speech to Text a different one.
+
+1. Open TrueNAS and sign in.
+2. Click **Apps** in the sidebar, then click the Speech to Text app in the list.
+3. On the **Application Info** card, click **Edit**.
+4. Look for the port number that belongs to container port `10300`, and write it down.
+5. Leave the screen without saving.
+
 ### Add the app to Home Assistant
 
 1. Open Home Assistant and sign in with an administrator account.
@@ -48,7 +58,7 @@ You can choose Arabic, Chinese, Dutch, English, French, German, Greek, Italian, 
 3. Click **Add integration**.
 4. Type `wyoming` in the search field, then click **Wyoming Protocol**. Wyoming is the way Home Assistant talks to voice apps.
 5. In the **Host** field, type your server's address on your home network, for example `192.168.1.50`. Yours is different. Don't put `http://` in front of it.
-6. In the **Port** field, type `10300`. If that doesn't work, see [Home Assistant can't connect](#home-assistant-cant-connect).
+6. In the **Port** field, type the port you wrote down, normally `10300`.
 7. Click **Submit**, then click **Finish**.
 
 ### Choose it for your assistant
@@ -76,9 +86,9 @@ Your words show on the screen, and the light turns on.
 ## Change the language
 
 1. In HexOS, click **Apps**, then click **Speech to Text**.
-2. Click the **Settings** tab and change **Language you speak**.
+2. Click the **Customize** tab and change **Language you speak**.
 3. When the app is running again, open Home Assistant and click **Settings** > **Devices & services** > **Wyoming Protocol**.
-4. Click the three dots next to the app, then click **Reload**.
+4. Click the three dots next to **crispasr**, then click **Reload**.
 5. Choose the new language in your assistant, as in [Choose it for your assistant](#choose-it-for-your-assistant).
 
 ## If something doesn't work
@@ -88,7 +98,7 @@ Your words show on the screen, and the light turns on.
 - Check that the app is running in HexOS.
 - Wait a few minutes after the first start. The app doesn't answer until the speech model is downloaded.
 - Check the address. Type only the address, without `http://`.
-- If another app already used port `10300` when you installed Speech to Text, the app has a different port. To find it, open TrueNAS and click **Apps**, then click the app in the list. On the **Application Info** card, click **Edit** and look for the port number that belongs to container port `10300`. Leave the screen without saving.
+- Check the port. See [Check the port](#check-the-port).
 
 ### The app keeps stopping
 

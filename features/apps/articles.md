@@ -15,6 +15,7 @@ This section contains guides and troubleshooting information for apps officially
 ## Available app guides
 
 - [HandBrake memory](/features/apps/handbrake-memory)
+- [Speak to Home Assistant with Speech to Text](/features/apps/speech-to-text)
 
 ## About curated apps
 
