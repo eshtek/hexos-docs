@@ -120,6 +120,9 @@ Enter a name for your server, pick your time zone, and type the admin password y
 ![server-basics.png](/complete-setup/server-basics.png){.medium .framed}
 </details>
 
+> **Info:** Claiming needs the default `truenas_admin` user and its password. If your server only has the `root` user, for example after upgrading from an older TrueNAS version, open TrueNAS and add a new user named `truenas_admin`. Give it the **Full Admin** role and a password, then use that password here.
+{.is-info}
+
 If the password is refused, click **Change keyboard layout**, choose the keyboard you typed the password on when you installed HexOS, and click **Confirm**.
 
 <details>

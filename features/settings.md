@@ -70,6 +70,8 @@ To monitor a USB UPS such as the Tripp Lite SMART1500PSGLCD, click **Power**, cl
 > **Warning:** A UPS that shows readings in HexOS does not mean automatic shutdown works. Turn on **Shut down server when battery runs low**. It may be off by default.
 {.is-warning}
 
+If a UPS was already set up in TrueNAS, HexOS can show its readings while TrueNAS keeps managing shutdown protection. Leave the TrueNAS setup as it is. You do not need to click **Start USB monitoring** for that UPS. HexOS cannot yet take over management of an existing TrueNAS UPS setup.
+
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
 #### If your UPS does not appear

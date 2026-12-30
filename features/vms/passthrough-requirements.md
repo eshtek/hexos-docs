@@ -30,6 +30,9 @@ Your server has to keep one graphics device for itself, so it cannot hand over i
 
 A card that the server itself is using cannot be handed over either.
 
+> **Warning:** If a VM is given the server's only graphics card, TrueNAS hands the card to the VM when the VM starts. TrueNAS's own services can then hang. Networking, DNS apps such as AdGuard and the web interface stop responding. They come back when the VM is stopped or when you go back to a previous boot environment. To avoid this, leave the graphics choice empty when you create the VM and keep the card for the server and apps such as Plex. The VM's console display still works for a desktop. See [Server did not come back after an update](/troubleshooting/start-after-update) for how to start a previous version.
+{.is-warning}
+
 ### IOMMU turned on in your server's BIOS
 
 IOMMU is the processor feature that lets a VM use a device safely. It is usually off by default. Look in your motherboard's BIOS or UEFI settings for:

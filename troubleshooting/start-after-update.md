@@ -40,6 +40,12 @@ An update can fail if the boot pool is running out of space. The new version may
 2. Open **System** > **Boot**.
 3. Click **Stats/Settings** to see how much of the boot pool is used.
 
+## What changes when you use an older version
+
+TrueNAS settings go back to how they were in the older version at the time of the update. Your pools, apps and HexOS data are not affected.
+
+If you changed anything directly in TrueNAS after that point, such as shares, users or scheduled tasks, check that those changes are still there.
+
 ## Keep the working version for the next restart
 
 Choosing a version at the boot menu can get you online for one session. Check which version TrueNAS will use after a restart or power outage.
