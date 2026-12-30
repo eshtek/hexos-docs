@@ -18,7 +18,7 @@ The Command Deck is the HexOS web interface. The hosted interface is updated by 
 
 ### Recent updates
 
-- [**2026-12-30**](/release-notes/command-deck/2026-12-30) - Drop-in add-ons for Minecraft Bedrock, all your datasets in Folders, and more
+- [**2026-12-30**](/release-notes/command-deck/2026-12-30) - Easier folders, healthier drives, smarter apps, and more
 - [**2026-12-23**](/release-notes/command-deck/2026-12-23) - Faster Windows VM installs, move your apps to another pool, and more
 - [**2026-12-18**](/release-notes/command-deck/2026-12-18) - Five new apps, plus improvements to virtual machines, folders, and more
 - [**2026-12-15**](/release-notes/command-deck/2026-12-15) - Improvements to HexOS Anywhere, folders, storage & more
