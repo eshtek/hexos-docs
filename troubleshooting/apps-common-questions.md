@@ -139,7 +139,7 @@ If the same message comes back, wait longer before the next try.
 
 ## An app says it is running but does not work
 
-**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database, or it can keep restarting.
+**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database. When a part keeps restarting, HexOS shows **Needs attention** on the app's card instead.
 
 1. Wait a few minutes after the app starts. Some apps need time before their page opens.
 2. If the app still does not work, read its logs. See [Read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs). Look for an error from the time the problem started, even if it appears only once.
