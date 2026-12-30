@@ -46,23 +46,33 @@ If the number isn't `30068`, use your number in the address.
 
 1. Open Mealie and sign in.
 2. Click your name at the top left, then click **Group Settings**.
-3. Under **AI Provider Settings**, click **Create Provider**.
-4. Fill in these fields:
+3. Under **AI Provider Settings**, write down what **Default Provider** and **Image Provider** show now, even if they are empty. You need this if you turn Ollama off later.
+4. Click **Create Provider**.
+5. Fill in these fields:
 
 | Field | What to type |
 |---|---|
 | **Provider Name** | `Ollama` |
 | **Model** | The name of the model, exactly as Ollama's **Settings** tab shows it. For example, `qwen3.5:9b-q4_K_M`. |
 | **API Key** | `ollama`. Ollama doesn't use a key, but Mealie needs something here. |
-| **Base URL** | The address of Ollama, with `/v1` at the end. |
+| **Base URL** | The complete address of Ollama that you wrote down, from `http://` to `/v1`. See [Before you start](#before-you-start) for how to look it up. |
 | **Request Timeout (seconds)** | `600` |
 
-5. Click **Test Connection** and wait. This can take a few minutes. Mealie shows **Connection successful** and **Supports images**.
-6. Click **Create**.
-7. Under **AI Provider Settings**, choose **Ollama** as the **Default Provider** and as the **Image Provider**.
-8. Click **Update** below these settings.
+6. Click **Test Connection** and wait. This can take a few minutes. When the address and the model are right, Mealie shows **Connection successful** and **Supports images**. If it shows something else, see [Troubleshooting](#troubleshooting).
+7. Click **Create** to save the provider. **Ollama** now shows under **Providers**.
+8. Under **AI Provider Settings**, choose **Ollama** as the **Default Provider** and as the **Image Provider**.
+9. Click **Update** below these settings.
 
-When you choose another model on Ollama's **Settings** tab in HexOS, change it in Mealie too. In Mealie, open **Group Settings** again, click **Edit** next to **Ollama**, and type the new name under **Model**.
+### After you change the model
+
+Mealie doesn't follow a model change in HexOS. Each time you choose another model for Ollama, change it in Mealie too:
+
+1. In HexOS, open **Ollama**, click the **Settings** tab and write down the new name under **Model**.
+2. In Mealie, click your name at the top left, then click **Group Settings**.
+3. Under **Providers**, click **Edit** next to **Ollama**.
+4. Type the new name under **Model**. Leave **API Key** blank.
+5. Click **Test Connection** and wait for **Connection successful** and **Supports images**.
+6. Click **Update** to save the provider.
 
 ## Read a photo
 
@@ -80,7 +90,7 @@ One photo can take a few minutes, because many models think before they answer.
 ## Turn it off
 
 1. In Mealie, click your name at the top left, then click **Group Settings**.
-2. Under **AI Provider Settings**, clear **Default Provider** and **Image Provider**.
+2. Under **AI Provider Settings**, set **Default Provider** and **Image Provider** back to what you wrote down before you connected Ollama. If one was empty, clear it.
 3. Click **Update** below these settings.
 
 ## Troubleshooting
@@ -94,10 +104,10 @@ One photo can take a few minutes, because many models think before they answer.
 
 ### The test says the model is text-only
 
-Mealie shows **Text-only, can't be your image provider**. The model can't read pictures. Choose one that can in HexOS, then type its name in Mealie.
+Mealie shows **Text-only, can't be your image provider**. The model can't read pictures. Choose one that can in HexOS, then change the model in Mealie and save the provider. See [After you change the model](#after-you-change-the-model).
 
 ### Mealie can't create a recipe from the photo
 
 - Check that Ollama is running in HexOS.
 - Take the photo again in good light, with the whole recipe in the picture.
-- Choose a larger model in Ollama if your graphics card has room for it.
+- Choose a larger model for Ollama in HexOS if your graphics card has room for it. Then change the model in Mealie and save the provider. See [After you change the model](#after-you-change-the-model).
