@@ -58,7 +58,7 @@ If the number isn't `30068`, use your number in the address.
 | **Base URL** | The complete address of Ollama that you wrote down, from `http://` to `/v1`. See [Before you start](#before-you-start) for how to look it up. |
 | **Request Timeout (seconds)** | `600` |
 
-6. Click **Test Connection** and wait. This can take a few minutes. When the address and the model are right, Mealie shows **Connection successful** and **Supports images**. If it shows something else, see [Troubleshooting](#troubleshooting).
+6. Click **Test Connection** and wait. This can take a few minutes. When the address and the model are right, Mealie shows **Connection successful** and **Supports images**. If it shows something else, keep this window open and see [Troubleshooting](#troubleshooting).
 7. Click **Create** to save the provider. **Ollama** now shows under **Providers**.
 8. Under **AI Provider Settings**, choose **Ollama** as the **Default Provider** and as the **Image Provider**.
 9. Click **Update** below these settings.
@@ -104,7 +104,10 @@ One photo can take a few minutes, because many models think before they answer.
 
 ### The test says the model is text-only
 
-Mealie shows **Text-only, can't be your image provider**. The model can't read pictures. Choose one that can in HexOS, then change the model in Mealie and save the provider. See [After you change the model](#after-you-change-the-model).
+Mealie shows **Text-only, can't be your image provider**. The model can't read pictures. Choose one that can in HexOS and write down its name. What you do next in Mealie depends on the window that is open:
+
+- **You are still creating the provider.** Stay in the same window. Type the new name under **Model**, click **Test Connection** again, and go on with **Create** when Mealie shows **Supports images**.
+- **The provider already exists.** Follow [After you change the model](#after-you-change-the-model).
 
 ### Mealie can't create a recipe from the photo
 
