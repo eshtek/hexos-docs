@@ -16,23 +16,41 @@ The AI model runs on your server's graphics card. Your photos aren't sent to an 
 
 ## Before you start
 
-- **Mealie**, installed from HexOS and up to date.
+- **Mealie 3.33 or later**, and a Mealie user who can open **Group Settings**.
 - **Ollama**, installed from HexOS, with a model that can read pictures, such as Qwen 3.5.
 - **A graphics card that Ollama can use.** See [Graphics cards for Local AI](/features/apps/local-ai-graphics-cards).
 
+You also need two things. Write them down before you start.
+
+| What | Where to find it |
+|---|---|
+| **The address of Ollama** | `http://`, your server's address on your home network, then `:30068/v1`. If your server's address is `192.168.1.50`, use `http://192.168.1.50:30068/v1`. |
+| **The name of the model** | In HexOS, open **Settings** > **Hexi settings**. The name is next to **Model**. |
+
+> **Warning:** Ollama has no sign-in. Any device on your home network can use it. Never forward its port on your router or open it to the internet.
+{.is-warning}
+
 ## Connect Mealie to Ollama
 
-If Ollama is already on your server when you install Mealie, the install window shows **Connect to Ollama** already selected. Leave it selected and finish the installation.
+1. Open Mealie and sign in.
+2. Click your name at the top left, then click **Group Settings**.
+3. Under **AI Provider Settings**, click **Create Provider**.
+4. Fill in these fields:
 
-If both apps are already installed:
+| Field | What to type |
+|---|---|
+| **Provider Name** | `Ollama` |
+| **Model** | The name of the model, exactly as HexOS shows it. For example, `qwen3.5:9b-q4_K_M`. |
+| **API Key** | `ollama`. Ollama doesn't use a key, but Mealie needs something here. |
+| **Base URL** | The address of Ollama, with `/v1` at the end. |
+| **Request Timeout (seconds)** | `600` |
 
-1. In HexOS, click **Apps** in the sidebar, then click Mealie.
-2. Click the **Connections** tab.
-3. Next to **Connect to Ollama**, click **Connect**.
+5. Click **Test Connection** and wait. This can take a few minutes. Mealie shows **Connection successful** and **Supports images**.
+6. Click **Create**.
+7. Under **AI Provider Settings**, choose **Ollama** as the **Default Provider** and as the **Image Provider**.
+8. Click **Update** below these settings.
 
-Mealie doesn't restart, and your recipes stay as they are. If Mealie already uses another AI, HexOS leaves it alone.
-
-When you choose another model for Ollama in HexOS, Mealie follows by itself.
+When you choose another model for Ollama in HexOS, change it in Mealie too. Open the same page, click **Edit** next to **Ollama**, and type the new name under **Model**.
 
 ## Read a photo
 
@@ -53,13 +71,17 @@ One photo can take a few minutes, because many models think before they answer.
 2. Under **AI Provider Settings**, clear **Default Provider** and **Image Provider**.
 3. Click **Update** below these settings.
 
-Leave the **HexOS** provider in the list. If you delete it, HexOS adds it again the next time you choose another model for Ollama.
-
 ## Troubleshooting
 
-### HexOS says Mealie needs a model that can read pictures
+### The test says Connection failed
 
-The model you chose in Ollama only reads text, or it runs online. Open Ollama in HexOS, choose a model that can read pictures, then connect Mealie again.
+- Check that Ollama is running in HexOS.
+- Check that the address starts with `http://` and ends with `/v1`.
+- Check that the model's name is the same as in HexOS, including the part after the colon.
+
+### The test says the model is text-only
+
+Mealie shows **Text-only, can't be your image provider**. The model can't read pictures. Choose one that can in HexOS, then type its name in Mealie.
 
 ### Mealie can't create a recipe from the photo
 
