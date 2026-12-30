@@ -43,6 +43,13 @@ This points to a fault inside the drive, such as the heads, the preamp, the serv
 
 If the failed drive was a new drive you were only adding, your existing pool and its data are not affected.
 
+### Adding a drive fails with "Logical unit not ready, power cycle required"
+
+Sometimes adding a drive to a pool fails shortly after a success message, and the system log shows `Logical unit not ready, power cycle required`. This means the drive's firmware has hung. The drive refuses all reads and writes until it loses power. A restart does not fix it, because the drive stays powered during a restart.
+
+1. Shut down the server completely and wait about 30 seconds. You can also unplug the whole machine.
+2. Turn the server on and try adding the drive again.
+
 ## Pool creation issues
 
 Problems creating storage pools:
@@ -66,6 +73,9 @@ A drive that fails to form a pool may need to be reformatted to match its native
 
 > **Danger:** Formatting a drive erases everything on it. Check the device name carefully and copy anything you need first.
 {.is-danger}
+
+> **Tip:** To reformat several drives at the same time, a shell loop that runs `sg_format` in the background for each drive should work. Use each drive's real device name, with letters, such as `sda`, `sdb` and `sdc`, not numbers.
+{.is-tip}
 
 ### Used SAS drive fails because of DIF formatting
 
