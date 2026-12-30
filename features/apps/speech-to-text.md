@@ -31,9 +31,9 @@ You don't need a graphics card.
 
 1. In HexOS, click **Apps** in the sidebar.
 2. Search for `Speech to Text` and click it.
-3. Click **Install**.
-4. Under **Language you speak**, choose your language.
-5. Finish the installation and wait until the app is running.
+3. Click **Install**. A message says that the app is experimental. Click **Install** again.
+4. Under **Language you speak**, choose your language, then click **Continue**.
+5. Click **Install** and wait until the app is running.
 
 The first start takes longer, because the app downloads the speech model.
 
@@ -86,10 +86,11 @@ Your words show on the screen, and the light turns on.
 ## Change the language
 
 1. In HexOS, click **Apps**, then click **Speech to Text**.
-2. Click the **Customize** tab and change **Language you speak**.
-3. When the app is running again, open Home Assistant and click **Settings** > **Devices & services** > **Wyoming Protocol**.
-4. Click the three dots next to **crispasr**, then click **Reload**.
-5. Choose the new language in your assistant, as in [Choose it for your assistant](#choose-it-for-your-assistant).
+2. Click the **Customize** tab. Next to **Language you speak**, click **Change**.
+3. Choose the new language and click **Update**. Click **Update** again to confirm.
+4. When the app is running again, open Home Assistant and click **Settings** > **Devices & services** > **Wyoming Protocol**.
+5. Click the three dots next to **crispasr**, then click **Reload**.
+6. Choose the new language in your assistant, as in [Choose it for your assistant](#choose-it-for-your-assistant).
 
 ## If something doesn't work
 
