@@ -172,6 +172,30 @@ If the same message comes back, wait longer before the next try.
 > **Warning:** Logs can contain private details. Remove passwords before you share log lines, and do not post them in a public place.
 {.is-warning}
 
+## Why does Minecraft stay stopped after I change server software?
+
+Saving a change from Vanilla to NeoForge, or back again, keeps a stopped server stopped. In **Arcade**, open your Minecraft server. If its status says **Stopped**, click **Start**.
+
+<details>
+<summary>See Start on a stopped Minecraft server</summary>
+
+![A Minecraft server in Arcade shows Stopped and has a Start button.](/apps-common-questions/minecraft-stopped.png){.medium .align-center}
+
+</details>
+
+When the status changes to **Running**, try joining from Minecraft using the address below the server name. The first start with NeoForge needs an internet connection to download its files.
+
+<details>
+<summary>See the address for a running Minecraft server</summary>
+
+![A running Minecraft server shows its join address below its name.](/apps-common-questions/minecraft-running.png){.medium .align-center}
+
+</details>
+
+If HexOS names a port conflict, check the port number and the other app named in the message. Crafty 4 can use ports 25565 through 25575. Minecraft needs its own game port outside any range Crafty uses. Port 25575 is also the usual remote console (RCON) port. With the standard Minecraft settings, that console is available inside the container. It only needs a separate host port if you publish it.
+
+A folder such as `world-26.4` holds the world saved by that version when Arcade moved it aside for an older version. Keep the folder. Its presence does not say whether the new server started.
+
 ## What does "A folder is in the way" mean?
 
 HexOS makes its own folders for each app. The message means that an ordinary folder with the same name is already there, so HexOS stopped. Nothing in that folder was changed. The error names the folder.
