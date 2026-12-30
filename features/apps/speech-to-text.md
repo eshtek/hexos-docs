@@ -128,10 +128,13 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 
 ### Add the voice to Home Assistant
 
+> **Info:** Wyoming Piper may not have a voice in your language. For example, it has no Japanese voice. Speech to Text still understands your commands without one. If you choose **None** in the **Text-to-speech** field, you get no spoken replies.
+{.is-info}
+
 1. Follow the steps in [Add the app to Home Assistant](#add-the-app-to-home-assistant) again. This time, type the port of Wyoming Piper, normally `10200`.
 2. Click **Settings** in the sidebar, then click **Voice assistants**.
 3. Click your assistant.
-4. In the **Text-to-speech** field, choose **piper**. It keeps answers on your own server.
+4. If Wyoming Piper has a voice in your language, choose **piper** in the **Text-to-speech** field. It keeps answers on your own server.
 5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English.
 6. Make sure your server is connected to the internet. The app downloads each voice the first time you use it.
 7. Click **Try voice** to hear it. The first time takes longer. Then click **Update**.
@@ -145,6 +148,9 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 After the download, the voice works without the internet.
 
 ## Change the language
+
+> **Info:** If you use Wyoming Piper, it may not have a voice in the new language. For example, it has no Japanese voice. Speech to Text still understands your commands without one. If you choose **None** in the **Text-to-speech** field, you get no spoken replies.
+{.is-info}
 
 1. In HexOS, click **Apps**, then click **Speech to Text**.
 2. Click the **Customize** tab and change **Language you speak**.
@@ -160,11 +166,8 @@ After the download, the voice works without the internet.
 5. Click **Settings** in the sidebar, then click **Voice assistants**, and click your assistant.
 6. In the first **Language** field, under **Configuration**, choose the new language.
 7. In the **Speech-to-text** field, choose **crispasr** again. Home Assistant sets it to **None** when the language changes.
-8. If you use Wyoming Piper, check that **Text-to-speech** still shows **piper**. Home Assistant picks a voice in the new language. You can choose another one in the **Voice** field.
+8. If you use Wyoming Piper and it has a voice in the new language, check that **Text-to-speech** still shows **piper**. Home Assistant picks a voice for you. You can choose another one in the **Voice** field.
 9. Click **Update**.
-
-> **Info:** Wyoming Piper has no Japanese voice.
-{.is-info}
 
 ## If something doesn't work
 
