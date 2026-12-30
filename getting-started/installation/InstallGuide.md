@@ -160,6 +160,9 @@ The output should include `Good signature from "IX SecTeam <security-officer@ixs
 
 ## Installation process
 
+> **Tip:** Installing HexOS on more than one server on the same network? Before you power on the server you're installing, unplug its network cable. Leave it unplugged until the installation finishes. Otherwise, your router can give two servers the same address.
+{.is-tip}
+
 - Insert the USB into your server and power it on.
 
 ### Getting to the boot screen
@@ -282,6 +285,8 @@ Use the arrow keys to choose **Reboot System**, then press `Enter`.
 
 ![reboot-system.png](/installation-guide/reboot-system.png){.medium .framed}
 </details>
+
+If you unplugged the network cable, plug it back in as the server restarts.
 
 ## First boot
 
