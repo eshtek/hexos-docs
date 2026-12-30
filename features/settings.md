@@ -74,6 +74,12 @@ If a UPS was already set up in TrueNAS, HexOS can show its readings while TrueNA
 
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
+#### If the server shuts down much sooner than the battery should last
+
+HexOS has no fixed timer, such as 5 minutes, for shutting down on battery power. It shuts down when the UPS reports a low battery. Many UPSes decide this from the estimated time remaining. On CyberPower, this is usually 5 minutes left. An aging battery or a heavy load can make that estimate drop quickly, well before the runtime printed on the box.
+
+To see who ended the power, open **Settings** > **Power** and check the **Shut down server when battery runs low** switch. If it is off, HexOS did not shut the server down. The UPS most likely cut power itself, which points at the battery.
+
 #### If your UPS does not appear
 
 HexOS shows a UPS only after NUT, the UPS software included with TrueNAS, recognizes its USB ID. If NUT does not know the model, HexOS hides it.
