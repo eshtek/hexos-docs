@@ -281,6 +281,7 @@ Some phone and computer apps can't wait for approval. We turn them away, and the
 
 - Apps for Navidrome, such as Narjo, Substreamer and other Subsonic apps
 - Apps for Kavita and Paperless-ngx made by other developers
+- The Audiobookshelf app for Android. The Audiobookshelf website works in the browser on your phone with **Require sign-in** on
 - The Nextcloud apps (see [A Nextcloud phone app can't connect away from home](#a-nextcloud-phone-app-cant-connect-away-from-home))
 - The Bitwarden desktop app and the Bitwarden browser extension (read [Bitwarden on a computer](#bitwarden-on-a-computer) before you turn off sign-in for Vaultwarden)
 

@@ -15,6 +15,7 @@ This section contains guides and troubleshooting information for apps officially
 ## Available app guides
 
 - [HandBrake memory](/features/apps/handbrake-memory)
+- [Read recipe photos with Mealie and Ollama](/features/apps/mealie-recipe-photos)
 
 ## About curated apps
 
