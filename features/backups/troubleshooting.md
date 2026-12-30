@@ -146,6 +146,17 @@ Common causes:
 - **One server lost its connection to HexOS.** Check it on the dashboard.
 - **You are hosting.** Use **Retry** on the backup's page. The row menu's **Retry setup** is only on the sending side.
 
+## Setup fails when Tailscale is installed
+
+If the Tailscale app is installed on the same server, HexOS may fail to create its `hexos0` network interface, or the servers may not connect. Tailscale's firewall drops all traffic in the `100.64.0.0/10` address range. The private network HexOS builds for backups uses `100.122.0.0/16`, which is inside that range.
+
+To work around it, change the Tailscale app, then restart it:
+
+1. In the Tailscale app settings, add `--netfilter-mode=off` to `TS_EXTRA_ARGS`. Alternatively, set `TS_USERSPACE=true`.
+2. Restart the Tailscale app.
+
+Normal Tailscale connections keep working. Using the server as a Tailscale exit node or subnet router will not work with this change.
+
 ## A folder cannot be added to a buddy's backup
 
 A folder must be encrypted before it can go to a buddy. In the backup's **Folders** dialog, folders that are not encrypted are listed with an **Encrypt…** button. On a folder's own page, the **Backup** dialog offers **Encrypt folder…**. When encryption finishes, HexOS adds the folder to the backup for you. See [Turning on encryption](/features/folders#turning-on-encryption).
@@ -205,7 +216,9 @@ Your server is running an older version of HexOS. Its local deck shows "Backups 
 
 ## The destination list is empty
 
-Only online servers can be chosen as a destination. Turn on the other server, wait until it shows as online, and try again. A server that already stores this server's backup is not listed either.
+Only online servers can be chosen as a destination. Turn on the other server, wait until it shows as online, and try again. A server that already stores a backup from the same source is not listed either, because a server can hold only one backup from a given source. When you use **Change server**, the source server is not listed. If every other server already stores a backup from that source, nothing is left to choose. The message "You don't have another online server" can appear in that case, even though the real reason is not that servers are offline.
+
+If **Change server** is greyed out, the backup is paused. Resume it first.
 
 ## Resume is refused
 

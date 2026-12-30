@@ -329,6 +329,9 @@ The console has a bar across the top:
 
 Sound from the VM plays through the console.
 
+> **Info:** While the display of an additional graphics card (GPU) handed to the VM is active, the console keeps the VM's current resolution. It does not resize to fit your browser window.
+{.is-info}
+
 <details>
 <summary> The console bar and its menu </summary>
 

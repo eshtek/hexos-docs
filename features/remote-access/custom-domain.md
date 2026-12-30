@@ -160,6 +160,7 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 - Cloudflare can warn that your root domain (`example.com`) has no address record. HexOS does not need one: your app names come from the `*` record. Add a root record only if you want `example.com` itself to open a website.
 - You may not see a **Flatten** switch on a record. Cloudflare offers it only on paid plans, and you do not need it for HexOS Anywhere.
 - Changes take effect within about 5 minutes.
+- After you turn on HexOS Anywhere with your domain, Cloudflare may show warnings about certificates issued outside Cloudflare. These warnings are a false positive and are safe to ignore. You don't need to turn off HexOS Anywhere because of them.
 
 [Cloudflare: wildcard DNS records](https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/) · [Proxy status](https://developers.cloudflare.com/dns/proxy-status/)
 
