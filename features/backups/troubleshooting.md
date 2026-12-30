@@ -146,6 +146,17 @@ Common causes:
 - **One server lost its connection to HexOS.** Check it on the dashboard.
 - **You are hosting.** Use **Retry** on the backup's page. The row menu's **Retry setup** is only on the sending side.
 
+## Setup fails when Tailscale is installed
+
+If the Tailscale app is installed on the same server, HexOS may fail to create its `hexos0` network interface, or the servers may not connect. Tailscale's firewall drops all traffic in the `100.64.0.0/10` address range. The private network HexOS builds for backups uses `100.122.0.0/16`, which is inside that range.
+
+To work around it, change the Tailscale app, then restart it:
+
+1. In the Tailscale app settings, add `--netfilter-mode=off` to `TS_EXTRA_ARGS`. Alternatively, set `TS_USERSPACE=true`.
+2. Restart the Tailscale app.
+
+Normal Tailscale connections keep working. Using the server as a Tailscale exit node or subnet router will not work with this change.
+
 ## A folder cannot be added to a buddy's backup
 
 A folder must be encrypted before it can go to a buddy. In the backup's **Folders** dialog, folders that are not encrypted are listed with an **Encrypt…** button. On a folder's own page, the **Backup** dialog offers **Encrypt folder…**. When encryption finishes, HexOS adds the folder to the backup for you. See [Turning on encryption](/features/folders#turning-on-encryption).
