@@ -174,10 +174,10 @@ Jellyfin uses a graphics card to convert films for phones, tablets and other dev
 </details>
 
 3. Click **Restart**. Jellyfin restarts, and anyone watching may need to press **Play** again.
-4. Before you go on, check that films still play. In Jellyfin, play a film, open the player's settings and choose a lower quality, so Jellyfin has to convert it. If it stops or stutters, see [If your other graphics don't work for Jellyfin](#if-your-other-graphics-dont-work-for-jellyfin).
+4. Before you go on, check that films still play. In Jellyfin, play a film, open the player's settings and choose a lower quality, so Jellyfin has to convert it. If it doesn't play, or it stutters, see [If your other graphics don't work for Jellyfin](#if-your-other-graphics-dont-work-for-jellyfin).
 5. Go back to **Settings** > **Graphics cards**. Once Jellyfin is set to its new graphics, the check no longer names it. If the check names other apps too, it stays until you have moved those as well.
 
-If your card is an Intel Arc B580 and Jellyfin now uses Intel or AMD graphics, Jellyfin restarts once more when you turn on HexOS Compute. The dialog says so before you start.
+If your card is an Intel Arc B580 and Jellyfin now uses Intel or AMD graphics, Jellyfin restarts once more when you turn on HexOS Compute. The dialog says so before you start. When HexOS Compute is on, play a film the same way once more, to check that Jellyfin still converts it.
 
 <details>
 <summary> Turn on HexOS Compute dialog, with Jellyfin restarting </summary>
@@ -194,9 +194,16 @@ If Jellyfin uses Intel or AMD graphics and your server restarts while the intern
 
 ### If your other graphics don't work for Jellyfin
 
-If the **Customize** tab says that hardware transcoding couldn't be set up, click **Try again**. If it fails again, or if films stop or stutter, your other graphics can't convert films for Jellyfin. You then have two choices:
+If the **Customize** tab says that hardware transcoding couldn't be set up, click **Try again**.
 
-- Set **Graphics card** back to the card Jellyfin had, and click **Restart**. Jellyfin works as before, and you can't turn on HexOS Compute with that card.
+If a film stutters, that alone doesn't mean your other graphics can't convert films. Check these first:
+
+- Stop any other films that are playing, and play one film on its own. Several films at once can be more than built-in graphics can convert.
+- If your server restarted while the internet was down, wait until the internet is back. Give HexOS a few minutes, then play the film again.
+
+If **Try again** keeps failing, or one film on its own still doesn't play well, you have two choices:
+
+- Set **Graphics card** back to the card Jellyfin had, and click **Restart**. Jellyfin works as before, and you can't turn on HexOS Compute with that card. If HexOS Compute is already on, it has the card, so [give the card back](#give-the-card-back) first.
 - Set **Graphics card** to **None**, and click **Restart**. You can then turn on HexOS Compute, but Jellyfin converts films on the processor, which can be very slow.
 
 ### Plex and Emby
