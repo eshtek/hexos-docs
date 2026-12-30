@@ -24,7 +24,7 @@ The app turns what you say into text. Home Assistant reads the text and does wha
 
 You don't need a graphics card.
 
-> **Warning:** Speech to Text and Wyoming Piper have no sign-in. Any device on your home network can use them. Never forward their ports on your router or open them to the internet. Your voice travels over your home network without encryption.
+> **Warning:** Speech to Text has no sign-in. Neither does Wyoming Piper, the app that gives Home Assistant a voice later on this page. Any device on your home network can use them. Never forward their ports on your router or open them to the internet. Your voice travels over your home network without encryption.
 {.is-warning}
 
 ## Install Speech to Text
@@ -61,7 +61,7 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 <details>
 <summary> Wyoming Protocol in the search results </summary>
 
-![wyoming-search.png](/features/apps/speech-to-text/wyoming-search.png){.medium .framed}
+![Search results for wyoming, with Wyoming Protocol at the top](/features/apps/speech-to-text/wyoming-search.png){.medium .framed}
 </details>
 
 5. In the **Host** field, type your server's address on your home network, for example `192.168.1.50`. Yours is different. Don't put `http://` in front of it.
@@ -70,7 +70,7 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 <details>
 <summary> Host and Port </summary>
 
-![wyoming-host-and-port.png](/features/apps/speech-to-text/wyoming-host-and-port.png){.medium .framed}
+![Wyoming Protocol form with a server address in Host and 10300 in Port](/features/apps/speech-to-text/wyoming-host-and-port.png){.medium .framed}
 </details>
 
 7. Click **Submit**, then click **Finish**.
@@ -81,13 +81,16 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 2. Click the assistant you use. To make a new one, click **Add assistant** and type a name.
 3. In the **Language** field, choose the same language you chose for the app.
 4. In the **Speech-to-text** field, choose **crispasr**. This is the name of the software inside the app.
-5. In the **Text-to-speech** field, choose **None** for now. You can add a voice later.
-6. Click **Update**, or click **Create** if the assistant is new.
+5. Look at the **Text-to-speech** field. This is the voice that reads answers out loud.
+   - If your assistant already has a voice, you can keep it.
+   - If the assistant is new, choose **None** for now. You can add a voice later.
 
-> **Warning:** The **Text-to-speech** field can also show **Google Translate**. That choice sends every answer to Google.
+> **Warning:** **Google Translate** in the **Text-to-speech** field sends every answer to Google. To keep answers on your own server, use Wyoming Piper instead. See [Hear spoken answers](#hear-spoken-answers). Until then you can choose **None**, but Home Assistant then stops speaking.
 {.is-warning}
 
-> **Info:** Speech to Text only listens. Home Assistant answers in text until you add a voice. See [Hear spoken answers](#hear-spoken-answers).
+6. Click **Update**, or click **Create** if the assistant is new.
+
+> **Info:** Speech to Text only listens. Without a voice, Home Assistant answers in text, and a voice device without a screen can stay silent. See [Hear spoken answers](#hear-spoken-answers).
 {.is-info}
 
 ### Check that it works
@@ -130,15 +133,16 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 3. Click your assistant.
 4. In the **Text-to-speech** field, choose **piper**. It keeps answers on your own server.
 5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English.
-6. Click **Try voice** to hear it, then click **Update**.
+6. Make sure your server is connected to the internet. The app downloads each voice the first time you use it.
+7. Click **Try voice** to hear it. The first time takes longer. Then click **Update**.
 
 <details>
 <summary> Speech-to-text and Text-to-speech in the assistant's settings </summary>
 
-![assistant-voice-settings.png](/features/apps/speech-to-text/assistant-voice-settings.png){.medium .framed}
+![Assistant settings with crispasr for Speech-to-text and piper for Text-to-speech](/features/apps/speech-to-text/assistant-voice-settings.png){.medium .framed}
 </details>
 
-The app downloads a voice the first time you use it, so the first answer takes longer. After that, the voice works without the internet.
+After the download, the voice works without the internet.
 
 ## Change the language
 
@@ -150,10 +154,17 @@ The app downloads a voice the first time you use it, so the first answer takes l
 <details>
 <summary> The three dots next to crispasr </summary>
 
-![wyoming-services.png](/features/apps/speech-to-text/wyoming-services.png){.medium .framed}
+![Wyoming Protocol page listing crispasr and piper, each with a three-dot menu](/features/apps/speech-to-text/wyoming-services.png){.medium .framed}
 </details>
 
-5. Choose the new language in your assistant, as in [Choose it for your assistant](#choose-it-for-your-assistant).
+5. Click **Settings** in the sidebar, then click **Voice assistants**, and click your assistant.
+6. In the first **Language** field, under **Configuration**, choose the new language.
+7. In the **Speech-to-text** field, choose **crispasr** again. Home Assistant sets it to **None** when the language changes.
+8. If you use Wyoming Piper, check that **Text-to-speech** still shows **piper**. Home Assistant picks a voice in the new language. You can choose another one in the **Voice** field.
+9. Click **Update**.
+
+> **Info:** Wyoming Piper has no Japanese voice.
+{.is-info}
 
 ## If something doesn't work
 
