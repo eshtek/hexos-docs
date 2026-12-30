@@ -139,7 +139,7 @@ If the same message comes back, wait longer before the next try.
 
 ## An app says it is running but does not work
 
-**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database, or it can keep restarting.
+**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database. When a part keeps restarting, HexOS shows **Needs attention** on the app's card instead.
 
 1. Wait a few minutes after the app starts. Some apps need time before their page opens.
 2. If the app still does not work, read its logs. See [Read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs). Look for an error from the time the problem started, even if it appears only once.
@@ -147,6 +147,15 @@ If the same message comes back, wait longer before the next try.
 
 > **Warning:** Logs can contain private details. Remove passwords before you share log lines, and do not post them in a public place.
 {.is-warning}
+
+## What does "A folder is in the way" mean?
+
+HexOS makes its own folders for each app. The message means that an ordinary folder with the same name is already there, so HexOS stopped. Nothing in that folder was changed. The error names the folder.
+
+> **Warning:** Do not rename or move the folder. Apps, virtual machines or shares may use it.
+{.is-warning}
+
+Contact [HexOS support](mailto:support@hexos.com). Send the name of the folder and say what you were doing, such as installing or updating an app.
 
 ## Can two apps use the same folder?
 

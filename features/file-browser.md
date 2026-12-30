@@ -199,7 +199,7 @@ Select one or more files and click **Download**.
 - **New folder** — creates a folder where you are
 - **Rename** — only the name is selected to start with, so the file extension is left alone. If you do change the extension, HexOS asks you to confirm
 - **Copy to** and **Move to** — choose the destination folder, then click **Copy here** or **Move here**
-- **Delete** — asks you to confirm first, because this cannot be undone
+- **Delete** — asks you to confirm first, because this cannot be undone. If an installed app is set up to use a folder you chose, the message names the app, even when the app is stopped. The app may not start without that folder
 
 When you choose a destination, folders appear in ascending name order at every level. For example, `Series 2` appears before `Series 10`, even if you sorted the main file list by date.
 
