@@ -34,6 +34,13 @@ This page explains each of those warnings. A warning does not mean your server i
 
 **The recommended fix:** Consider replacing it with an Intel-based network card. See [what to buy instead](#what-to-buy-instead).
 
+> **Tip:** If the connection drops or stalls, you can try two software settings before you replace the card: turn off Energy-Efficient Ethernet (EEE), a power-saving feature, and GRO, a feature that combines incoming network packets. These have helped some people with these cards, though not everyone. To apply both at every startup, in TrueNAS click **System** > **Advanced Settings**, click **Add** in the **Init/Shutdown Scripts** card, enter this command and set **When** to **Post Init**:
+>
+> `ethtool --set-eee enp1s0 eee off; ethtool -K enp1s0 gro off`
+>
+> Replace `enp1s0` with the name of your network interface, shown under **System** > **Network** in TrueNAS. To undo it, delete the script and restart the server.
+{.is-tip}
+
 ## Realtek RTL8125 and RTL8126 cards
 
 **Which cards:** Realtek RTL8125, RTL8125A and RTL8125B (2.5 gigabit), and RTL8126 (5 gigabit). These are common on newer motherboards and on add-in 2.5 gigabit cards.

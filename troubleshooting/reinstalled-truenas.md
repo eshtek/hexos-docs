@@ -23,7 +23,7 @@ After you reinstall TrueNAS and keep the pool that contains the HexOS app, HexOS
 <details>
 <summary> Reconnect server notice </summary>
 
-![reconnect-server-notice.png](/reinstalled-truenas/reconnect-server-notice.png){.medium .framed}
+![reconnect-server-notice.png](/troubleshooting/reinstalled-truenas/reconnect-server-notice.png){.medium .framed}
 </details>
 
 2. Enter the administrator password for the new TrueNAS install. This is your TrueNAS password, not your HexOS password. If this is a catalog install and you changed the TrueNAS admin username, enter the new username too. Leave it blank to use the saved username. Click **Reconnect**.
@@ -31,7 +31,7 @@ After you reinstall TrueNAS and keep the pool that contains the HexOS app, HexOS
 <details>
 <summary> Reconnect dialog </summary>
 
-![reconnect-dialog.png](/reinstalled-truenas/reconnect-dialog.png){.medium .framed}
+![reconnect-dialog.png](/troubleshooting/reinstalled-truenas/reconnect-dialog.png){.medium .framed}
 </details>
 
 If your TrueNAS account uses two-factor authentication, enter your password first. HexOS then asks for the verification code from your authenticator app.
@@ -39,7 +39,7 @@ If your TrueNAS account uses two-factor authentication, enter your password firs
 <details>
 <summary> Two-factor verification </summary>
 
-![reconnect-two-factor.png](/reinstalled-truenas/reconnect-two-factor.png){.medium .framed}
+![reconnect-two-factor.png](/troubleshooting/reinstalled-truenas/reconnect-two-factor.png){.medium .framed}
 </details>
 
 3. Wait for the notice to say that HexOS is reconnecting the server. The process can take a few minutes. Your apps may restart once.
@@ -47,7 +47,7 @@ If your TrueNAS account uses two-factor authentication, enter your password firs
 <details>
 <summary> Reconnecting status </summary>
 
-![reconnecting-status.png](/reinstalled-truenas/reconnecting-status.png){.medium .framed}
+![reconnecting-status.png](/troubleshooting/reinstalled-truenas/reconnecting-status.png){.medium .framed}
 </details>
 
 When the notice disappears, the server is reconnected. Your license stays the same. Your apps, folders and pools stay in place.
@@ -57,7 +57,7 @@ If reconnect stops before it finishes, the notice says **Reconnect didn't finish
 <details>
 <summary> Retry notice </summary>
 
-![reconnect-retry.png](/reinstalled-truenas/reconnect-retry.png){.medium .framed}
+![reconnect-retry.png](/troubleshooting/reinstalled-truenas/reconnect-retry.png){.medium .framed}
 </details>
 
 ## Buddy Backup connections

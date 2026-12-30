@@ -17,9 +17,11 @@ Something not working? Find the area below that matches what you are seeing.
 
 ## Setting up
 
+- [**Recover HexOS after a boot drive fails**](/troubleshooting/failed-boot-drive) - Get back to your files with or without saved server settings
 - [**Installation issues**](/troubleshooting/installation) - USB imaging problems and installer failures
 - [**UEFI boot mode**](/troubleshooting/uefi-boot-mode) - Why HexOS needs UEFI mode, and how to switch or reinstall
 - [**Avoid USB drives**](/troubleshooting/usb-drives) - Why USB drives cause problems and what to use instead
+- [**Test memory with a USB drive**](/troubleshooting/memory-test-usb) - Run a separate memory test when HexOS returns without a result
 - [**UGREEN NAS keeps restarting**](/troubleshooting/ugreen-watchdog) - Turn off the BIOS watchdog that restarts a UGREEN NAS every few minutes
 - [**Connection issues**](/troubleshooting/connection) - Server not getting an IP address, discovery problems
 - [**Reconnect HexOS after replacing the app**](/troubleshooting/repair-hexos-catalog-replacement) - Restore access to a claimed server after installing the catalog app
@@ -74,6 +76,11 @@ Planned changes to a working server; moving hardware, restructuring storage, or 
 - [**Immich storage migration**](/troubleshooting/migrating/immich-storage) - Move Immich photos to a new storage configuration
 - [**Update HexOS 24.10 to 25.10**](/troubleshooting/migrating/truenas-24-to-25) - Bring an early-adopter server from the specified older TrueNAS train
 - [**Update Immich to Postgres 18**](/troubleshooting/migrating/immich-postgres-18) - Required database upgrade for Immich
+
+## Store purchases
+
+- [**Set a password after guest checkout**](/troubleshooting/guest-password) - Get a fresh link if your welcome email opens an error page.
+- [**Missing store receipt**](/troubleshooting/missing-store-receipt) - What to send customer service when a receipt never arrived or the checkout email was wrong
 
 ## Stuck tasks
 

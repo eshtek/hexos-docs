@@ -66,6 +66,8 @@ If HexOS has already tested your model of motherboard, the message says which fi
 ![memory-test-cant-run.png](/uefi-boot-mode/memory-test-cant-run.png){.medium .framed}
 </details>
 
+If your server already uses UEFI and returns quickly from a memory test without a result, [test memory with a USB drive](/troubleshooting/memory-test-usb). You can use the one-time boot menu with your current firmware settings.
+
 ## Fix it
 
 There are two ways to fix it. Try the first one before the second.

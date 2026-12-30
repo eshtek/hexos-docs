@@ -30,6 +30,9 @@ Your server has to keep one graphics device for itself, so it cannot hand over i
 
 A card that the server itself is using cannot be handed over either.
 
+> **Warning:** If a VM is given the server's only graphics card, TrueNAS hands the card to the VM when the VM starts. TrueNAS's own services can then hang. Networking, DNS apps such as AdGuard and the web interface stop responding. They come back when the VM is stopped or when you go back to a previous boot environment. To avoid this, leave the graphics choice empty when you create the VM and keep the card for the server and apps such as Plex. The VM's console display still works for a desktop. See [Server did not come back after an update](/troubleshooting/start-after-update) for how to start a previous version.
+{.is-warning}
+
 ### IOMMU turned on in your server's BIOS
 
 IOMMU is the processor feature that lets a VM use a device safely. It is usually off by default. Look in your motherboard's BIOS or UEFI settings for:
@@ -48,6 +51,9 @@ Devices on a motherboard are arranged in groups, and a VM has to take a whole gr
 Once a VM is using a real graphics card, its picture appears on the monitor plugged into that card. The VM then needs a real keyboard and mouse of its own, which means handing it a USB controller: every port on that controller then belongs to the VM.
 
 Most motherboards have more than one USB controller. A small PCIe USB card is an inexpensive way to add one that is easy to set aside.
+
+> **Warning:** Before you hand over a USB controller, check its IOMMU group and everything else connected to it. The VM takes over all of the controller's ports, including any devices your server currently needs.
+{.is-warning}
 
 ### A monitor, keyboard, and mouse
 
