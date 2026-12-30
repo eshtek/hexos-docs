@@ -14,6 +14,7 @@ This section contains guides and troubleshooting information for apps officially
 
 ## Available app guides
 
+- [Describe camera events with Frigate and Ollama](/features/apps/frigate-descriptions)
 - [HandBrake memory](/features/apps/handbrake-memory)
 
 ## About curated apps
