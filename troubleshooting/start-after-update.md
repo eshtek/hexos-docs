@@ -32,6 +32,20 @@ Use the arrow keys to highlight the version that last worked, then press the Ent
 
 Wait for the TrueNAS console menu and its web address. If the previous version is missing, it also fails, or you are stuck at an error prompt, take a photo of the message and contact [HexOS support](mailto:support@hexos.com). Leave the drives connected as they are.
 
+## If the update failed because the boot pool is full
+
+An update can fail if the boot pool is running out of space. The new version may then show a `checksum verification failed` error or a kernel panic such as `VFS unable to mount root fs` after the restart, while the older version still starts. To check how full the boot pool is:
+
+1. Start the older version and sign in to the TrueNAS web interface.
+2. Open **System** > **Boot**.
+3. Click **Stats/Settings** to see how much of the boot pool is used.
+
+## What changes when you use an older version
+
+TrueNAS settings go back to how they were in the older version at the time of the update. Your pools, apps and HexOS data are not affected.
+
+If you changed anything directly in TrueNAS after that point, such as shares, users or scheduled tasks, check that those changes are still there.
+
 ## Keep the working version for the next restart
 
 Choosing a version at the boot menu can get you online for one session. Check which version TrueNAS will use after a restart or power outage.
@@ -55,5 +69,16 @@ Choosing a version at the boot menu can get you online for one session. Check wh
 ![TrueNAS confirmation dialog with Confirm and Activate](/troubleshooting/start-after-update/confirm-activation.png){.small .framed}
 
 </details>
+
+## Remove failed versions after a failed update
+
+A failed update can leave broken versions in the boot environment list. After the server is running on a working version, you can remove them.
+
+> **Requirement:** Check that the boot pool has free space before you start.
+{.is-success}
+
+1. In TrueNAS, open **System** > **Boot**. Click **Scrub Boot Pool**, then click **Confirm & Start Scrub**.
+2. When the scrub is done, stay in **System** > **Boot**. Select the failed versions in the list. For example, select `25.10.2.1` and `25.10.3` if those are the ones that failed.
+3. Click **Delete** above the list.
 
 The TrueNAS screenshots are from the [TrueNAS boot environment guide](https://www.truenas.com/docs/scale/25.10/scaletutorials/systemsettings/managebootenvironscale/). They are reproduced unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Version numbers on your server will differ.

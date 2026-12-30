@@ -904,6 +904,9 @@ A folder that is set to read-only in TrueNAS says it **Can't be restored**, and 
 3. Set **Read-only** to **Off** and save.
 4. In HexOS, open **Folders** and click **Restore folders** again.
 
+> **Tip:** If your pool is visible in both TrueNAS and HexOS but your folders and shares are not back, recreate the folders in HexOS. Recreating a folder also recreates its SMB share, so you can open it again from Windows and other computers. If you give the folder the same name as an existing dataset, HexOS creates just the SMB share for that dataset. See [Create a new folder](/features/folders/create-a-new-folder).
+{.is-tip}
+
 Then click **Restore**. The dialog says: "HexOS gives each restored folder the permissions it needs to be shared. Files and folders inside keep the permissions they had on the previous system. If your computers can't open them, use Repair access on the folder." Set each folder's access afterwards. [Repair access to a folder](/features/folders/repair-access) explains how to fix files your computers can't open.
 
 If one folder can't be restored, HexOS still restores the others and names the one that failed.

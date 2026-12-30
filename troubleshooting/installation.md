@@ -48,12 +48,16 @@ If you are having trouble creating a bootable USB drive:
    - [HexOS Imager](/getting-started/installation/InstallGuide#install-hexos-imager) downloads and verifies the installer for you, then writes it to the USB drive. It is the recommended tool and removes most imaging problems.
    - If you prefer another tool, use [Balena Etcher](https://etcher.balena.io/#download-etcher). Do not use Rufus, which has produced unbootable installers.
 
-2. **Try a different USB drive**
+2. **If HexOS Imager fails to download the installer**
+   - Download the ISO yourself from the [Install HexOS](/getting-started/installation/InstallGuide#alternative-use-your-own-imaging-tool) guide.
+   - Open HexOS Imager, click **Flash from file**, select the ISO you downloaded and flash it to the USB drive.
+
+3. **Try a different USB drive**
    - Use a high-quality USB 3.0+ drive (minimum 8GB)
    - Some older or damaged USB drives can cause imaging problems
    - Avoid using cheap or no-name USB drives
 
-3. **Download the ISO again**
+4. **Download the ISO again**
    - Sometimes download corruption can cause imaging issues
    - Verify the ISO checksum if provided
 
