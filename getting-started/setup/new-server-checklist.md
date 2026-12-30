@@ -105,6 +105,9 @@ When the server returns, HexOS reads the result. If it cannot confirm the result
 ![memory-test-what-screen-showed.png](/new-server-checklist/memory-test-what-screen-showed.png){.medium .framed}
 </details>
 
+> **Info:** Memory test results stay on your server. They are not sent to HexOS or shared with other users. HexOS only reads the local results to give better run-time estimates in your own Command Deck.
+{.is-info}
+
 A failed or unfinished test does not lock your storage. If the test reports errors, resolve the memory problem before trusting the server with important data. You can run another test from the **Memory** info panel.
 
 For drive check progress and results, see [Deep check](/features/storage/deep-check). A new pool with previously used or worn drives may receive a deep check even if you leave **Storage** unticked during setup.

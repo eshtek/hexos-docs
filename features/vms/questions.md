@@ -143,6 +143,20 @@ HexOS marks a device **May crash server** when that kind of hardware has taken s
 
 For everything a VM needs before it can use a graphics card and a USB controller, see [Passthrough requirements for VMs](/features/vms/passthrough-requirements).
 
+### How do I find which USB controller a device is on?
+
+You can match a USB device to its controller from the TrueNAS shell.
+
+1. Stop the VM. Leave the device plugged into the port you want to check.
+2. Open TrueNAS in your browser and sign in. Click **System** > **Shell**.
+3. Run these commands one at a time:
+   - `lsusb`
+   - `lsusb -t`
+   - `readlink -f /sys/bus/usb/devices/usb*`
+   - `lspci -nn | grep -i usb`
+
+Together, the results let you match the device's USB bus to the PCI controller it is attached to. Use that to choose the controller you hand to the VM.
+
 ### Where do I pick my graphics card's own USB controller?
 
 Usually you do not need to pick it. Some graphics cards have a USB-C port. The controller for that port is part of the card, like the card's sound. When HexOS finds such a controller on the card, the VM has to take it together with the card.
@@ -196,19 +210,11 @@ The three choices mean:
 
 ## Plex VM
 
-### How does Plex get updates in a VM when I cannot sign in to the VM?
+### How does Plex get updates in a VM, and why does Plex say "An update is available. Please install manually."?
 
-You do not need to sign in to the VM. HexOS sets up the Plex VM to get new versions of Plex from Plex's own download service and to install them by itself. The VM checks about once a day. Plex restarts when an update is installed. The VM also installs security updates for its own operating system.
+HexOS does not currently update Plex inside the Plex VM. On first boot, the VM installs one fixed version of Plex (1.43.4.10903). It does not add Plex's update repository, so nothing downloads newer versions of Plex.
 
-After Plex releases a new version, Plex's settings page may ask you to install the update yourself. You do not need to do that. The VM installs a new version by itself once Plex's download service offers it, normally within a day or two. It can take longer if the download service cannot be reached.
-
-A Plex VM that was installed before HexOS added this gets the same setup later. HexOS adds it while the VM is running and **VMs** is open in the Command Deck. To give HexOS the chance, go to **VMs** > **Installed VMs** while the VM is running and click the VM.
-
-<details>
-<summary> A Plex VM's details </summary>
-
-![plex-media-folders.png](/features/vms/images/plex-media-folders.png){.medium .framed}
-</details>
+Plex shows the **An update is available. Please install manually.** banner on every Linux install, because Plex cannot update itself there. The banner does not mean something is wrong with your VM.
 
 For everything else about this VM, see [Plex Media Server VM](/features/vms/plex-media-server).
 
