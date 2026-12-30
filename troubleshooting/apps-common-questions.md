@@ -160,7 +160,7 @@ When you install or update an app through the Command Deck, current HexOS versio
 
 Older HexOS versions could replace custom permissions on a shared folder during an app update. HexOS cannot bring back permissions that were removed then. If you set custom permissions in TrueNAS and they are gone, set them again in TrueNAS.
 
-If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
+If an app cannot read the files in a folder, see [Fix an app that cannot read a folder](/features/folders/repair-access#fix-an-app-that-cannot-read-a-folder). If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
 
 ## Media library skipped a connection
 
