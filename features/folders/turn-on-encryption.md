@@ -35,7 +35,7 @@ Datasets inside the folder that are not encrypted, such as an app's own data, ar
 
 ## Start the conversion
 
-> **Requirement:** Sign in to HexOS with your HexOS account. The **Turn on** button stays hidden if you sign in with your TrueNAS username and password. If the button is missing, sign out, sign back in with your HexOS account, then open the folder.
+> **Requirement:** The **Turn on** button requires managed encryption, a HexOS account sign-in and a server connected to HexOS Cloud. If you signed in with your TrueNAS username and password, sign out and sign back in with your HexOS account. Once the server is connected, reload the Command Deck and open the folder again.
 {.is-success}
 
 1. Open **Folders** and click the folder. Its page says **This folder is unencrypted**: "We recommend encrypting your folders for additional security." Click **Turn on**.
@@ -73,7 +73,7 @@ Datasets inside the folder that are not encrypted, such as an app's own data, ar
 
 If something stops the conversion from starting, the folder's page shows the reason and has no **Turn on** button. The dialog lists the same reasons under **This folder can't be encrypted yet:**. Fix the reason, then open the folder's page again.
 
-> **Info:** A folder that was brought over from another server, such as Unraid, can't be encrypted until its Bring over is finished. Until then, the folder's page hides the **Turn on** option and gives no reason. Click **Finish** on the Bring over, then open the folder. It says **This folder is unencrypted**, with a **Turn on** button. If the button is still missing, sign out, sign back in with your HexOS account, then open the finished folder. You don't need to create a new folder or move files yourself, because HexOS copies the folder into a new encrypted one for you. The pool needs free space about the size of the folder, and any apps that use the folder must be stopped first.
+> **Info:** If the folder is still part of a Bring over, HexOS can show a message explaining that encryption must wait. Click **Finish** on the Bring over, then reopen the folder. To start encryption, click **Turn on** and follow the steps above to confirm. Finish alone does not start encryption. The pool needs free space about the size of the folder, and any apps that use the folder must be stopped first.
 {.is-info}
 
 <details>
