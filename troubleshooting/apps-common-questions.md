@@ -184,7 +184,7 @@ The app can show the newer version number even though the update did not finish.
 4. Wait until the app shows **Running**, then open the app and check that your content is there.
 5. If the app's page still says **An update is available**, click **Update now**.
 
-If the app still hasn't started after another 20 minutes, contact [HexOS support](mailto:support@hexos.com). Include the app's name and the speed of your internet connection. Do not uninstall the app.
+If the app still hasn't started 20 minutes after you click **Start**, or the update fails again, contact [HexOS support](mailto:support@hexos.com). Include the app's name and the speed of your internet connection. Do not uninstall the app.
 
 ## An app says it is running but does not work
 
