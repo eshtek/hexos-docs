@@ -45,6 +45,9 @@ You can also start the same folder wizard from **Settings** > **Locations** when
 > **Warning:** Folder name cannot be modified after folder creation.
 {.is-warning}
 
+> **Info:** If a dataset with the same name already exists, HexOS creates just the SMB share for that dataset.
+{.is-info}
+
 
 ### Folder location
 - Choose the pool you would like your folder to be in.
