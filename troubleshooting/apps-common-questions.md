@@ -172,6 +172,19 @@ If the same message comes back, wait longer before the next try.
 > **Help:** If the app still does not start after you wait and try again, see [If an app update fails](/troubleshooting/apps#if-an-app-update-fails) to read the reason, or ask HexOS support.
 {.is-troubleshooting}
 
+## An app update stopped after 20 minutes
+
+TrueNAS allows 20 minutes to download and start an app. When you update a very large app on a slow connection, the download can take longer. TrueNAS then stops the update. HexOS may say **The update did not finish within 20 minutes, so TrueNAS stopped trying.**
+
+The app can show the newer version number even though the download did not finish.
+
+1. Wait until your internet connection is not busy. For example, pause other large downloads.
+2. In the Command Deck, click **Apps**, then click the app.
+3. If the app shows **Stopped**, click **Start**. The server tries the download again. This try also has 20 minutes.
+4. Wait until the app shows **Running**, then open the app and check that your content is there.
+
+If the same message comes back, contact [HexOS support](mailto:support@hexos.com). Include the app's name and the speed of your internet connection. Do not uninstall the app.
+
 ## An app says it is running but does not work
 
 **Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database. When a part keeps restarting, HexOS shows **Needs attention** on the app's card instead.
