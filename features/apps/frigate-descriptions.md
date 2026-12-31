@@ -72,10 +72,12 @@ If the number isn't `30068`, use your number in the address.
 9. Click **Save**. Frigate shows **Settings saved successfully**.
 
 <details>
-<summary> Model chosen and Descriptions turned on </summary>
+<summary> Example: a model chosen and Descriptions turned on </summary>
 
 ![descriptions-role.png](/features/apps/frigate-descriptions/descriptions-role.png){.medium .framed}
 </details>
+
+The model in this picture is only an example. Choose the one you wrote down.
 
 > **Info:** The model list only shows that Ollama answers. It doesn't show which models can read pictures. The test below checks that.
 {.is-info}
@@ -116,7 +118,13 @@ You can test with something Frigate has already spotted.
 ![finished-description.png](/features/apps/frigate-descriptions/finished-description.png){.medium .framed}
 </details>
 
-If the text matches the picture, everything works. From now on, Frigate asks for a description by itself when a person, car or other object has left the picture.
+If the text matches the picture, this one request worked. It doesn't show yet that Frigate writes descriptions by itself. To check that:
+
+1. Wait until a camera spots something new, such as a person or a car, and it has left the picture.
+2. Open the new picture in **Explore**. Don't click **Regenerate**.
+3. Wait a few minutes, then refresh the page and look under **Description**.
+
+If there is text, Frigate wrote it by itself. If it's still empty, see [New descriptions stay empty](#new-descriptions-stay-empty).
 
 > **Warning:** The model can be wrong. Look at the recording before you rely on a description.
 {.is-warning}
@@ -133,7 +141,7 @@ Frigate's own prompt asks what the person or car might be planning to do. If you
 
 ### If you already use another AI
 
-Only one AI provider can have the **Descriptions** role. If another provider has it, the switch is gray under **ollama**.
+Only one AI provider can have the **Descriptions** role. If another provider has it, you can't turn on **Descriptions** under **ollama**. The switch is disabled. In the picture below, it looks paler than the other two switches, which are only turned off.
 
 <details>
 <summary> Another provider has the Descriptions role </summary>
@@ -186,6 +194,13 @@ Frigate doesn't show an error on this screen when a description fails. Check the
 - Ollama is running in HexOS.
 - The model can read pictures, and its name in Frigate is the same as in HexOS.
 - The model is fast enough. Frigate stops waiting after two minutes. If your graphics card is slow or busy, choose a smaller model in HexOS, then follow [After you change the model](#after-you-change-the-model).
+
+### New descriptions stay empty
+
+If **Regenerate from Thumbnails** works but Frigate doesn't write a description for something new, check these things:
+
+- The camera can have its own **Enable GenAI** setting that is turned off. See [Cameras with their own setting](#cameras-with-their-own-setting).
+- Frigate stops waiting after two minutes, so a slow model leaves the description empty. If your graphics card is slow or busy, choose a smaller model in HexOS, then follow [After you change the model](#after-you-change-the-model).
 
 ### There is no stars icon next to Description
 
