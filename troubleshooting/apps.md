@@ -55,7 +55,9 @@ If you have already installed a custom application whose name matches a catalog 
 
 An app has to be running for it to be updated. <br>
 It is good practice to update apps regularly. <br>
-To update multiple apps at once, use the **Update All** button.
+On **Installed apps**, look for **Update all** followed by a count, such as **Update all (3)**. Apps under maintenance are excluded. The count includes stopped apps with updates, but HexOS skips them. Start any you want to update first.
+
+If an update is in progress, wait for it to finish. Select **Update all**, check which apps will update and confirm. The button appears only when an app outside maintenance has an update and you have access to app installation.
 
 <details> 
   <summary> How to update </summary>
