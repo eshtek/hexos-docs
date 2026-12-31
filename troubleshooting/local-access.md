@@ -21,6 +21,7 @@ Once your server is set up, you can also open its own Command Deck on your home 
 | Manage storage, folders and installed apps on this server | Yes | Yes |
 | Encrypt a new folder with a passphrase you choose | Yes | Yes |
 | Let HexOS generate the key for a new encrypted folder | Yes, when managed encryption is available and the server can reach HexOS Cloud | Passphrase only |
+| Turn on encryption for a folder you already have | Yes | Requires a HexOS sign-in |
 | Choose the default folder for downloads or media in **Settings** > **Locations** | Yes, once a pool is available | Requires a HexOS sign-in |
 | Add a server to your account or manage a license | Yes | Requires a HexOS sign-in |
 
