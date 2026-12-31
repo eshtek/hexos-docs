@@ -10,7 +10,7 @@ dateCreated: 2026-08-21T11:37:43.366Z
 
 # VMs
 
-> **Info:** Virtual Machines is in beta. Everyone can use it, and every VM it makes is a real computer on your server. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues before you rely on a VM. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Every VM it makes is a real computer on your server. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues before you rely on a VM. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 A VM (virtual machine) is a complete computer that runs inside your HexOS server. It has its own operating system, storage, and memory, and it shares your server's hardware. You can run Windows for a program that needs it, a Linux desktop, or a small appliance system such as Home Assistant OS, without buying another machine.
@@ -41,8 +41,6 @@ What this means for you:
 
 We know about these and are working on fixes. This list changes as fixes ship.
 
-- **The Power menu does not ask first.** **Reboot**, **Shut down** and **Force off** act as soon as you click them. **Shut down** and **Reboot** turn the VM off if it has not shut down in time. Meanwhile, save your work inside the VM first, or use the power button in the [console](/features/vms#the-console), which asks before each action.
-- **A Reboot that cannot start the VM again says nothing.** The VM stays off. Meanwhile, after a **Reboot**, check that **Status** reads **Running**. If it does not, click **Power on**.
 - **Resize lets a disk grow past the free space on its pool.** Meanwhile, check the free space on the **Storage** screen before you make a disk larger. A full pool stops VMs and apps from saving anything.
 - **Resize on a running VM says the change waits for the next start.** The disk usually grows straight away. Meanwhile, extend the partition inside the VM right away. If the extra space does not show, restart the VM.
 - **An ISO in a folder inside Install Media is refused.** You can pick it, but HexOS says **Choose an ISO file from Install Media.** Meanwhile, put ISO files directly in the Install Media folder, not in a folder inside it.
@@ -329,6 +327,9 @@ The console has a bar across the top:
 
 Sound from the VM plays through the console.
 
+> **Info:** While the display of an additional graphics card (GPU) handed to the VM is active, the console keeps the VM's current resolution. It does not resize to fit your browser window.
+{.is-info}
+
 <details>
 <summary> The console bar and its menu </summary>
 
@@ -422,7 +423,7 @@ The **Options** tab has:
 - **Start automatically with the server**
 - **Show on dashboard**
 - **Virtual display**: the screen the browser console shows. Turn it off when a graphics card handed to this VM drives a monitor, so the VM has only that screen. It comes off the next time you stop or start the VM from HexOS. With the virtual display off, **Console** is not offered.
-- **Nightly copy**: where it appears, this shows the saved choice and whether the nightly copy is running. Changes to this choice are on hold. See [App backups](/features/storage/app-backups#virtual-machines).
+- **Nightly copy**: where it appears, this shows the saved choice and whether the nightly copy is running. You can turn a copy off, but you cannot turn one on at this time. See [App backups](/features/storage/app-backups#virtual-machines).
 - **Advanced settings in TrueNAS**, shown with Expert Mode on, for anything HexOS does not offer
 
 <details>
@@ -445,7 +446,9 @@ The **Options** tab has:
 
 A running VM shows the **Power** menu. A stopped VM shows **Power on** instead.
 
-> **Warning:** **Reboot**, **Shut down** and **Force off** act as soon as you click them, with no question first. If the operating system has not shut down in time, **Shut down** and **Reboot** turn the VM off anyway. Save your work inside the VM first. The power button in the console asks before each action.
+**Reboot**, **Shut down** and **Force off** each ask you to confirm before anything happens.
+
+> **Warning:** Save your work inside the VM first. If the operating system has not shut down in time, **Shut down** and **Reboot** turn the VM off anyway.
 {.is-warning}
 
 <details>

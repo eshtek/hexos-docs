@@ -10,7 +10,7 @@ dateCreated: 2026-10-07T00:00:00.000Z
 
 # VM setup
 
-> **Info:** VM setup is part of the Virtual Machines beta. Everyone can use it. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues at the end of this page. [What beta means](/features/vms#what-beta-means)
+> **Info:** VM setup is part of the Virtual Machines beta. Creating and running a VM needs a license that covers VM controls. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues at the end of this page. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 Some systems in the VM catalog need a few more steps after they start, such as signing in to an account. HexOS can do those steps for you. You choose what to allow while you set up the VM, and HexOS does it once the VM is running.

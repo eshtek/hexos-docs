@@ -49,6 +49,30 @@ When another app asks for a port to connect to a web interface on your server, u
 
 Use the number from your own server. **Launch** can open an Anywhere address when you are away. Looking up the port does not turn on remote access. The field only appears when HexOS can read the app's details and identify a local web page.
 
+## Palworld respawn settings
+
+In **Arcade**, open Palworld, click **Settings** and search for `respawn`. **Player respawn delay** sets the starting wait in seconds after a player dies. **Resource respawn time** controls how quickly trees and rocks return.
+
+If you see only **Resource respawn time**, leave it unchanged. Arcade shows **Player respawn delay** only when it can read that value from your server.
+
+<details>
+<summary>Palworld settings for players and resources</summary>
+
+![The search results show a player delay of 0 seconds and a separate setting for resources.](/apps-common-questions/player-and-resource.png){.medium .framed}
+
+</details>
+
+For a one-second delay, enter `1` in **Player respawn delay**. Enter `0` to remove the starting delay. Clearing the search keeps your edits. **Reset changes** discards all unsaved edits, including ones hidden by the search.
+
+<details>
+<summary>A one-second delay with changes pending</summary>
+
+![Player respawn delay set to 1 with Reset changes and Save and restart below it.](/apps-common-questions/player-delay.png){.medium .framed}
+
+</details>
+
+**Save and restart** interrupts play on a running server. If the server is stopped, **Save** applies the change the next time it starts.
+
 ## Does resetting app curation move or delete my files?
 
 No. A curation is the set of settings HexOS prepares for an app. **Reset App Curation** applies the newest HexOS settings to the app. It does not move, copy or delete files.
@@ -111,6 +135,17 @@ What HexOS backups cover:
 > **Warning:** A copy on the same server does not protect your photos if the whole server is lost. Keep a copy of both the photos and the database on another device.
 {.is-warning}
 
+## Why does my Immich external library show copies of my own photos?
+
+On a new HexOS install, Immich saves your uploads and thumbnails in the **immich** folder inside your **Photos** folder. If an Immich external library scans the whole **Photos** folder, it also scans that folder and adds those files again.
+
+Keep the photos for an external library in a different folder. If the library has to scan the **Photos** folder, add the exclusion pattern `**/immich/**` before you scan it. In Immich, open **Administration** > **External Libraries**, open the library and click **Add** under **Exclusion Patterns**. This pattern skips every folder named **immich**, so keep no other photos in a folder with that name.
+
+> **Danger:** If Immich already added these copies, adding the pattern marks them as offline on the next scan, and Immich moves them to its trash. Make a separate backup of your photos and the Immich database first. Do not empty the trash or delete files until you know your originals are safe. If you are not sure, ask [HexOS support](mailto:support@hexos.com) before you change anything.
+{.is-danger}
+
+See the [Immich external library guide](https://docs.immich.app/features/libraries/#exclusion-patterns).
+
 ## An app update failed and says there were too many downloads
 
 An app's program is downloaded from a website that limits how many downloads it allows in a short time. An update or start can fail when the server needs to download part of the app and the website refuses the download. HexOS may then say **Too many downloads from the image site right now.** and **Wait an hour, then try again.** Some errors show the words `toomanyrequests` or `pull rate limit` instead.
@@ -139,7 +174,7 @@ If the same message comes back, wait longer before the next try.
 
 ## An app says it is running but does not work
 
-**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database, or it can keep restarting.
+**Running** is the status TrueNAS reports for the whole app. Many apps are made of several parts, such as the app itself and a database. TrueNAS can report **Running** while one part is not working. For example, a part can be started but unable to reach its database. When a part keeps restarting, HexOS shows **Needs attention** on the app's card instead.
 
 1. Wait a few minutes after the app starts. Some apps need time before their page opens.
 2. If the app still does not work, read its logs. See [Read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs). Look for an error from the time the problem started, even if it appears only once.
@@ -147,6 +182,39 @@ If the same message comes back, wait longer before the next try.
 
 > **Warning:** Logs can contain private details. Remove passwords before you share log lines, and do not post them in a public place.
 {.is-warning}
+
+## Why does Minecraft stay stopped after I change server software?
+
+Saving a change from Vanilla to NeoForge, or back again, keeps a stopped server stopped. In **Arcade**, open your Minecraft server. If its status says **Stopped**, click **Start**.
+
+<details>
+<summary>See Start on a stopped Minecraft server</summary>
+
+![A Minecraft server in Arcade shows Stopped and has a Start button.](/apps-common-questions/minecraft-stopped.png){.medium .align-center}
+
+</details>
+
+When the status changes to **Running**, try joining from Minecraft using the address below the server name. The first start with NeoForge needs an internet connection to download its files.
+
+<details>
+<summary>See the address for a running Minecraft server</summary>
+
+![A running Minecraft server shows its join address below its name.](/apps-common-questions/minecraft-running.png){.medium .align-center}
+
+</details>
+
+If HexOS names a port conflict, check the port number and the other app named in the message. Crafty 4 can use ports 25565 through 25575. Minecraft needs its own game port outside any range Crafty uses. Port 25575 is also the usual remote console (RCON) port. With the standard Minecraft settings, that console is available inside the container. It only needs a separate host port if you publish it.
+
+A folder such as `world-26.4` holds the world saved by that version when Arcade moved it aside for an older version. Keep the folder. Its presence does not say whether the new server started.
+
+## What does "A folder is in the way" mean?
+
+HexOS makes its own folders for each app. The message means that an ordinary folder with the same name is already there, so HexOS stopped. Nothing in that folder was changed. The error names the folder.
+
+> **Warning:** Do not rename or move the folder. Apps, virtual machines or shares may use it.
+{.is-warning}
+
+Contact [HexOS support](mailto:support@hexos.com). Send the name of the folder and say what you were doing, such as installing or updating an app.
 
 ## Can two apps use the same folder?
 
@@ -160,7 +228,7 @@ When you install or update an app through the Command Deck, current HexOS versio
 
 Older HexOS versions could replace custom permissions on a shared folder during an app update. HexOS cannot bring back permissions that were removed then. If you set custom permissions in TrueNAS and they are gone, set them again in TrueNAS.
 
-If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
+If an app cannot read the files in a folder, see [Fix an app that cannot read a folder](/features/folders/repair-access#fix-an-app-that-cannot-read-a-folder). If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
 
 ## Media library skipped a connection
 
@@ -249,6 +317,10 @@ If ARM runs but Radarr or Sonarr cannot see its rips, see [Connect ARM to Radarr
 ## Nextcloud does not start after it updated itself
 
 Nextcloud can update its own files from inside the app. The files are then newer than the app's program, and Nextcloud refuses to start. HexOS shows **Deploying** or **Crashed**. When an update is available that brings the program up to the version of the files, HexOS offers it as the fix. See [App stuck starting](/troubleshooting/app-stuck-starting).
+
+## All my apps disappeared after a TrueNAS update
+
+If your apps are gone from both TrueNAS and HexOS after an update, but they are still running, you can bring them back with one command in the TrueNAS shell. See [Apps missing after a TrueNAS update](/troubleshooting/apps#apps-missing-after-a-truenas-update).
 
 ## What is the hexos app in TrueNAS, and should I update it?
 

@@ -297,6 +297,17 @@ Delete a pool when you want to erase its storage and make its drives available f
 ![Remaining pools after deletion](/storage/delete-pool-finished.png){.medium .framed}
 </details>
 
+### Before you delete a temporary backup pool
+
+A finished migration does not mean the temporary copy can go. Before you delete the pool, check these:
+
+- Where each app saves its files. See [Choose where an app saves files](/features/apps/app-folders#change-where-an-installed-app-saves-files).
+- Which folders and shares are on the temporary pool.
+- Which pool your default locations use, under **Settings** > **Locations**.
+- That you have another current backup of everything you need, on a different device or a healthy pool.
+
+Do not keep your only copy on a pool that reports drive errors. An app that opens does not show that all its files are somewhere else.
+
 ### Why is an empty pool still in use?
 
 An app can be configured to access a pool even when that pool has no files. Empty storage does not mean that nothing uses it.
@@ -343,6 +354,51 @@ Read the pool's status and error before changing drives or restarting the server
 - **Multiple drive problems:** Stop unnecessary writes and seek help if failures exceed the layout's protection. For irreplaceable data, consider professional recovery before attempting further changes.
 
 See [drive failure troubleshooting](/troubleshooting/drive-failure) and [storage and drive issues](/troubleshooting/storage-and-drives).
+
+## When a pool is nearly full
+
+HexOS warns you when a pool is more than 80% full. A full pool can cause problems: apps can stop working, and backups and file copies can fail. The warning shows in **Activity** on the **Dash** screen and in the pool's info panel.
+
+To make room, delete files you do not need or add drives. See [Growing your storage](#growing-your-storage).
+
+### Hide the warning
+
+If you know about the warning and plan to keep the pool this full, you can hide it.
+
+1. Open **Dash** and click **Activity**. Find the name of the pool.
+2. Click **I understand, hide until 90%**.
+
+<details>
+<summary> A capacity warning for each pool in Activity </summary>
+
+![pool-nearly-full-activity.png](/storage/pool-nearly-full-activity.png){.medium .framed}
+</details>
+
+The warning comes back when the pool gets fuller:
+
+| How full the pool is | What you see |
+|---|---|
+| More than 80% | A warning. You can hide it until the pool is 90% full. |
+| 90% or more | The warning again. You can hide it until the pool is 95% full. |
+| 95% or more | A warning that you cannot hide. Make room soon. |
+
+If the pool goes down to 75% full or less, HexOS forgets that you hid the warning. You get a new warning the next time the pool is more than 80% full.
+
+> **Info:** Some reserved space can be left out of the warning, such as space a virtual disk has reserved but not used. The warning can then come later than the percentage in the pool's info panel suggests.
+{.is-info}
+
+TrueNAS has its own storage alerts. Hiding the HexOS warning does not change them.
+
+### Show the warning again
+
+1. Open **Storage** and click the pool.
+2. Click **Show again**.
+
+<details>
+<summary> A hidden warning in the pool's info panel </summary>
+
+![pool-nearly-full-hidden.png](/storage/pool-nearly-full-hidden.png){.medium .framed}
+</details>
 
 ## Understanding capacity usage
 

@@ -10,7 +10,7 @@ dateCreated: 2026-08-23T12:07:11.349Z
 
 # Host a buddy's backup
 
-> **Info:** Buddy Backups is in beta. Everyone can use it, and every backup it makes is a real copy you can restore. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
+> **Info:** Buddy Backups is in beta and requires access to the Buddy Backups feature. Only a finished backup can be restored. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
 {.is-info}
 
 Hosting a backup means lending part of your pool to a friend. Their folders arrive encrypted, use only the space you agree to, and give them no way into your server.
@@ -152,6 +152,10 @@ You cannot move a backup while a backup or restore of it is running, or while it
 
 ![change-server-dialog.png](/features/backups/images/change-server-dialog.png){.medium .framed}
 </details>
+
+Change server stays greyed out while the backup is paused. Resume it first. A paused backup cannot be moved.
+
+The destination server must be online. It cannot be the server the backup comes from, and it cannot already store a backup from that same source. A server can hold only one backup from a given source. If every other server already stores one, the dialog has no server to offer. It may then say "You don't have another online server", which does not explain the real reason. We plan to change that message.
 
 The backup moves with every restore point. It is copied and checked on the new server before it is removed from this one. Your buddy's backups keep running. Both of your servers, and your buddy's server, must be online.
 

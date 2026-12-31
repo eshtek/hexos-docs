@@ -22,6 +22,15 @@ DNS rebind protection is a security feature in many routers. It blocks any inter
 
 HexOS checks for this automatically every six hours, and again a few minutes after your server starts. When it finds the block, it shows the warning.
 
+## Test whether your router is the cause
+
+You can check this yourself from a computer on your home network:
+
+1. Open `https://<server-IP>:43705` in your browser. Replace `<server-IP>` with your server's IP address, and accept the browser warning. The local HexOS sign-in page should open. This confirms your server is serving the page on your network.
+2. Open `https://<server-id>.local.hexos.com:43705`. Replace `<server-id>` with the first part of your server's local address, such as `abc123`.
+
+If the IP address link works but the `local.hexos.com` link does not, your router is the problem. Its DNS rebind protection or DNS settings are blocking the address.
+
 ## How to fix it
 
 There are two ways to fix it:
@@ -176,7 +185,7 @@ If you don't check, the warning goes away by itself after the next automatic che
 
 - **Another DNS filter is also blocking it.** If your network uses Pi-hole, AdGuard Home, NextDNS or a similar service, it may have its own rebind protection. Add the same exception there. The steps above include the common ones.
 - **Your router has two DNS settings.** Some routers apply the setting separately to their DNS server and to a DNS forwarder, or once per network. Check each one.
-- **You can't change the setting.** Some internet provider routers don't show it at all. Local access won't work behind them, but the hosted Command Deck at [deck.hexos.com](https://deck.hexos.com) keeps working as normal.
+- **You can't change the setting.** Some internet provider routers don't show it at all, and often don't allow DNS changes. Change the DNS settings on your computer instead of the router. In the computer's network settings, set the preferred DNS server to `1.1.1.1` and the alternate DNS server to `1.0.0.1`. Local access then works on that computer. Do this on each computer you want to use local access from. The hosted Command Deck at [deck.hexos.com](https://deck.hexos.com) keeps working as normal either way.
 
 > **Help:** If the warning stays after you have changed your router settings, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) and tell us your router model.
 {.is-troubleshooting}
