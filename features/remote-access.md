@@ -311,7 +311,7 @@ The Jellyfin app for Android phones shows the Anywhere sign-in page inside the a
 4. When the HexOS sign-in page opens, enter your server's Anywhere password or PIN code and click **Sign in**.
 5. Sign in with your Jellyfin username and password.
 
-> **Info:** Turning **Require sign-in** back on affects every device that uses this address. Browsers have to sign in. TV and phone apps that can wait for approval are turned away until you approve each one (read [TV and phone apps](#tv-and-phone-apps)). Other apps can't connect while it is on (read [Apps that never wait for approval](#apps-that-never-wait-for-approval)).
+> **Info:** Turning **Require sign-in** back on affects every device using this address. Browsers and the Jellyfin Android phone app can show the sign-in page. Some TV and phone apps may need approval (read [TV and phone apps](#tv-and-phone-apps)). Apps that can neither show the page nor request approval can't connect through this address while sign-in is on (read [Apps that never wait for approval](#apps-that-never-wait-for-approval)).
 {.is-info}
 
 The phone stays signed in for 30 days. After that, the app shows the sign-in page again.
