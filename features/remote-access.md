@@ -305,10 +305,14 @@ The app still asks for its own username and password, so use a strong password f
 
 The Jellyfin app for Android phones shows the Anywhere sign-in page inside the app. It doesn't wait for approval.
 
-1. Make sure your phone has the latest version of the Jellyfin app.
-2. In the app, connect to Jellyfin's HexOS Anywhere address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`.
-3. When the HexOS sign-in page opens, enter your server's Anywhere password or PIN code and click **Sign in**.
-4. Sign in with your Jellyfin username and password.
+1. Open Jellyfin from your dashboard, click its **Anywhere** tab, and make sure **Require sign-in** is on. If you turned it off for this app before, turn it back on. With it off, the sign-in page doesn't open.
+2. Make sure your phone has the latest version of the Jellyfin app.
+3. In the app, connect to Jellyfin's HexOS Anywhere address, such as `https://jellyfin.k7pqm4tz.relay.hexos.com`.
+4. When the HexOS sign-in page opens, enter your server's Anywhere password or PIN code and click **Sign in**.
+5. Sign in with your Jellyfin username and password.
+
+> **Info:** Turning **Require sign-in** back on affects every device that uses this address. Browsers have to sign in. TV and phone apps that can wait for approval are turned away until you approve each one (read [TV and phone apps](#tv-and-phone-apps)). Other apps can't connect while it is on (read [Apps that never wait for approval](#apps-that-never-wait-for-approval)).
+{.is-info}
 
 The phone stays signed in for 30 days. After that, the app shows the sign-in page again.
 
