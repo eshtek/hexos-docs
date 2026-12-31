@@ -149,9 +149,9 @@ Common causes:
 
 ## Setup fails when Tailscale is installed
 
-The private network HexOS builds for backups now works alongside Tailscale and other overlay networks (apps that create their own private network between devices). You do not need a workaround.
+HexOS handles a Tailscale firewall rule that can block backup traffic. Check that HexOS is up to date on both servers.
 
-Older versions of HexOS could fail to create the `hexos0` network interface, or the servers could not connect, because Tailscale's firewall rule dropped HexOS traffic. If you see this, check that HexOS is up to date.
+If HexOS says another VPN uses the same address range, check both servers for a network that uses addresses reserved for backups. This can be a VPN or a local network. Ask the network administrator to resolve the overlap, then retry setup.
 
 ## A folder cannot be added to a buddy's backup
 
