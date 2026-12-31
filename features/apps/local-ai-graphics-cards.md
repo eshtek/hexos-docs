@@ -76,3 +76,32 @@ We'll add Arc cards once they run our models reliably. If you're comfortable set
 ## Sharing a card with other apps
 
 Apps like Plex and Jellyfin can use the same card for video. Local AI takes much of the card's memory while it answers, so very large models can leave little room for video.
+
+Jellyfin and Plex don't set aside graphics memory for themselves. If video playback has trouble while Local AI is answering, pick a smaller model.
+
+## Using Local AI from other devices
+
+You can open Local AI from any computer or phone on your home network. Use your server's IP address and the app's port:
+
+| App | Usual address |
+|---|---|
+| Open WebUI, the chat app | `http://your-server-ip:31028` |
+| Ollama, for other programs that can connect to it | `http://your-server-ip:30068` |
+
+If another app already used one of these ports when you installed, HexOS picked a different one. Click **Launch** on the Open WebUI app to open the right address.
+
+> **Warning:** Ollama has no password. Anyone on your home network can use it. Don't forward its port on your router.
+{.is-warning}
+
+## Installing without an assistant
+
+The assistant is optional. Leave the **Assistant** step empty to install only the AI engine and a chat app.
+
+If you do add Hermes or OpenClaw, HexOS lets it reach the internet and Ollama. HexOS blocks it from the other devices on your home network.
+
+## Changing advanced settings in TrueNAS
+
+You can add your own environment variables to Ollama or Open WebUI by editing the app in TrueNAS. A normal app update keeps them.
+
+> **Warning:** Changing one of the app's settings in HexOS, or using **Reset App Curation**, can replace what you changed in TrueNAS. HexOS tells you before it does this. Write down your changes first, so you can add them again.
+{.is-warning}

@@ -10,7 +10,11 @@ dateCreated: 2026-11-27T00:00:00.000Z
 
 # Shared copies
 
-A download manager such as Sonarr or Radarr can copy a finished download into your library while the download keeps seeding. Your server then stores the same file twice: once in **Downloads** and once in your library. The **Shared copies** card finds these files and makes each pair share its space. Both files stay complete, and your downloads keep seeding.
+Apps such as Sonarr and Radarr import finished files from your download client into your library. Your server may keep a copy in **Downloads** and another in your library.
+
+A hard link lets two names point to one file. The app needs to see both locations through the same mount on one filesystem. Separate datasets on the same pool don't qualify. Even with hard links turned on, an import can end up as a full copy.
+
+The **Shared copies** card helps you find matching files and choose whether to share their storage space. Both files stay complete, and your downloads keep seeding.
 
 ## Where to find it
 

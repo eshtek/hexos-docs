@@ -16,6 +16,7 @@ This section contains guides and troubleshooting information for apps officially
 
 - [Describe camera events with Frigate and Ollama](/features/apps/frigate-descriptions)
 - [HandBrake memory](/features/apps/handbrake-memory)
+- [Read recipe photos with Mealie and Ollama](/features/apps/mealie-recipe-photos)
 
 ## About curated apps
 

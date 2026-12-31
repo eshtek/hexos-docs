@@ -116,6 +116,9 @@ When HexOS finds a usable [app backup](/features/storage/app-backups) it can res
 ![apps-can-be-restored.png](/apps-drive-failed/apps-can-be-restored.png){.medium .framed}
 </details>
 
+> **Warning:** If you create a new pool before you restore, do not give it the name of the failed pool. TrueNAS can then start the old nightly copy again and remove older restore points from your backup. Use a different name.
+{.is-warning}
+
 1. Click **Restore apps**, **Restore apps and virtual machines**, or **Restore virtual machines**, depending on the offer.
 2. Check the list of apps and virtual machines that are restored.
 3. Tick the box to confirm that changes made after the date of the copy are not included.
@@ -161,6 +164,22 @@ When it finishes, the row lists anything you need to do yourself, such as an app
 > **Warning:** Some virtual machines are restored but not started, and do not start by themselves: for example one with a device passed to it from your server, or one with disks from two different days. The Activity Center names each one. Check it, then start it yourself.
 {.is-warning}
 
+### Set lost settings again
+
+HexOS keeps some of its own settings on the apps drive. They are not part of the app backup, so they can be lost with the drive. When the restore finishes, the row in the Activity Center names the settings to set again, such as the nightly app backup, the VPN, restore point schedules or automatic app updates.
+
+### Apps that used your VPN
+
+HexOS puts an app that used your VPN back on the VPN. The app cannot use your home internet connection while HexOS sets it up.
+
+Your VPN sign-in is one of the settings that can be lost with the drive. If the VPN is not working for the app, HexOS sets the app up and leaves it turned off. The row in the Activity Center says so. To use the app again:
+
+1. Set up your VPN again in **Settings** > **Network**.
+2. Start the app.
+
+> **Warning:** Set up the VPN before you start the app. Without a VPN, the app uses your home internet connection.
+{.is-warning}
+
 ## Optional: Go back to your old apps drive
 
 If you moved apps to another pool, HexOS can offer to switch back once the original pool is online, usable, and still holds its apps. A line at the top of **Storage** says **Your apps drive is back.** The same message shows as a notification. Follow any restart guidance first if the original pool has not started.
@@ -187,6 +206,18 @@ If you moved apps to another pool, HexOS can offer to switch back once the origi
 ## Replace a failed drive
 
 If the drive has failed for good, replace it, then restore your apps from the copy. See [Drive failure](/troubleshooting/drive-failure).
+
+If your apps already run from another pool, you can move them to the new drive:
+
+1. Install the new drive and create a pool on it in **Storage**.
+2. Open the pool your apps run from now, and click **Move apps**.
+3. Choose the new pool and click **Move apps**. Your apps stop during the move, and the Command Deck may disconnect.
+4. Check the result in the Activity Center, then open your apps and check their files.
+
+**Move apps** appears when another pool is online and unlocked. Your server needs TrueNAS 25.10 or newer.
+
+> **Warning:** The move takes your apps and their built-in storage. Folders that your apps use, such as **Applications**, stay on the pool they are on now. Keep that pool.
+{.is-warning}
 
 > **Help:** Stuck at any step? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}

@@ -53,6 +53,17 @@ Best practice is to:
 2.  Verify they still work
 3.  Try to copy a small set of files to be sure the data is accessible.
 
+## Can I import a pool from a newer TrueNAS version?
+
+Not always. A newer version can turn on ZFS pool features that an older version does not know. An older version may then refuse to import the pool, or open it only for reading. The TrueNAS version in the HexOS installer can be older than the one you use now.
+
+Before you install HexOS over TrueNAS, compare the two versions. If yours is newer, keep your current system and ask [HexOS support](mailto:support@hexos.com) first. Encrypted data also needs its original key or passphrase, as described [below](#download-keys-for-encrypted-datasets).
+
+> **Danger:** Keep a separate backup of your data before you change the installation.
+{.is-danger}
+
+See the [OpenZFS pool features](https://openzfs.github.io/openzfs-docs/man/master/7/zpool-features.7.html).
+
 ## Process
 
 1.  Export TrueNAS configuration
@@ -897,10 +908,19 @@ Click **Restore folders**. In the dialog, encrypted folders that are locked show
 - A folder with a passphrase asks for it. Typing it selects the folder.
 - A folder encrypted with a key file made in TrueNAS **Cannot be restored** here, because its key was stored on the previous system. Unlock it in TrueNAS first, as described in "Import keys for encrypted data and set up SMB share (if necessary)" above.
 
-> **Tip:** If your pool is visible in both TrueNAS and HexOS but your folders and shares are not back, recreate the folders in HexOS. Recreating a folder also recreates its SMB share, so you can open it again from Windows and other computers. See [Create a new folder](/features/folders/create-a-new-folder).
+A folder that is set to read-only in TrueNAS says it **Can't be restored**, and names the folder or the pool that is read-only. This is often a copy that another server made as a backup. Leave it as it is if you want to keep the copy protected. To use it as a normal folder:
+
+1. In TrueNAS, click **Datasets** and select the folder or pool that the message names.
+2. Next to its details, click **Edit**, then click **Advanced Options**.
+3. Set **Read-only** to **Off** and save.
+4. In HexOS, open **Folders** and click **Restore folders** again.
+
+> **Tip:** If your pool is visible in both TrueNAS and HexOS but your folders and shares are not back, recreate the folders in HexOS. Recreating a folder also recreates its SMB share, so you can open it again from Windows and other computers. If you give the folder the same name as an existing dataset, HexOS creates just the SMB share for that dataset. See [Create a new folder](/features/folders/create-a-new-folder).
 {.is-tip}
 
-Then click **Restore**. The dialog says: "HexOS gives each restored folder the permissions it needs to be shared. Files and folders inside keep the permissions they had on the previous system. If your computers can't open them, use Repair access on the folder." Set each folder's access afterwards. [Repair access to a folder](/features/folders/repair-access) explains how to fix files your computers can't open.
+Then click **Restore**. The dialog says: "HexOS gives each restored folder the permissions it needs to be shared. Files and folders inside keep the permissions they had on the previous system. If your computers can't open them, use Check access on the folder." Set each folder's access afterwards. [Repair access to a folder](/features/folders/repair-access) explains how to fix files your computers can't open.
+
+If one folder can't be restored, HexOS still restores the others and names the one that failed.
 
 <details>
 <summary> Restore folders dialog with encrypted folders </summary>
