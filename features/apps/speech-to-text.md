@@ -17,7 +17,7 @@ The app turns what you say into text. Home Assistant reads the text and does wha
 ## Before you start
 
 - **Home Assistant** must already work on your home network. It can run on your HexOS server or on another device.
-- **A processor with AVX2.** AVX2 is a feature most processors made since 2015 have. Some low-cost Celeron, Pentium and Atom models don't have it. The app doesn't start without it.
+- **A dual-core or better processor with AVX2.** AVX2 is a processor feature that some low-cost Celeron, Pentium and Atom models don't have. Speech to Text will not start without it.
 - **Memory and space.** Your server needs at least 2 GB of memory for the app and 3 GB of free space.
 - **An internet connection for the first start.** The app downloads its speech model once, about 500 MB. After that it works without the internet.
 - **Something to speak into.** You can use the Home Assistant app on your phone, or a voice device made for Home Assistant.
@@ -48,7 +48,7 @@ The app normally uses port `10300`. If another app already used that port, HexOS
 1. Open TrueNAS and sign in.
 2. Click **Apps** in the sidebar, then click the Speech to Text app in the list.
 3. On the **Application Info** card, click **Edit**.
-4. Look for the port number that belongs to container port `10300`, and write it down.
+4. Find the host port that is mapped to container port `10300`, and write it down. This is the number Home Assistant needs.
 5. Leave the screen without saving.
 
 ### Add the app to Home Assistant
