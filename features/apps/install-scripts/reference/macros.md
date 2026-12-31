@@ -101,10 +101,9 @@ Accesses user responses from installation questions. The value is replaced with 
 "enabled": "$QUESTION(enable_feature)"  // Direct value replacement
 "$IF($QUESTION(use_ssl), \"https\", \"http\")"  // Boolean check
 "$IF($QUESTION(port) != \"\", $QUESTION(port), \"8080\")"  // Default value
-"-a=admin:$QUESTION(password)"  // Answer inside a longer value
 ```
 
-An answer inside a longer value works in `app_values` only. Use one `$QUESTION(key)` and no other macro in that value. Otherwise, HexOS can't read the answer back, and a script update can ask for it again.
+`$QUESTION(key)` must be the whole value, except inside an `$IF`. A custom install refuses a script that puts it inside a longer value, such as `"-a=admin:$QUESTION(password)"`. Ask for the whole value in the question instead.
 
 ## `$GPU_CONFIG()`
 Automatically detects and configures GPU resources for applications. The macro queries the system's available GPUs and generates the appropriate TrueNAS GPU configuration object.
