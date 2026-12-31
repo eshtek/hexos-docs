@@ -31,7 +31,7 @@ If Jellyfin can see a folder but can't play older files, check whether it can re
 ![Check app access on the folder screen](/repair-access/app-read-check.png){.medium}
 </details>
 
-A large library can take a while. The dialog shows how many items HexOS has checked. Keep downloads and imports paused until HexOS finishes. HexOS can miss a file that is added while it checks.
+A large library can take a while. The dialog shows how many items HexOS has checked. Keep downloads, imports and other changes paused until HexOS finishes. HexOS can miss a file that is added while it checks.
 
 <details>
 <summary> Follow the check on a large folder </summary>
@@ -52,7 +52,9 @@ After you click **Repair app access**, the count starts over for each of three s
 
 When HexOS confirms that your apps can read every item it checked, try opening an older file. If it's missing from Jellyfin, rescan the library and try again.
 
-If the repair stops partway through, run **Check app access** again. Some files may already have changed. If a message says that HexOS can't tell how this ended, the repair may still be running. Look in Activity before you check again.
+If a message says that HexOS can't tell how this ended, the check or repair may still be running. Look in Activity first. Keep downloads, imports and other changes to the folder paused, and don't check again while Activity still shows it running.
+
+If Activity or a message confirms that the repair stopped, some files may already have changed. Run **Check app access** again and repair what is left. Keep all changes paused until HexOS finishes.
 
 If the folder contains another dataset, HexOS can't offer this repair. A server on an older HexOS version can also refuse a folder with too many items to check. Contact support before resetting permissions.
 
