@@ -54,7 +54,8 @@ If you have already installed a custom application whose name matches a catalog 
 ## Updating
 
 An app has to be running for it to be updated. <br>
-It is good practice to update apps regularly.
+It is good practice to update apps regularly. <br>
+To update multiple apps at once, use the **Update All** button.
 
 <details> 
   <summary> How to update </summary>

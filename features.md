@@ -78,7 +78,7 @@ From the Apps screen you can
 - Modify apps
 - Open the WebUI for apps
 - View status of apps
-- Update apps
+- Update apps, or update multiple apps at once with **Update All**
 - View apps catalog
 
 [Read more about the Apps screen here.](/features/apps/)
