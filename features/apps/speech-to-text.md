@@ -136,7 +136,8 @@ The app normally uses port `10200`. If another app already used that port, HexOS
 2. Click **Settings** in the sidebar, then click **Voice assistants**.
 3. Click your assistant.
 4. In the **Text-to-speech** field, choose **piper**. It keeps answers on your own server.
-5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English. If your language isn't in the list, keep the voice you had, or choose **None** in the **Text-to-speech** field.
+5. Choose a language and a voice. `en_US` is American English and `en_GB` is British English.
+   - If your language isn't in the list, set the **Text-to-speech** field back to the voice you had, or choose **None**. Click **Update** and skip the next two steps.
 6. Make sure your server is connected to the internet. The app downloads each voice the first time you use it.
 7. Click **Try voice** to hear it. The first time takes longer. Then click **Update**.
 
@@ -168,7 +169,9 @@ After the download, the voice works without the internet.
 6. Click **Settings** in the sidebar, then click **Voice assistants**, and click your assistant.
 7. In the first **Language** field, under **Configuration**, choose the new language.
 8. In the **Speech-to-text** field, choose **crispasr** again. Home Assistant sets it to **None** when the language changes.
-9. If you use Wyoming Piper and it has a voice in the new language, check that **Text-to-speech** still shows **piper**. Home Assistant picks a voice for you. You can choose another one in the **Voice** field.
+9. If you use Wyoming Piper, look at the **Text-to-speech** field.
+   - If Wyoming Piper has a voice in the new language, check that the field still shows **piper**. Home Assistant picks a voice for you. You can choose another one in the **Voice** field.
+   - If it doesn't, choose another voice you already use, or **None**.
 10. Click **Update**.
 
 ## If something doesn't work
