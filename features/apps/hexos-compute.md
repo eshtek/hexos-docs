@@ -386,22 +386,40 @@ You don't need this if Jellyfin already converts films on other graphics in your
 
 ### Turn on films
 
-1. In **Settings** > **Graphics cards**, find **Convert Jellyfin films on this card** on your graphics card. Click the switch next to it.
-2. A dialog opens. Click **Turn on**.
+HexOS Compute must be running on the card. If it isn't, [turn on HexOS Compute](#turn-on-hexos-compute) first.
 
-> **Warning:** Jellyfin restarts, so anyone watching needs to press **Play** again. The same happens when you turn it off.
+> **Warning:** Jellyfin restarts once during this, so pick a time when nobody is watching. The first time, HexOS downloads the converter before that, so the restart can come several minutes after you click **Turn on**. Anyone watching then needs to press **Play** again. Turning it off restarts Jellyfin too.
 {.is-warning}
 
-HexOS downloads the converter, which can take several minutes. The text under the switch tells you when it is ready. You don't need to change anything in Jellyfin.
+1. In **Settings** > **Graphics cards**, find **Convert Jellyfin films on this card** on your graphics card. Click the switch next to it.
+2. A dialog opens. Click **Turn on**.
+3. Wait until the text under the switch says **One film at a time converts on this card**. You don't need to change anything in Jellyfin.
 
-To check that it works, play a film in Jellyfin, open the player's settings and choose a lower quality, so Jellyfin has to convert it.
+HexOS restarts Jellyfin only after Jellyfin has reached the converter. If that doesn't work, Jellyfin isn't restarted, and the text under the switch gives the reason.
+
+### Check that the card converts a film
+
+A film that plays well isn't proof. When the card can't take a film, your processor converts it, and it can still play. Jellyfin's log of the film tells you which one did the work.
+
+1. Make sure no other film is playing. Then play one film in Jellyfin, open the player's settings and choose a lower quality, so Jellyfin has to convert it.
+2. In Jellyfin, open the **Dashboard** as an administrator, and click **Logs**.
+3. Open the newest log whose name starts with **FFmpeg.Transcode**.
+4. Look for a line that starts with **[hexos-films]**:
+
+| The line says | What it means |
+|---|---|
+| **converting on the card HexOS Compute uses** | The card converts this film. |
+| **converting on this server** and a reason | Your processor converts this film. |
+
+If there is no such line, your processor converts the film. Try a film without subtitles before you look further.
 
 ### Good to know
 
 - One film at a time converts on the card. If a second film needs converting at the same time, your processor converts that one.
 - Some films always convert on the processor. Examples are films with subtitles burned into the picture and phone videos recorded sideways.
-- If the card stops working in the middle of a film, Jellyfin goes on with the processor. The film may pause.
-- When you give the card back, Jellyfin uses the processor again. The switch stays on, so films use the card the next time you turn on HexOS Compute.
+- If the card stops working in the middle of a film, Jellyfin goes on with the processor. The film may pause, and the pause can last more than a minute.
+- When you give the card back, Jellyfin uses the processor again. The switch stays on, so films use the card the next time you turn on HexOS Compute. If you don't want that, click the switch to turn films off. You can do this without turning HexOS Compute on again.
+- After you turn films off, the text says **Turning this off** until HexOS knows that the card is free and Jellyfin has changed.
 
 ### If films don't convert on the card
 
@@ -409,11 +427,13 @@ The text under the switch gives the reason:
 
 | The text says | What to do |
 |---|---|
-| **HexOS can't use this card with Jellyfin** and a version number | Wait for a HexOS update. Jellyfin converts films on the processor until then. |
-| **Jellyfin already converts films on other graphics** | Nothing. To use this card instead, open **Apps** > **Jellyfin**, click **Customize**, and set **Graphics card** to **None**. |
+| **HexOS can't use this card with Jellyfin** and a version number | HexOS works with Jellyfin 12.4 only. If your version is older, update Jellyfin to 12.4. If it is newer, wait for a HexOS update. Jellyfin converts films on the processor until then. |
+| **Jellyfin already converts films on other graphics** | Nothing. To use this card instead, open **Apps** > **Jellyfin**, click **Customize**, set **Graphics card** to **None**, and click **Restart**. Without **Restart**, nothing changes. |
 | **Jellyfin has its own JELLYFIN_FFMPEG setting** | Someone added that setting to the Jellyfin app in TrueNAS. Remove it there if you want to use this card. |
 | **The converter on this card couldn't start** | Wait. HexOS tries again in 30 minutes. If the text is still there the next day, contact HexOS support and tell them the code in parentheses. |
-| **This card's virtual machine was made before HexOS could convert films on it** | Contact HexOS support. |
+| **This card's virtual machine was made before HexOS could convert films on it** | Contact HexOS support. Don't delete the virtual machine. Jellyfin converts films on the processor until then. |
+| **HexOS Compute isn't running on this card** | Turn on HexOS Compute to use the card for films, or turn films off. |
+| **This isn't fully off yet** | Wait. HexOS tries again every 5 minutes. If the text is still there the next day, contact HexOS support and tell them the code in parentheses. |
 
 ## Give the card back
 
