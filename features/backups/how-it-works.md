@@ -54,7 +54,7 @@ A server joins the network only while it has a backup connection. Within about f
 
 While a connection exists, HexOS checks every server on the network every five minutes. A server that drops off the network is brought back, and if it gets a new address, the sending server's SSH settings follow it. The receiving server's identity is pinned, so the sending server always checks it is talking to the right machine.
 
-> **Info:** HexOS works alongside the Tailscale app on TrueNAS. If you run both, HexOS adds its own firewall rule so each keeps working. If the connection still fails, see [Setup fails when Tailscale is installed](/features/backups/troubleshooting#setup-fails-when-tailscale-is-installed).
+> **Info:** HexOS works alongside the Tailscale app on TrueNAS and other overlay networks (apps that create their own private network between devices). If you run Tailscale, HexOS adds its own firewall rule so each keeps working. If the connection still fails, see [Setup fails when Tailscale is installed](/features/backups/troubleshooting#setup-fails-when-tailscale-is-installed).
 {.is-info}
 
 ## Setting up a connection

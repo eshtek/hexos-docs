@@ -149,14 +149,9 @@ Common causes:
 
 ## Setup fails when Tailscale is installed
 
-If the Tailscale app is installed on the same server, HexOS may fail to create its `hexos0` network interface, or the servers may not connect. Tailscale's firewall drops all traffic in the `100.64.0.0/10` address range. The private network HexOS builds for backups uses `100.122.0.0/16`, which is inside that range.
+The private network HexOS builds for backups now works alongside Tailscale and other overlay networks (apps that create their own private network between devices). You do not need a workaround.
 
-To work around it, change the Tailscale app, then restart it:
-
-1. In the Tailscale app settings, add `--netfilter-mode=off` to `TS_EXTRA_ARGS`. Alternatively, set `TS_USERSPACE=true`.
-2. Restart the Tailscale app.
-
-Normal Tailscale connections keep working. Using the server as a Tailscale exit node or subnet router will not work with this change.
+Older versions of HexOS could fail to create the `hexos0` network interface, or the servers could not connect, because Tailscale's firewall rule dropped HexOS traffic. If you see this, check that HexOS is up to date.
 
 ## A folder cannot be added to a buddy's backup
 
