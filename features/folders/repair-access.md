@@ -31,12 +31,12 @@ If Jellyfin can see a folder but can't play older files, check whether it can re
 ![Check app access on the folder screen](/repair-access/app-read-check.png){.medium}
 </details>
 
-A large library can take a while. The dialog shows how many items HexOS has checked. Keep the folder unchanged while the check runs.
+A large library can take a while. The dialog shows how many items HexOS has checked. Keep downloads and imports paused until HexOS finishes. HexOS can miss a file that is added while it checks.
 
 <details>
 <summary> Follow the check on a large folder </summary>
 
-![Check app access showing the number of items checked so far](/repair-access/app-read-progress.png){.medium}
+![The Repair access for Movies dialog while it checks app access, with 114688 items checked so far and the Repair app access button turned off](/repair-access/app-read-progress.png){.medium}
 </details>
 
 3. Review the apps in the list. The change applies to every app using the same account, including stopped apps. If the list looks wrong, close the dialog without making changes.
@@ -48,11 +48,13 @@ A large library can take a while. The dialog shows how many items HexOS has chec
 ![Jellyfin listed in the confirmation for the Movies folder](/repair-access/app-read-confirm.png){.medium}
 </details>
 
-After you approve the repair, the count starts over for each step. HexOS checks the folder again, adds missing access and verifies that the apps can read the files.
+After you click **Repair app access**, the count starts over for each of three steps: checking the folder again, granting access and verifying that the apps can read the files.
 
-When HexOS confirms that your apps can read the files, try opening an older file. If it's missing from Jellyfin, rescan the library and try again.
+When HexOS confirms that your apps can read every item it checked, try opening an older file. If it's missing from Jellyfin, rescan the library and try again.
 
-If the repair stops partway through, run **Check app access** again. Some files may already have changed. If the folder contains another dataset, HexOS can't offer this repair. Contact support before resetting permissions.
+If the repair stops partway through, run **Check app access** again. Some files may already have changed. If a message says that HexOS can't tell how this ended, the repair may still be running. Look in Activity before you check again.
+
+If the folder contains another dataset, HexOS can't offer this repair. A server on an older HexOS version can also refuse a folder with too many items to check. Contact support before resetting permissions.
 
 ## When this happens
 
