@@ -35,6 +35,9 @@ Datasets inside the folder that are not encrypted, such as an app's own data, ar
 
 ## Start the conversion
 
+> **Info:** There is a known bug: your server's local Command Deck hides the button to turn on encryption, even when you are signed in with your HexOS account. For now, open [deck.hexos.com](https://deck.hexos.com), choose the same server and turn on encryption there.
+{.is-info}
+
 1. Open **Folders** and click the folder. Its page says **This folder is unencrypted**: "We recommend encrypting your folders for additional security." Click **Turn on**.
 
 <details>
