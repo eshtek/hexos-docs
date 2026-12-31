@@ -92,7 +92,7 @@ The `*` record sends every name under your domain to us, except names that alrea
 
 The `*` record also lets your server get one certificate that covers all your apps. Certificates are listed in public logs that anyone can search, so one certificate for `*.example.com` keeps names like `jellyfin.example.com` out of them.
 
-To check which certificate your domain uses, look up your domain on [crt.sh](https://crt.sh). You should see one `*.example.com` certificate, with your domain in place of `example.com`, instead of one certificate for each app.
+To check whether a wildcard certificate was issued, look up your domain on [crt.sh](https://crt.sh). For example, look for `*.example.com` if your domain is `example.com`. Renewals and other services can leave several entries. These public records show issuance history. To see which certificate an app uses now, open its address in your browser and view the certificate in the connection details.
 
 This works only while `_acme-challenge` has no other records at your provider. An `_acme-challenge` TXT record, often left behind by an older SSL setup, stops your server from getting a certificate, and your addresses show a certificate error. The **Custom domain** tab then says **Your addresses can't get a security certificate yet**.
 
