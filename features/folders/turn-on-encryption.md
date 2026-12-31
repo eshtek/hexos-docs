@@ -35,9 +35,6 @@ Datasets inside the folder that are not encrypted, such as an app's own data, ar
 
 ## Start the conversion
 
-> **Info:** There is a known bug: your server's local Command Deck hides the button to turn on encryption, even when you are signed in with your HexOS account. For now, open [deck.hexos.com](https://deck.hexos.com), choose the same server and turn on encryption there.
-{.is-info}
-
 1. Open **Folders** and click the folder. Its page says **This folder is unencrypted**: "We recommend encrypting your folders for additional security." Click **Turn on**.
 
 <details>
@@ -70,6 +67,8 @@ Datasets inside the folder that are not encrypted, such as an app's own data, ar
 {.is-danger}
 
 ## When the folder can't be encrypted yet
+
+If **Turn on** is missing on the local Command Deck, check that you signed in with your HexOS account and that the server can reach HexOS Cloud. If Remote Management is already on, you can also open [deck.hexos.com](https://deck.hexos.com) and check the same folder on the same server. Switching to the hosted Command Deck won't remove a restriction on the folder.
 
 If something stops the conversion from starting, the folder's page shows the reason and has no **Turn on** button. The dialog lists the same reasons under **This folder can't be encrypted yet:**. Fix the reason, then open the folder's page again.
 
