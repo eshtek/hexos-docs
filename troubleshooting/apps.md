@@ -65,6 +65,10 @@ It is good practice to update apps regularly.
 ![4.png](/app-troubleshooting-guide/4.png =400x){.align-center}
 </details>
 
+### If HexOS says an app needs attention
+
+An app can show **Needs attention** even when TrueNAS says the app is **Running**. This means one of the app's services keeps restarting. Open the app in TrueNAS and check the affected container's logs. See [how to read app logs](/features/apps/install-scripts/advanced/debugging#read-app-logs).
+
 ### If an app update fails
 
 To find out why an update failed, open **Settings** > **Notifications** in HexOS. Click the failed update notice for your app. Its title starts with **Failed to upgrade** or **Automatic update failed for**, followed by the app name.
@@ -169,6 +173,21 @@ If the settings on an app were changed in TrueNAS you can use **Reset App Curati
 </details>
 
 
+## Apps missing after a TrueNAS update
+
+After a TrueNAS update, all of your apps can disappear from both TrueNAS and HexOS even though they are still running. To make them show up again:
+
+1) In HexOS, go to **Settings** and click the **TrueNAS** button
+2) Log in to TrueNAS
+3) In the TrueNAS menu, click **System** > **Shell**
+4) Type this command and press Enter: `sudo midclt call -j docker.state.after_start_check`
+5) Type your TrueNAS admin password and press Enter. The password does not show while you type.
+
+Your apps should show up in TrueNAS again, and then in HexOS.
+
+> **Warning:** Use `-j` exactly as written. The longer `-job` form of the flag does not work.
+{.is-warning}
+
 ## Application not showing up with the bookmarked link
 
 - Open directly from HexOS Deck
@@ -206,8 +225,9 @@ GPU changed: Try disabling GPU pass-through and disable using a GPU in the appli
 
 ### Installation
 
-If you uninstalled Immich and it is no longer re-installing, 
-consider deleting the old datasets and starting over fresh
+If you uninstalled Immich and it is no longer re-installing, first check your folder locations. This is especially useful if the error says the parent dataset does not exist. Go to **Settings** > **Locations** and make sure the folder paths are mapped correctly, then try installing Immich again.
+
+If it still does not install, consider deleting the old datasets and starting over fresh
 
 > **Danger:** Deleting the old datasets will also delete the copy of your media on the server
 {.is-danger}

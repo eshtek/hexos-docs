@@ -10,12 +10,15 @@ dateCreated: 2026-09-21T00:00:00.000Z
 
 # Running HexOS on Proxmox
 
-Many people run HexOS as a virtual machine on a Proxmox VE host. That works well for storage and apps. But if you also run **VMs on HexOS** (a Windows VM in particular), Proxmox's default settings hide a processor feature that those VMs depend on, and they can run **two to three times slower** than they need to.
+Many people run HexOS as a virtual machine on a Proxmox VE host. That works well for storage and apps. Running HexOS in a Proxmox virtual machine is fine, and the HexOS team does its own testing this way. But if you also run **VMs on HexOS** (a Windows VM in particular), Proxmox's default settings hide a processor feature that those VMs depend on, and they can run **two to three times slower** than they need to.
 
 The fix is a few settings on the Proxmox host. The most important one takes about five minutes and a restart of the HexOS virtual machine.
 
 > **Info:** This page only matters if HexOS itself runs inside Proxmox **and** you run VMs on HexOS. If HexOS is installed directly on your server's hardware, none of this applies to you.
 {.is-info}
+
+> **Requirement:** Set the HexOS virtual machine's CPU type (also called the processor type or mode) to `host`. If you use the custom `hexos` type from Step 1, it is already based on `host`.
+{.is-success}
 
 ## What is actually happening
 

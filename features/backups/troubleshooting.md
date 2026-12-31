@@ -10,7 +10,7 @@ dateCreated: 2026-08-21T12:00:00.000Z
 
 # Backup troubleshooting
 
-> **Info:** Buddy Backups is in beta. Everyone can use it, and every backup it makes is a real copy you can restore. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
+> **Info:** Buddy Backups is in beta and requires access to the Buddy Backups feature. Only a finished backup can be restored. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
 {.is-info}
 
 When something goes wrong, HexOS tells you in three places:
@@ -128,6 +128,7 @@ Keep the received data and the backup connection in place. Received bytes alone 
 | "Backups to [name] are working again" | A backup finished after problems. You are protected again. |
 | "Part of your backup on [name] can't be read" | The other server had a drive problem. See [A damaged copy](#a-damaged-copy). You also get an email. |
 | "[name] is repairing your backup" | The server storing your backup lost part of it, so your server is sending it again. Your backups keep running. |
+| "Backup cleanup is waiting" | Your server stored a backup that was removed, and HexOS could not finish the cleanup. See [Backup cleanup is waiting](#backup-cleanup-is-waiting). |
 | "[name] removed your backup connection" | The other side removed the connection, and its copies are deleted. Set up a new backup if you need one. |
 | "Your connection to [name]'s server was moved to [server]" | The backup was recovered onto another of your servers. None of this server's folders or restore points were deleted. |
 | "[folder]" is waiting for its passphrase | A restore finished copying and needs the folder's passphrase. See [A restore is waiting for a passphrase](#a-restore-is-waiting-for-a-passphrase). |
@@ -146,6 +147,17 @@ Common causes:
 - **One server lost its connection to HexOS.** Check it on the dashboard.
 - **You are hosting.** Use **Retry** on the backup's page. The row menu's **Retry setup** is only on the sending side.
 
+## Setup fails when Tailscale is installed
+
+If the Tailscale app is installed on the same server, HexOS may fail to create its `hexos0` network interface, or the servers may not connect. Tailscale's firewall drops all traffic in the `100.64.0.0/10` address range. The private network HexOS builds for backups uses `100.122.0.0/16`, which is inside that range.
+
+To work around it, change the Tailscale app, then restart it:
+
+1. In the Tailscale app settings, add `--netfilter-mode=off` to `TS_EXTRA_ARGS`. Alternatively, set `TS_USERSPACE=true`.
+2. Restart the Tailscale app.
+
+Normal Tailscale connections keep working. Using the server as a Tailscale exit node or subnet router will not work with this change.
+
 ## A folder cannot be added to a buddy's backup
 
 A folder must be encrypted before it can go to a buddy. In the backup's **Folders** dialog, folders that are not encrypted are listed with an **Encrypt…** button. On a folder's own page, the **Backup** dialog offers **Encrypt folder…**. When encryption finishes, HexOS adds the folder to the backup for you. See [Turning on encryption](/features/folders#turning-on-encryption).
@@ -159,6 +171,25 @@ If encryption finished but the folder was not added, HexOS says so. Add it again
 If you removed a folder, or deleted a backed-up folder, while the other server was offline, its copy is deleted when that server is back online. A copy left by a removal made before this fix stays: add the folder back to that backup and remove it again while both servers are online, or remove the whole connection.
 
 While that copy is still owed, moving the backup to another pool or server says "A removed folder's copy is still being deleted. Try the move again in a few minutes." Wait until the other server is online, then try the move again.
+
+## Backup cleanup is waiting
+
+You see this notice on a server that stored a backup which has since been removed. HexOS could not finish removing that backup and will try again. The usual reason is that the pool that stored the copy is disconnected or gone.
+
+If the pool that stored the copy is only disconnected, connect it again. HexOS will finish the cleanup without your help.
+
+If that pool is gone for good, for example because its drives failed, tell HexOS:
+
+1. Open the TrueNAS web interface and look at **Storage**. If the lost pool is not listed there, go to step 2. If it is still listed, remove it from the list without deleting its data:
+   - On TrueNAS 25.10, click **Export/Disconnect** and leave **Destroy data on this pool?** unchecked.
+   - On TrueNAS 27.0, click **Disconnect** and choose **Export Pool**. Do not choose **Delete Pool**.
+2. In HexOS, open the **Backup cleanup is waiting** notice and click **The pool is gone for good**.
+3. Read the message, check the box, then click **Finish cleanup**.
+
+HexOS removes the account that the backup used on your server and closes the notice. If HexOS finds the pool, or cannot check every pool on your server, it says so and removes nothing.
+
+> **Warning:** Do not do this when the drives are only unplugged. HexOS will stop looking for the stored copy. If the drives come back later, the copy is still on them and you have to delete it yourself.
+{.is-warning}
 
 ## SSH is still on after your server stopped storing backups
 
@@ -205,7 +236,9 @@ Your server is running an older version of HexOS. Its local deck shows "Backups 
 
 ## The destination list is empty
 
-Only online servers can be chosen as a destination. Turn on the other server, wait until it shows as online, and try again. A server that already stores this server's backup is not listed either.
+Only online servers can be chosen as a destination. Turn on the other server, wait until it shows as online, and try again. A server that already stores a backup from the same source is not listed either, because a server can hold only one backup from a given source. When you use **Change server**, the source server is not listed. If every other server already stores a backup from that source, nothing is left to choose. The message "You don't have another online server" can appear in that case, even though the real reason is not that servers are offline.
+
+If **Change server** is greyed out, the backup is paused. Resume it first.
 
 ## Resume is refused
 
@@ -224,6 +257,22 @@ A restore that failed or was stopped can leave a copy behind. The backup's page 
 ## A request was never accepted
 
 HexOS does not email your buddy. Ask them to click **Backups** in the sidebar, then **Requests**. If the email address has no HexOS account, the request waits until someone signs in with it. To fix a wrong address, withdraw the request and send a new one.
+
+## Common questions
+
+### Why do two places show different backup percentages?
+
+HexOS now shows the same percentage for a folder on the backup's page and in the Activity Center. Older versions could show two different numbers. If yours differ, check that HexOS is up to date on the server that sends the backup.
+
+At the start of a backup, the percentage can jump. Until HexOS has measured the folder, it shows the progress that TrueNAS reports. After that, it shows how much of the folder's size is on the other server. A percentage does not mean the backup finished. Wait until the backup completes.
+
+### Does a backup of the Applications folder include my app data?
+
+Only the app data that is stored inside that folder. Buddy Backups copies the folders you choose. It does not copy TrueNAS's own app storage, called **ix-apps**, which holds some app settings and internal app storage. Folders your apps use outside **Applications**, such as **Photos**, need to be added too.
+
+Restoring the folder brings back its files. It does not install your apps again. To see where an app saves its files, see [Choose where an app saves files](/features/apps/app-folders#change-where-an-installed-app-saves-files).
+
+A folder sent to a buddy must be encrypted. To encrypt the **Applications** folder, you must stop the apps that use it. See [Turn on encryption for a folder](/features/folders/turn-on-encryption).
 
 > **Help:** Still stuck? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz). Say what the folder's row or the notice says, and whether you send the backup or store it.
 {.is-troubleshooting}
