@@ -32,7 +32,7 @@ You need three things. Write them down before you start.
 | **The name of the model** | In HexOS, open **Settings** > **Hexi settings**. The name is next to **Model**. |
 | **The context window** | On the same screen, next to **Context window**. This is how much text the model can work with at once. |
 
-> **Info:** Do you use HexOS Compute? Always type `16384`, even if **Hexi settings** shows another size or **Not known yet**. HexOS Compute runs models at 16K tokens. The size on that screen belongs to the Ollama app, which is stopped while HexOS Compute runs.
+> **Info:** If you use HexOS Compute, enter `16384` for a 16K context window. While Compute runs, the Ollama app is stopped and you can't change the context window in **Hexi settings**.
 >
 > To check, click **Apps**, then click **Installed apps**. If **Ollama** shows **Stopped** and Hexi still answers, you use HexOS Compute.
 {.is-info}
