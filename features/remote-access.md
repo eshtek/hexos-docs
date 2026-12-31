@@ -589,9 +589,12 @@ To give Forgejo its HexOS Anywhere address everywhere, move it there.
 
 4. In Forgejo's **Anywhere** tab, click the address to open Forgejo, and sign in there. Use this address from now on, at home too. If you saved a bookmark for the home address, replace it.
 
-If you rename the address later, Forgejo follows on its own. If you turn **Anywhere** off, HexOS moves Forgejo back to its home address.
+If you rename the address later, Forgejo normally follows on its own. If you turn **Anywhere** off, HexOS normally moves Forgejo back to its home address.
 
-**If Forgejo doesn't move back.** After you restore Forgejo from a backup or a restore point, HexOS may no longer know that it set the address. Turning **Anywhere** off can then leave Forgejo on its old HexOS Anywhere address, and signing in at home still doesn't work. To fix this, open the **Customize** tab and click **Run** next to **Use its home address** (**Re-run** if it already shows **Done**).
+**If Forgejo keeps an old address after a restore.** After you restore Forgejo from a backup or a restore point, HexOS may no longer know that it set the address. If you then rename the address or turn **Anywhere** off, Forgejo can stay on its old HexOS Anywhere address. Its links and emails then point to an address that no longer works, and you can't sign in at home. To fix this:
+
+1. Open the **Customize** tab and click **Run** next to **Use its home address** (**Re-run** if it already shows **Done**). Forgejo then uses its home address.
+2. If you want Forgejo to use its current HexOS Anywhere address, wait until the first step is done. Then click **Run** or **Re-run** next to **Enable Anywhere for Forgejo**.
 
 **If you open the home address.** Forgejo shows a red message with the address to use, and signing in there does not work. Open the address in the message instead.
 
