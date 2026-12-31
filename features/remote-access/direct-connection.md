@@ -185,6 +185,10 @@ iCloud Private Relay is the most common case. An iPhone, iPad or Mac with Privat
 | A DNS server built into the device, as on some streaming sticks and smart TVs | This can't be changed. The device keeps using the relay. |
 | An IPv6 DNS server from your internet provider | Some devices ask that server first. Those visits go through the relay. |
 
+### An address shows ERR_CONNECTION_CLOSED at home
+
+Open the same address on a phone with Wi-Fi turned off, so it uses mobile data. Write down the exact error, the browser and which network failed. A sign-in page on mobile data shows that the path through the relay answers. It does not show that the path at home works. Send these results to [HexOS support](mailto:support@hexos.com) before you change router or DNS settings.
+
 ### The secondary DNS server
 
 A device can ask the secondary server even while your server is running. When it does, that visit goes through the relay. If you use a DNS server to block ads, some ads get through for the same reason. We still recommend the secondary server: a slower visit is better than a home without internet.

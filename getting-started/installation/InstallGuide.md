@@ -10,6 +10,9 @@ dateCreated: 2026-06-08T15:41:01.586Z
 
 # Install HexOS
 
+> **Already running TrueNAS?** You don't need this guide or a USB drive. [Install HexOS from the TrueNAS app catalog](/getting-started/installation/TrueNASCatalog) instead, and keep your pools, shares and apps as they are.
+{.is-info}
+
 > **Thank you:** @Mawson for the original guide, with edits by @gingerling
 {.is-contribute}
 
@@ -26,7 +29,7 @@ You will need:
 
 ## Create the installation USB
 
-The recommended way is **HexOS Imager**. It downloads the latest HexOS installer, checks that the download is complete and unmodified, and writes it to your USB drive in one step. There is no separate ISO to find or verify.
+The recommended way is **HexOS Imager**. It downloads the latest HexOS installer, checks that the download is complete and unmodified, and writes it to your USB drive in one step. There is no separate ISO to find or verify. If you would rather have the ISO file itself, it's under [Alternative: use your own imaging tool](#alternative-use-your-own-imaging-tool).
 
 > **Warning:** The USB drive will be **erased** during this process. Make sure there is nothing on it you want to keep.
 {.is-warning}
@@ -155,7 +158,41 @@ The output should include `Good signature from "IX SecTeam <security-officer@ixs
 
 </details>
 
+## Questions about HexOS Imager
+
+### Do I need a license to create the USB drive?
+
+No. You can download HexOS Imager and create the USB drive before you buy a license. You need a license to claim the server and use HexOS.
+
+### Does HexOS Imager work on Windows 7?
+
+No. HexOS Imager needs Windows 10 or later. Create the USB drive on a newer computer.
+
+### Where is the HexOS Imager log?
+
+In HexOS Imager, click **Help** > **Show log file**. On Windows and Linux, press the Alt key to show the menu. If you cannot open the app, look for `hexos-imager.log` here:
+
+| Your computer | Folder |
+|---|---|
+| Windows | `%APPDATA%\HexOS Imager\logs` |
+| Mac | `~/Library/Logs/HexOS Imager` |
+| Linux | `~/.config/HexOS Imager/logs` |
+
+On Linux, `.config` is a hidden folder. Turn on hidden files in your file manager to see it.
+
+### What should I send if creating the USB drive fails on a Mac?
+
+We do not know one cause for every Mac error. Send [HexOS support](mailto:support@hexos.com) these details:
+
+- A screenshot of the full error
+- Your Mac model and macOS version
+- The HexOS Imager version, and the step where it failed
+- The log file
+
 ## Installation process
+
+> **Tip:** Installing HexOS on more than one server on the same network? Before you power on the server you're installing, unplug its network cable. Leave it unplugged until the installation finishes. Otherwise, your router can give two servers the same address.
+{.is-tip}
 
 - Insert the USB into your server and power it on.
 
@@ -279,6 +316,8 @@ Use the arrow keys to choose **Reboot System**, then press `Enter`.
 
 ![reboot-system.png](/installation-guide/reboot-system.png){.medium .framed}
 </details>
+
+If you unplugged the network cable, plug it back in as the server restarts.
 
 ## First boot
 
