@@ -276,7 +276,7 @@ A Radarr or Sonarr install you already had keeps its profiles. If HexOS installe
 ![seerr-connections.png](/apps-common-questions/seerr-connections.png){.medium .framed}
 </details>
 
-**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in Plex's **LAN Networks** setting when it is empty. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. When it can confirm that the server is linked to a Plex account, it also makes Plex ask for a sign-in on your home network, unless you chose your own networks that skip it. See [Why does Plex open at home without asking me to sign in?](#why-does-plex-open-at-home-without-asking-me-to-sign-in). You can skip setup if you want to keep your preferences as they are.
+**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in Plex's **LAN Networks** setting when it is empty. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. If its sign-in step succeeds, Plex also asks for a sign-in on your home network. Setup can skip that step, so check its result. See [Why does Plex open at home without asking me to sign in?](#why-does-plex-open-at-home-without-asking-me-to-sign-in). You can skip setup if you want to keep your preferences as they are.
 
 You can finish one link without resetting an app or running the collection again.
 
@@ -326,7 +326,7 @@ If a device at home can no longer open Plex, add it to **Local Networks** in Tru
 - **One device:** Enter its address followed by `/32`, such as `192.168.1.50/32`. Reserve that address for the device in your router so that it does not change.
 - **Your whole home network:** Enter the network address and prefix your router uses, such as `192.168.1.0/24`. Look for the local network or LAN settings in your router. A subnet mask of `255.255.255.0` is the prefix `/24`. Other networks use a different prefix, and you can't tell which one from your server's address alone.
 
-HexOS keeps a list you enter yourself. Do not enter TrueNAS's three networks again as the whole list. HexOS can't tell that list from the one TrueNAS made, so the next **Pre-configure Plex** empties it.
+HexOS keeps a list you enter yourself. Do not enter TrueNAS's three networks again as the whole list. HexOS can't tell that list from the one TrueNAS made, so the next **Pre-configure Plex** can empty it.
 
 ## Plex remote access stopped working after I moved Plex to HexOS
 
