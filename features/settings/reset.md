@@ -182,7 +182,7 @@ Sometimes HexOS cannot tell whether an erase is still running on the server, for
 
 Restart the server, then run **System wipe** again. HexOS checks the earlier erase before it starts.
 
-Until the server restarts, HexOS refuses to unclaim it, to claim it, or to set it up again. A new wipe is refused too, while HexOS cannot tell whether the earlier erase has ended. After the restart, with the server connected, HexOS checks again. If it still refuses, contact HexOS support. A refused wipe says why:
+Until the server restarts, HexOS refuses to unclaim it, to claim it, or to set it up again. There is one exception: you can unclaim a server that is offline and gone for good. See [If the server will never come back](#if-the-server-will-never-come-back). A new wipe is refused too, while HexOS cannot tell whether the earlier erase has ended. After the restart, with the server connected, HexOS checks again. If it still refuses, contact HexOS support. A refused wipe says why:
 
 <details>
 <summary> A wipe refused until the server restarts </summary>
@@ -208,6 +208,8 @@ After a new TrueNAS installation, the computer appears in HexOS as a new server.
 
 > **Warning:** Unclaim the server this way only if the old TrueNAS installation is gone. If the server still works, turn it on and restart it. If you unclaim it and it connects again later, you cannot claim it until it has restarted.
 {.is-warning}
+
+To see that a server restarted, HexOS compares its current start with the start it noted during the wipe. In rare cases HexOS could not note that start, for example because the connection was already failing. Then a restart does not help. If you unclaimed that server and it connects again, you cannot claim it, even after a restart. Contact HexOS support, or install TrueNAS again. After a new installation, it appears in HexOS as a new server.
 
 ## If HexOS refuses a wipe or an unclaim
 
