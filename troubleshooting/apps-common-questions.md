@@ -276,9 +276,38 @@ A Radarr or Sonarr install you already had keeps its profiles. If HexOS installe
 ![seerr-connections.png](/apps-common-questions/seerr-connections.png){.medium .framed}
 </details>
 
-**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in an empty local network setting. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. You can skip setup if you want to keep your preferences as they are.
+**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in an empty local network setting. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. It also makes Plex ask for a sign-in on your home network. See [Why does Plex open at home without asking me to sign in?](#why-does-plex-open-at-home-without-asking-me-to-sign-in). You can skip setup if you want to keep your preferences as they are.
 
 You can finish one link without resetting an app or running the collection again.
+
+## Why does Plex open at home without asking me to sign in?
+
+Plex has a list of networks that can open it without signing in. TrueNAS fills this list with every home network address when it installs Plex. Any device on your home network can then open your Plex server.
+
+To make Plex ask for a sign-in at home:
+
+1. In the Command Deck, click **Apps** > **Plex**.
+2. Find **Pre-configure Plex** and run it.
+3. Sign in with the Plex account that owns the server.
+
+HexOS empties the list and restarts Plex once. The list stays empty when Plex restarts. HexOS does this only when the list still has the three networks TrueNAS put there: `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. If you changed the list, HexOS keeps your version.
+
+New Plex installs get this change during setup when you leave **Pre-configure Plex** on. If you skipped it, the list stays as TrueNAS made it, because Plex needs it to show its first setup page to your other devices. Run **Pre-configure Plex** after you finish setting up Plex.
+
+> **Warning:** If you empty the list only in the Plex settings, it comes back the next time Plex restarts.
+{.is-warning}
+
+> **Info:** Plex checks sign-ins over the internet. If your internet connection is down, some devices at home may not be able to open Plex while the list is empty.
+{.is-info}
+
+You can also empty the list yourself. Do this only after your server is linked to your Plex account. Without the list, a server that is not linked refuses your other devices. Change the list in both places, in this order:
+
+1. In TrueNAS, open **Apps**, choose Plex and click **Edit**. Under **Plex Configuration**, remove every entry from **Local Networks** and save. Plex restarts.
+2. In Plex, open **Settings** > **Network** and click **Show Advanced**. Empty **List of IP addresses and networks that are allowed without auth** and save.
+
+If a device at home can no longer open Plex, add your home network to **Local Networks** in TrueNAS again and save. For example, enter `192.168.1.0/24` if your server's address starts with `192.168.1`. HexOS keeps a list you enter yourself.
+
+Plex has a second setting with a similar name, **LAN Networks**. It does not change who has to sign in. It tells Plex which devices are at home, so they do not get the speed limit for remote streams. Leave it as it is.
 
 ## Plex remote access stopped working after I moved Plex to HexOS
 
