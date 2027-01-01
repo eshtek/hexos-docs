@@ -30,4 +30,5 @@ Install and manage applications on your HexOS server with multiple options to fi
 - [**App Folders**](/features/apps/app-folders) - Choose where an app saves files.
 - [**Mealie recipe photos**](/features/apps/mealie-recipe-photos) - Turn a photo of a recipe into a recipe you can edit.
 - [**Uninstall an app**](/features/apps/uninstall-an-app) - What uninstalling removes and what stays on your server.
+- [**Frigate descriptions**](/features/apps/frigate-descriptions) - Let Frigate describe what your cameras spot.
 - [**Add add-ons to a Minecraft Bedrock server**](/features/apps/minecraft-bedrock-add-ons) - Put add-ons and worlds you downloaded onto your server.
