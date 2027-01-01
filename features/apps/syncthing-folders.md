@@ -14,21 +14,24 @@ Syncthing lets you type any path for a folder. Some paths are on your server's d
 
 ## Which paths are safe
 
-A folder is saved on your server when its path starts with one of these:
+A folder is saved on your server when its path is one of these, or a folder inside one of these:
 
-- A HexOS folder that the app uses, such as `/sync/Documents`, `/sync/Downloads` or `/sync/Photos`.
+- A HexOS folder that the app uses, such as `/sync/Documents`, `/sync/Downloads` or `/sync/Photos`. The app has only the folders that you gave it, so yours may not include Documents.
 - `/var/syncthing`, where Syncthing keeps its own settings.
 
-Any other path, such as `/Camera`, is saved only inside the app.
+Any other path, such as `/Camera`, is saved only inside the app. A similar name is not enough: `/sync/Documents2` and `/sync` are also only inside the app. A link is safe only when the folder it leads to is on your server.
 
 > **Danger:** Updating, changing, stopping, restarting or uninstalling Syncthing deletes files that are saved only inside the app. HexOS can't bring them back.
 {.is-danger}
+
+> **Warning:** When you uninstall Syncthing and check **Also delete this app's folders and stored data**, everything in `/var/syncthing` is deleted too. Use a HexOS folder for files you want to keep.
+{.is-warning}
 
 ## What HexOS does
 
 HexOS checks Syncthing's folders before it updates, changes, stops, restarts or uninstalls the app.
 
-- When you update, stop or uninstall the app, HexOS shows the folders it found. Nothing happens until you confirm that their files will be deleted.
+- When you update, stop or uninstall the app, HexOS shows the folders it found. Nothing happens until you confirm that their files will be deleted. HexOS asks again if it finds something else before it starts.
 - When you restart the app or save its settings, HexOS doesn't continue until you move the folder.
 - Automatic updates skip Syncthing until you move the folder. **Update all** updates your other apps.
 
@@ -39,53 +42,103 @@ HexOS never moves these files for you, and it never changes a folder's path in S
 
 ## Before you start
 
-Find out whether another device has every file in the folder.
+Keep Syncthing running until you finish this guide. A stop or restart deletes the files you want to move.
 
 1. Open Syncthing and click the folder.
-2. Check that the folder shows **Up to Date**.
-3. Check that the other device also shows **Up to Date**, then open the folder on that device and look for your newest files.
+2. Wait until the folder shows **Up to Date**.
+3. Click **Pause** on the folder, so nothing changes while you work. Don't add or change files in this folder on your other devices.
 
-If no other device has every file, do the next section first. This can happen when a phone deletes its photos after it sends them.
+Then find out whether another device has a full copy. Looking at the newest files is not enough.
+
+1. On the other device, check that the folder has the same number of files and the same total size.
+2. Open a few old and new files there.
+
+Copy the files yourself with the next section when one of these is true:
+
+- No other device has every file. This can happen when a phone deletes its photos after it sends them.
+- The folder's type on this server is **Send Only**. Such a folder doesn't get files back from other devices.
+- You need files that Syncthing ignores, or the older versions it keeps in `.stversions`. Other devices don't have them.
+- You are not sure.
 
 ## Copy the files when this server has the only copy
 
 Skip this section when another device has every file.
 
+These steps copy `/Camera` into the Documents folder. If Syncthing doesn't have Documents, use another HexOS folder that it has. If it has none, follow [When Syncthing has no HexOS folder](#when-syncthing-has-no-hexos-folder) instead.
+
 1. Open TrueNAS in your browser and sign in.
 2. Click **Apps**, then click **syncthing**.
 3. Under **Workloads** > **Containers**, click the **Shell** icon beside the running **syncthing** container.
-4. Copy the folder to a path on your server. This example copies `/Camera` into the Documents folder:
+4. Make a new folder and copy the files into it:
 
-   `cp -a /Camera /sync/Documents/`
+   `mkdir /sync/Documents/Camera && cp -a /Camera/. /sync/Documents/Camera/`
 
-5. Check that both folders have the same files:
+   If the command says that the folder exists, nothing was copied. Use a name that isn't used yet, so that no file is overwritten.
+
+5. Compare the two folders:
 
    `diff -r /Camera /sync/Documents/Camera && echo same`
 
-Continue only when the last command shows `same`. It lists the files that are different or missing when the copy is not complete.
+   Continue only when it shows `same`. It lists the files that are different or missing when the copy is not complete.
+
+6. Check that the copy is really on your server. In HexOS, click **Folders**, click **Documents**, then click **Browse**. Open the new **Camera** folder and open a few files.
+
+The `diff` command only compares two paths inside the app. Don't remove the folder from Syncthing until you see the copy in HexOS.
 
 ## Move the folder
 
 1. Open Syncthing, click the folder, then click **Edit**.
-2. Write down the **Folder ID** and the devices on the **Sharing** tab.
+2. Write down the **Folder ID**, the devices on the **Sharing** tab, the settings on the **File Versioning** tab, the lines on the **Ignore Patterns** tab and the **Folder Type** on the **Advanced** tab.
 3. Click **Remove**, then confirm. This removes the folder from Syncthing. It doesn't delete the files.
 4. Click **Add Folder**.
 5. Enter the same **Folder ID**.
-6. In **Folder Path**, enter a path on your server, such as `/sync/Documents/Camera`.
-7. On the **Sharing** tab, select the same devices, then click **Save**.
-8. Wait until the folder shows **Up to Date**, then check that your files are in the HexOS folder.
+6. In **Folder Path**, enter the new path on your server, such as `/sync/Documents/Camera`.
+7. Set the same file versioning, ignore patterns and folder type as before. Don't select any devices yet. Click **Save**.
+8. Wait until the folder shows **Up to Date**. If you copied the files, check that Syncthing shows the same number of files as before.
+9. Click the folder, then click **Edit**. On the **Sharing** tab, select the same devices, then click **Save**.
+10. Wait until the folder shows **Up to Date** again, then check in HexOS that every file is there.
 
 You can now update the app. HexOS no longer shows the warning for that folder.
 
 > **Info:** The old files stay inside the app until its next update, stop or restart. HexOS doesn't warn about them again, because Syncthing no longer uses that folder. Check your new folder before you update.
 {.is-info}
 
+## When Syncthing has no HexOS folder
+
+The app's own settings storage, `/var/syncthing`, is on your server. Use it to hold the files until Syncthing has a HexOS folder. You make two copies.
+
+1. Open the shell as described above and make the first copy:
+
+   `mkdir /var/syncthing/Camera && cp -a /Camera/. /var/syncthing/Camera/`
+
+2. Compare it, and continue only when it shows `same`:
+
+   `diff -r /Camera /var/syncthing/Camera && echo same`
+
+3. In Syncthing, write down the folder's settings and remove the folder, as in steps 1 to 3 of [Move the folder](#move-the-folder). HexOS can't change the app's settings before you do this.
+4. Give Syncthing a HexOS folder in its settings. The app restarts, and the files in `/Camera` are deleted. Your copy in `/var/syncthing` stays.
+5. Open the shell again and make the second copy, from the settings storage to the new HexOS folder. This example uses Documents:
+
+   `mkdir /sync/Documents/Camera && cp -a /var/syncthing/Camera/. /sync/Documents/Camera/`
+
+6. Compare it, and continue only when it shows `same`:
+
+   `diff -r /var/syncthing/Camera /sync/Documents/Camera && echo same`
+
+7. In HexOS, open the new folder with **Browse** and open a few files.
+8. Add the folder to Syncthing again, as in steps 4 to 10 of [Move the folder](#move-the-folder). Share it only after you checked the second copy.
+
+Keep the copy in `/var/syncthing` until the folder is **Up to Date** on every device.
+
+> **Danger:** Don't uninstall Syncthing with **Also delete this app's folders and stored data** checked while your only copy is in `/var/syncthing`. That deletes the copy.
+{.is-danger}
+
 ## When HexOS can't check the folders
 
-HexOS shows the same warning when it can't read Syncthing's folders. It doesn't mean that files are missing.
+HexOS shows a warning when it can't read Syncthing's folders. It doesn't mean that files are missing. When HexOS can't even list the folders, it doesn't continue, because it can't tell you which files would be deleted.
 
 1. Check that Syncthing opens.
 2. Wait a minute, then try again.
 
-> **Help:** If the warning stays, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) before you stop or uninstall the app.
+> **Help:** If the warning stays, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) before you stop the app in TrueNAS or uninstall it.
 {.is-troubleshooting}
