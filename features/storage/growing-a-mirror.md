@@ -111,7 +111,7 @@ If **Copy out and rebuild** returns to the original mirror, the mirror holds any
 ![The pool's progress card asks you to check file sharing](/growing-a-mirror/check-sharing.png){.large .framed}
 </details>
 
-If the message says the server restarted, HexOS went back to the original pool. It does not try again by itself. If you restarted the server yourself, or the power went out, click **Try again** when you are ready. If you do not know why the server restarted, keep the drives connected and contact support before you click **Try again**. Another try could restart the server again.
+If the message says the server may have restarted, the original pool is in use. HexOS does not try again by itself. If you restarted the server yourself, or the power went out, click **Try again** when you are ready. If you do not know whether or why the server restarted, keep the drives connected and contact support before you click **Try again**. Another try could restart the server again.
 
 If the message says your data is kept on the holding pool, leave that pool and the conversion's drives in place. The original pool may be temporarily absent. Open the holding pool's info panel to find the stopped run, and contact support if you are unsure how to continue. Do not delete the holding copy or repurpose its drives to try to clear the error.
 
