@@ -163,19 +163,19 @@ Everything in the Command Deck except uploads and downloads keeps working throug
 
 ## Your network needs private addresses
 
-HexOS only sets up local access when your server has a private IPv4 address. Most home routers give out private addresses, so you usually do not need to change anything. These ranges work:
+HexOS only sets up local access when your server has a private IPv4 address. Most home routers give out private addresses, so you usually do not need to change anything. HexOS recognizes addresses in these ranges:
 
 | Range | Example |
 | --- | --- |
-| `10.0.0.0` to `10.255.255.255` | `10.0.0.50` |
-| `172.16.0.0` to `172.31.255.255` | `172.16.0.50` |
-| `192.168.0.0` to `192.168.255.255` | `192.168.1.50` |
-| `100.64.0.0` to `100.127.255.255` | `100.64.0.50` |
-| `169.254.0.0` to `169.254.255.255` | `169.254.10.50` |
+| `10.0.0.0` to `10.255.255.255` | 10.0.0.50 |
+| `172.16.0.0` to `172.31.255.255` | 172.16.0.50 |
+| `192.168.0.0` to `192.168.255.255` | 192.168.1.50 |
+| `100.64.0.0` to `100.127.255.255` | 100.64.0.50 |
+| `169.254.0.0` to `169.254.255.255` | 169.254.10.50 |
 
 Some networks use other addresses at home, often because someone chose them when the router was set up. HexOS does not create a local address or a certificate for a server on such a network. This keeps a HexOS address from ever pointing at a computer on the public internet.
 
-Your server still works through HexOS Cloud at [deck.hexos.com](https://deck.hexos.com). To use local access, change your router's home network to one of the ranges above, then restart your server so it gets a new address. If you typed a fixed address for the server yourself, change that address too. Other devices that saved the old address need the new one. See [Your server's address changed](/troubleshooting/server-address-changed).
+Your server still works through HexOS Cloud at [deck.hexos.com](https://deck.hexos.com). To use local access, change your router's home network to one of the first three ranges above: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses. Then restart your server so it gets a new address. If you typed a fixed address for the server yourself, change that address too. Other devices that saved the old address need the new one. See [Your server's address changed](/troubleshooting/server-address-changed).
 
 ## Firefox shows a DNS error for your server's address
 
