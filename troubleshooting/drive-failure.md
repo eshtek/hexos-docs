@@ -98,31 +98,35 @@ The **Replace Drive** dialog opens. Read any message it shows:
 ![replace-dialog.png](/drive-failure/replace-dialog.png){.medium .framed}
 </details>
 
-Click the **Replacement Drive** list and pick your new drive.
+> **Danger:** The rebuild erases the drive you pick. Before you pick one, find the **Serial number** of your new drive on its label. On the **Storage** screen, click the drives under **Available drives** and find the one with that serial number. Note its size and its **Device** name, such as `sdh`, so you can recognize it in the list. If you are not sure which drive is the new one, stop here.
+{.is-danger}
+
+> **Danger:** A drive that shows as **Missing** in the pool can also be in this list, if the server can see it again. It can still hold files you need, even if it passed its test. Do not pick it as the replacement.
+{.is-danger}
+
+Click the **Select Replacement Drive** list and pick your new drive.
 
 <details>
-<summary> Replacement Drive list </summary>
+<summary> Select Replacement Drive list </summary>
 
 ![replacement-drive-list.png](/drive-failure/replacement-drive-list.png){.medium .framed}
 </details>
 
-Read any message that appears under the list. It tells you what HexOS already knows about the drive you picked:
+Read any message that appears under the list. It tells you what HexOS knows about the drive you picked:
 
-- **Failed its most recent drive test**: pick a different drive if you can. This drive may not be able to hold your files safely.
-- **Reported unreadable sectors**: run a read-only **Thorough** test on this drive first, or pick a different drive.
+- **Failed its most recent drive test**: pick a different drive. This drive may not be able to hold your files safely.
+- **Reported unreadable sectors**: run a read-only **Thorough** test on this drive and wait for its result, or pick a different drive. If the test fails or can't finish, do not use the drive.
 - **Has never been tested**: you can run a quick test first. It takes a few minutes. See [Drive Certification](/features/storage/drive-certification).
 - **A drive test is still running**: if you continue, HexOS cancels that test.
+- **HexOS couldn't check the newest test result**: what HexOS shows about this drive may be out of date. Click **Try again**. If HexOS still can't read the result, stop here. Do not continue until you have seen a successful **Thorough** result for this drive.
 
-These messages do not stop you from using the drive. If no message appears, the drive passed its newest test, or HexOS could not read its test results. Wait a few seconds after you pick a drive, because the message can take a moment to appear. To be sure, open the drive in **Storage** and check its test results.
+These messages do not stop you from using the drive. If no message appears, the drive may have passed, or HexOS may still be waiting for its results. Open the drive from the **Storage** screen and check that its newest **Thorough** test passed before you continue.
 
 <details>
 <summary> Warning about a drive that failed its test </summary>
 
 ![failed-test-warning.png](/drive-failure/failed-test-warning.png){.medium .framed}
 </details>
-
-> **Danger:** The rebuild erases the drive you pick. A drive that shows as **Missing** in the pool can also be in this list, if the server can see it again. Do not pick it if its test failed.
-{.is-danger}
 
 Click **Replace Drive**.
 
