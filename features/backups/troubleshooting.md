@@ -153,11 +153,11 @@ HexOS handles a Tailscale firewall rule that can block backup traffic. Check tha
 
 ## Another network uses the same addresses
 
-You see this when another VPN on one of the servers uses the same address range as the HexOS mesh network, so the servers can't reach each other. A local network can cause it too.
+A VPN or local network can direct traffic meant for a backup server to the wrong place. On both servers, check for a VPN or local network route that takes priority over all or part of the backup network.
 
-The private network for backups takes its addresses from `100.64.0.0/10` (`100.64.0.0` to `100.127.255.255`) or `198.18.0.0/15` (`198.18.0.0` to `198.19.255.255`). On both servers, look for another network with addresses in one of those ranges, such as the NetBird app or a local network your router set up. Tailscale uses `100.64.0.0/10` as well, but HexOS works alongside it, so you can leave it in place.
+The private network for backups takes its addresses from `100.64.0.0/10` (`100.64.0.0` to `100.127.255.255`) or `198.18.0.0/15` (`198.18.0.0` to `198.19.255.255`). Seeing an address in one of these ranges doesn’t tell you which network is causing the problem. For example, HexOS can work alongside Tailscale, but a Tailscale route for a specific subnet can still divert backup traffic.
 
-Remove that VPN or move that network to other addresses, then try the backup again. If you can't tell which network is in the way, contact [HexOS support](https://discord.gg/fCW2htvYdz) before you remove or change one.
+If you’re unsure which route is responsible or how to change it, contact [HexOS support](https://discord.gg/fCW2htvYdz) before changing any network settings. Once you’ve identified and corrected the conflicting route, try the backup again.
 
 ## A folder cannot be added to a buddy's backup
 
