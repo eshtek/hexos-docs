@@ -10,9 +10,11 @@ dateCreated: 2026-06-08T15:43:47.690Z
 
 # Updating Immich to use Postgres 18
 
-Immich keeps its database in Postgres. Older Immich installations use Postgres 15, and newer versions of the TrueNAS Immich app only support Postgres 18. If you try to update one of these older installations in TrueNAS, you get this error:
+Immich keeps its database in Postgres. Older Immich installations use Postgres 15, and newer versions of the TrueNAS Immich app need Postgres 18 or newer. If you try to update one of these older installations in TrueNAS, you get this error:
 
 `[EINVAL] immich.postgres_image_selector: Input should be 'vectorchord_18_image'`
+
+Newer versions of the app call this setting `postgres.image_selector` and also offer Postgres 19, so your message can look a little different. It still names `vectorchord_18_image`.
 
 In most cases HexOS moves the database to Postgres 18 for you when you update Immich from HexOS. Try that first. The steps by hand further down are only for installations HexOS can't move.
 
@@ -60,7 +62,7 @@ HexOS keeps the snapshot. It is your way back if something goes wrong later, so 
 | HexOS couldn't download what it needs | Check the server's internet connection, then try again |
 | HexOS couldn't take a snapshot | Check that Immich is running, and start it if it isn't. Then try again. If it happens again, or Immich doesn't start, contact support. |
 | The database is being moved, so Immich can't start yet | Wait for the move to finish, then click **Update now** on the app |
-| `Input should be 'vectorchord_18_image'` | In TrueNAS, check the **Version** on Immich's **Application Info** card. If it is 1.14.0 or newer, follow [Update Immich by hand](#update-immich-by-hand). |
+| `Input should be 'vectorchord_18_image'`, or a list that includes it | In TrueNAS, check the **Version** on Immich's **Application Info** card. If it is 1.14.0 or newer, follow [Update Immich by hand](#update-immich-by-hand). |
 | Any other message | Contact [HexOS support](mailto:support@hexos.com). Don't change the database by hand. |
 
 <details>
@@ -71,11 +73,22 @@ HexOS keeps the snapshot. It is your way back if something goes wrong later, so 
 
 ## Installing Immich over an old database
 
-When you install Immich again over its old folders, the database folder may still hold a Postgres 15 database. The new version of Immich can't open it, so HexOS stops the install and tells you. Nothing has changed at that point. Your albums, favorites and accounts are in that database, so keep the folder and don't choose **Start clean**, which deletes it. Contact [HexOS support](mailto:support@hexos.com) for help.
+When you install Immich again over its old folders, you may see this message:
+
+`Immich was not installed. Its database folder holds an older Immich database (Postgres 15) that this version can't open.`
+
+Your albums, favorites and accounts are in that database. Keep the folder and contact [HexOS support](mailto:support@hexos.com) for help. Don't choose **Start clean** to get past the message, because it can delete Immich's data.
+
+HexOS shows this message only when the newest database it can read in that folder is Postgres 15. If it can't read the folder, the install goes on without the message. The update steps on this page are for an Immich app that is still installed, so they don't fix this message.
 
 ## Update Immich by hand
 
-HexOS can't move the database when the TrueNAS chart **Version** of Immich is already 1.14.0 or newer. Use these steps only in that case, when the update still fails with the error above. You need access to the Immich web UI.
+Use these steps only when both of these are true:
+
+- Immich is installed, and its update fails with a message that names `vectorchord_18_image`
+- The TrueNAS chart **Version** of Immich is already 1.14.0 or newer, so HexOS can't move the database
+
+You need access to the Immich web UI.
 
 The commands below use `immich`, the name of the app on the TrueNAS **Apps** page. If your Immich app has a different name there, use that name in every path instead.
 
