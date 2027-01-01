@@ -101,9 +101,9 @@ This works only while `_acme-challenge` has no other records at your provider. A
 
 To fix it:
 
-1. At your DNS provider, delete the `_acme-challenge` TXT records.
-2. If the Command Deck shows an `_acme-challenge` CNAME record, add it. If it doesn't, you don't need an extra record, because the `*` record covers this.
-3. In the Command Deck, click **Re-check**.
+1. At your DNS provider, delete only unused `_acme-challenge` TXT records.
+2. In the Command Deck, click **Re-check**.
+3. If the Command Deck asks for a second DNS record, add the `_acme-challenge` CNAME it shows and click **Re-check** again.
 
 If HexOS says that the DNS check didn't get through, it could not read your records. Click **Re-check** again after a few minutes. If your addresses open, you don't need to do anything.
 
