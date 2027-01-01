@@ -113,7 +113,7 @@ Read any message that appears under the list. It tells you what HexOS already kn
 - **Has never been tested**: you can run a quick test first. It takes a few minutes. See [Drive Certification](/features/storage/drive-certification).
 - **A drive test is still running**: if you continue, HexOS cancels that test.
 
-These messages do not stop you from using the drive. If no message appears, HexOS has nothing to report about the drive's tests.
+These messages do not stop you from using the drive. If no message appears, the drive passed its newest test, or HexOS could not read its test results. Wait a few seconds after you pick a drive, because the message can take a moment to appear. To be sure, open the drive in **Storage** and check its test results.
 
 <details>
 <summary> Warning about a drive that failed its test </summary>
