@@ -106,6 +106,24 @@ Click the **Replacement Drive** list and pick your new drive.
 ![replacement-drive-list.png](/drive-failure/replacement-drive-list.png){.medium .framed}
 </details>
 
+Read any message that appears under the list. It tells you what HexOS already knows about the drive you picked:
+
+- **Failed its most recent drive test**: pick a different drive if you can. This drive may not be able to hold your files safely.
+- **Reported unreadable sectors**: run a read-only **Thorough** test on this drive first, or pick a different drive.
+- **Has never been tested**: you can run a quick test first. It takes a few minutes. See [Drive Certification](/features/storage/drive-certification).
+- **A drive test is still running**: if you continue, HexOS cancels that test.
+
+These messages do not stop you from using the drive. If no message appears, HexOS has nothing to report about the drive's tests.
+
+<details>
+<summary> Warning about a drive that failed its test </summary>
+
+![failed-test-warning.png](/drive-failure/failed-test-warning.png){.medium .framed}
+</details>
+
+> **Danger:** The rebuild erases the drive you pick. A drive that shows as **Missing** in the pool can also be in this list, if the server can see it again. Do not pick it if its test failed.
+{.is-danger}
+
 Click **Replace Drive**.
 
 > **Tip:** If the dialog says **You need to have a suitable unused drive candidate available to replace a drive**, HexOS did not find a drive it can use. Check that the new drive is connected, is the same size as the failed drive or bigger, and is not part of another pool. On the **Storage** screen, the new drive should show under **Available drives**.
