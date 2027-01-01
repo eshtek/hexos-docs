@@ -23,7 +23,7 @@ When you set up Local AI, the graphics card step lists every card in your server
 | AMD Radeon RX 6800 and newer, RX 7000, RX 9000, and Radeon PRO W6000 or W7000 | Yes | About as fast as a similar NVIDIA card at writing answers. |
 | Older AMD cards (RX 6700 and below, RX 5000, Vega, Polaris) | No | Ollama's AMD support doesn't include them out of the box. |
 | AMD Ryzen AI Max (Strix Halo) | Yes | It shares the server's memory, and it's fast enough to be worth it. See [Cards that share memory](#cards-that-share-memory). |
-| Intel Arc (A-series and B-series) | Not yet | See [Intel Arc](#intel-arc). |
+| Intel Arc (A-series and B-series) | Not yet | See [Intel Arc](#intel-arc). An Arc B580 on TrueNAS 27 can use HexOS Compute. |
 | Graphics built into most processors (Intel UHD or Iris, AMD Radeon in most Ryzen chips) | No | They share the server's memory and run models slowly. |
 
 ## How much graphics memory you need
@@ -70,6 +70,8 @@ Ollama, the app that runs Local AI, can use Intel Arc cards. HexOS doesn't offer
 - Arc cards are slower at reading long prompts and documents than similar NVIDIA and AMD cards.
 
 On TrueNAS 25.10, A-series cards are supported. B-series cards aren't confirmed yet, and they need Resizable BAR turned on in your server's BIOS.
+
+On TrueNAS 27, we have seen the Ollama app run a model fully on an Intel Arc B580 and answer correctly. Local AI setup still doesn't offer the card for Hexi. If you want Hexi to use a B580, HexOS Compute can run a Local AI engine on one B580 in a virtual machine that HexOS sets up and checks. See [Run Local AI on an Intel Arc B580 with HexOS Compute](/features/apps/hexos-compute).
 
 We'll add Arc cards once they run our models reliably. If you're comfortable setting apps up yourself, you can install Ollama from the TrueNAS catalog with "Use all GPUs" turned on.
 
