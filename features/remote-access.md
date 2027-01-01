@@ -547,6 +547,8 @@ When an address needs attention, we try again every few minutes on our own. To t
 
 An address can take a few minutes or several hours to go from **Connecting** to **On**. Until your server has its certificate, a browser that opens the address can show a security or certificate error, such as `SSL_ERROR_INTERNAL_ERROR_ALERT` in Firefox. This can also go on for a while after the badge reads **On**. It doesn't mean anything is broken.
 
+If you wiped and recreated your pools in TrueNAS, waiting won't fix the address. See [Links stop working after you recreate your pools](#links-stop-working-after-you-recreate-your-pools).
+
 If it still says **Connecting** after a few hours:
 
 1. Check that your server is turned on and shows as online in the Command Deck. An address can't connect while its server is offline.
@@ -574,6 +576,14 @@ If the saved settings disagree about which app to open or whether to ask for sig
 </details>
 
 If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name and the affected app. Keep its address and sign-in settings as they are so support can check them.
+
+### Links stop working after you recreate your pools
+
+If you wipe and recreate your pools in TrueNAS, your HexOS Anywhere links can stop working. An address may stay on **Connecting**, keep waiting for its certificate, or show that the connection was aborted.
+
+This happens because rebuilding the pools gives your server a new identity on the HexOS relay network. The relay still sends visitors to the old identity.
+
+The HexOS team can move your links over to the new identity. Contact [HexOS support](mailto:support@hexos.com) and tell them that you recreated your pools.
 
 ### A Nextcloud phone app can't connect away from home
 
