@@ -72,6 +72,9 @@ HexOS cannot see either BIOS change, so the processor warning does not clear on 
 
 ## Common questions
 
+**My BIOS does not have these settings, or my processor is different.**
+This fix is only for the processors listed on this page. A missing setting does not tell you why a server freezes. Do not change other BIOS settings or replace parts based on this page. Write down when it froze, what it was doing and what the screen showed. Then run [diagnostics](/features/health-and-capabilities#run-diagnostics) and send the report to [HexOS support](mailto:support@hexos.com). If your files have no second copy, make one now.
+
 **Will this make my server slower?**
 No. These settings only affect what the processor does while idle. Performance under load is unchanged.
 

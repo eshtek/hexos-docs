@@ -10,7 +10,7 @@ dateCreated: 2026-09-08T14:00:00.000Z
 
 # How Buddy Backups works
 
-> **Info:** Buddy Backups is in beta. Everyone can use it, and every backup it makes is a real copy you can restore. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
+> **Info:** Buddy Backups is in beta and requires access to the Buddy Backups feature. Only a finished backup can be restored. Beta means we are still finishing it, so screens may change and you may find a rough edge. Keep any backup you already rely on running alongside it. [What beta means](/features/backups#what-beta-means)
 {.is-info}
 
 This page is for readers who want the technical details. You do not need it to use Buddy Backups. The other pages avoid words like ZFS, snapshot, and WireGuard on purpose; this page uses them.
@@ -54,7 +54,7 @@ A server joins the network only while it has a backup connection. Within about f
 
 While a connection exists, HexOS checks every server on the network every five minutes. A server that drops off the network is brought back, and if it gets a new address, the sending server's SSH settings follow it. The receiving server's identity is pinned, so the sending server always checks it is talking to the right machine.
 
-> **Info:** HexOS works alongside the Tailscale app on TrueNAS. If you run both, HexOS adds its own firewall rule so each keeps working.
+> **Info:** HexOS works alongside the Tailscale app on TrueNAS. If you run both, HexOS adds its own firewall rule so each keeps working. If the connection still fails, see [Setup fails when Tailscale is installed](/features/backups/troubleshooting#setup-fails-when-tailscale-is-installed).
 {.is-info}
 
 ## Setting up a connection

@@ -18,6 +18,32 @@ Sometimes your computers can't open a folder on your server, or some of the file
 ![An illustration of a server with a full folder, and a laptop that shows the same folder empty.](/repair-access/why-files-cant-be-opened.png){.medium}
 </details>
 
+## Fix an app that cannot read a folder
+
+If Jellyfin can see a folder but can't play older files, check whether it can read them. **Repair app access** lets apps read existing files without giving them new permission to change or delete files. The separate **Repair access** steps below are for computers that can't open a shared folder.
+
+1. Pause downloads, imports and other changes to the folder. In **Folders**, click the folder your app uses, such as **Movies**.
+2. Click **Check app access** if it appears. If the button is missing or HexOS says the apps can already read the files, check that the app uses the right folder before changing any permissions.
+
+<details>
+<summary> Check whether apps can open existing files </summary>
+
+![Check app access on the folder screen](/repair-access/app-read-check.png){.medium}
+</details>
+
+3. Review the apps in the list. The change applies to every app using the same account, including stopped apps. If the list looks wrong, close the dialog without making changes.
+4. Check **Let these apps read this folder and its contents**, then click **Repair app access**.
+
+<details>
+<summary> Review the apps before you allow access </summary>
+
+![Jellyfin listed in the confirmation for the Movies folder](/repair-access/app-read-confirm.png){.medium}
+</details>
+
+When HexOS confirms that your apps can read the files, try opening an older file. If it's missing from Jellyfin, rescan the library and try again.
+
+If the repair stops partway through, run **Check app access** again. Some files may already have changed. If the folder contains another dataset or too many items to check, HexOS can't offer this repair. Contact support before resetting permissions.
+
 ## When this happens
 
 Every file and folder on your server carries a set of permissions. The permissions say who can open it. HexOS sets these permissions for you when you create a folder.
@@ -48,7 +74,7 @@ When you open a folder on the **Folders** screen, HexOS checks the folder and so
 ![folder-access-warning.png](/repair-access/folder-access-warning.png){.medium .framed}
 </details>
 
-The message has a **Repair access** button and a **How Repair access works** link to this page.
+The message has a **Check access** button and a **How Repair access works** link to this page.
 
 > **Info:** The yellow message comes from a sample of the files. If your computers still can't open some files and you see no message, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-info}
@@ -57,7 +83,7 @@ HexOS doesn't show the message for a locked folder. Unlock the folder first. It 
 
 ## HexOS checks every file first
 
-When you click **Repair access**, HexOS reads the permissions of every file and folder inside before it changes anything. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
+When you click **Check access**, a dialog opens and HexOS reads the permissions of every file and folder inside. The dialog says **This check doesn't change anything.** HexOS changes permissions only after you click **Repair access** in that dialog. For each account on your server, and for your apps, it compares the permissions on each item with the permissions the repair would give it.
 
 <details>
 <summary> HexOS checks permissions on each item </summary>
@@ -78,10 +104,10 @@ If an app uses the folder, the dialog says **Stop the app that uses this folder 
 ## Repair access
 
 1. On the **Folders** screen, click the folder.
-2. In the yellow message, click **Repair access**. If you hold the pointer over the button, a short tip says what it does.
+2. In the yellow message, click **Check access**. If you hold the pointer over the button, a short tip says what it does.
 
 <details>
-<summary> Repair access button and its tip </summary>
+<summary> Check access button and its tip </summary>
 
 ![repair-access-hover-tip.png](/repair-access/repair-access-hover-tip.png){.medium .framed}
 </details>
@@ -187,7 +213,7 @@ Before it changes anything, HexOS saves a snapshot of the folder. A snapshot rec
 
 ## If something goes wrong
 
-- If the repair can't finish, the Activity Center shows **Failed to repair access to folder** and says why. Click **Repair access** again.
+- If the repair can't finish, the Activity Center shows **Failed to repair access to folder** and says why. Click **Check access** and try again.
 - If some files still can't be opened after the repair, the Activity Center says so. Ask in the HexOS Discord Community.
 - If your server or HexOS restarts during the repair, HexOS carries on by itself when it starts again.
 

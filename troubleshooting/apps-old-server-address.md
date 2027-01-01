@@ -37,9 +37,6 @@ HexOS now finds these saved addresses and offers to update them. It only looks a
 > **Requirement:** Your server must be online and connected to HexOS Cloud. Apps that are running restart during the update, so choose a time when nobody is using them. Wait for any app install to finish first.
 {.is-success}
 
-> **Info:** This feature is being turned on for servers in stages. If you do not see **Review app addresses** or **Check app addresses**, it is not turned on for your server yet.
-{.is-info}
-
 ## Open the review
 
 There are two ways to open the review. Both open the same dialog.

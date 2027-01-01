@@ -46,4 +46,6 @@ HexOS is built on TrueNAS, which provides the underlying storage platform. Our p
 
 Visit [HexOS.com](https://hexos.com/) to explore the product and see the live demos. Check the [current plans and pricing](https://hexos.com/pricing) when choosing a license.
 
+The store lists prices in US dollars. For Germany, **incl. VAT** means the price includes value-added tax. The cart and checkout show item prices before VAT and list VAT separately. **Due today incl. VAT** already includes that tax. Your billing country, discounts, store credit or a valid business VAT number can change the total.
+
 The [getting started guide](/getting-started/overview) helps you check your hardware and plan your storage before installation. Follow the [release notes](/release-notes/command-deck) to see what has changed, or join the [HexOS Discord community](https://discord.hexos.com/) for questions and discussion.

@@ -140,7 +140,7 @@ A network share is how your computer reaches a folder. Your files can still be t
 > **Tip:** After a restart, the dashboard can open before file sharing is ready. If your usual sign-in fails right away, give the server a few minutes and try again before changing passwords or permissions.
 {.is-tip}
 
-1. Open **Folders**. If HexOS found folders on the pool, click **Restore folders**. Review each folder before clicking **Restore**. HexOS shares restored folders as private folders. Folders you leave unchecked may disappear from this list. Leave the original folders in place.
+1. Open **Folders**. If HexOS found folders on the pool, click **Restore folders**. Review each folder before clicking **Restore**. HexOS shares restored folders as private folders. Folders you switch off are skipped. Click **Offer again** at the bottom of the **Folders** screen to see them in the list again. Leave the original folders in place.
 
 <details>
 <summary> Restore folders found on your storage pool </summary>
@@ -171,6 +171,29 @@ A network share is how your computer reaches a folder. Your files can still be t
 
 ![Start button for an imported app](/complete-setup/imported-app-start.png){.medium .framed}
 </details>
+
+## Common questions
+
+### Can I move to a smaller boot SSD?
+
+Do not count on swapping in a smaller drive with the installation on it. ZFS refuses a replacement drive that is too small for the pool. Instead, install HexOS on the smaller drive and restore your settings with the steps on this page. The new drive must meet the [system requirements](/getting-started/overview#system-requirements).
+
+Before you start, [save your TrueNAS configuration and encryption keys](/troubleshooting/migrating/import-existing-pools#exporting-truenas-configuration-and-keys). The configuration file does not contain your files.
+
+> **Danger:** Keep a separate backup of your files. Do not erase or reuse the old boot drive until you have checked your files, apps and virtual machines on the new one. Using the old drive for storage erases it.
+{.is-danger}
+
+### Why does HexOS say the server is healthy when the boot pool is degraded?
+
+Versions before [December 30, 2026](/release-notes/command-deck/2026-12-30) did not check the boot pool, which is the storage that your server starts from. They could show **Server is healthy** on the Activity card while the boot pool had a problem. Update HexOS if you see this.
+
+HexOS now checks the boot pool. If it is degraded, the Activity card shows **Action required!** instead of **Server is healthy**. Click the card to read what is wrong and what to do. HexOS also tells you when the boot pool is getting full. A degraded pool can keep working, but it has a problem.
+
+To check the boot drive yourself, open **Settings** > **Health & Capabilities**, click **Run diagnostics** and read the **Boot drive** result. To see whether ZFS knows of damaged files, see [Check the boot drive for checksum errors](/features/storage#check-the-boot-drive-for-checksum-errors). **No known data errors** does not prove that the drive is healthy.
+
+### What if TrueNAS says there is no space left on the device?
+
+This message means something could not be saved because the space it needed was full. The message alone does not tell you the cause. Do not reinstall, and do not delete files to make room until you know what is full. Take a photo of the message and contact [HexOS support](mailto:support@hexos.com). If TrueNAS still opens, check **System** > **Boot** to see how full the boot pool is.
 
 ## Prepare for next time
 

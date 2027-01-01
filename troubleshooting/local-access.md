@@ -21,6 +21,7 @@ Once your server is set up, you can also open its own Command Deck on your home 
 | Manage storage, folders and installed apps on this server | Yes | Yes |
 | Encrypt a new folder with a passphrase you choose | Yes | Yes |
 | Let HexOS generate the key for a new encrypted folder | Yes, when managed encryption is available and the server can reach HexOS Cloud | Passphrase only |
+| Turn on encryption for a folder you already have | Yes, when managed encryption is available and the server can reach HexOS Cloud | Requires a HexOS sign-in |
 | Choose the default folder for downloads or media in **Settings** > **Locations** | Yes, once a pool is available | Requires a HexOS sign-in |
 | Add a server to your account or manage a license | Yes | Requires a HexOS sign-in |
 
@@ -36,7 +37,7 @@ When you open the Command Deck at [deck.hexos.com](https://deck.hexos.com), it c
 
 ![The Direct badge beside the server's name](/local-access/server-dropdown-on-your-network.png)
 
-When the check does not succeed, no badge shows and everything keeps working through HexOS Cloud, a little slower. A check that does not succeed does not mean the address is unreachable: your browser may simply not allow the deck to look for your server. You can still open the address yourself.
+When the check does not succeed, no badge shows and everything keeps working through HexOS Cloud, a little slower. You do not need to update anything to get local access. The usual causes are a browser that blocks the check, or a router with DNS rebind protection turned on. To tell which one it is, open [deck.hexos.com](https://deck.hexos.com) in another browser. If the **Direct** badge shows there, the first browser is blocking the check. If it does not, see [DNS rebind protection](/troubleshooting/dns-rebind-protection). A check that does not succeed does not mean the address is unreachable: your browser may simply not allow the deck to look for your server. You can still open the address yourself.
 
 ## Find your server's local address
 

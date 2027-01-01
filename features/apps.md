@@ -24,7 +24,11 @@ Install and manage applications on your HexOS server with multiple options to fi
 - Browse [curated scripts](/features/apps/install-scripts/curated/) for easy installations
 - Learn about [install scripts](/features/apps/install-scripts) for custom setups
 - [Contribute](/features/apps/install-scripts/contributing) your own app curations
+- [**Connect apps to Local AI**](/features/apps/connect-apps-to-local-ai) - Let Home Assistant and Paperless-ngx use the AI model on your server.
 - Check which [graphics cards can run Local AI](/features/apps/local-ai-graphics-cards)
 - [**HexOS Compute**](/features/apps/hexos-compute) - Run Local AI on an Intel Arc B580 on TrueNAS 27.
 - [**App Folders**](/features/apps/app-folders) - Choose where an app saves files.
+- [**Mealie recipe photos**](/features/apps/mealie-recipe-photos) - Turn a photo of a recipe into a recipe you can edit.
 - [**Uninstall an app**](/features/apps/uninstall-an-app) - What uninstalling removes and what stays on your server.
+- [**Frigate descriptions**](/features/apps/frigate-descriptions) - Let Frigate describe what your cameras spot.
+- [**Add add-ons to a Minecraft Bedrock server**](/features/apps/minecraft-bedrock-add-ons) - Put add-ons and worlds you downloaded onto your server.

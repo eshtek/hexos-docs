@@ -10,7 +10,7 @@ dateCreated: 2026-10-07T00:00:00.000Z
 
 # Plex Media Server VM
 
-> **Info:** Virtual Machines is in beta. Everyone can use it. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues at the end of this page. [What beta means](/features/vms#what-beta-means)
+> **Info:** Virtual Machines is in beta. Creating and running a VM needs a license that covers VM controls. Beta means we are still finishing it, so screens may change and you may find a rough edge. Read the known issues at the end of this page. [What beta means](/features/vms#what-beta-means)
 {.is-info}
 
 Plex Media Server is in the VM catalog under **Appliances**. HexOS sets up a small VM that runs Plex and reads the media in your HexOS folders. You do not need to install anything inside the VM.
@@ -49,6 +49,10 @@ There is no **Account** step: the VM signs in to your folders with its own accou
 When setup is done, go to **VMs** > **Installed VMs**, click the VM, and click **Connect**. It opens Plex's web page. **Console** is only offered with Expert Mode on.
 
 If you left **Sign in to Plex** off, Plex's own setup page asks you to sign in and claim the server, and to add your libraries.
+
+## Plex updates
+
+HexOS does not currently update Plex inside the VM. On first boot, the VM installs one fixed version of Plex (1.43.4.10903) and does not add Plex's update repository, so newer versions are not downloaded. Plex shows **An update is available. Please install manually.** on every Linux install, because it cannot update itself there.
 
 ## Add more media folders
 

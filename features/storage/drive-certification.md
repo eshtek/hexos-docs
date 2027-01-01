@@ -160,6 +160,22 @@ A passing Quick check can still offer **Run thorough test** for a pool drive. Af
 ![A pool drive report with its findings and no destructive test offer](/drive-certification/pool-drive-report.png){.medium .framed}
 </details>
 
+## Common questions
+
+### Why is my drive flagged when its built-in test or SMART check passed?
+
+The built-in test and the drive's own SMART pass or fail result are only two checks. The report also reads the drive's error counts and other health readings. A line that says **The drive ran its own built-in test and passed.** does not cancel the other findings. Read all of them.
+
+### Why is a drive unhealthy when TrueNAS shows no errors?
+
+The **Read**, **Write** and **Checksum** numbers in TrueNAS count errors that ZFS saw. HexOS also looks at the drive's own self-test results and its last Drive Certification result. A failed self-test or a **Don't use this drive** result can mark a drive unhealthy while the ZFS counts are zero. A pool scrub does not replace these results. A failed long self-test stays until a later long test passes.
+
+Open the report beside **Tested** to see what was found. Do not run a test only to clear the warning. Back up your files first.
+
+### How do I check a used hot spare before I rely on it?
+
+A spare that shows as available has not necessarily been tested. Open its pool, click the spare, then click **Test drive**. If the **Quick check** passes and offers **Run thorough test**, run it. Neither test erases the drive. Read the report before you rely on the spare. HexOS does not offer a full test or burn-in for a spare.
+
 ## Stop a test
 
 Click **Cancel** beside the running test, then click **Stop the test**. The **X** closes the confirmation and leaves the run going. A stopped run does not count as a completed result. Stopping an erase test cannot undo the writes it has already made.

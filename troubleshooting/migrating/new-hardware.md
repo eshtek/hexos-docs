@@ -29,6 +29,15 @@ Moving your apps, VMs and data to a different machine — including changing you
 | Users, shares, network settings | Either recreate them by hand, or restore a config backup — see Step 6 |
 | Your HexOS license | Follows your account — but only one server can be claimed at a time |
 
+## Does changing the apps pool move all my app data?
+
+No. TrueNAS 25.10 can move its own app storage, called **ix-apps**, to a new pool. That does not move folders that an app reads or writes on your pools, called host paths. Your photos in **Photos**, or a database in **Applications**, stay where they are.
+
+Before you retire the old pool, check where each app saves its files. See [Choose where an app saves files](/features/apps/app-folders#change-where-an-installed-app-saves-files). An app that opens is not proof that all its data moved.
+
+> **Danger:** Keep a separate backup of your data, and do not erase the old pool until you have checked every app's folders.
+{.is-danger}
+
 ## Decide this up front: how your system settings come across
 
 There are two valid ways to get your users, shares and VM definitions onto the new machine, and the one you pick changes what you do in Steps 5 and 6.
