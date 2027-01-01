@@ -17,6 +17,8 @@ If you already run a reverse proxy, such as Nginx Proxy Manager, Caddy, Traefik,
 
 You set the address up once in the Command Deck and prove the domain is yours with a TXT record. After that, signing in at the address works like signing in at deck.hexos.com.
 
+Adding the TXT record doesn't give HexOS control of your domain or your reverse proxy. HexOS only reads the record. Your DNS, certificate and proxy remain yours. Keep the address in your reverse proxy, because your proxy is what serves it.
+
 ## Before you start
 
 - Your server is claimed to your HexOS account and connected to HexOS. Sign-in at your address passes through your server to HexOS, so it doesn't work while your server is offline or can't reach HexOS. Your server's local address still works then.
