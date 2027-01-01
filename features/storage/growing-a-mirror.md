@@ -99,7 +99,7 @@ These actions are available only while HexOS can take that way back. During a la
 
 ### If growing stops
 
-Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
+Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step. If the server may have restarted, the first click can show a message about that instead, and nothing starts.
 
 If **Put the mirror back** stops and says the surviving partition is too large for the original mirror drive, leave all three drives connected and contact HexOS support. Include the message and the name of the pool.
 
@@ -111,7 +111,7 @@ If **Copy out and rebuild** returns to the original mirror, the mirror holds any
 ![The pool's progress card asks you to check file sharing](/growing-a-mirror/check-sharing.png){.large .framed}
 </details>
 
-If the message says the server may have restarted, the original pool is in use. HexOS does not try again by itself. If you restarted the server yourself, or the power went out, click **Try again** when you are ready. If you do not know whether or why the server restarted, keep the drives connected and contact support before you click **Try again**. Another try could restart the server again.
+If the message says the server may have restarted, the original pool is in use. HexOS does not try again by itself. If you know why it restarted, such as a power outage or a restart you did yourself, click **Try again** when you are ready. If the message appeared after you clicked **Try again**, click it once more, but only if you know why the server restarted and are ready. If you do not know whether or why the server restarted, keep the drives connected and contact support before you click **Try again**. Another try could restart the server again.
 
 If the message says your data is kept on the holding pool, leave that pool and the conversion's drives in place. The original pool may be temporarily absent. Open the holding pool's info panel to find the stopped run, and contact support if you are unsure how to continue. Do not delete the holding copy or repurpose its drives to try to clear the error.
 
