@@ -44,6 +44,7 @@ Something not working? Find the area below that matches what you are seeing.
 - [**App stuck starting**](/troubleshooting/app-stuck-starting) - Update an app that keeps showing Deploying or Crashed
 - [**Apps still use your server's old address**](/troubleshooting/apps-old-server-address) - Update apps that can't be found after your server's address on your home network changed
 - [**Connect ARM to Radarr or Sonarr**](/troubleshooting/arm-folder-access) - Restore access to completed rips after changing an app's download folders
+- [**HexOS says an update will delete Syncthing files**](/features/apps/syncthing-folders) - Move a Syncthing folder that is saved only inside the app
 - [**Common questions about apps**](/troubleshooting/apps-common-questions) - Short answers about Reset App Curation, Immich backups, failed updates, shared folders and what to send to support
 
 ## Storage and drives
