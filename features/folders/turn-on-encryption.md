@@ -71,6 +71,8 @@ Datasets inside the folder that are not encrypted, such as an app's own data, ar
 
 ## When the folder can't be encrypted yet
 
+If **Turn on** is missing on the local Command Deck, check that you signed in with your HexOS account and that the server can reach HexOS Cloud. If Remote Management is already on, you can also open [deck.hexos.com](https://deck.hexos.com) and check the same folder on the same server. Switching to the hosted Command Deck won't remove a restriction on the folder.
+
 If something stops the conversion from starting, the folder's page shows the reason and has no **Turn on** button. The dialog lists the same reasons under **This folder can't be encrypted yet:**. Fix the reason, then open the folder's page again.
 
 > **Info:** If the folder is still part of a Bring over, HexOS can show a message explaining that encryption must wait. Click **Finish** on the Bring over, then reopen the folder. To start encryption, click **Turn on** and follow the steps above to confirm. Finish alone does not start encryption. The pool needs free space about the size of the folder, and any apps that use the folder must be stopped first.
