@@ -69,6 +69,10 @@ HexOS keeps the snapshot. It is your way back if something goes wrong later, so 
 ![Immich update notice](/immich-pg18-guide/legacy-update-notice.png){.medium .framed}
 </details>
 
+## Installing Immich over an old database
+
+When you install Immich again over its old folders, the database folder may still hold a Postgres 15 database. The new version of Immich can't open it, so HexOS stops the install and tells you. Nothing has changed at that point. Your albums, favorites and accounts are in that database, so keep the folder and don't choose **Start clean**, which deletes it. Contact [HexOS support](mailto:support@hexos.com) for help.
+
 ## Update Immich by hand
 
 HexOS can't move the database when the TrueNAS chart **Version** of Immich is already 1.14.0 or newer. Use these steps only in that case, when the update still fails with the error above. You need access to the Immich web UI.
