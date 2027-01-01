@@ -54,7 +54,7 @@ A server joins the network only while it has a backup connection. Within about f
 
 While a connection exists, HexOS checks every server on the network every five minutes. A server that drops off the network is brought back, and if it gets a new address, the sending server's SSH settings follow it. The receiving server's identity is pinned, so the sending server always checks it is talking to the right machine.
 
-> **Info:** HexOS adds a firewall rule for backup traffic when it detects the Tailscale rule that would block it. If another network uses the same addresses, see [Setup fails when Tailscale is installed](/features/backups/troubleshooting#setup-fails-when-tailscale-is-installed).
+> **Info:** HexOS adds a firewall rule for backup traffic when it detects the Tailscale rule that would block it. If setup still fails, see [Setup fails when Tailscale is installed](/features/backups/troubleshooting#setup-fails-when-tailscale-is-installed). If another VPN or your local network uses the same addresses, see [Another network uses the same addresses](/features/backups/troubleshooting#another-network-uses-the-same-addresses).
 {.is-info}
 
 ## Setting up a connection

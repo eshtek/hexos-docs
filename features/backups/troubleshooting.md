@@ -149,9 +149,15 @@ Common causes:
 
 ## Setup fails when Tailscale is installed
 
-HexOS handles a Tailscale firewall rule that can block backup traffic. Check that HexOS is up to date on both servers.
+HexOS handles a Tailscale firewall rule that can block backup traffic. Check that HexOS is up to date on both servers, then try again. If setup still fails, contact [HexOS support](https://discord.gg/fCW2htvYdz).
 
-If HexOS says another VPN uses the same address range, check both servers for a network that uses addresses reserved for backups. This can be a VPN or a local network. Ask the network administrator to resolve the overlap, then retry setup.
+## Another network uses the same addresses
+
+You see this when another VPN on one of the servers uses the same address range as the HexOS mesh network, so the servers can't reach each other. A local network can cause it too.
+
+The private network for backups takes its addresses from `100.64.0.0/10` (`100.64.0.0` to `100.127.255.255`) or `198.18.0.0/15` (`198.18.0.0` to `198.19.255.255`). On both servers, look for another network with addresses in one of those ranges, such as the NetBird app or a local network your router set up. Tailscale uses `100.64.0.0/10` as well, but HexOS works alongside it, so you can leave it in place.
+
+Remove that VPN or move that network to other addresses, then try the backup again. If you can't tell which network is in the way, contact [HexOS support](https://discord.gg/fCW2htvYdz) before you remove or change one.
 
 ## A folder cannot be added to a buddy's backup
 
