@@ -150,7 +150,7 @@ macOS keeps its own list of apps allowed to reach devices on your network, and y
 
 When your server's own address does not open, or the **Direct** badge never appears while you are at home, the path from this device to the server is the problem rather than the browser:
 
-- **A different network.** Local access only works from the same network as the server. On a guest network, a phone's mobile data or away from home, the deck works through HexOS Cloud.
+- **A different network.** Local access only works from the same network as the server. On a guest network, a phone's mobile data or away from home, the deck works through HexOS Cloud when **Remote Management** is on.
 - **A home network that uses public addresses.** Local access needs a private home network address. See [Your network needs private addresses](#your-network-needs-private-addresses) below.
 - **A VPN.** A VPN on this device can send your server's local address out through the tunnel. Pause the VPN, or allow local network access in its settings, and try again.
 - **Your router's DNS rebind protection.** Many routers refuse the kind of address HexOS uses for local access. The deck shows a **Network** message when it finds this; the steps are in [DNS rebind protection](/troubleshooting/dns-rebind-protection).
@@ -159,7 +159,7 @@ When your server's own address does not open, or the **Direct** badge never appe
 - **Secure DNS in Firefox.** When Firefox is set to always use secure DNS, it cannot find your server's address. See [Firefox shows a DNS error for your server's address](#firefox-shows-a-dns-error-for-your-servers-address) below.
 - **A firewall or an isolated Wi-Fi network.** Client isolation on a Wi-Fi network, or a firewall on this device, can block the connection to the server's ports. See [Network ports](/troubleshooting/network-ports) for what must be open.
 
-Everything in the Command Deck except uploads and downloads keeps working through HexOS Cloud in the meantime. Only the direct path to your server is affected.
+With **Remote Management** on, everything in the Command Deck except uploads and downloads keeps working through HexOS Cloud in the meantime. Only the direct path to your server is affected.
 
 ## Your network needs private addresses
 
@@ -179,14 +179,14 @@ Your server still works through HexOS Cloud at [deck.hexos.com](https://deck.hex
 
 To use local access, your router's home network has to use one of the first three ranges above: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
 
-> **Warning:** Changing the router's range can cut you off from your server. This happens when the server has a fixed address that you typed in yourself, because that address stops working as soon as the router changes. Before you change anything, make sure you have another way in, such as a monitor and keyboard connected to the server. If you don't have one, don't make this change yet. If someone else looks after your network, ask that person to do it.
+> **Warning:** If your server has a fixed address that you or someone else typed in, stop here and don't change the router. The server would keep its old address and you could lose access to it. Ask the person who looks after your network to plan the change for the router and the server together, and to test a way back in first.
 {.is-warning}
 
-1. If your server has a fixed address, plan its new one first. It has to be in the new range, and no other device may use it.
-2. Change the range in your router's settings.
-3. If your server has a fixed address, change it to the new one on the server itself, with the monitor and keyboard.
-4. Restart your server. If it gets its address from the router, it picks up a new one.
-5. Update the other devices that saved the old address. See [Your server's address changed](/troubleshooting/server-address-changed).
+If your server gets its address from your router automatically, which is how most home servers are set up:
+
+1. Change the range in your router's settings.
+2. Restart your server, so it picks up a new address from the router.
+3. Update the other devices that saved the old address. See [Your server's address changed](/troubleshooting/server-address-changed).
 
 ## Firefox shows a DNS error for your server's address
 
