@@ -24,6 +24,7 @@ Install and manage applications on your HexOS server with multiple options to fi
 - Browse [curated scripts](/features/apps/install-scripts/curated/) for easy installations
 - Learn about [install scripts](/features/apps/install-scripts) for custom setups
 - [Contribute](/features/apps/install-scripts/contributing) your own app curations
+- [**Connect apps to Local AI**](/features/apps/connect-apps-to-local-ai) - Let Home Assistant and Paperless-ngx use the AI model on your server.
 - Check which [graphics cards can run Local AI](/features/apps/local-ai-graphics-cards)
 - [**HexOS Compute**](/features/apps/hexos-compute) - Run Local AI on an Intel Arc B580 on TrueNAS 27.
 - [**App Folders**](/features/apps/app-folders) - Choose where an app saves files.
