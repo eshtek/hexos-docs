@@ -594,19 +594,23 @@ If the app fails with an error such as "308", it saved the address starting with
 
 ### Profilarr refuses the sign-in
 
-Profilarr's own sign-in page works at home and at its HexOS Anywhere address. You don't need to change anything in TrueNAS.
+If you installed Profilarr from the HexOS app list, its own sign-in page works at home and at its HexOS Anywhere address. You don't need to change anything in TrueNAS. This doesn't cover a Profilarr that you added as a custom app with your own Compose file. That one still accepts a sign-in at one address only.
 
-If you added a setting named `ORIGIN` to Profilarr in TrueNAS, Profilarr accepts a sign-in at that one address only. With your HexOS Anywhere address in `ORIGIN`, the sign-in at home stops working. HexOS never changes this setting, so remove it yourself:
+If you added a setting named `ORIGIN` to Profilarr in TrueNAS, Profilarr accepts a sign-in at that one address only. With your HexOS Anywhere address in `ORIGIN`, the sign-in at home stops working. HexOS never changes this setting.
+
+> **Warning:** If you use Profilarr through a web address of your own that isn't part of HexOS Anywhere, you might still need `ORIGIN` for that address. In that case, leave it in place and skip the steps below.
+{.is-warning}
+
+To remove it:
 
 1. Update HexOS first. An older version needs `ORIGIN` for the sign-in at the HexOS Anywhere address.
-2. In the Command Deck, open **Settings** > **TrueNAS** and click the **TrueNAS** button. Sign in with the username `truenas_admin` and your server password.
-3. In the TrueNAS menu on the left, click **Apps**.
-4. Click Profilarr in the list, then click **Edit**.
-5. Under **Profilarr Configuration**, find **Additional Environment Variables**. Remove the entry with the name `ORIGIN`. Leave any other entries as they are.
-6. Scroll to the bottom and click **Update**. Profilarr restarts. Its profiles, linked apps and account stay as they are.
-7. Wait five minutes, then sign in to Profilarr at its HexOS Anywhere address.
-
-If you use Profilarr through a web address of your own that isn't part of HexOS Anywhere, you might still need `ORIGIN` for that address. In that case, leave it in place.
+2. Use a computer on the same network as your server. TrueNAS opens on your local network and may not work remotely.
+3. In the Command Deck, open **Settings** > **TrueNAS** and click the **TrueNAS** button. Sign in with your server's TrueNAS administrator account. The username is usually `truenas_admin`.
+4. In the TrueNAS menu on the left, click **Apps**.
+5. Click Profilarr in the list, then click **Edit**.
+6. Under **Profilarr Configuration**, find **Additional Environment Variables**. Remove the entry with the name `ORIGIN`. Leave any other entries as they are.
+7. Scroll to the bottom and click **Update**. Profilarr restarts. Its profiles, linked apps and account stay as they are.
+8. Wait five minutes, then sign in to Profilarr at its HexOS Anywhere address.
 
 ### Use OpenCloud away from home
 
