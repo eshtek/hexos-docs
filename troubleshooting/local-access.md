@@ -151,6 +151,7 @@ macOS keeps its own list of apps allowed to reach devices on your network, and y
 When your server's own address does not open, or the **Direct** badge never appears while you are at home, the path from this device to the server is the problem rather than the browser:
 
 - **A different network.** Local access only works from the same network as the server. On a guest network, a phone's mobile data or away from home, the deck works through HexOS Cloud.
+- **A home network that uses public addresses.** Local access needs a private home network address. See [Your network needs private addresses](#your-network-needs-private-addresses) below.
 - **A VPN.** A VPN on this device can send your server's local address out through the tunnel. Pause the VPN, or allow local network access in its settings, and try again.
 - **Your router's DNS rebind protection.** Many routers refuse the kind of address HexOS uses for local access. The deck shows a **Network** message when it finds this; the steps are in [DNS rebind protection](/troubleshooting/dns-rebind-protection).
 - **A server that is still updating.** The deck talks to your server directly only when the server runs the current HexOS version. Right after a HexOS release, the badge returns once your server has updated itself.
@@ -159,6 +160,22 @@ When your server's own address does not open, or the **Direct** badge never appe
 - **A firewall or an isolated Wi-Fi network.** Client isolation on a Wi-Fi network, or a firewall on this device, can block the connection to the server's ports. See [Network ports](/troubleshooting/network-ports) for what must be open.
 
 Everything in the Command Deck except uploads and downloads keeps working through HexOS Cloud in the meantime. Only the direct path to your server is affected.
+
+## Your network needs private addresses
+
+HexOS only sets up local access when your server has a private IPv4 address. Most home routers give out private addresses, so you usually do not need to change anything. These ranges work:
+
+| Range | Example |
+| --- | --- |
+| `10.0.0.0` to `10.255.255.255` | `10.0.0.50` |
+| `172.16.0.0` to `172.31.255.255` | `172.16.0.50` |
+| `192.168.0.0` to `192.168.255.255` | `192.168.1.50` |
+| `100.64.0.0` to `100.127.255.255` | `100.64.0.50` |
+| `169.254.0.0` to `169.254.255.255` | `169.254.10.50` |
+
+Some networks use other addresses at home, often because someone chose them when the router was set up. HexOS does not create a local address or a certificate for a server on such a network. This keeps a HexOS address from ever pointing at a computer on the public internet.
+
+Your server still works through HexOS Cloud at [deck.hexos.com](https://deck.hexos.com). To use local access, change your router's home network to one of the ranges above, then restart your server so it gets a new address. If you typed a fixed address for the server yourself, change that address too. Other devices that saved the old address need the new one. See [Your server's address changed](/troubleshooting/server-address-changed).
 
 ## Firefox shows a DNS error for your server's address
 
