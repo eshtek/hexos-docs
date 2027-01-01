@@ -596,12 +596,12 @@ If the app fails with an error such as "308", it saved the address starting with
 
 If you installed Profilarr from the HexOS app list, its own sign-in page works at home and at its HexOS Anywhere address. You don't need to change anything in TrueNAS. This doesn't cover a Profilarr that you added as a custom app with your own Compose file. That one still accepts a sign-in at one address only.
 
-If you added a setting named `ORIGIN` to Profilarr in TrueNAS, Profilarr accepts a sign-in at that one address only. With your HexOS Anywhere address in `ORIGIN`, the sign-in at home stops working. HexOS never changes this setting.
+If you installed Profilarr from the HexOS app list and added a setting named `ORIGIN` to it in TrueNAS, Profilarr accepts a sign-in at that one address only. With your HexOS Anywhere address in `ORIGIN`, the sign-in at home stops working. HexOS never changes this setting.
 
 > **Warning:** If you use Profilarr through a web address of your own that isn't part of HexOS Anywhere, you might still need `ORIGIN` for that address. In that case, leave it in place and skip the steps below.
 {.is-warning}
 
-To remove it:
+Follow these steps only if you installed Profilarr from the HexOS app list. If you added it as a custom app, skip them. To remove `ORIGIN`:
 
 1. Update HexOS first. An older version needs `ORIGIN` for the sign-in at the HexOS Anywhere address.
 2. Use a computer on the same network as your server. TrueNAS opens on your local network and may not work remotely.
