@@ -81,7 +81,7 @@ This is different from HexOS Anywhere's own records, which must be **DNS only**.
 
 ### Wildcard DNS (Pangolin, Traefik and others)
 
-Many proxies send every name on a domain to themselves with a `*` record. That's fine. Add the TXT record as its own record at the exact host the card shows. DNS answers a name that has its own record before it uses the `*` record, so HexOS finds the TXT record and your proxy keeps handling everything else.
+Many proxies send every name on a domain to themselves with a `*` record. That's fine. In the card, enter the single address you actually open the Command Deck at, such as `https://nas.example.net`, not the wildcard. Add the TXT record as its own record at the exact host the card shows. DNS answers a name that has its own record before it uses the `*` record, so HexOS finds the TXT record and your proxy keeps handling everything else.
 
 Without its own record, the lookup for `_hexos-dashboard` falls through to the `*` record, finds no TXT record and the status stays **Pending**.
 
