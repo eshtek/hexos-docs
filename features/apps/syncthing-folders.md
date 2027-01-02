@@ -62,7 +62,7 @@ Copy the files yourself with the next section when one of these is true:
 
 ## Copy the files when this server has the only copy
 
-Skip this section only when another device has every file and you don't need the ignored files or older versions on this server. Other devices don't have those, even when they have every synced file. If you need them, do the copy steps.
+Skip this section only when none of the reasons in the list above is true. For example, do the copy steps when the folder's type is **Send Only**, even when another device has every file.
 
 These steps copy `/Camera` into the Documents folder. If Syncthing doesn't have Documents, use another HexOS folder that it has. If it has none, follow [When Syncthing has no HexOS folder](#when-syncthing-has-no-hexos-folder) instead.
 
@@ -95,12 +95,12 @@ The `diff` command only compares two paths inside the app. Don't remove the fold
 
 A link is a small file that leads to another file or folder. A copied link can still lead to the old folder inside the app. `diff` then shows `same`, but the copy stops working when the app restarts, because the restart deletes the files that the link leads to.
 
-Don't continue with this guide, and keep Syncthing running, until you have checked both of these:
+Stop here and keep Syncthing running. Don't copy, move or remove the folder yet. Ask for help in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 
-- Each file that a link leads to is on your server, and not only inside the app.
-- Your copies of those files open in HexOS or on another device. Don't check this in the app's shell, because the old files are still there.
+With their help, continue only after both of these are done:
 
-If you are not sure, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) first.
+- Every link in the copy was replaced by the real file, or changed so that it leads to a file on your server and no longer to the old folder.
+- You opened each of those files from its new place, in HexOS or on another device. Don't check this in the app's shell, because the old files are still there.
 
 ## Move the folder
 
@@ -162,12 +162,17 @@ HexOS shows a warning when it can't read Syncthing's folders. It doesn't mean th
 
 1. Check that Syncthing opens.
 2. Wait a minute, then try again.
-3. If the warning stays, leave the app as it is. Copy your files with [the copy steps](#copy-the-files-when-this-server-has-the-only-copy), and check the copy in HexOS.
+3. If the warning stays, keep the app running. First do the steps in [Before you start](#before-you-start): pause the folder, and stop changing its files on your other devices.
+4. Then copy your files with [the copy steps](#copy-the-files-when-this-server-has-the-only-copy), or with [the steps for no HexOS folder](#when-syncthing-has-no-hexos-folder), and check the copy in HexOS.
 
 > **Danger:** Don't stop, update or uninstall Syncthing in TrueNAS to get past the warning. The app can hold the only copy of your files, and each of those steps deletes it.
 {.is-danger}
 
-Sometimes HexOS can't finish a Stop and says that it left the app stopped with the files still in it. Don't update or uninstall the app then, and don't start it in TrueNAS. Click **Start** in HexOS, which keeps the files, then copy them.
+Sometimes HexOS can't finish a stop or an uninstall, and the failed task says that it left the app stopped. The app stays stopped until you start it, and its files are still in it.
+
+1. Don't update or uninstall the app, and don't start or stop it in TrueNAS. Each of those can delete the files.
+2. Click **Start** on the app's page in HexOS. This brings the same app back with its files.
+3. Do the steps in [Before you start](#before-you-start), then copy the files with [the copy steps](#copy-the-files-when-this-server-has-the-only-copy).
 
 > **Help:** When you have checked the copy, or when you can't make one, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
