@@ -99,8 +99,8 @@ Stop here and keep Syncthing running. Don't copy, move or remove the folder yet.
 
 With their help, continue only after both of these are done:
 
-- Every link in the copy was replaced by the real file, or changed so that it leads to a file on your server and no longer to the old folder.
-- You opened each of those files from its new place, in HexOS or on another device. Don't check this in the app's shell, because the old files are still there.
+- Every file or folder that a link leads to has its own separate copy in a HexOS folder. That folder isn't inside Syncthing or another app's data, and Syncthing doesn't sync it. A link that leads to the right place isn't enough, because Syncthing can still change or delete the file there.
+- You opened each of those separate copies in HexOS. Don't check this in the app's shell, because the old files are still there.
 
 ## Move the folder
 
@@ -168,11 +168,13 @@ HexOS shows a warning when it can't read Syncthing's folders. It doesn't mean th
 > **Danger:** Don't stop, update or uninstall Syncthing in TrueNAS to get past the warning. The app can hold the only copy of your files, and each of those steps deletes it.
 {.is-danger}
 
-Sometimes HexOS can't finish a stop or an uninstall, and the failed task says that it left the app stopped. The app stays stopped until you start it, and its files are still in it.
+### When HexOS left the app stopped
+
+Sometimes HexOS can't finish a stop or an uninstall, and the failed task says that it left the app stopped. Its files are still in it.
 
 1. Don't update or uninstall the app, and don't start or stop it in TrueNAS. Each of those can delete the files.
-2. Click **Start** on the app's page in HexOS. This brings the same app back with its files.
-3. Do the steps in [Before you start](#before-you-start), then copy the files with [the copy steps](#copy-the-files-when-this-server-has-the-only-copy).
+2. If the app can hold the only copy of a file, keep it stopped. When Syncthing starts, it can first delete files that were deleted on another device. Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) for help to make a separate copy while the app is stopped.
+3. Click **Start** on the app's page in HexOS only after you checked that separate copy, or when none of the reasons in the list under [Before you start](#before-you-start) is true. HexOS can refuse to start the app, for example when one of its folders was replaced. Then leave it stopped and ask for help.
 
 > **Help:** When you have checked the copy, or when you can't make one, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
