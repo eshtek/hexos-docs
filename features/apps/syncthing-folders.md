@@ -62,28 +62,45 @@ Copy the files yourself with the next section when one of these is true:
 
 ## Copy the files when this server has the only copy
 
-Skip this section when another device has every file.
+Skip this section only when another device has every file and you don't need the ignored files or older versions on this server. Other devices don't have those, even when they have every synced file. If you need them, do the copy steps.
 
 These steps copy `/Camera` into the Documents folder. If Syncthing doesn't have Documents, use another HexOS folder that it has. If it has none, follow [When Syncthing has no HexOS folder](#when-syncthing-has-no-hexos-folder) instead.
 
 1. Open TrueNAS in your browser and sign in.
 2. Click **Apps**, then click **syncthing**.
 3. Under **Workloads** > **Containers**, click the **Shell** icon beside the running **syncthing** container.
-4. Make a new folder and copy the files into it:
+4. Look for links in the folder:
+
+   `find /Camera -type l`
+
+   Continue only when it shows nothing. If it shows a path or an error, stop here and read [When the folder has links](#when-the-folder-has-links).
+
+5. Make a new folder and copy the files into it:
 
    `mkdir /sync/Documents/Camera && cp -a /Camera/. /sync/Documents/Camera/`
 
    If the command says that the folder exists, nothing was copied. Use a name that isn't used yet, so that no file is overwritten.
 
-5. Compare the two folders:
+6. Compare the two folders:
 
    `diff -r /Camera /sync/Documents/Camera && echo same`
 
    Continue only when it shows `same`. It lists the files that are different or missing when the copy is not complete.
 
-6. Check that the copy is really on your server. In HexOS, click **Folders**, click **Documents**, then click **Browse**. Open the new **Camera** folder and open a few files.
+7. Check that the copy is really on your server. In HexOS, click **Folders**, click **Documents**, then click **Browse**. Open the new **Camera** folder and open a few files.
 
 The `diff` command only compares two paths inside the app. Don't remove the folder from Syncthing until you see the copy in HexOS.
+
+### When the folder has links
+
+A link is a small file that leads to another file or folder. A copied link can still lead to the old folder inside the app. `diff` then shows `same`, but the copy stops working when the app restarts, because the restart deletes the files that the link leads to.
+
+Don't continue with this guide, and keep Syncthing running, until you have checked both of these:
+
+- Each file that a link leads to is on your server, and not only inside the app.
+- Your copies of those files open in HexOS or on another device. Don't check this in the app's shell, because the old files are still there.
+
+If you are not sure, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) first.
 
 ## Move the folder
 
@@ -107,26 +124,32 @@ You can now update the app. HexOS no longer shows the warning for that folder.
 
 The app's own settings storage, `/var/syncthing`, is on your server. Use it to hold the files until Syncthing has a HexOS folder. You make two copies.
 
-1. Open the shell as described above and make the first copy:
+1. Open the shell as described above and look for links in the folder:
+
+   `find /Camera -type l`
+
+   Continue only when it shows nothing. If it shows a path or an error, stop here and read [When the folder has links](#when-the-folder-has-links). Step 5 restarts the app, and a link can stop working then.
+
+2. Make the first copy:
 
    `mkdir /var/syncthing/Camera && cp -a /Camera/. /var/syncthing/Camera/`
 
-2. Compare it, and continue only when it shows `same`:
+3. Compare it, and continue only when it shows `same`:
 
    `diff -r /Camera /var/syncthing/Camera && echo same`
 
-3. In Syncthing, write down the folder's settings and remove the folder, as in steps 1 to 3 of [Move the folder](#move-the-folder). HexOS can't change the app's settings before you do this.
-4. Give Syncthing a HexOS folder in its settings. The app restarts, and the files in `/Camera` are deleted. Your copy in `/var/syncthing` stays.
-5. Open the shell again and make the second copy, from the settings storage to the new HexOS folder. This example uses Documents:
+4. In Syncthing, write down the folder's settings and remove the folder, as in steps 1 to 3 of [Move the folder](#move-the-folder). HexOS can't change the app's settings before you do this.
+5. Give Syncthing a HexOS folder in its settings. The app restarts, and the files in `/Camera` are deleted. Your copy in `/var/syncthing` stays.
+6. Open the shell again and make the second copy, from the settings storage to the new HexOS folder. This example uses Documents:
 
    `mkdir /sync/Documents/Camera && cp -a /var/syncthing/Camera/. /sync/Documents/Camera/`
 
-6. Compare it, and continue only when it shows `same`:
+7. Compare it, and continue only when it shows `same`:
 
    `diff -r /var/syncthing/Camera /sync/Documents/Camera && echo same`
 
-7. In HexOS, open the new folder with **Browse** and open a few files.
-8. Add the folder to Syncthing again, as in steps 4 to 10 of [Move the folder](#move-the-folder). Share it only after you checked the second copy.
+8. In HexOS, open the new folder with **Browse** and open a few files.
+9. Add the folder to Syncthing again, as in steps 4 to 10 of [Move the folder](#move-the-folder). Share it only after you checked the second copy.
 
 Keep the copy in `/var/syncthing` until the folder is **Up to Date** on every device.
 
@@ -139,6 +162,12 @@ HexOS shows a warning when it can't read Syncthing's folders. It doesn't mean th
 
 1. Check that Syncthing opens.
 2. Wait a minute, then try again.
+3. If the warning stays, leave the app as it is. Copy your files with [the copy steps](#copy-the-files-when-this-server-has-the-only-copy), and check the copy in HexOS.
 
-> **Help:** If the warning stays, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) before you stop the app in TrueNAS or uninstall it.
+> **Danger:** Don't stop, update or uninstall Syncthing in TrueNAS to get past the warning. The app can hold the only copy of your files, and each of those steps deletes it.
+{.is-danger}
+
+Sometimes HexOS can't finish a Stop and says that it left the app stopped with the files still in it. Don't update or uninstall the app then, and don't start it in TrueNAS. Click **Start** in HexOS, which keeps the files, then copy them.
+
+> **Help:** When you have checked the copy, or when you can't make one, ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}
