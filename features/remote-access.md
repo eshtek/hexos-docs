@@ -585,6 +585,8 @@ You can leave **Require sign-in** on. The first time someone signs in with a Nex
 
 You approve each sign-in once. The app then works from any network. If you click **Ban**, or wait longer than 20 minutes, the app can't finish that sign-in, and the person has to start again in the app.
 
+If the app is still waiting a few minutes after you approved it, start the sign-in again in the app and approve the new device. HexOS forgets a sign-in that is still waiting when HexOS or the server restarts, and approving the old device then doesn't let the app in. If the new sign-in doesn't finish either, check that HexOS is up to date on the server. Older versions can't finish these sign-ins with **Require sign-in** on.
+
 We tested this with the Nextcloud app for computers. If a Nextcloud phone app still can't finish signing in, turn off **Require sign-in** for Nextcloud. Nextcloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
 
 <details>
