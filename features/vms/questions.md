@@ -102,7 +102,7 @@ For more detail, see [Choose the right address](/features/vms/network-shares#cho
 
 Not as one item. A USB hub can't go to a VM by itself: the devices plugged into the hub would not work in the VM. If HexOS lists your hub under **USB devices (optional)**, the hub has a **USB hub** tag and you can't check it. The tag needs a server version that recognizes hubs, so an older server can still let you check the hub. If you see no tag, leave the hub unchecked. If the hub is plugged into a graphics card that you give to the VM, you see **On card** instead of **USB hub**. There are two other ways.
 
-**Hand over each device by itself.** This is the simpler and safer way. While you set up a VM, the **Hardware** step lists your USB devices under **USB devices (optional)**. Check each device you want the VM to have, including each device that is plugged into the hub. You can pick up to 4 USB devices this way.
+**Hand over each device by itself.** This is the simpler and safer way. While you set up a VM, the **Hardware** step lists your USB devices under **USB devices (optional)**. Check each device you want the VM to have, including each device that is plugged into the hub. Leave a device marked **On card** unchecked, because it already goes to the VM with the graphics card. You can pick up to 4 USB devices this way.
 
 <details>
 <summary> USB devices on the Hardware step </summary>
