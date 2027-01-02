@@ -395,6 +395,18 @@ Choose how to use the drives that are free:
 ![new-storage-pools.png](/complete-setup/new-storage-pools.png){.medium .framed}
 </details>
 
+### While HexOS checks the storage
+
+HexOS reads the pools already on your server before you can go on. While it does, the screen says **We're still checking the storage already on this server.** and **Continue** is gray. This can take a couple of minutes on some servers. You can already choose an option. **Continue** becomes available by itself when the check is done. You do not need to refresh the page. If the check fails, follow the steps in the next section.
+
+The same message can show on **Recommended layout**, **Build your storage** and **Almost done!**, where the button is **Finish setup**.
+
+<details>
+<summary> We're still checking the storage already on this server </summary>
+
+![checking-storage.png](/complete-setup/checking-storage.png){.medium .framed}
+</details>
+
 ### If the pools cannot be read
 
 If HexOS cannot read the pools on your server, the screen says **We could not read the pools on this server.** Click **Try again**. **Continue** waits until the pools are read, because setup must know which pools you keep. The same message can show on **Import existing pools**, **Recommended layout**, **Build your storage** and **Almost done!**.
