@@ -53,6 +53,24 @@ Authentication problems with the HexOS management portal:
    - Try a different browser or incognito/private mode
    - Disable browser extensions that might interfere
 
+## Change your account email
+
+You sign in with your account email, so you cannot change it in your account settings. HexOS support changes it for you.
+
+Write to [support@hexos.com](mailto:support@hexos.com). Include the email on your account now and the new email you want to use. Keep signing in with your current email until support tells you that the change is done.
+
+You can change your name yourself:
+
+1. Sign in to [My Account](https://hexos.com/account) with your HexOS account. Under your email address, click **Manage account**.
+2. Click **Personal**.
+3. Enter your first and last name. Click **Save Changes**.
+
+<details>
+<summary>Email and name in the Personal panel</summary>
+
+![Email and name in the Personal panel](/troubleshooting/sign-in/personal-email.png){.medium .framed}
+</details>
+
 ## Server authentication problems
 
 When you can't authenticate to your local server:
