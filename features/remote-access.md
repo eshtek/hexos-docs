@@ -576,7 +576,9 @@ If it still says **Connecting** the next day, [ask us on Discord](https://discor
 
 ### A Nextcloud phone app can't connect away from home
 
-You can leave **Require sign-in** on. The first time someone signs in with a Nextcloud app, the app waits until you approve it:
+You can leave **Require sign-in** on. Check that HexOS is up to date on the server first. With an older version, the app shows **Access forbidden by server** right after you click **Grant access**, and approving the device doesn't help.
+
+The first time someone signs in with a Nextcloud app, the app waits until you approve it:
 
 1. In the Nextcloud app, enter Nextcloud's HexOS Anywhere address. Copy it with the copy button next to the address in Nextcloud's **Anywhere** tab.
 2. The app opens your browser. Sign in to HexOS Anywhere if it asks, then sign in to Nextcloud and click **Grant access**. The browser says the account is connected, but the app keeps waiting. Leave the app open.
@@ -585,7 +587,7 @@ You can leave **Require sign-in** on. The first time someone signs in with a Nex
 
 You approve each sign-in once. The app then works from any network. If you click **Ban**, or wait longer than 20 minutes, the app can't finish that sign-in, and the person has to start again in the app.
 
-If the app is still waiting a few minutes after you approved it, start the sign-in again in the app and approve the new device. HexOS forgets a sign-in that is still waiting when HexOS or the server restarts, and approving the old device then doesn't let the app in. If the new sign-in doesn't finish either, check that HexOS is up to date on the server. Older versions can't finish these sign-ins with **Require sign-in** on.
+If the app is still waiting a few minutes after you approved it, start the sign-in again in the app and approve the new device. HexOS forgets a sign-in that is still waiting when HexOS or the server restarts, and approving the old device then doesn't let the app in.
 
 We tested this with the Nextcloud app for computers. If a Nextcloud phone app still can't finish signing in, turn off **Require sign-in** for Nextcloud. Nextcloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
 
