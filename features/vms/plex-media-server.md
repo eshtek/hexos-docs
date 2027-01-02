@@ -105,7 +105,6 @@ If HexOS cannot connect the folders for another reason, it says **Folders couldn
 ## Known issues
 
 - **The Plex Media Server page does not say which folders it can read.** Its **Locations** and **Permissions** tabs do not list the six media folders. Only the **Review** step does. Meanwhile, read the **Review** step before you click **Create VM**.
-- **Run setup can do nothing.** If **Sign in to Plex** was off when you installed the VM, **Run setup** says **There is nothing to set up for this VM.**, and you cannot turn the sign-in on later. Meanwhile, claim the server from Plex's own setup page, or uninstall the VM and set it up again with **Sign in to Plex** on.
-- **Retry on the media scan row always fails.** Meanwhile, do not click **Retry** on a failed **Scan libraries after a media folder reconnects** row. Start a library scan inside Plex instead.
+- **You cannot turn on the Plex sign-in later.** If **Sign in to Plex** was off when you installed the VM, HexOS does not show **Run setup** for it. Meanwhile, claim the server from Plex's own setup page, or uninstall the VM and set it up again with **Sign in to Plex** on.
 
 For the full list, see [Known issues](/features/vms#known-issues).

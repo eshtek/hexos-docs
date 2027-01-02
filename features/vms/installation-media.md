@@ -48,7 +48,7 @@ To look in your other folders, click **All folders** at the top. **Install Media
 
 **Copy it there yourself.** Use the [file browser](/features/file-browser) to upload or move the ISO into your Install Media folder. It then appears in every **Choose an ISO** list.
 
-> **Warning:** Put ISO files directly in the Install Media folder, not in a folder inside it. HexOS does not list ISOs in a folder inside Install Media, or files whose names start with a dot, and refuses one you pick there with **Choose an ISO file from Install Media.**
+> **Warning:** Put ISO files directly in the Install Media folder, not in a folder inside it. HexOS does not list ISOs in a folder inside Install Media, or files whose names start with a dot. You can still pick an ISO in a folder inside Install Media when you create a VM. **Attach ISO**, for a VM you already have, refuses it with **Choose an ISO file from Install Media.**
 {.is-warning}
 
 > **Info:** If you pick a file from somewhere else, HexOS says **VMs can only boot ISOs stored in Install Media. Upload or copy the file there, then pick it.**

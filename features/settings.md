@@ -87,7 +87,7 @@ HexOS does not have a setting for the low battery shutdown point yet. Depending 
 > **Warning:** A UPS that shows readings in HexOS does not mean automatic shutdown works. Turn on **Shut down server when battery runs low**. It may be off by default.
 {.is-warning}
 
-If a UPS was already set up in TrueNAS, HexOS can show its readings while TrueNAS keeps managing shutdown protection. Leave the TrueNAS setup as it is. You do not need to click **Start USB monitoring** for that UPS. HexOS cannot yet take over management of an existing TrueNAS UPS setup.
+If a UPS was already set up in TrueNAS, HexOS can show its readings while TrueNAS keeps managing shutdown protection. Leave the TrueNAS setup as it is. You do not need to click **Start USB monitoring** for that UPS. To turn its automatic shutdown off and on from HexOS, click **Power**, then click **Manage existing UPS in HexOS**. This keeps the UPS driver and the shutdown settings from TrueNAS. To stop managing it in HexOS, click **Manage only in TrueNAS**. If automatic shutdown is off at that moment, it stays off.
 
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 
