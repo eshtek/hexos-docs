@@ -124,7 +124,7 @@ It can't read encrypted drives, such as BitLocker, LUKS or encrypted APFS, or a 
 
 If you close or reload the page before the copy starts, set up Bring over again and pick the same drive. The new setup replaces the old one, and the old one can no longer start a copy. Nothing on the drive changes.
 
-If a copy from the drive has already started, HexOS says "Files are being copied from this drive. Finish or cancel that first." You can find that copy in **Settings** > **Bring over**. Finish or cancel it, then pick the drive again.
+If a copy from the drive has already started, HexOS shows **Files are being copied from this drive. Finish or cancel that first.** You can find that copy in **Settings** > **Bring over**. Finish or cancel it, then pick the drive again.
 
 ### Cloud accounts
 
