@@ -241,6 +241,13 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 | This domain is already connected to HexOS somewhere else | Remove it where it's connected, then select **Re-check**. |
 | We couldn't check the record right now. Try again in a few minutes. | Wait a few minutes, then click **Re-check** again. |
 | Your record is right. The relay is still confirming it; HexOS checks again every few minutes, or check now. | Your record is fine. Wait a few minutes. The badge changes to **Verified** on its own, or click **Re-check**. |
+| The relay can't find your record yet | HexOS found your record, but the relay can't see it yet. Wait up to an hour. If the message stays, check that you saved the record at the DNS provider your domain uses now. |
+| The relay sees the record pointing somewhere else | If you changed the record in the last hour, wait: the old value may still be in use. Otherwise, copy the value again with the copy button. |
+| The relay found your record but couldn't follow it to HexOS | Don't change your record. HexOS checks again every few minutes. If the message stays for a day, contact HexOS support. |
+| The relay couldn't look up your domain | Wait a few minutes. If the message stays, ask your DNS provider to check your domain for DNS or DNSSEC errors. |
+| The relay stopped waiting for this domain to be confirmed | Click **Re-check** to start again. |
+| The relay's entry for this domain is incomplete | Remove the domain in HexOS and add it again. Then update your DNS record with the new value. |
+| The relay didn't accept this domain, and HexOS couldn't tell why | Wait a few minutes. If the message stays, contact HexOS support. |
 | My DNS provider won't accept `*` as the host | See [If your DNS provider does not accept the asterisk](#if-your-dns-provider-does-not-accept-the-asterisk). |
 
 ### My domain is verified, but my browser shows a certificate error
