@@ -46,6 +46,8 @@ Virtualization itself (**Intel VT-x** or **AMD-V**, sometimes called **SVM**) mu
 
 Devices on a motherboard are arranged in groups, and a VM has to take a whole group at once. If the slot your graphics card is in shares its group with something the server needs, such as a storage controller or its network card, HexOS refuses to hand it over. Moving the card to a different slot often fixes this.
 
+The group can also hold the PCIe bridge that connects the slot to the rest of the motherboard. That bridge always stays with the server, and the VM does not need it.
+
 ### A USB controller for the keyboard and mouse
 
 Once a VM is using a real graphics card, its picture appears on the monitor plugged into that card. The VM then needs a real keyboard and mouse of its own, which means handing it a USB controller: every port on that controller then belongs to the VM.
@@ -115,6 +117,17 @@ Some systems in the catalog cannot use a graphics card. If you pick one for such
 
 ![vms-vm-details-resources](/vms-vm-details-resources.png){.medium .framed}
 </details>
+
+## A catalog VM with a graphics card does not start
+
+On some motherboards, earlier versions of HexOS handed the slot's PCIe bridge to the VM together with the graphics card. TrueNAS creates such a VM but cannot start it. To fix a VM that has never started:
+
+1. Open the VM in the Command Deck and click the **Resources** tab.
+2. Under **Attached hardware**, look for a device that has only an address for a name, such as `0000:00:01.0`. Note the address. Graphics cards, sound devices and USB controllers show a real name. Leave those alone.
+3. In TrueNAS, open the VM's list of devices. Delete the PCI device with that address. Deleting it from the VM does not change your server's hardware or the VM's disk.
+4. Start the VM again in the Command Deck.
+
+If no device has only an address for a name, or the VM still does not start, ask for help before you delete anything else.
 
 ## Not sure what your server has?
 
