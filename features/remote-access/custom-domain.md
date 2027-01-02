@@ -237,7 +237,7 @@ If you run a reverse proxy, you can instead serve the Command Deck from it at an
 | The Command Deck says | What to do |
 |---|---|
 | We couldn't find the record yet | Check that the host is only `*`, then give it time: some providers take an hour or more. |
-| The record points somewhere else | Copy the value again with the copy button, and check that the record isn't proxied. |
+| The record points somewhere else | Copy the value again with the copy button, and check that the record isn't proxied. If your DNS provider shows your own domain at the end of the value, add a dot (`.`) after the value you copied. If the value already matches and you just added or changed the record, wait: some providers take 24 to 48 hours. If it still doesn't pass, add the dot then. Squarespace can't save a value that ends with a dot, so leave it as it is there. If a matching value at Squarespace still doesn't pass after 48 hours, send HexOS support a private message. Move your domain's DNS to another provider only if Squarespace refuses the `*` record. See [Squarespace Domains](#squarespace-domains-including-former-google-domains). |
 | This domain is already connected to HexOS somewhere else | Remove it where it's connected, then select **Re-check**. |
 | We couldn't check the record right now. Try again in a few minutes. | Wait a few minutes, then click **Re-check** again. |
 | Your record is right. The relay is still confirming it; HexOS checks again every few minutes, or check now. | Your record is fine. Wait a few minutes. The badge changes to **Verified** on its own, or click **Re-check**. |

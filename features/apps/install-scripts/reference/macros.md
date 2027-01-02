@@ -103,6 +103,8 @@ Accesses user responses from installation questions. The value is replaced with 
 "$IF($QUESTION(port) != \"\", $QUESTION(port), \"8080\")"  // Default value
 ```
 
+`$QUESTION(key)` must be the whole value, except inside an `$IF`. A custom install refuses a script that puts it inside a longer value, such as `"-a=admin:$QUESTION(password)"`. Ask for the whole value in the question instead.
+
 ## `$GPU_CONFIG()`
 Automatically detects and configures GPU resources for applications. The macro queries the system's available GPUs and generates the appropriate TrueNAS GPU configuration object.
 

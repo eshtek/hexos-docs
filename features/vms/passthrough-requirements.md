@@ -94,6 +94,8 @@ The **Peripherals** step appears when you set up other VMs too, not only for pas
 
 If no graphics card in your server can be handed over, **Locally (Passthrough)** is grayed out and says **No graphics card on this server can be passed through, so local access is unavailable.** Choose **Remotely** instead.
 
+If the message says **IOMMU isn't available on this server, so a VM can't use its graphics card.**, check your BIOS settings first. See [IOMMU turned on in your server's BIOS](#iommu-turned-on-in-your-servers-bios). Some hardware does not have IOMMU. On such a server, choose **Remotely**.
+
 Some systems in the catalog cannot use a graphics card. If you pick one for such a system, HexOS says so on **Device passthrough**. Go back and clear the **Graphics** choice, or click **Install** instead of **Custom install**.
 
 ## What to expect
