@@ -75,6 +75,34 @@ That address works only from a device that can reach your home network. If the p
 
 If **Connect** is gray, see [Why can I see the preview but not connect to my VM?](#why-can-i-see-the-preview-but-not-connect-to-my-vm) above.
 
+### Why won't Home Assistant open after I restore a backup?
+
+A backup can move Home Assistant to a different port. The port is the number after the colon in the web address. **Connect** may still open the old address.
+
+Open Home Assistant directly as soon as the restore finishes. If Home Assistant asks you to confirm the new network settings, you have five minutes before it switches back to the previous port.
+
+1. Go to **VMs** > **Installed VMs** in HexOS. Click your Home Assistant VM. Find **IP Address** in the VM details, as shown in the picture above.
+2. In a new browser tab, type `http://` followed by the VM's IP address. Add `:30103` for the TrueNAS app or `:8123` for the HexOS app. If your old app used a different port, use that number instead. For example, for port 8200, open `http://192.168.1.62:8200` with your VM's IP address. For port 80, leave off the colon and number.
+3. Sign in to Home Assistant as an administrator. Confirm the new network settings if asked. If the five minutes have passed and the page does not open, try the VM's previous address. On a new VM, that is usually `http://` followed by the IP address alone.
+
+<details>
+<summary> Sign in to Home Assistant after the restore </summary>
+
+![Home Assistant sign-in page](/vm-questions/home-assistant-sign-in.png){.medium .framed}
+</details>
+
+**Connect** checks only ports 80, 8123 and 30103. If you use a different port, bookmark the working address and use it instead of **Connect**.
+
+For one of the three supported ports, keep the VM's page open in the Command Deck for about ten minutes. Click **Connect**. It should open Home Assistant.
+
+If the working address uses a supported port but **Connect** still opens the old one, wait until the restore is complete and save any open work in the VM. Click **Power** > **Reboot** in HexOS and confirm. This interrupts Home Assistant. Keep the VM's page open for another ten minutes after it starts, then try **Connect** again.
+
+<details>
+<summary> Reboot in a running VM's Power menu </summary>
+
+![Power menu with Reboot](/vms-power-menu.png){.medium .framed}
+</details>
+
 ## Networking
 
 ### Why can my VM reach the internet but not my server's shared folders?
