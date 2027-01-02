@@ -97,10 +97,13 @@ A link is a small file that leads to another file or folder. A copied link can s
 
 Stop here and keep Syncthing running. Don't copy, move or remove the folder yet. Ask for help in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 
-With their help, continue only after both of these are done:
+With their help, continue only after all of these are done:
 
-- Every file or folder that a link leads to has its own separate copy in a HexOS folder. That folder isn't inside Syncthing or another app's data, and Syncthing doesn't sync it. A link that leads to the right place isn't enough, because Syncthing can still change or delete the file there.
-- You opened each of those separate copies in HexOS. Don't check this in the app's shell, because the old files are still there.
+- You have a complete, separate copy of the whole original folder in a HexOS folder. It includes ordinary files, hidden files, files that Syncthing ignores and the older versions in `.stversions`. Copying only what the links lead to isn't enough.
+- Every file or folder that a link leads to also has its own separate copy in a HexOS folder. None of these copies is inside Syncthing, another app's data or a folder that Syncthing syncs. A link that leads to the right place isn't enough, because Syncthing can still change or delete the file there.
+- You checked that no file is missing from these copies, and you opened the copies in HexOS. Don't open them in the app's shell, because the old files are still there.
+
+If you can't check all of this, don't move the folder. Stop here and ask for help.
 
 ## Move the folder
 
