@@ -48,7 +48,9 @@ Keep Syncthing running until you finish this guide. A stop or restart deletes th
 2. Wait until the folder shows **Up to Date**.
 3. Click **Pause** on the folder, so nothing changes while you work. Don't add or change files in this folder on your other devices.
 
-Then find out whether another device has a full copy. Looking at the newest files is not enough.
+After you pause the folder, check whether Syncthing has a HexOS folder. If it has none, go to [When Syncthing has no HexOS folder](#when-syncthing-has-no-hexos-folder), even if another device has every file.
+
+Find out whether another device has a full copy. Looking at the newest files is not enough.
 
 1. On the other device, check that the folder has the same number of files and the same total size.
 2. Open a few old and new files there.
@@ -133,7 +135,7 @@ You can now update the app. HexOS no longer shows the warning for that folder.
 
 The app's own settings storage, `/var/syncthing`, is on your server. Use it to hold the files until Syncthing has a HexOS folder. You make two copies.
 
-1. Open the shell as described above and look for links in the folder:
+1. Sign in to TrueNAS and click **Apps**, then **syncthing**. Under **Workloads** > **Containers**, click the **Shell** icon beside the running **syncthing** container. Look for links in the folder:
 
    `find /Camera -type l`
 
