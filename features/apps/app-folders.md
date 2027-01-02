@@ -227,6 +227,59 @@ HexOS can update some apps in place. If an update could lose private files when 
 
 If the preparation option is unavailable, keep the current installation. Check the app’s guide for a supported way to export your settings and files. If the app supports importing them into a separate installation, open your files and check your settings there before removing the original.
 
+## Let an app open another folder
+
+An app can open a folder beside its own. For example, Immich can show the photos in someone's private folder without moving them. The app keeps saving its own files where it does now.
+
+1. Open **Apps**, click the app, then click **Customize**.
+2. Under **Folders**, click **View folders**, then **Add another folder**.
+3. Choose a folder that already exists and click **Use folder**.
+4. Write down the path that HexOS shows, such as `/extra/Anna`. The app sees the folder there.
+5. Choose what the app can do before you connect the folder. It can only read the files unless you turn on **Let the app change files**, which also lets it add and delete files. Syncthing needs this turned on.
+6. Click **Connect folder**. The app restarts, as it does after a settings change. Anything it saved outside its folders is cleared.
+
+<details>
+<summary>See where to add a folder</summary>
+
+![Add another folder appears below the folders that the app already uses.](/app-folders/extra-add.png){.medium .framed}
+
+</details>
+
+<details>
+<summary>See the folder before you connect it</summary>
+
+![The app will see the Anna folder at /extra/Anna. Let the app change files is off.](/app-folders/extra-review.png){.medium .framed}
+
+</details>
+
+Then tell the app about the folder, using the path from step 4.
+
+- **Immich:** Sign in as an administrator and open **Administration** > **External Libraries**. Create a library, choose its owner and add the path. Make one library for each person. Immich shows a library's photos only to its owner, unless they share them.
+- **Syncthing:** Add a folder and enter the path as its folder path. Syncthing keeps a small marker in each folder it syncs, so **Let the app change files** must already be on when you click **Connect folder** in step 6.
+
+Connecting a folder doesn't change its files, its network sharing or its permissions. A private folder stays private on your network.
+
+> **Warning:** People who can sign in to the app may see these files inside the app. Check who has an account there before you connect a private folder.
+{.is-warning}
+
+To take the folder away, first remove it in the app's own settings, such as the library in Immich or the folder in Syncthing. Otherwise the app keeps looking for it. Then open **View folders** again and click **Disconnect** beside it. Check the folder, then click **Disconnect** to confirm. The app restarts without the folder, and every file stays on your server.
+
+<details>
+<summary>See a connected folder</summary>
+
+![The Anna folder shows its path in the app and a Disconnect button.](/app-folders/extra-connected.png){.medium .framed}
+
+</details>
+
+Extra folders stay connected when the app updates or when you change its settings.
+
+### If you can't add a folder
+
+- **You don't see Add another folder.** The app has no setting for extra folders, so HexOS can't add one. Custom apps never show the button.
+- **The app can't open the folder.** The folder's permissions don't let the app in. HexOS names the user that the app runs as and leaves the permissions alone. Give that user access, or choose another folder.
+- **The app already uses the folder.** The app has that folder, one inside it or one above it. Choose a folder outside the ones it uses. Otherwise the app could add its own files a second time.
+- **The app's stop signal could not be verified.** You chose or moved one of this app's folders with HexOS, and the app can't confirm a safe stop. Immich is one of those apps. Nothing was changed, and the app keeps running.
+
 ## Return to an earlier folder
 
 Choose **Change** and select the earlier folder. HexOS checks the files that already exist there and copies any new ones. If HexOS cannot confirm this is the same folder after a restart, or if the files no longer match, choose a new, empty folder to keep both versions.
