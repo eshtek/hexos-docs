@@ -155,7 +155,7 @@ You cannot move a backup while a backup or restore of it is running, or while it
 
 Change server stays greyed out while the backup is paused. Resume it first. A paused backup cannot be moved.
 
-The destination server must be online. It cannot be the server the backup comes from, and it cannot already store a backup from that same source. A server can hold only one backup from a given source. If every other server already stores one, the dialog has no server to offer. It may then say "You don't have another online server", which does not explain the real reason. We plan to change that message.
+The destination server must be online. It cannot be the server the backup comes from, and it cannot already store a backup from that same source. A server can hold only one backup from a given source. The dialog shows the reason next to each server you cannot choose. If none of your other servers can be chosen, it says "None of your other servers can take this backup right now:" and lists them with the reasons.
 
 The backup moves with every restore point. It is copied and checked on the new server before it is removed from this one. Your buddy's backups keep running. Both of your servers, and your buddy's server, must be online.
 

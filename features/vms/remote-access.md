@@ -61,7 +61,7 @@ In HexOS, open a VM's details and use **Connect**. If a VM has more than one con
 
 When copying a console link to use with your proxy, right-click **Connect** or **Console** and copy its full link. Preserve the path and the complete query string when replacing the origin with your own domain. Copying only the port or VM number leaves out the authentication token.
 
-> **Info:** Some HexOS releases disable **Connect** if the generated local-access hostname cannot be reached, even when your proxy can reach the console. A platform fix is in progress to recognize the current NAS backend through a custom domain and refresh the token on each normal launch. Until that update reaches your server, launch from a reachable local interface or VPN and copy a fresh full link for your proxy.
+> **Info:** If you open your server's own Command Deck through your own domain, **Connect** opens the console on that domain. HexOS gets a new token each time you click it, so you do not need to copy the link.
 {.is-info}
 
 For Nginx examples, see the official [WebSocket proxying documentation](https://nginx.org/en/docs/http/websocket.html).

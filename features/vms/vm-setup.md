@@ -93,7 +93,7 @@ Open the VM's details under **VMs** > **Installed VMs**. Once setup has run, a *
 ![setup-row.png](/features/vms/images/setup-row.png){.medium .framed}
 </details>
 
-The activity center has a row for each step, such as **VM setup step complete** or **VM setup step skipped**. A skipped step can also mean the step failed. See [Known issues](/features/vms/vm-setup#known-issues).
+The activity center has a row for each step, such as **VM setup step complete** or **VM setup step skipped**. A step that failed reads **VM setup step failed**, and a step that waits for you reads **VM setup needs attention**. See [When a step needs attention](/features/vms/vm-setup#when-a-step-needs-attention).
 
 <details>
 <summary> A skipped setup step </summary>
@@ -108,7 +108,7 @@ The activity center has a row for each step, such as **VM setup step complete** 
 1. Start the VM from HexOS, and wait until **Status** reads **Running**.
 2. Click **Run setup**.
 
-HexOS says **Setup started.** If you allowed no steps, it says **There is nothing to set up for this VM.**
+HexOS says **Setup started.** If you allowed no steps when you installed the VM, **Run setup** is not shown.
 
 ## When a step needs attention
 
@@ -130,11 +130,17 @@ A step that could not finish shows **VM setup needs attention** or **VM setup st
 ![setup-needs-attention.png](/features/vms/images/setup-needs-attention.png){.medium .framed}
 </details>
 
-Under the line, click:
+The buttons under the line depend on the row.
+
+**VM setup needs attention** means the step waits for you. Click:
 
 - **Retry** to run the step again.
 - **Skip** to leave the step out. The steps after it still run.
 - **Dismiss** to set the step aside. The steps after it do not run.
+
+**VM setup step failed** means the step has ended. If the row has **Retry**, click it to run the step again. An optional step that failed, such as **Sign in to Plex**, does not stop the rest of the setup. What needs that step stays off, though: until HexOS has signed in to Plex, it does not scan your libraries after a media folder reconnects.
+
+Some failed rows have no button. HexOS started those steps by itself, such as the Plex scan after a media folder reconnects. To scan now, start a library scan inside Plex.
 
 > **Info:** Before HexOS sends anything to a VM, it checks that the machine at the VM's address really is that VM. If it cannot be sure, it sends nothing and the step stops. This keeps your sign-in from reaching another machine on your network.
 {.is-info}
@@ -147,8 +153,6 @@ When **Sign in to Plex** works, HexOS keeps the Plex server's access token on yo
 
 We know about these and are working on fixes.
 
-- **A step that failed reads "Skipped".** Both Plex steps and the Home Assistant check are optional, so when one fails, HexOS shows **VM setup step skipped** with no reason and no **Retry**, the same as when you click **Skip**. For Plex, the server may already be claimed on your Plex account. Meanwhile, if you did not click **Skip**, treat **Skipped** as "did not finish". Start the VM from HexOS and click **Run setup**, or finish the step inside the system.
-- **Run setup on a Plex VM can do nothing.** If **Sign in to Plex** was off when you installed the VM, **Run setup** says **There is nothing to set up for this VM.**, and you cannot turn the sign-in on later. Meanwhile, claim the server from Plex's own setup page, or uninstall the VM and set it up again with **Sign in to Plex** on.
-- **Retry on the media scan row always fails.** **Retry** on a failed **Scan libraries after a media folder reconnects** row runs the scan without any folders, so it fails again. Meanwhile, do not click **Retry** on that row. Start a library scan inside Plex instead.
+- **You cannot turn on the Plex sign-in later.** If **Sign in to Plex** was off when you installed the VM, HexOS does not show **Run setup** for it. Meanwhile, claim the server from Plex's own setup page, or uninstall the VM and set it up again with **Sign in to Plex** on.
 - **Setup stops if the VM's network address changed.** If the VM got a new address from your router while it was running, HexOS cannot confirm the VM and sends nothing. Meanwhile, give appliance VMs a fixed address in your router (a DHCP reservation). Then stop and start the VM from HexOS before you click **Run setup**.
 - **There is no way to switch setup off for a VM.** The saved Plex token stays on your server until the VM is uninstalled. Meanwhile, uninstall the VM to remove the token.

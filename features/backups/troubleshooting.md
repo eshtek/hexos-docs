@@ -237,7 +237,9 @@ Your server is running an older version of HexOS. Its local deck shows "Backups 
 
 ## The destination list is empty
 
-Only online servers can be chosen as a destination. Turn on the other server, wait until it shows as online, and try again. A server that already stores a backup from the same source is not listed either, because a server can hold only one backup from a given source. When you use **Change server**, the source server is not listed. If every other server already stores a backup from that source, nothing is left to choose. The message "You don't have another online server" can appear in that case, even though the real reason is not that servers are offline.
+Only online servers can be chosen as a destination. Turn on the other server, wait until it shows as online, and try again. A server that already stores a backup from the same source cannot be chosen either, because a server can hold only one backup from a given source.
+
+**Change server** shows the reason next to each server you cannot choose, for example "offline" or "it's the server being backed up". If none of your other servers can be chosen, it says "None of your other servers can take this backup right now:" and lists them with the reasons. "You don't have another server to move this backup to." means that your account has no other server.
 
 If **Change server** is greyed out, the backup is paused. Resume it first.
 

@@ -41,19 +41,15 @@ What this means for you:
 
 We know about these and are working on fixes. This list changes as fixes ship.
 
-- **Resize lets a disk grow past the free space on its pool.** Meanwhile, check the free space on the **Storage** screen before you make a disk larger. A full pool stops VMs and apps from saving anything.
 - **Resize on a running VM says the change waits for the next start.** The disk usually grows straight away. Meanwhile, extend the partition inside the VM right away. If the extra space does not show, restart the VM.
-- **An ISO in a folder inside Install Media is refused.** You can pick it, but HexOS says **Choose an ISO file from Install Media.** Meanwhile, put ISO files directly in the Install Media folder, not in a folder inside it.
-- **Add disk calls its size "OS install disk size".** It is the size of the new disk.
+- **Attach ISO refuses an ISO in a folder inside Install Media.** This happens when you put an ISO into a VM you already have. You can pick the file, but HexOS says **Choose an ISO file from Install Media.** Meanwhile, move the ISO directly into the Install Media folder. When you create a VM, an ISO in a folder inside Install Media works.
 - **SteamOS says its built-in account is called "core".** It is called **deck**. Meanwhile, sign in to SteamOS as **deck** with the password you chose.
 - **A custom VM started from a download link cannot be cancelled.** Meanwhile, wait for it to finish or fail, then uninstall it.
 - **HexOS has no snapshot choice right now.** New VMs get no daily snapshots. Systems from the catalog get one snapshot of the fresh install. Meanwhile, take and restore snapshots in TrueNAS. See [Storage and snapshots](/features/vms#storage-and-snapshots).
 - **The Plex Media Server page does not say which folders it can read.** The VM gets read access to your Media, Movies, Shows, Music, Photos and Videos folders, but only the **Review** step says so. Meanwhile, read the **Review** step before you click **Create VM**. See [Plex Media Server VM](/features/vms/plex-media-server).
 - **A server offline for a long time hides VMs on its own deck.** See [When your server is offline](/features/vms#when-your-server-is-offline).
 - **Some servers allow only one virtual CPU per VM.** See [One virtual CPU per VM](/features/vms/one-cpu-limit).
-- **VM setup: a step that failed reads "Skipped".** It looks the same as a step you skipped. See [VM setup known issues](/features/vms/vm-setup#known-issues).
-- **VM setup: Run setup on a Plex VM can do nothing.** If **Sign in to Plex** was off when you installed it, there is nothing for **Run setup** to do, and you cannot turn the sign-in on later. See [VM setup known issues](/features/vms/vm-setup#known-issues).
-- **VM setup: Retry on the media scan row always fails.** See [VM setup known issues](/features/vms/vm-setup#known-issues).
+- **VM setup: you cannot turn on the Plex sign-in later.** If **Sign in to Plex** was off when you installed the VM, HexOS does not show **Run setup** for it. See [VM setup known issues](/features/vms/vm-setup#known-issues).
 - **VM setup: there is no way to switch setup off for a VM.** See [VM setup known issues](/features/vms/vm-setup#known-issues).
 - **VM setup stops if the VM's network address changed.** See [VM setup known issues](/features/vms/vm-setup#known-issues).
 
