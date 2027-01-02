@@ -216,6 +216,19 @@ GPU changed: Try disabling GPU pass-through and disable using a GPU in the appli
 ![13.png](/app-troubleshooting-guide/13.png =400x){.align-center}
 </details>
 
+## NVIDIA GPU not working in an app
+
+If an app such as Immich is not using your NVIDIA GPU, even though the GPU is selected for the app, reinstalling the NVIDIA drivers may fix it.
+
+1) In HexOS, go to **Settings** and click the **TrueNAS** button
+2) Log in to TrueNAS
+3) Open the TrueNAS Apps settings
+4) Turn **Install NVIDIA drivers** off and save
+5) Turn **Install NVIDIA drivers** back on and save again
+
+> **Info:** Some older NVIDIA cards can't be used by apps on TrueNAS 25.10. See [Older NVIDIA cards](/features/apps/local-ai-graphics-cards#older-nvidia-cards).
+{.is-info}
+
 # App-specific troubleshooting
 
 <details> 
