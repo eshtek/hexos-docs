@@ -230,6 +230,22 @@ Older HexOS versions could replace custom permissions on a shared folder during 
 
 If an app cannot read the files in a folder, see [Fix an app that cannot read a folder](/features/folders/repair-access#fix-an-app-that-cannot-read-a-folder). If your computers cannot open a folder, see [Repair access to a folder](/features/folders/repair-access).
 
+## Why does a new app not use my server's graphics chip?
+
+Your server needs a driver before apps can use its graphics chip. A driver is the software that lets TrueNAS use a piece of hardware. Drivers for Intel and AMD graphics come with TrueNAS. If your graphics chip is newer than your TrueNAS version, TrueNAS may not have a driver for it yet.
+
+When no graphics in your server can be used, HexOS still installs the app, but without graphics. Jellyfin, Plex and Emby then convert video on the processor, which can be very slow. Videos that your player can play without converting are not affected.
+
+To check this for Jellyfin, Plex or Emby:
+
+1. In the Command Deck, click **Apps**, then click the app.
+2. Click the **Customize** tab.
+3. Look under **Graphics card**. If it shows **None**, the app uses the processor.
+
+The list can show your graphics chip even when there is no driver for it. Leave **None** selected until your server has a driver. If you choose the chip too early, the app may not start.
+
+A later TrueNAS version may add the driver. After that update, choose your graphics chip under **Graphics card** and click **Restart**. You do not need to install the app again.
+
 ## Media library skipped a connection
 
 You can leave a skipped connection as it is. To finish one later:
