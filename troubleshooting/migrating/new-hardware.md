@@ -171,7 +171,10 @@ Only once the new server is doing everything the old one did:
 1. In [deck.hexos.com](https://deck.hexos.com), unclaim the old server. Its data isn't touched —
    the drives keep everything on them, and the machine stays usable through the TrueNAS UI.
 2. Claim the new server. Your license is now free for it.
-3. Work through setup as normal, but **skip pool creation** — your RAIDZ2 pool already exists, and HexOS will pick it up.
+3. Work through setup, and keep your RAIDZ2 pool on the **Import existing pools** screen: click **Continue** (or **Import**, if the button says that). Then click **Use imported pools only** on the **New storage pools** screen, and **Continue**. On the **Almost done!** screen, check that every pool has an **Imported** badge and that none is marked to be erased. Then tick **I understand what I'm keeping.** and click **Finish setup**. Never tick a box that says something will be erased.
+
+> **Danger:** Do not click **Skip** on the **Import existing pools** screen. **Skip** keeps none of your pools. If you then put their drives in a new pool and click **Finish setup**, your data is erased.
+{.is-danger}
 
 ## Obstacles to expect
 
