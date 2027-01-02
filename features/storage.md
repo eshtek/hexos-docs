@@ -329,21 +329,32 @@ Each message names what is using the pool. Remove it or move it to another pool,
 
 ### If HexOS can't confirm the deletion
 
-While the deletion is running, you can follow it in the bell under **Jobs**. If the bell lists it under **Notifications** in **Needs attention**, keep the drives connected and contact support with the pool name and a screenshot of the notice before trying again.
+While the deletion is running, you can follow it in the bell under **Jobs**. If HexOS can't confirm the result, the bell shows a notice for the pool under **Needs attention**. Keep the drives connected, then follow what the notice says:
+
+- If it asks you to restart your server, restart it and open the bell again. HexOS checks the pool after the restart and updates the notice.
+- If it says TrueNAS still lists the pool as offline, follow the steps in the notice. If you might still need the data on that pool, contact support first.
+- If it says storage settings stay locked until you confirm the deletion, or until you open the notice and unlock them, see [Unlock storage settings after a deletion](#unlock-storage-settings-after-a-deletion).
+- If it tells you to contact support, send the pool name and a screenshot of the notice. Do not try to delete the pool again.
 
 Once HexOS sees that the original pool is gone from **Storage** and no deletion or recovery step is waiting, it moves the notice to **Settings** > **Notifications**. The history entry records your request. If it says HexOS couldn't confirm the deletion, the drives may still contain data. If HexOS blocks another deletion, contact support about the earlier request.
 
 ### Unlock storage settings after a deletion
 
-If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, open **Settings** > **Notifications**. Find the entry for the old pool and click **Unlock storage settings**.
+If the old pool is gone but **New pool** or the Apps pool picker is still unavailable, unlock your storage settings:
 
-<details>
-<summary> Unlock storage settings after a pool deletion </summary>
+1. Open the bell and find the notice named **Deletion requested for** and your pool's name. The same notice is in **Settings** > **Notifications**.
+2. Click the notice.
+3. Read the dialog that opens:
+   - **Manual pool delete confirmation** means HexOS couldn't confirm the deletion. A pool that is missing from **Storage** may still have its data on the drives. Click **Confirm** only after you have confirmed that the pool really was deleted.
+   - **Unlock storage settings** means the deletion failed and TrueNAS no longer lists the pool. Its drives may still hold data. Click **Confirm** only if you know why the pool is gone and you don't need its data.
 
-![Pool deletion notice with the Unlock storage settings button](/storage/unlock-storage-settings.png){.medium .framed}
-</details>
+If you aren't sure, or you might still need the data, close the dialog and contact support before you click **Confirm**.
 
-After HexOS confirms the unlock, return to **Storage** to continue. Unlocking does not change your drives. If the button is missing or HexOS says storage is still locked, contact support with the pool name and the message you see.
+HexOS shows **Storage settings unlocked**. Return to **Storage** to continue. Unlocking does not change your drives.
+
+If the notice isn't in the bell, look in **Settings** > **Notifications**. A notice there that you can't click means HexOS can't offer the unlock right now. Follow what it says, and contact support if it stays that way.
+
+If HexOS says storage is still locked, contact support with the pool name and the message you see.
 
 ## Critical errors
 
