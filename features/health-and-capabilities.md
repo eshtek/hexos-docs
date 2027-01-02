@@ -137,6 +137,8 @@ A second line can tell you how many servers reached a reviewed version and repor
 ![Known hardware issues shows measured counts for a firmware change and a change in drive role on a test server](/features/health-and-capabilities/images/weekly-outcome-notice.png){.medium .framed}
 </details>
 
+For a storage controller, the warning shows its address and hardware ID after **Device:**, such as `0000:03:00.0 197b:0585`. If your server has two controllers with the same problem, each one has its own warning with its own address. The hardware check during server setup shows the same line.
+
 ## What we collect
 
 The **What we collect** link next to the switch opens this page. A report is sent only while sharing is on for that server, and it counts only what happened after you last turned sharing on. It contains:
@@ -260,7 +262,7 @@ This part lists known problems with parts like the ones in your server. It shows
 
 - **One entry for each known issue that matches.** Each entry says what the problem is and, when there is one, the recommended fix. It names the part after **Device:**. For a drive, that is its system name and model, such as `sda WDC_WD40EFRX-68N32N0`. A report kept from before this update shows **Drive**. For a network part, it also says what this server has seen. Click **Learn more** to open a page about the issue.
 - **Known issue, not seen on this server:** a network part has a known issue, but this server has not logged that trouble. Most of these entries do not count as things that need your attention.
-- **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS.
+- **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS. The warning is about a controller on the motherboard, or on an expansion or M.2 card. It is not about a USB adapter.
 - **No known issues with this server's hardware.**
 - **Hardware advisories are off because this server doesn't share hardware data. Turn sharing on above to see them.** The page keeps showing this until a new run. After you turn sharing on, click **Run again**.
 - **This server hasn't compared its hardware with the known issues yet. Try again in a few minutes.** This can show shortly after the server starts, or when the server has not reached HexOS since it started. Run diagnostics again a few minutes later.
