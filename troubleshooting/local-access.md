@@ -186,12 +186,18 @@ Check whether the page opens now before you change anything on your router. A se
 If the page still doesn't open, the cause can be something else, such as a certificate that isn't ready yet or a DNS problem. Check which address HexOS uses before you change anything:
 
 1. In TrueNAS, click **Apps**, select the HexOS app, then click **Edit**.
-2. Scroll to **LOCAL_LAN_IP** and read the address. Don't change it, and leave the page without saving.
-3. Compare the address with the table above.
+2. Scroll to **LOCAL_LAN_IP** and read only that address. Don't change anything, and leave the page without saving.
+3. Click **System** > **Network** and look at the addresses under **Interfaces**. These are the addresses your server has now.
+4. Compare both with the table above.
 
-If the address is in one of those ranges, don't change your router. Follow [If the address cannot be reached](#if-the-address-cannot-be-reached) instead. If the field is empty or you are not sure, don't change your router either. Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
+Don't change your router when any of these is true:
 
-If the address is outside all of those ranges, local access needs your router's home network to use one of the first three ranges: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
+- **LOCAL_LAN_IP** is in one of the ranges in the table, and your server still has that address. Follow [If the address cannot be reached](#if-the-address-cannot-be-reached) instead.
+- Your server no longer has the address in **LOCAL_LAN_IP**. HexOS has an old address. See [The HexOS app on your server](/troubleshooting/server-address-changed#the-hexos-app-on-your-server).
+- Another connection on your server that you can use has an address in one of those ranges. Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) how to use it.
+- **LOCAL_LAN_IP** is missing or empty, or you are not sure. Ask there too.
+
+If none of these is true and the address is outside all of the ranges, local access needs your router's home network to use one of the first three ranges: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
 
 > **Warning:** If your server has a fixed address that you or someone else typed in, stop here and don't change the router. The server would keep its old address and you could lose access to it. Ask the person who looks after your network to plan the change for the router and the server together, and to test a way back in first.
 {.is-warning}
