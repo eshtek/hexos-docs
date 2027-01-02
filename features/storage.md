@@ -212,6 +212,19 @@ The boot drive holds TrueNAS, the system HexOS runs on. It is separate from your
 4. On the row of the current boot drive, click the three dots, then click **Attach**.
 5. In **Member Disk**, choose the new drive, then click **Save**.
 
+### Remove a drive from a mirrored boot drive
+
+You can remove one drive from a mirrored boot drive if you no longer want the second copy. The option to do this appears to have been removed from the TrueNAS web interface, so use the TrueNAS shell.
+
+> **Warning:** With only one boot drive left, the boot drive is no longer mirrored.
+{.is-warning}
+
+1. Open TrueNAS in your browser and sign in.
+2. Click **System** > **Shell**.
+3. Run `sudo zpool status boot-pool` to see which drives are in the boot pool.
+4. To match each device name to a drive model and serial number, you can also run `lsblk -o NAME,SIZE,MODEL,SERIAL`.
+5. Run `sudo zpool detach boot-pool <device_name>`. Replace `<device_name>` with the name of the drive you want to remove, exactly as `zpool status` shows it.
+
 ### Cache drives
 
 HexOS does not support adding a cache drive to a pool. TrueNAS does. To use one, create the pool directly in TrueNAS and choose the NVMe drive as the cache while you create the pool.
