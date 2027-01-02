@@ -182,7 +182,7 @@ Sometimes HexOS cannot tell whether an erase is still running on the server, for
 
 Restart the server, then run **System wipe** again. HexOS checks the earlier erase before it starts.
 
-Until the server restarts, HexOS refuses to unclaim it, to claim it, or to set it up again. A new wipe is refused too, while HexOS cannot tell whether the earlier erase has ended. After the restart, with the server connected, HexOS checks again. If it still refuses, contact HexOS support. A refused wipe says why:
+Until the server restarts, HexOS refuses to unclaim it, to claim it, or to set it up again. There is one exception: you can unclaim a server that is offline and gone for good. See [If the server will never come back](#if-the-server-will-never-come-back). A new wipe is refused too, while HexOS cannot tell whether the earlier erase has ended. After the restart, with the server connected, HexOS checks again. If it still refuses, contact HexOS support. A refused wipe says why:
 
 <details>
 <summary> A wipe refused until the server restarts </summary>
@@ -193,12 +193,30 @@ Until the server restarts, HexOS refuses to unclaim it, to claim it, or to set i
 > **Warning:** The server stays on your account in this case on purpose. If it left your account while an erase was still running, it could be set up again, and the late erase could erase the new pools.
 {.is-warning}
 
+### If the server will never come back
+
+You cannot restart a server that is broken, or a server where you installed TrueNAS again. You can still take the old server off your account while it is offline:
+
+1. In HexOS, select the offline server.
+2. Click **Unclaim Server**, then confirm that you want to unclaim it.
+3. HexOS asks **Is this server gone for good?** Read the message and check **This server is gone for good, or TrueNAS was reinstalled on it.**
+4. Click **Unclaim this server from HexOS**.
+
+HexOS asks this only when it cannot tell whether an erase has ended and the server is offline. If the server is connected, restart it instead.
+
+After a new TrueNAS installation, the computer appears in HexOS as a new server. Set it up from [Find your server](/getting-started/setup/CompleteSetup#find-your-server).
+
+> **Warning:** Unclaim the server this way only if the old TrueNAS installation is gone. If the server still works, turn it on and restart it. If you unclaim it and it connects again later, you cannot claim it until it has restarted.
+{.is-warning}
+
+To see that a server restarted, HexOS compares its current start with the start it noted during the wipe. In rare cases HexOS could not note that start, for example because the connection was already failing. Then a restart does not help. If you unclaimed that server and it connects again, you cannot claim it, even after a restart. Contact HexOS support, or install TrueNAS again. After a new installation, it appears in HexOS as a new server.
+
 ## If HexOS refuses a wipe or an unclaim
 
 When HexOS cannot start a wipe or an unclaim, it shows the reason and what to do. For example:
 
 - **This server is being wiped. Wait for the wipe to finish.** (wipe and unclaim)
-- A message that tells you to restart the server first, as described above (wipe and unclaim).
+- A message that tells you to restart the server first, as described above (wipe and unclaim). If you cannot restart it, see [If the server will never come back](#if-the-server-will-never-come-back).
 - **Something else is starting on this server right now. Try again in a moment.** (wipe) Another task, such as setup or an import, is starting on the server. Wait a moment and try again.
 - A message that the server has no connection (wipe). Check that the server is on and connected, then try again.
 
