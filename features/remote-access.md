@@ -14,6 +14,9 @@ HexOS Anywhere gives an app on your server its own web address, such as `https:/
 
 You choose which apps get an address. Every other app, and the rest of your server, stays reachable only at home.
 
+> **Info:** HexOS Anywhere does not support virtual machines (VMs) yet. This includes a custom port that a VM opens. We are looking to add VM support, but there is no date for it yet.
+{.is-info}
+
 > **Info:** This guide is for a server that runs HexOS. For Unraid, umbrelOS, ZimaOS or any other system, see [HexOS Anywhere on other systems](/features/remote-access/standalone).
 {.is-info}
 
