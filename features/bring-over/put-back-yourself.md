@@ -126,7 +126,7 @@ If you close or reload the page before the copy starts, set up Bring over again 
 
 In two cases the old setup keeps the drive, and HexOS shows **Another setup still has this drive open. Close it, or try again in 15 minutes.**
 
-- The old setup was starting a copy into an encrypted folder. It holds the drive until that start ends. If the start was interrupted, you can pick the drive again 15 minutes after its last step.
+- The old setup was starting a copy into an encrypted folder. It holds the drive until that start ends. If the start was interrupted, you can pick the drive again 15 minutes after its last step. If it left a new folder on your server, leave that folder as it is and enter a different **Folder name** for the new copy.
 - HexOS tried to close the old setup, but couldn't confirm that it was closed. Pick the drive again, and HexOS will try to close the old setup again. The drive opens once that works.
 
 If a copy from the drive has already started, HexOS shows **Files are being copied from this drive. Finish or cancel that first.** You can find that copy in **Settings** > **Bring over**. Finish or cancel it, then pick the drive again.
