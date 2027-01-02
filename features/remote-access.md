@@ -602,6 +602,68 @@ The Nextcloud apps for phones and computers don't tell us which device they are,
 
 If the app fails with an error such as "308", it saved the address starting with `http://`. We send every `http://` visit on to `https://`, and some apps don't follow that. Sign out of the app, or remove the server from it, and sign in again with the address starting with `https://`.
 
+### Use Forgejo away from home
+
+Forgejo uses one address for its links and its emails. When you turn on its HexOS Anywhere address, you can sign in at that address and at your home address. Forgejo's emails still link to the home address, though, and its admin pages show a warning that you are viewing Forgejo "through a different URL".
+
+To give Forgejo its HexOS Anywhere address everywhere, move it there.
+
+> **Warning:** After you move Forgejo, you can't sign in at its home address. Use the HexOS Anywhere address at home too. You can move Forgejo back at any time.
+{.is-warning}
+
+1. Open Forgejo from your dashboard and click its **Anywhere** tab.
+2. Turn on **Anywhere**, and wait until the badge reads **On**.
+
+<details>
+<summary> Forgejo's Anywhere tab </summary>
+
+![forgejo-anywhere-tab.png](/features/remote-access/forgejo-anywhere-tab.png){.medium .framed}
+</details>
+
+3. Click the **Customize** tab, then click **Run** next to **Enable Anywhere for Forgejo** (**Re-run** if it already shows **Done**). Forgejo restarts, which takes a minute or two.
+
+<details>
+<summary> Enable Anywhere for Forgejo after it has run </summary>
+
+![forgejo-enable-anywhere.png](/features/remote-access/forgejo-enable-anywhere.png){.medium .framed}
+</details>
+
+4. In Forgejo's **Anywhere** tab, click the address to open Forgejo, and sign in there. Use this address from now on, at home too. If you saved a bookmark for the home address, replace it.
+
+If you rename the address later, Forgejo normally follows on its own. If you turn **Anywhere** off, HexOS normally moves Forgejo back to its home address.
+
+**If Forgejo keeps an old address after a restore.** After you restore Forgejo from a backup or a restore point, HexOS may no longer know that it set the address. If you then rename the address or turn **Anywhere** off, Forgejo can stay on its old HexOS Anywhere address. Its links and emails then point to an address that no longer works, and you can't sign in at home. To fix this:
+
+1. Open the **Customize** tab and click **Run** next to **Use its home address** (**Re-run** if it already shows **Done**). Forgejo then uses its home address.
+2. If you want Forgejo to use its current HexOS Anywhere address, wait until the first step is done. Then click **Run** or **Re-run** next to **Enable Anywhere for Forgejo**.
+
+**If you open the home address.** Forgejo shows a red message with the address to use, and signing in there does not work. Open the address in the message instead.
+
+<details>
+<summary> Forgejo opened at its home address after the move </summary>
+
+![forgejo-different-address.png](/features/remote-access/forgejo-different-address.png){.medium .framed}
+</details>
+
+**Git over HTTPS.** Git can't get past the HexOS Anywhere sign-in. To clone or push with the HexOS Anywhere address, turn off **Require sign-in** in Forgejo's **Anywhere** tab. Forgejo still asks for its own username and password for private repositories, but anyone who finds the address can see your public ones. Read [Turning sign-in off](#turning-sign-in-off) first.
+
+**Git over SSH.** SSH works only on your home network, with your server's home address and Forgejo's SSH port. HexOS Anywhere carries web traffic only.
+
+**Passkeys and security keys.** You can add these in Forgejo once it uses its HexOS Anywhere address. Each one works only at the address where you added it. It stops working if you rename the address, turn **Anywhere** off or move Forgejo back to its home address, and you then add it again.
+
+> **Warning:** If you use a passkey or security key as the second step of your Forgejo sign-in, also set up an authenticator app in Forgejo. Without one, you can't sign in after the address changes.
+{.is-warning}
+
+**Going back.** If you want Forgejo to use its home address again, open the **Customize** tab and click **Run** next to **Use its home address** (**Re-run** if it already shows **Done**). You can then sign in at home again.
+
+**If your server gets a new address on your home network.** While Forgejo uses its HexOS Anywhere address, you don't need to do anything. If Forgejo uses its home address, run **Use its home address** again to give it the new one.
+
+> **Info:** If you typed your own address into Forgejo's **Web address** setting, for your own proxy, what HexOS does depends on the address:
+> - An address that starts with `https://` stays as it is when you run **Enable Anywhere for Forgejo**. **Use its home address** replaces it.
+> - An `http://` address with a name, such as `http://git.example.com`, stays as it is with both. To change it, click **Change** next to **Web address**.
+> - An `http://` address with numbers, such as `http://192.168.1.50:3000`, counts as a home address. Both can replace it.
+{.is-info}
+
 ### Use OpenCloud away from home
 
 OpenCloud works at one address only. Until you move it, OpenCloud's HexOS Anywhere address shows "Missing or invalid configuration", and its phone and computer apps can't sign in. After you move it, its HexOS Anywhere address works everywhere, at home too, and its home address stops working.
