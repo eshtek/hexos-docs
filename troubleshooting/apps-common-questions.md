@@ -276,9 +276,57 @@ A Radarr or Sonarr install you already had keeps its profiles. If HexOS installe
 ![seerr-connections.png](/apps-common-questions/seerr-connections.png){.medium .framed}
 </details>
 
-**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in an empty local network setting. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. You can skip setup if you want to keep your preferences as they are.
+**Pre-configure Plex** does more than sign you in. When Plex recognizes the existing claim, setup keeps the server name and remote stream limit. It turns on automatic library scans and schedules a scan every 12 hours. It enables publishing the server to your Plex account and can fill in Plex's **LAN Networks** setting when it is empty. On versions with automatic public port setup, it can also turn on the manual public port when Plex uses a container network and has no manual port configured. It checks for libraries at your media paths and adds missing ones. If its sign-in step succeeds, Plex also asks for a sign-in on your home network. Setup can skip that step, so check its result. See [Why does Plex open at home without asking me to sign in?](#why-does-plex-open-at-home-without-asking-me-to-sign-in). You can skip setup if you want to keep your preferences as they are.
 
 You can finish one link without resetting an app or running the collection again.
+
+## Why does Plex open at home without asking me to sign in?
+
+Plex has a list of networks that can open it without signing in. TrueNAS fills this list with every home network address when it installs Plex. Any device on your home network can then open your Plex server.
+
+**Pre-configure Plex** can empty this list for you. It also changes other Plex settings, such as library scans and publishing. If you want to change only the sign-in list, use [the steps in TrueNAS and Plex](#empty-the-list-yourself) instead.
+
+To make Plex ask for a sign-in at home with **Pre-configure Plex**:
+
+1. In the Command Deck, click **Apps** > **Plex**.
+2. Find **Pre-configure Plex** and run it.
+3. Sign in with the Plex account that owns the server.
+4. When setup finishes, look for a check mark beside **Requiring sign-in on your home network**.
+
+If that step has a check mark, the list is empty and stays empty when Plex restarts. HexOS restarts Plex once if it has to change the list in TrueNAS.
+
+Setup can finish even when that step was skipped. Your home devices may then still open Plex without signing in. The reason then appears in place of the step's name:
+
+- **HexOS needs an update.** Update HexOS, then run **Pre-configure Plex** again.
+- **Plex is not linked to a Plex account yet,** or HexOS could not confirm it. Finish setting up Plex, then run **Pre-configure Plex** again.
+- **HexOS could not read or change the list.** Run **Pre-configure Plex** again with the account that owns the server.
+- **You chose the networks yourself.** HexOS empties the list only when it has exactly the three networks TrueNAS put there: `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. It keeps any other list, and devices on those networks still open Plex without signing in.
+
+**Pre-configure Plex** is optional. If you turn it off for a new install, the list stays as TrueNAS made it, because Plex needs it to show its first setup page to your other devices. If you already had Plex, nothing changes until you run **Pre-configure Plex** again or empty the list yourself.
+
+> **Warning:** If you empty the list only in the Plex settings, it comes back the next time Plex restarts.
+{.is-warning}
+
+> **Info:** Plex checks sign-ins over the internet. If your internet connection is down, some devices at home may not be able to open Plex while the list is empty.
+{.is-info}
+
+Plex has a second setting with a similar name, **LAN Networks**. It does not change who has to sign in. It tells Plex which devices are at home, so they do not get the speed limit for remote streams. Leave it as it is.
+
+### Empty the list yourself
+
+Do this only after your server is linked to your Plex account. Without the list, a server that is not linked refuses your other devices. Change the list in both places, in this order:
+
+1. In TrueNAS, open **Apps**, choose **Plex** and click **Edit**. Under **Plex Configuration**, remove every entry from **Local Networks** and save. Plex restarts.
+2. In Plex, open **Settings** > **Network** and click **Show Advanced**. Empty **List of IP addresses and networks that are allowed without auth** and save.
+
+### Let a device open Plex without signing in
+
+If a device at home can no longer open Plex, add it to **Local Networks** in TrueNAS and save. Plex restarts.
+
+- **One device:** Enter its address followed by `/32`, such as `192.168.1.50/32`. Reserve that address for the device in your router so that it does not change.
+- **Your whole home network:** Enter the network address and prefix your router uses, such as `192.168.1.0/24`. Look for the local network or LAN settings in your router. A subnet mask of `255.255.255.0` is the prefix `/24`. Other networks use a different prefix, and you can't tell which one from your server's address alone.
+
+HexOS keeps a list you enter yourself. Do not enter TrueNAS's three networks again as the whole list. HexOS can't tell that list from the one TrueNAS made, so the next **Pre-configure Plex** can empty it.
 
 ## Plex remote access stopped working after I moved Plex to HexOS
 
