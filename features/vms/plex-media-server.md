@@ -32,7 +32,7 @@ The VM reads the folders over your network, the same way a computer in your home
 2. Click **Install**.
 3. **VM details**: keep the name or type your own.
 4. **Setup**: turn on **Sign in to Plex** if you want HexOS to claim the server on your Plex account and create your libraries. Leave it off to do that yourself. See [VM setup](/features/vms/vm-setup).
-5. Continue through **Storage**, **Resources** and **Peripherals**.
+5. Continue through **Storage**, **Resources** and **Hardware**.
 6. On **Review**, read the **Shared folders** card. It lists the folders the VM gets read-only access to.
 7. Click **Create VM**.
 

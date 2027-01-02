@@ -188,12 +188,12 @@ For a new Linux Mint or Zorin OS VM, add your public key here if you want to sig
 ![vms-setup-resources](/vms-setup-resources.png){.medium .framed}
 </details>
 
-**Peripherals.** Optional. Hand **PCI devices (optional)** or **USB devices (optional)**, such as a Zigbee stick, directly to the VM. You can pick up to 4 USB devices. Skip this step if you do not need it. See [Passthrough requirements](/features/vms/passthrough-requirements).
+**Hardware.** Optional. Hand **PCI devices (optional)** or **USB devices (optional)**, such as a Zigbee stick, directly to the VM. You can pick up to 4 USB devices. Skip this step if you do not need it. See [Passthrough requirements](/features/vms/passthrough-requirements).
 
 If a USB device you gave a VM is later unplugged, the VM may not start until you remove it. See [Start a VM after disconnecting a USB device](/features/vms/disconnected-usb).
 
 <details>
-<summary> Peripherals </summary>
+<summary> Hardware </summary>
 
 ![setup-peripherals.png](/features/vms/images/setup-peripherals.png){.medium .framed}
 </details>
@@ -213,10 +213,10 @@ If a USB device you gave a VM is later unplugged, the VM may not start until you
 
 To install an operating system yourself, click **Custom VM** on the **VMs** screen, or **Add VM** > **Create custom VM** on the **Installed VMs** screen.
 
-1. **How will you access this VM?** Choose **Remotely** to use the VM through a virtual display in your browser or a Remote Desktop app. Choose **Locally (Passthrough)** to use a monitor, keyboard, and mouse plugged into your server. If no graphics card in your server can be handed to a VM, **Locally (Passthrough)** is grayed out and says why. See [Passthrough requirements](/features/vms/passthrough-requirements).
+1. **How will you access this VM?** Choose **Over the network** to use the VM through a virtual display in your browser or a Remote Desktop app. Choose **Passthrough** to use a monitor, keyboard, and mouse plugged into your server. If no graphics card in your server can be handed to a VM, **Passthrough** is grayed out and says why. See [Passthrough requirements](/features/vms/passthrough-requirements).
 2. **VM details.** Name the VM and choose an **Icon**. The icon also tells HexOS what kind of operating system this is. Under **Install media**, choose **Select an ISO file**, where **Browse files…** lets you upload one, or **Provide a download link**. **Additional ISOs** are for drivers or tools the installer may need, such as the Windows VirtIO drivers. You can add up to 4, and each one is attached as an extra disc.
-3. **Device passthrough**, only if you chose **Locally (Passthrough)**: pick the graphics card, the USB controller, and sound.
-4. Continue through **Storage**, **Resources**, **Peripherals**, and **Review** as described above, then click **Create VM**.
+3. **Device passthrough**, only if you chose **Passthrough**: pick the graphics card, the USB controller, and sound.
+4. Continue through **Storage**, **Resources**, **Hardware**, and **Review** as described above, then click **Create VM**.
 
 <details>
 <summary> Choosing how you will access the VM </summary>
@@ -250,7 +250,7 @@ While automated setup runs, the console and power controls are locked so a stray
 
 Windows setup starts by itself. In the rare case that it cannot, HexOS shows **Action needed** and asks you to open the VM's screen and press a key at the "Press any key to boot from CD or DVD" prompt.
 
-Sometimes setup stops but keeps the VM and its disks. For example, when the system inside never reported that it was ready, HexOS says **The VM and its disks were kept** and explains why. Once the VM exists, HexOS never removes it or its disks by itself. If setup fails after that, HexOS keeps them and says so, for example **Setup stopped. Your VM and disks were kept.** You can open the VM to check it, or uninstall it and try again.
+Sometimes setup stops but keeps the VM and its disks. For example, when the system inside never reported that it was ready, HexOS says **The VM and its disks were kept** and explains why. Once the VM exists, HexOS never removes it or its disks by itself. If setup fails after that, HexOS keeps them and says so, for example **Setup stopped. The VM and its disks were kept.** You can open the VM to check it, or uninstall it and try again.
 
 ### Cancel setup
 
@@ -419,7 +419,7 @@ To take one out, open the ISO's menu on the **Disks** tab and click **Eject** fo
 
 The **Options** tab has:
 
-- **Operating System**: what HexOS shows for this VM. **Detect from VM** reads it from a running VM. Click **Save changes** after you change it.
+- **Operating System**: what HexOS shows for this VM. **Detect from VM** reads it from a running VM. Click **Use detected** to accept what it found. Click **Save changes** after you change it.
 - **Start automatically with the server**
 - **Show on dashboard**
 - **Virtual display**: the screen the browser console shows. Turn it off when a graphics card handed to this VM drives a monitor, so the VM has only that screen. It comes off the next time you stop or start the VM from HexOS. With the virtual display off, **Console** is not offered.

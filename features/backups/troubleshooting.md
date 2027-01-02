@@ -95,7 +95,7 @@ Every few hours, while the sending server is online, HexOS checks whether the ne
 
 Do one of these:
 
-- **Get more space.** If you own the other server, click the **Quota** tile and raise it. If a buddy stores it, ask for more: see [Space for your backup](/features/backups/manage-your-backups#space-for-your-backup).
+- **Get more space.** If you own the other server, open the backup's **Settings** tab, click **Change** beside **Reserved space** and raise it. If a buddy stores it, ask for more: see [Space for your backup](/features/backups/manage-your-backups#space-for-your-backup).
 - **Back up less.** Remove folders in the **Folders** dialog.
 - **Keep restore points for less time** in **Schedule & Retention**.
 
@@ -138,8 +138,8 @@ Keep the received data and the backup connection in place. Received bytes alone 
 
 HexOS tries failed setup steps again on its own, first within about 10 minutes and then less often after each failure. After about a day of failures it stops, and the activity item says "Stopped trying automatically after several failed attempts." To try again sooner, or after it stops, use **Retry now** in the activity item, **Retry** on the backup's page, or **Retry setup** in the row's menu. Each one starts the automatic tries over. **Cancel setup**, then **Cancel setup** again in "Cancel this backup setup?", stops it. On a new backup, cancelling loses nothing, because nothing was backed up yet.
 
-> **Danger:** On a backup you recovered onto a new server, **Cancel setup** deletes every copy the backup holds. Use **Retry now** instead. See [Known issues](/features/backups#known-issues).
-{.is-danger}
+> **Info:** On a backup you recovered onto a new server, HexOS does not offer **Cancel setup**, because that backup already holds copies. Use **Retry now** instead.
+{.is-info}
 
 Common causes:
 

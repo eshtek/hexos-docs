@@ -64,7 +64,7 @@ If an update is in progress, wait for it to finish. Select **Update all**, check
 
 1) Log in to HexOS Deck and go to the apps section
 2) Click your app
-3) Click the **Update** button on the **Application info** card
+3) Click **Update now** next to **An update is available**
 ![4.png](/app-troubleshooting-guide/4.png =400x){.align-center}
 </details>
 
@@ -110,7 +110,7 @@ This means TrueNAS could not start the app after it installed the update. Often 
 1) Wait a few minutes
 2) In HexOS, open **Apps** and click the app
 3) If the app is running, the update worked and you do not need to do anything else
-4) If the app is not running, click the **Update** button on the **Application info** card to try the update again
+4) If the app is not running, click **Update now** to try the update again
 
 If the update fails again, you can read the reason in the TrueNAS log file.
 
@@ -169,9 +169,9 @@ If the settings on an app were changed in TrueNAS you can use **Reset App Curati
 1) Open the HexOS Deck application section
 
 2) Click the app
-3) Click the **options** button on the application info card
+3) Open the **Customize** tab
 ![8.png](/app-troubleshooting-guide/8.png =400x){.align-center}
-4) Click **Reset App Curation**
+4) Under **App curation**, click **Reset**, then confirm with **Reset App Curation**
 ![9.png](/app-troubleshooting-guide/9.png =600x){.align-center}
 </details>
 
@@ -204,12 +204,9 @@ GPU changed: Try disabling GPU pass-through and disable using a GPU in the appli
 <details> 
   <summary> How to turn off GPU pass-through </summary>
 
- 1. Click the app in HexOS Deck
-  
-2) Click the **options** button on the application info card
-![10.png](/app-troubleshooting-guide/10.png =400x){.align-center}
-3) Click **Configure in TrueNAS**
-![11.png](/app-troubleshooting-guide/11.png =400x){.align-center}
+1) In HexOS, go to **Settings**, click **TrueNAS**, then click the **TrueNAS** button and sign in
+2) Click **Apps** in the TrueNAS sidebar, then click the app's row
+3) Click **Edit** on the **Application Info** card
 4) Scroll all the way to the bottom and uncheck GPU-related options
 ![12.png](/app-troubleshooting-guide/12.png =400x){.align-center}
 5) Click the **Update** button

@@ -70,11 +70,12 @@ Click **Having problems?**. It lists the things to check first.
 If your computer is on a different network from your server, you can enter the public IP address of the server's network:
 
 1. In **Having problems?**, click **entering the server IP manually**.
-2. Type the public (WAN) IP address of the network your server is on, then click **Continue**. A private address, such as 192.168.1.10, is not accepted.
-3. Sign in with the server's TrueNAS administrator account. For a regular HexOS install, that's the `truenas_admin` password. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog** and type the account name too.
-4. Click **Find my server**. After a few seconds, HexOS opens the next step for the server that accepted your sign-in, with the password already filled in.
+2. Type the public (WAN) IP address of the network your server is on, then click **Find my server**. A private address, such as 192.168.1.10, is not accepted.
+3. Under **Is this your server?**, compare the details with your server. If they match, click **Yes, this is my server**. If anything doesn't match, click **No, this isn't my server**.
+4. Sign in with the server's TrueNAS administrator account. For a regular HexOS install, that's the `truenas_admin` password. If you installed HexOS from the TrueNAS app catalog, check **I installed HexOS from the TrueNAS app catalog** and type the account name too.
+5. Click **Sign in**. After a few seconds, HexOS opens the next step for the server that accepted your sign-in, with the password already filled in.
 
-If no server matches, HexOS shows one message for every case: a wrong password, a wrong address and no server at that address all look the same. HexOS also shows that message when more than one unclaimed HexOS server shares the address. In that case, or if your network is set up in a custom way, use the server's ID instead:
+If HexOS finds no server at the address, or more than one unclaimed HexOS server shares it, it says **We couldn't find one server waiting to be claimed at that address.** If the sign-in is wrong, it says **The server didn't accept these sign-in details.** If more than one server shares the address, or if your network is set up in a custom way, use the server's ID instead:
 
 1. In the same window, click **Use server ID instead**.
 2. Open TrueNAS in your browser and sign in. Click **System** > **Shell** and run `sha256sum /etc/hostid`.
@@ -617,7 +618,7 @@ If an expected app is missing or cannot start, contact [HexOS support](mailto:su
 
 ## Show the welcome banner again
 
-After setup, the welcome offers shortcuts to storage, hardware checks, users, folders and apps. If you dismissed it, you can show it again for the server you have open.
+After setup, the welcome offers shortcuts such as adding folders, setting up backups, configuring users and exploring the app catalog. If you dismissed it, you can show it again for the server you have open.
 
 Click **Settings**, then the **First-time setup** tile.
 

@@ -171,9 +171,6 @@ The originals stay where they were. Delete the **Set aside by Undo** folder when
 
 A copy you changed before clicking **Undo** stays where it is. If a **Set aside by Undo** folder is already there, the new one is numbered, for example **Set aside by Undo (1)**.
 
-> **Info:** Undo isn't offered for a copy, or for a move into a different storage area (for example a folder an app created). Delete the copy, or move the files back yourself.
-{.is-info}
-
 ## Working with files
 
 ### Uploading
@@ -222,10 +219,11 @@ Your server can fetch a file from the web directly, which is much faster than do
 
 1. Click **Download from the internet**.
 2. Paste the web address into **Web address (URL)**.
-3. Click **Check link** to confirm the file and see its size.
-4. Adjust **Save as** if you want a different filename.
-5. Paste a **Verification code** if the website provides one.
-6. Click **Download**.
+3. Under **Download source**, click **Allow this source** if you trust the website. **Check link** and **Download** stay gray until you do. Other websites need their own permission.
+4. Click **Check link** to confirm the file and see its size.
+5. Adjust **Save as** if you want a different filename.
+6. Paste a **Verification code** if the website provides one.
+7. Click **Download**.
 
 > **Tip:** Many download pages list a verification code next to the file, sometimes called a checksum, SHA-256, or MD5. Pasting it lets your server confirm the file arrived complete and untampered. HexOS works out which type it is automatically.
 {.is-tip}
@@ -237,7 +235,7 @@ If you select a single `.iso` file, **Burn to USB stick** appears. Your server w
 1. Plug a USB stick into a USB port **on your server**, not into your computer.
 2. Select the ISO file and click **Burn to USB stick**.
 3. Choose the USB stick from the list and click **Continue**.
-4. Type `ERASE` to confirm, then click **Erase and burn**.
+4. Check **I understand that everything on this USB stick will be permanently erased.**, then click **Erase and burn**.
 
 > **Danger:** Everything on the USB stick is permanently erased before the ISO is written. Check that you have selected the right stick.
 {.is-danger}

@@ -130,7 +130,7 @@ If you see a folder without a **Change** button, HexOS can show its location but
 
 When you stop a mapped app, HexOS checks for private files after the app finishes shutting down. If it finds any, it saves a verified copy on your server before TrueNAS removes the containers. Ask your server administrator for help recovering a file from the activity.
 
-To uninstall the app and keep its data, choose **Uninstall**. Leave **Also remove application settings and config files** unchecked, then choose **Uninstall** to confirm.
+To uninstall the app and keep its data, choose **Uninstall**. Leave **Also delete this app's folders and stored data** unchecked, then choose **Uninstall** to confirm.
 
 <details>
 <summary>See how to keep your data during uninstall</summary>
@@ -191,7 +191,7 @@ If an automatic update was skipped to protect your files, open **Settings** > **
 
 HexOS can update some apps in place. If an update could lose private files when the app closes, HexOS pauses it. A replacement installs the offered version with your chosen folders and a verified copy of the app’s private files. The app will be unavailable between removal and installation.
 
-1. In the failed update notification, choose **Review replacement**. You can also open the installed app and choose **Uninstall**. On that screen, leave **Also remove application settings and config files** unchecked. If there is no version to prepare, close the dialog and keep the current installation.
+1. In the failed update notification, choose **Review replacement**. You can also open the installed app and choose **Uninstall**. On that screen, leave **Also delete this app's folders and stored data** unchecked. If there is no version to prepare, close the dialog and keep the current installation.
 2. Check the offered version. For example, click **Prepare my files for version 1.6.28** if that is the version you want. Review the private folders HexOS will copy, the dataset under **Private working copies**, and the folders the new installation will keep using.
 3. If the app’s own guide says Ctrl+C safely closes it, click **Use the app’s documented Ctrl+C shutdown**. If HexOS requires this choice and the app’s guide does not confirm it, close the review and keep the current installation. To continue, choose **Prepare files and remove this version**. If you opened **Uninstall**, confirm **Uninstall** there instead. Wait for Activity Center to finish. If it says the app is still closing, reopen the review after it closes and confirm the same choice.
 4. Once the app is removed, open **Apps**. Under **Apps with files ready to restore**, choose **Reinstall** for your app. Check the folders and version again. For version 1.6.28, click **Install version 1.6.28 with the saved files**, then click **Install**.

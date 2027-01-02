@@ -195,7 +195,9 @@ A device can ask the secondary server even while your server is running. When it
 
 ### AdGuard Home and Pi-hole on the same server
 
-An AdGuard Home or Pi-hole app needs port 53 on your server, and so does the direct connection. They can't run on the same server at the same time. The card shows "Another app on this server is using port 53. Stop that app to use this."
+An AdGuard Home or Pi-hole app you installed from HexOS can run on the same server as the direct connection. The app gets port 53 and answers for your Anywhere addresses too. The card says the app "is managing your DNS" and gives the address to set as the primary DNS server in your router.
+
+If another app uses port 53, the card says that app "already answers DNS on this server". To connect directly at home, add a DNS record in that app for each Anywhere address, pointing at the address on the card.
 
 ### DNS rebinding protection
 

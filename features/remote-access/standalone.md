@@ -195,7 +195,7 @@ A mod or an admin panel with a web page is an app, not a game server. Add it on 
 ![Usage screen with total throughput, peak speed, saturation percentage, busiest app and a chart of each app's speed](/features/remote-access/standalone/usage-screen.png){.medium .framed}
 </details>
 
-When your traffic spends a lot of the week at the limit, the screen shows "You frequently hit the limits of your speed tier". Click **Upgrade speed** to see faster licenses, or close the notice. A closed notice stays away for 30 days.
+When your traffic spends a lot of the week at the limit, the screen shows "You frequently hit the limits of your speed tier". Click **Upgrade speed** to open your HexOS account page, or close the notice. A closed notice stays away for 30 days.
 
 ## Settings
 

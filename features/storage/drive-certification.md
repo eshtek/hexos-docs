@@ -61,7 +61,7 @@ When the test finishes, click the result beside **Tested** to open the **Drive t
 | **This drive passed** | The available checks found no problem that changes the result. |
 | **This drive passed, with a few things to know** | Read the findings before deciding how to use the drive. |
 | **Don't use this drive** | The test found evidence of a drive problem. Keep your backups and plan a replacement. |
-| **This looks like a cable problem** | The evidence points to the connection. Check the cable, power, and drive connection before testing again. |
+| **Check the drive connection** | The evidence points to the connection. Check the cable, power, and drive connection before testing again. |
 | **We couldn't finish testing this drive** | The run did not produce a conclusive result. This alone does not mean the drive failed. |
 
 **Health** describes current health information. **Tested** records a completed test. If a retest is stopped, an earlier conclusive result can remain beside **Tested**; the newest report explains the interrupted run.

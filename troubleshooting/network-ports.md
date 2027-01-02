@@ -31,7 +31,7 @@ This is the plain-HTTP listener. It exists for two reasons:
 
 2. **Bring-your-own reverse proxy.** If you run your own reverse proxy and it handles the HTTPS encryption, point it at this port.
 
-**It does not serve the dashboard over plain HTTP.** A browser that opens a page on `43706` gets an "HTTPS required" response instead of the dashboard. That is why you will not see any real traffic to this port during normal use.
+**It does not serve the dashboard over plain HTTP.** A browser that opens a page on `43706` gets a page that sends it to your server's secure local address instead of the dashboard. That is why you will not see any real traffic to this port during normal use.
 
 Port `43706` is **not** used for discovery, pairing, or the connection between your server and HexOS.
 
