@@ -174,6 +174,20 @@ On a server with one pool, turn on **Expert mode** in **Settings** > **Preferenc
 
 Changing a location does not change who can open the old folder or the new one. It only tells HexOS which folder to use. When you later install or update an app that uses the new files or media folder, HexOS can add access for that app. It keeps the access that is already there.
 
+With **Existing folder**, you can choose two kinds of folder:
+
+- A folder made in HexOS with **New folder** or on the **Folders** screen is a dataset. TrueNAS manages a dataset as its own storage area. Apps can make their own folder inside it.
+- A folder made inside another folder, for example from your computer, is usually an ordinary folder. Apps that only read it, such as a media app that reads **Movies**, can use it.
+
+Some apps make their own folder inside a location. For example, Immich makes one in **Photos** and Paperless makes one in **Documents**. These apps cannot be installed when the location is an ordinary folder. HexOS still saves your choice and shows a notice when you open the location.
+
+You can keep the ordinary folder if your apps work with it. If you need an app that makes its own folder, check **Used by** on the location first.
+
+- If nothing is listed, click the path under **Current location**, then click **New folder**.
+- If apps or VMs are listed, the location is locked and **New folder** is not available. You can change the location once nothing is listed there.
+
+Files already in the old folder stay there until you move them.
+
 Choosing a location is not a procedure for moving an existing library. Read the confirmation and any **Used by** restrictions before changing it. Use the appropriate migration guide when existing data must move.
 
 > **Info:** A location cannot be changed while apps or VMs are using it. The **Used by** list on each location shows what is using it. A location saved as a whole pool on an earlier version is the exception. It shows a notice, and you can change it to a folder after you confirm.
