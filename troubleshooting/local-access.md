@@ -163,7 +163,7 @@ With **Remote Management** on, everything in the Command Deck except uploads and
 
 ## Your network needs private addresses
 
-HexOS only sets up local access when your server has a private IPv4 address. Most home routers give out private addresses, so you usually do not need to change anything. HexOS recognizes addresses in these ranges:
+HexOS uses one of your server's addresses for local access, and it has to be a private IPv4 address. Most home routers give out private addresses, so you usually do not need to change anything. HexOS recognizes addresses in these ranges:
 
 | Range | Example |
 | --- | --- |
@@ -173,11 +173,17 @@ HexOS only sets up local access when your server has a private IPv4 address. Mos
 | `100.64.0.0` to `100.127.255.255` | 100.64.0.50 |
 | `169.254.0.0` to `169.254.255.255` | 169.254.10.50 |
 
-Some networks use other addresses at home, often because someone chose them when the router was set up. HexOS does not create a local address or a certificate for a server on such a network. This keeps a HexOS address from ever pointing at a computer on the public internet.
+Some networks use other addresses at home, often because someone chose them when the router was set up. When the address that HexOS uses for your server is one of those, HexOS does not create a local address or a certificate for it. This keeps a HexOS address from ever pointing at a computer on the public internet.
 
 Your server still works through HexOS Cloud at [deck.hexos.com](https://deck.hexos.com), unless you turned **Remote Management** off. With it off, HexOS Cloud can't open your server.
 
-To use local access, your router's home network has to use one of the first three ranges above: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
+Check whether the page opens now before you change anything on your router. A server can have more than one network connection, and a separate connection with a private address can make local access work:
+
+1. In TrueNAS, click **Apps**, select the HexOS app and click its **HexOS** button. Wait a minute. The page moves to your server's sign-in page by itself when local access works.
+2. If you see **Try again**, click it. An older HexOS version can say that your server is finishing setup, even when the address is the reason.
+3. If the sign-in page opens, stop here. You don't need to change your router.
+
+If the page still doesn't open, local access can work only after your router's home network uses one of the first three ranges above: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
 
 > **Warning:** If your server has a fixed address that you or someone else typed in, stop here and don't change the router. The server would keep its old address and you could lose access to it. Ask the person who looks after your network to plan the change for the router and the server together, and to test a way back in first.
 {.is-warning}
