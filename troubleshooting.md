@@ -19,7 +19,7 @@ Something not working? Find the area below that matches what you are seeing.
 
 If HexOS support links your report to a fix, you may receive an automatic update in your support conversation when the team prepares the fix. A later message may say the fix is in testing and give an estimated release window. You can keep using a workaround while testing finishes.
 
-To stop automatic fix updates across your Discord support tickets, reply with `stop fix updates` as a message on its own in your support conversation. You can still ask the team for help.
+To stop these updates, send `stop fix updates` as a message on its own in that conversation. This stops automatic fix updates across all your Discord support conversations. You can still ask the team for help.
 
 ## Setting up
 
