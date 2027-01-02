@@ -99,17 +99,25 @@ These actions are available only while HexOS can take that way back. During a la
 
 ### If growing stops
 
-Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step.
+Read the message and current step in the pool's info panel. **Try again**, when offered, continues from the stopped step. If the server may have restarted, the first click can show a message about that instead, and nothing starts.
+
+**Try again** is unavailable while HexOS waits for an update or for the latest status:
+
+1. Follow the message beside the button. If it asks you to wait for an update, wait until the update finishes. If it asks you to reload the page, reload it after the update.
+2. Click **Refresh conversion status**, if it is shown.
+3. Read the current message before you click **Try again**. It can be different from the one you saw before.
+
+You can still use **Stop growing** or **Put the mirror back** during this time if the pool's progress card shows it.
 
 If **Put the mirror back** stops and says the surviving partition is too large for the original mirror drive, leave all three drives connected and contact HexOS support. Include the message and the name of the pool.
 
+If a drive from the original mirror comes back and HexOS can't verify what is on it, leave the surviving pool as it is. Restoring the mirror in TrueNAS can overwrite everything on the returned drive. Before you restore it, inspect the drive, save any files you need to a separate place, such as another pool or computer, and open them there to check them. If you are unsure, contact support first.
+
+After the mirror is restored, both original drives are online and the resilver has finished, click **Verify mirror** if the progress card shows it. A confirmation opens. Click **Verify mirror** there to start the check. HexOS then checks both drives and closes the stopped run only if the mirror is healthy. It doesn't restore the mirror, format or attach a drive, or continue growing the pool.
+
 If **Copy out and rebuild** returns to the original mirror, the mirror holds any changes you make after your apps and shares come back. Keep both pools connected. The next attempt copies those changes before HexOS rebuilds the mirror. If HexOS asks you to check file sharing, open a shared folder on the mirror from a connected computer, once for each kind of sharing the mirror uses, such as SMB or NFS. When they open, click **Try again** once the pool's info panel offers it. If a folder does not open, or the same message returns after **Try again**, leave both pools connected and contact support. Include the step shown in the pool's info panel. Click the bell, open the **Notifications** tab, select the mirror growth message, and include its text.
 
-<details>
-<summary> The pool's progress card asks you to check file sharing </summary>
-
-![The pool's progress card asks you to check file sharing](/growing-a-mirror/check-sharing.png){.large .framed}
-</details>
+If the message says the server may have restarted, the original pool is in use. HexOS does not try again by itself. If you know why it restarted, such as a power outage or a restart you did yourself, click **Try again** when you are ready. If the message appeared after you clicked **Try again**, click it once more, but only if you know why the server restarted and are ready. If you do not know whether or why the server restarted, keep the drives connected and contact support before you click **Try again**. Another try could restart the server again.
 
 If the message says your data is kept on the holding pool, leave that pool and the conversion's drives in place. The original pool may be temporarily absent. Open the holding pool's info panel to find the stopped run, and contact support if you are unsure how to continue. Do not delete the holding copy or repurpose its drives to try to clear the error.
 
