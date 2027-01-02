@@ -62,9 +62,11 @@ Copy the files yourself with the next section when one of these is true:
 
 ## Copy the files when this server has the only copy
 
-Skip this section only when none of the reasons in the list above is true. For example, do the copy steps when the folder's type is **Send Only**, even when another device has every file.
+If Syncthing has no HexOS folder, follow [When Syncthing has no HexOS folder](#when-syncthing-has-no-hexos-folder) instead, even if another device has every file.
 
-These steps copy `/Camera` into the Documents folder. If Syncthing doesn't have Documents, use another HexOS folder that it has. If it has none, follow [When Syncthing has no HexOS folder](#when-syncthing-has-no-hexos-folder) instead.
+Skip the copy steps here only if Syncthing already has a HexOS folder for the move and none of the reasons in the list above is true. For example, do the copy steps when the folder's type is **Send Only**, even when another device has every file.
+
+These steps copy `/Camera` into the Documents folder. If Syncthing doesn't have Documents, use another HexOS folder that it has.
 
 1. Open TrueNAS in your browser and sign in.
 2. Click **Apps**, then click **syncthing**.
@@ -116,7 +118,7 @@ If you can't check all of this, don't move the folder. Stop here and ask for hel
 3. Click **Remove**, then confirm. This removes the folder from Syncthing. It doesn't delete the files.
 4. Click **Add Folder**.
 5. Enter the same **Folder ID**.
-6. In **Folder Path**, enter the new path on your server, such as `/sync/Documents/Camera`.
+6. In **Folder Path**, enter the new path inside a HexOS folder that Syncthing already uses. If you copied the files, use the exact path of that copy. For example, enter `/sync/Documents/Camera` only if Syncthing uses your Documents folder.
 7. Set the same file versioning, ignore patterns and folder type as before. Don't select any devices yet. Click **Save**.
 8. Wait until the folder shows **Up to Date**. If you copied the files, check that Syncthing shows the same number of files as before.
 9. Click the folder, then click **Edit**. On the **Sharing** tab, select the same devices, then click **Save**.
