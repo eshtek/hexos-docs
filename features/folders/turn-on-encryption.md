@@ -26,7 +26,7 @@ A move is the riskier way, because there is never a second copy of your files:
 
 - Each file is in one place only: in the original folder until it moves, then in the encrypted folder.
 - The folder and its share stay offline from the start until the move finishes. For a large folder this can take a day or more. The **Turn on encryption** dialog shows how long to expect.
-- If the move stops, the folder stays offline until you click **Retry** and it finishes. **Discard attempt** is only offered while no file has moved.
+- If the move stops, the folder stays offline until you click **Retry** and it finishes. **Abandon** is only offered while no file has moved.
 
 > **Danger:** Before a move, back up the folder to another server or drive. If the pool has a problem during a move, there is no other copy of the files to restore from. If you can, free up space on the pool instead, so HexOS can copy the folder: a copy keeps the original untouched until the end.
 {.is-danger}
@@ -90,6 +90,18 @@ If something stops the conversion from starting, the folder's page shows the rea
 ![turn-on-blocked-space.png](/features/folders/images/turn-on-blocked-space.png){.medium .framed}
 </details>
 
+<details>
+<summary> The folder that needs attention before encryption can start </summary>
+
+![turn-on-blocked-permissions.png](/features/folders/images/turn-on-blocked-permissions.png){.medium .framed}
+</details>
+
+<details>
+<summary> When HexOS cannot name the folder that blocks encryption </summary>
+
+![turn-on-unnamed-folder.png](/features/folders/images/turn-on-unnamed-folder.png){.medium .framed}
+</details>
+
 | What HexOS says | What to do |
 |---|---|
 | In use by {apps}, which must be stopped before this folder can be encrypted. | Click **Stop App** (or **Stop Apps**). HexOS stops the apps and reminds you to "Start again from Apps once the folder is encrypted." A virtual machine, or a sync task running on the folder, is listed the same way but has no button: stop it yourself. |
@@ -98,7 +110,10 @@ If something stops the conversion from starting, the folder's page shows the rea
 | You must free {size} temporarily to enable encryption for this folder. | Free up that much space on the pool, or delete old snapshots of this folder. In the dialog this reads "There isn't enough free space on the pool. Free up some space, or delete old snapshots of this folder, then try again." |
 | A periodic snapshot task covers this folder. | This shows only when the pool is too full for a copy. Free up space so HexOS can copy the folder instead, or turn the snapshot task off in TrueNAS until the conversion finishes. |
 | The folder contains other datasets, which can't be converted with it yet. | A dataset inside this folder has encryption of its own. Contact HexOS support. See [Known issues](/features/folders/encryption#known-issues). |
-| A folder conversion on this server is running or needs attention. Finish or discard it first. | Only one conversion runs at a time on a server. Wait for the other one to finish, or open that folder's page and click **Retry** or **Discard attempt**. |
+| {folders} uses a different permission type than this folder. Move it out of this folder first, then try again. | On TrueNAS versions before 27, HexOS checks folders with network sharing on. It names the folders mounted inside that use a different permission type, such as POSIX instead of NFSv4. Move that folder out of this one, then open the folder's page again. HexOS does not move it or change its permissions for you. If you are not sure how to move it, contact HexOS support. |
+| {folders} use a different permission type than this folder. Move them out of this folder first, then try again. | Check each folder in the list. If an app uses one of them, ask HexOS support for help before moving it. |
+| A folder inside this one uses a different permission type. Leave all folders in place and contact HexOS support. | Ask HexOS support to help identify the folder before you move anything. |
+| A folder conversion on this server is running or needs attention. Finish or abandon it first. | Only one conversion runs at a time on a server. Wait for the other one to finish, or open that folder's page and click **Retry** or **Abandon**. |
 | A dataset is already using a name this conversion needs, and HexOS can't confirm it's safe to remove. Contact support to clear it. | Contact HexOS support. |
 | This folder is a child of {parent}, and cannot be converted by itself. | The folder sits inside another dataset. "To encrypt the contents of this folder, you will need to convert the parent dataset instead." |
 | This server needs a HexOS update before it can encrypt folders. It updates itself, so check back soon. | Wait for the update, then try again. |
@@ -173,35 +188,51 @@ To remove a kept original:
 
 ## If the conversion stops
 
-If a conversion stops part-way, the folder's page explains what happened and offers **Retry**, **Discard attempt**, or both. A copy leaves the original untouched until the switch-over. A move keeps every file in either the original or the encrypted folder, never in neither.
+If a conversion stops part-way, the folder's page explains what happened and offers **Retry**, **Abandon**, or both. A copy leaves the original untouched until the switch-over. A move keeps every file in either the original or the encrypted folder, never in neither.
+
+- **Retry** carries on from where it stopped.
+- **Abandon** is offered when nothing has been switched yet: a copy that failed before the switch-over, or a move that has not moved any file. Click it, then **Abandon** again in **Abandon this conversion?**. The folder goes back to how it was, unencrypted, and you can turn on encryption again later.
 
 <details>
-<summary> A stopped conversion with Retry and Discard attempt </summary>
+<summary> A permission type stopped the conversion </summary>
 
 ![turn-on-failed.png](/features/folders/images/turn-on-failed.png){.medium .framed}
 </details>
 
-- **Retry** carries on from where it stopped.
-- **Discard attempt** is offered when nothing has been switched yet: a copy that failed before the switch-over, or a move that has not moved any file. Click it, then **Discard attempt** again in **Discard this conversion?**. The folder goes back to how it was, unencrypted, and you can turn on encryption again later.
-
 <details>
-<summary> Discard this conversion dialog </summary>
+<summary> Confirm Abandon for the encrypted copy </summary>
 
 ![turn-on-discard-dialog.png](/features/folders/images/turn-on-discard-dialog.png){.medium .framed}
 </details>
 
+<details>
+<summary> A different permission type in the encrypted copy only </summary>
+
+![turn-on-copy-mismatch.png](/features/folders/images/turn-on-copy-mismatch.png){.medium .framed}
+</details>
+
+<details>
+<summary> When encryption stops without naming the folder </summary>
+
+![turn-on-unnamed-recovery.png](/features/folders/images/turn-on-unnamed-recovery.png){.medium .framed}
+</details>
+
 | What HexOS says | What to do |
 |---|---|
-| Copying the folder into its encrypted version failed. The original is untouched and back online. | Click **Retry**, or **Discard attempt**. |
-| The encrypted copy didn't match the original, so nothing was switched. The original is untouched and back online. | Click **Retry**, or **Discard attempt**. |
+| Copying the folder into its encrypted version failed. The original is untouched and back online. | Click **Retry**, or **Abandon**. |
+| Validation for the encryption job against the original folder failed. Switched back to the original, unencrypted folder. | Click **Retry**, or **Abandon**. |
 | Switching over to the encrypted folder didn't finish. Your files are safe; retry to complete it. | Close anything that still uses the folder, such as an app, then click **Retry**. |
 | Moving files into the encrypted folder stopped part-way. Every file is still in one place or the other; retry to finish. | Click **Retry**. |
 | Moving files into the encrypted folder stopped before the pool ran out of free space. Every file is still in one place or the other. Free up space on the pool, then retry. | Free up space on the pool, then click **Retry**. |
-| Moving files into the encrypted folder couldn't start, so no files were moved. The folder stays offline until the move finishes or the attempt is discarded. Retry, and contact support if it stops here again. | Click **Retry**, or **Discard attempt** to put the folder back. |
+| Moving files into the encrypted folder couldn't start, so no files were moved. The folder stays offline until the move finishes or the attempt is abandoned. Retry, and contact support if it stops here again. | Click **Retry**, or **Abandon** to put the folder back. |
 | Some files couldn't be moved into the encrypted folder. Retry to try them again. | Click **Retry**. |
+| Encryption stopped because a folder inside this one uses a different permission type. Leave all folders in place and contact HexOS support. | Contact HexOS support before you click **Retry** or **Abandon**. Leave any share that was already off turned off. |
+| Encryption stopped because {path} uses a different permission type than the folder around it. Your files are safe. If a share went offline during encryption, leave both folders in place and contact support before you abandon this attempt. Otherwise, abandon this attempt and check the folder again before moving anything. If a share was off before encryption, leave it off. | If a share that used to work went offline, keep both folders in place. Ask HexOS support for help before clicking **Abandon**. Otherwise, click **Abandon** and reopen the folder page. Only move a folder if the new check still names it. Leave any share that was already off turned off. |
+| In the encrypted copy, {path} uses a different permission type. Abandon this attempt, then reopen the folder page to check the original folder again. If encryption stops here again, contact support. If a share was off before encryption, leave it off. | Click **Abandon** and confirm. Open the original folder again to see whether you can turn on encryption. The path in the message belongs to the copy. Leave any folder with the same name in the original alone. If this happens again, contact HexOS support before starting another copy. |
+| Encryption stopped because {path} uses a different permission type than the folder around it. Your files are safe. Once that folder is no longer inside this one, retry. | When the named folder is no longer inside this one, click **Retry**. If you can't move it safely, ask your storage administrator or HexOS support. |
 | The server didn't confirm it stored the folder's key. Retry to store it again. | Click **Retry**. |
 | The conversion stopped unexpectedly. Your files are safe; retry to continue. | Click **Retry**. |
-| The folder's key was lost before encryption finished, so this attempt can't continue. Every file is still in the folder. Discard the attempt, then turn on encryption again. | Click **Discard attempt**, then **Turn on** again. |
+| The folder's key was lost before encryption finished, so this attempt can't continue. Every file is still in the folder. Abandon the attempt, then turn on encryption again. | Click **Abandon**, then **Turn on** again. |
 | The folder is encrypted, but the passphrase you chose was lost before it could be set, so the folder still uses an autogenerated key. Open Encryption and choose Manual to set your passphrase, then retry to finish. | Click **Encryption**, choose **Manual**, set your passphrase and click **Save changes**. Then click **Retry**. |
 | The folder's key was lost before encryption finished, and this attempt can't continue on its own. Your files are safe. Contact support. | Contact HexOS support. |
 
