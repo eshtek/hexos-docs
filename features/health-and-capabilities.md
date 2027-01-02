@@ -137,7 +137,7 @@ A second line can tell you how many servers reached a reviewed version and repor
 ![Known hardware issues shows measured counts for a firmware change and a change in drive role on a test server](/features/health-and-capabilities/images/weekly-outcome-notice.png){.medium .framed}
 </details>
 
-For a storage controller, the warning shows its address and hardware ID after **Device:**, such as `0000:03:00.0 197b:0585`. If your server has two controllers with the same problem, each one has its own warning with its own address. The hardware check during server setup shows the same line.
+To see which storage controller a warning means, read its **Device:** line, explained in [Hardware advisories](#hardware-advisories).
 
 ## What we collect
 
@@ -262,10 +262,12 @@ This part lists known problems with parts like the ones in your server. It shows
 
 - **One entry for each known issue that matches.** Each entry says what the problem is and, when there is one, the recommended fix. It names the part after **Device:**. For a drive, that is its system name and model, such as `sda WDC_WD40EFRX-68N32N0`. A report kept from before this update shows **Drive**. For a network part, it also says what this server has seen. Click **Learn more** to open a page about the issue.
 - **Known issue, not seen on this server:** a network part has a known issue, but this server has not logged that trouble. Most of these entries do not count as things that need your attention.
-- **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS. The warning is about a controller on the motherboard, or on an expansion or M.2 card. It is not about a USB adapter.
+- **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS. The warning is about a controller on the motherboard, or on an expansion or M.2 card. It is not about a USB adapter. During setup this entry is also called **Protection active**. In **Activity**, the line next to **See details** can instead say **Protection against this controller fault is active**.
 - **No known issues with this server's hardware.**
 - **Hardware advisories are off because this server doesn't share hardware data. Turn sharing on above to see them.** The page keeps showing this until a new run. After you turn sharing on, click **Run again**.
 - **This server hasn't compared its hardware with the known issues yet. Try again in a few minutes.** This can show shortly after the server starts, or when the server has not reached HexOS since it started. Run diagnostics again a few minutes later.
+
+For a storage controller, **Device:** shows its address in your server, such as `0000:03:00.0`. Two controllers with the same problem each have their own entry with their own address. The same warning in **Known hardware issues** and in the hardware check during setup also shows the hardware ID when your server knows it, such as `0000:03:00.0 197b:0585`. An older report can leave out this line.
 
 When HexOS can read the exact release that fixes a warning, **Protection active** shows the version your server is running. The fix can be in TrueNAS, a driver, the board's BIOS or a drive's firmware. If the server cannot read the version, an update alone will not clear the warning. Older HexOS servers can keep showing the original warning. A permanent data risk stays visible on hardware that still matches it.
 
