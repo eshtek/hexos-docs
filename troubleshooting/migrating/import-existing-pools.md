@@ -877,7 +877,8 @@ Click **Unclaim this server from HexOS** 
 
 2. Click **Continue**. If the button says **Import**, click that instead.
 3. On the **New storage pools** screen, click **Use imported pools only**, then **Continue**. HexOS then creates no new pools.
-4. On the **Almost done!** screen, check that every pool has an **Imported** badge and that no pool is marked to be erased. If one is, go back and change it before you click **Finish setup**.
+4. On the **Almost done!** screen, check that every pool has an **Imported** badge and that no pool is marked to be erased. If a pool is missing or marked to be erased, don't tick any box. Go back and change it first.
+5. When every pool is right, tick **I understand what I'm keeping.** Then click **Finish setup**. You can't finish without that box. Never tick a box that says something will be erased.
 
 See [Import existing pools](/getting-started/setup/CompleteSetup#import-existing-pools) for more about these screens.
 
