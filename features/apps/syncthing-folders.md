@@ -104,6 +104,7 @@ With their help, continue only after all of these are done:
 - Both backups are outside every folder that Syncthing syncs and outside every app's data. Syncthing can change or delete files in a folder that it syncs.
 - You made another copy of the whole folder to work with. Only this working copy moves into Syncthing. The backups stay where they are.
 - You checked that no file is missing from the backups, and you opened them in HexOS. Don't open them in the app's shell, because the old files are still there.
+- You compared the working copy with the original folder or with a checked backup. No file is missing, and the contents of every ordinary file are the same. The same number of files isn't proof, because a file can be cut short. Do this before you remove the folder from Syncthing or share the copy.
 - You checked where every link in the working copy leads. It must not lead to the old folder, to anything else inside the app or to a backup. A link that opens isn't proof, because it can open only while the old folder is still there.
 
 If you can't check all of this, don't move the folder. Stop here and ask for help.
