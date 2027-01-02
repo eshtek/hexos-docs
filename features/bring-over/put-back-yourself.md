@@ -122,6 +122,15 @@ Bring over opens a drive plugged into your HexOS server read-only and copies the
 
 It can't read encrypted drives, such as BitLocker, LUKS or encrypted APFS, or a drive that was part of a RAID array, LVM or a ZFS pool. A Mac drive with more than one volume of files isn't supported either.
 
+If you close or reload the page before the copy starts, set up Bring over again and pick the same drive. The new setup replaces the old one, and the old one can no longer start a copy. Nothing on the drive changes.
+
+In two cases the old setup keeps the drive, and HexOS shows **Another setup still has this drive open. Close it, or try again in 15 minutes.**
+
+- The old setup was starting a copy into an encrypted folder. It holds the drive until that start ends. If the start was interrupted, you can pick the drive again 15 minutes after its last step. If it left a new folder on your server, leave that folder as it is and enter a different **Folder name** for the new copy.
+- HexOS tried to close the old setup, but couldn't confirm that it was closed. Pick the drive again, and HexOS will try to close the old setup again. The drive opens once that works.
+
+If a copy from the drive has already started, HexOS shows **Files are being copied from this drive. Finish or cancel that first.** You can find that copy in **Settings** > **Bring over**. Finish or cancel it, then pick the drive again.
+
 ### Cloud accounts
 
 HexOS has read-only access to your account until the last folder is finished or cancelled. If HexOS can't take its access back, check your HexOS server's internet connection and click **End access to {name}** again in **Settings** > **Bring over**.
