@@ -149,14 +149,15 @@ Common causes:
 
 ## Setup fails when Tailscale is installed
 
-If the Tailscale app is installed on the same server, HexOS may fail to create its `hexos0` network interface, or the servers may not connect. Tailscale's firewall drops all traffic in the `100.64.0.0/10` address range. The private network HexOS builds for backups uses `100.122.0.0/16`, which is inside that range.
+HexOS handles a Tailscale firewall rule that can block backup traffic. Check that HexOS is up to date on both servers, then try again. If setup still fails, contact [HexOS support](https://discord.gg/fCW2htvYdz).
 
-To work around it, change the Tailscale app, then restart it:
+## Another network uses the same addresses
 
-1. In the Tailscale app settings, add `--netfilter-mode=off` to `TS_EXTRA_ARGS`. Alternatively, set `TS_USERSPACE=true`.
-2. Restart the Tailscale app.
+A VPN or local network can direct traffic meant for a backup server to the wrong place. On both servers, check for a VPN or local network route that takes priority over all or part of the backup network.
 
-Normal Tailscale connections keep working. Using the server as a Tailscale exit node or subnet router will not work with this change.
+The private network for backups takes its addresses from `100.64.0.0/10` (`100.64.0.0` to `100.127.255.255`) or `198.18.0.0/15` (`198.18.0.0` to `198.19.255.255`). Seeing an address in one of these ranges doesn’t tell you which network is causing the problem. For example, HexOS can work alongside Tailscale, but a Tailscale route for a specific subnet can still divert backup traffic.
+
+If you’re unsure which route is responsible or how to change it, contact [HexOS support](https://discord.gg/fCW2htvYdz) before changing any network settings. Once you’ve identified and corrected the conflicting route, try the backup again.
 
 ## A folder cannot be added to a buddy's backup
 
