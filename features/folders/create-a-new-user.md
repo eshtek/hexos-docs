@@ -20,21 +20,21 @@ If you want to share selected folders or files with someone who has access to yo
 ## Adding a new user
 
 1. Open [HexOS deck](https://deck.hexos.com)
-2. Go to the **Folders** screen 
-3. Click **Add new** under the **Users** section. 
+2. Go to **Settings** > **Local users**
+3. Click **New user**
 
 > **Info:** The admin account doesn't show up in this list of users
 {.is-info}
 
 
 <details>
-<summary> Add new button under Users </summary>
+<summary> Adding a user </summary>
 
 ![add-new-user](https://github.com/user-attachments/assets/bea6021f-5538-4cc6-8d15-01890dcaffb1){.medium .framed}
 </details>
 
 
-1. Choose a **Username** and **Password** 
+1. Choose a **Username** and **Password**, and type the password again in **Repeat password**
 2. Click **Add account**
 
 <details>
@@ -43,10 +43,10 @@ If you want to share selected folders or files with someone who has access to yo
 ![set-username-and-password](https://github.com/user-attachments/assets/50947bce-082f-4c68-bf76-e5d7c0204db9){.medium .framed}
 </details>
 
-The user will then appear in the deck under the **Users** section of the **Folders** screen. This might take a few moments.
+The user will then appear in the deck under **Settings** > **Local users**. This might take a few moments.
 
 <details>
-<summary> New user in the Users section </summary>
+<summary> The new user in the list </summary>
 
 ![user-is-there](https://github.com/user-attachments/assets/9d6aa23b-673f-475e-bc5a-df69200f113c){.medium .framed}
 </details>
@@ -56,7 +56,7 @@ The user will then appear in the deck under the **Users** section of the **Folde
 
 You can change the username or set a new password for an existing user. 
 1. Open [HexOS deck](https://deck.hexos.com)
-2. Go to the **Folders** screen
+2. Go to **Settings** > **Local users**
 3. Click the user you wish to edit
 
 <details>
@@ -74,7 +74,7 @@ Click the **Edit** button
 </details>
 
 
-1. Change the username and set a new password if desired 
+1. Change the username if you want to, then type a password in **Password** and **Repeat password**. HexOS needs a password each time you save, so type the current one to keep it.
 2. Click **Update account** when you are finished.
 
 <details>

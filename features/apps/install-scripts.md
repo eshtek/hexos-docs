@@ -164,8 +164,8 @@ For supported applications, the installation process is streamlined:
 For apps not yet curated or when you need to customize the configuration:
 
 1. Navigate to the **Apps** section in the UI
-2. For curated apps: Click **Custom Install** instead of **Install**
-3. For non-curated apps: Click **Custom Install** (the only available option)
+2. Turn on **Expert mode** in **Settings** > **Preferences** > **Advanced settings**. **Custom Install** only shows with it on.
+3. Open the app and click **Custom Install** instead of **Install**
 4. A JSON editor will open where you can:
    - Modify existing curated configurations
    - Create entirely new install scripts

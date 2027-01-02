@@ -64,7 +64,7 @@ If that setup fails, click **Retry now**. A recovered backup has no **Cancel set
 
 HexOS confirms with "Connection transferred to" the new server's name, and "Restore its folders from the backup's details." For a paused backup, it says "It's still paused." instead.
 
-If you have nothing to recover, HexOS says "You do not have any backups that can be recovered."
+If you have nothing to recover, the **Recover** button is not shown.
 
 ## Restore the folders
 

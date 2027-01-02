@@ -14,8 +14,8 @@ The deep check is a full health check of a storage pool. It asks each drive to t
 
 ## When it runs
 
-- **After setup.** Tick **Storage** on **Hardware checks** to request a check of the pools you create, keep or import. A new pool with previously used or worn drives may receive a check even if you leave **Storage** unticked. If you also choose **Memory**, drive checks wait until the server returns from the memory test. See [New server checklist](/getting-started/setup/new-server-checklist#choose-checks-during-setup).
-- **For pools you already have.** Outside the checks you request during setup, HexOS asks before checking an existing pool. If it notices a used or worn drive, a notice asks whether to check the pool, for example **Check the health of Vault?**, and lists the drives and why. Click **Start the check** or **Not now**. If you click **Not now**, HexOS does not ask again for the same reason for a month.
+- **After setup.** A new pool with previously used or worn drives may receive a check by itself. See [New server checklist](/getting-started/setup/new-server-checklist).
+- **For pools you already have.** HexOS asks before checking an existing pool. If it notices a used or worn drive, a notice asks whether to check the pool, for example **Check the health of Vault?**, and lists the drives and why. Click **Start the check** or **Not now**. If you click **Not now**, HexOS does not ask again for the same reason for a month.
 
 <details>
 <summary> The offer to check an existing pool </summary>
@@ -43,7 +43,7 @@ The activity center shows one row for the check, with a step for each drive and 
 ## The results
 
 - **Passed:** every drive tested cleanly and all data checked out.
-- **Problem found:** a drive failed its self-test, or the data check found errors. A drive that failed says **Faulty** on its tile on the **Storage** screen, or **Check cable** when a loose cable is the likely cause.
+- **Problem found:** a drive failed its self-test, or the data check found errors. A drive that failed says **Faulty** on its tile on the **Storage** screen, or **Check connection** when a loose cable is the likely cause.
 - **Not finished:** something got in the way, such as a restart, or a drive that cannot run a self-test. Run the check again when the server is settled.
 
 Open the finished check's notice to see the report. It has a line for each drive and a line for the data check.

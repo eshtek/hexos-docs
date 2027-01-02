@@ -58,7 +58,7 @@ Send the address to the HexOS service on your server, not to the TrueNAS interfa
 
 | Upstream | When to use it |
 | --- | --- |
-| `http://SERVER-IP:43706` | Your proxy handles HTTPS. Your proxy must send `X-Forwarded-Proto: https`, or HexOS answers with an "HTTPS required" page. |
+| `http://SERVER-IP:43706` | Your proxy handles HTTPS. Your proxy must send `X-Forwarded-Proto: https`, or HexOS answers with a page that says "Opening" and your server's name, and sends the browser to the server's own local address. |
 | `https://SERVER-IP:43705` | Your proxy connects to HexOS over HTTPS. Send your server's `*.local.hexos.com` name as the TLS server name so the certificate matches. |
 
 Replace `SERVER-IP` with your server's local IP address. Keep the HTTP upstream on your own network. More about both ports is in [Network ports](/troubleshooting/network-ports).
@@ -108,7 +108,7 @@ If you have verified a domain for HexOS Anywhere, a name on that domain is serve
 | HexOS sign-in isn't turned on for this address | The address isn't saved and **Verified** for this server. Check the **Custom domain** tab at deck.hexos.com. Also check that you typed the address exactly as your browser shows it, including `https://` and any port. If the address is on a domain you verified for HexOS Anywhere, see [A domain you also use for HexOS Anywhere](#a-domain-you-also-use-for-hexos-anywhere). |
 | HexOS sign-in didn't go through. Try again in a moment. | Your server couldn't reach HexOS, or the sign-in took too long. Wait a moment, then reload the page. |
 | **Can't reach HexOS Cloud right now** on your address | Your proxy's own sign-in is answering the Command Deck's requests. See [A sign-in page in front of your proxy](#a-sign-in-page-in-front-of-your-proxy). |
-| An "HTTPS required" page | Your proxy connects to port `43706` without sending `X-Forwarded-Proto: https`. Add the header. |
+| A page that says "Opening" and your server's name, or "Can't reach" your server "by its name" | Your proxy connects to port `43706` without sending `X-Forwarded-Proto: https`. Add the header. |
 | The status went back to **Pending** | HexOS couldn't find a matching TXT record when it checked again. Make sure the record is still there and its value hasn't changed, then click **Re-check**. |
 | You land on your proxy's own sign-in page after the HexOS sign-in | See [A sign-in page in front of your proxy](#a-sign-in-page-in-front-of-your-proxy). |
 | A **Sign-in needs another try** page | If the button says **Return to** your server's name, use it and start again in the same browser window. Otherwise, open the Command Deck and find your server's address. If you switched between a normal and private window, use one window for the whole sign-in. |

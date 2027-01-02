@@ -40,7 +40,7 @@ The page starts with a notice: **We are still collecting data before we can enab
 
 The **Share hardware data** switch decides whether this server sends HexOS a daily report about its hardware. [What we collect](#what-we-collect) lists everything in the report.
 
-- Nothing is sent until you choose to share, in the **Meet the Hardware Advisor** window or with the switch.
+- Nothing is sent until you choose to share, in the **Welcome to HexOS!** window or with the switch.
 - The choice is for one server. If you own several servers, each one has its own switch.
 - Only the server's owner can change it.
 
@@ -55,25 +55,11 @@ Diagnostics works with sharing on or off. Only the **Hardware advisories** part 
 
 ### When HexOS asks
 
-HexOS asks once for each server, in a window named **Meet the Hardware Advisor**. The window opens when you open the server in the Command Deck, after the First Flight guide is closed. It has two choices, and **Let HexOS monitor my hardware** is selected when the window opens.
+HexOS asks once for each licensed server, in the **Welcome to HexOS!** window. The window opens when you open the server in the Command Deck. It has a **Hardware advisor** switch, which is off when the window opens.
 
-<details>
-<summary> Meet the Hardware Advisor window </summary>
+To share, turn on **Hardware advisor**, then click **Continue**. To keep sharing off, leave the switch off and click **Continue**. HexOS saves your choice and does not ask again for this server. If you also turned on **Check your memory**, the button says **Restart and test memory** instead.
 
-![hardware-advisor-intro.png](/features/health-and-capabilities/images/hardware-advisor-intro.png){.medium .framed}
-</details>
-
-To share, click **Continue**. HexOS saves that you chose to share, and the window does not open again for this server.
-
-To keep sharing off, click **I don't want hardware monitoring**, then click **Continue**. HexOS saves that you chose not to share, and the window does not open again for this server.
-
-<details>
-<summary> Meet the Hardware Advisor window, no monitoring </summary>
-
-![hardware-advisor-intro-off.png](/features/health-and-capabilities/images/hardware-advisor-intro-off.png){.medium .framed}
-</details>
-
-If you close the window without clicking **Continue**, nothing is saved. The window opens again the next time you open HexOS in a new browser tab.
+If you close the window without clicking the button, nothing is saved. The window can open again after a day. You can also open it from **Settings** > **First-time setup**.
 
 > **Info:** The window says that HexOS warns you about hardware known to cause trouble with TrueNAS. For now, those warnings appear only in your diagnostics report. The dashboard does not show them.
 {.is-info}
@@ -129,7 +115,7 @@ During the tester rollout, the description under **Share hardware warning outcom
 
 When a hardware warning appears in **Activity**, click **See details**. If HexOS has enough measurements for your exact hardware and firmware on the same TrueNAS train, counted separately for physical servers and virtual machines, the warning shows a week and two approximate counts. The first is how many sharing servers reported a listed problem. The second is how many had enough measured use to be counted. You can read these results while your own **Share hardware warning outcomes** switch is off.
 
-A second line can tell you how many servers reached a reviewed version and reported no repeat over the stated number of measured days. For a warning about how a drive is used, the line can instead count servers where the same drive moved to a different role and the problem did not return during that period. Clicking **I fixed it** alone cannot contribute to that line. When there are too few reports, or a change could reveal a small group, you may see an earlier week's figures or just the usual warning.
+A second line can tell you how many servers reached a reviewed version and reported no repeat over the stated number of measured days. For a warning about how a drive is used, the line can instead count servers where the same drive moved to a different role and the problem did not return during that period. Checking **I have applied the fix** alone cannot contribute to that line. When there are too few reports, or a change could reveal a small group, you may see an earlier week's figures or just the usual warning.
 
 <details>
 <summary> Example warning with weekly measurements </summary>
@@ -262,7 +248,7 @@ This part lists known problems with parts like the ones in your server. It shows
 - **Known issue, not seen on this server:** a network part has a known issue, but this server has not logged that trouble. Most of these entries do not count as things that need your attention.
 - **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS.
 - **No known issues with this server's hardware.**
-- **Hardware advisories are off because this server doesn't share hardware data. Turn sharing on above to see them.** The page keeps showing this until a new run. After you turn sharing on, click **Run again**.
+- **Hardware advisories are off because this server doesn't share hardware data. Turn sharing on in the Overview tab to see them.** The page keeps showing this until a new run. After you turn sharing on, click **Run again**.
 - **This server hasn't compared its hardware with the known issues yet. Try again in a few minutes.** This can show shortly after the server starts, or when the server has not reached HexOS since it started. Run diagnostics again a few minutes later.
 
 When HexOS can read the exact release that fixes a warning, **Protection active** shows the version your server is running. The fix can be in TrueNAS, a driver, the board's BIOS or a drive's firmware. If the server cannot read the version, an update alone will not clear the warning. Older HexOS servers can keep showing the original warning. A permanent data risk stays visible on hardware that still matches it.
@@ -339,7 +325,7 @@ Click **Copy report**. The whole report, HexOS internals included, is copied as 
 ![sharing-load-error.png](/features/health-and-capabilities/images/sharing-load-error.png){.medium .framed}
 </details>
 
-**Couldn't update hardware statistics sharing:** your change to the **Share hardware data** switch was not saved. The message refers to the same switch. Wait a moment and click the switch again. In the **Meet the Hardware Advisor** window, the window stays open so you can click **Continue** again.
+**Couldn't update hardware statistics sharing:** your change to the **Share hardware data** switch was not saved. The message refers to the same switch. Wait a moment and click the switch again. The **Welcome to HexOS!** window stays open so you can click **Continue** again.
 
 **Couldn't load diagnostics:** click **Try again**.
 
@@ -373,7 +359,7 @@ These are problems we know about. Each one says what to do for now.
 ## Frequently asked questions
 
 **Do I have to share hardware data to use HexOS?**
-No. Sharing is your choice, and nothing is sent until you make it. To say no in the **Meet the Hardware Advisor** window, click **I don't want hardware monitoring** before you click **Continue**. Diagnostics works without sharing. Only **Hardware advisories** in the diagnostics report need sharing.
+No. Sharing is your choice, and nothing is sent until you make it. To say no in the **Welcome to HexOS!** window, leave **Hardware advisor** off when you click **Continue**. Diagnostics works without sharing. Only **Hardware advisories** in the diagnostics report need sharing.
 
 **Is the data anonymous?**
 No. Each report is linked to the server that sent it. Drives and network ports are identified by private codes, not by serial numbers or names, and no files, passwords or system log lines are sent. See [What we collect](#what-we-collect).

@@ -1,6 +1,6 @@
 ---
 title: New server checklist
-description: Choose optional hardware checks during setup, or test your server's memory and drives later
+description: Test your server's memory and drives before you add important data
 published: true
 date: 2026-10-09T00:00:00.000Z
 tags: setup, memory test, deep check, storage
@@ -10,59 +10,17 @@ dateCreated: 2026-10-02T00:00:00.000Z
 
 # New server checklist
 
-We recommend testing your hardware before you add important data. You can choose the tests during setup or run them later. Neither a memory test recommendation nor a drive check locks your storage. You do not need to pass or skip a test to create folders, install apps or create virtual machine disks.
+We recommend testing your hardware before you add important data. You can run the tests after setup. Neither a memory test recommendation nor a drive check locks your storage. You do not need to pass or skip a test to create folders, install apps or create virtual machine disks.
 
-## Choose checks during setup
+## Choose checks after setup
 
-After choosing your pools, setup shows **Hardware checks**. **Memory** and **Storage** both start unticked. Choose either, both or neither, then click **Continue**.
+After setup, the **Welcome to HexOS!** window can offer **Check your memory**. It starts off. Turn it on and click **Restart and test memory** to open the memory test. The server restarts for the test, and you cannot reach it through the Command Deck or TrueNAS until the test ends. It can take a few hours, depending on your hardware. A server installed in legacy boot mode needs [UEFI boot mode](/troubleshooting/uefi-boot-mode) to run the test.
 
-<details>
-<summary> Optional hardware checks during setup </summary>
-
-![hardware-checks.png](/complete-setup/hardware-checks.png){.medium .framed}
-</details>
-
-- **Memory:** when setup finishes, the server restarts into the memory tester. You cannot reach it through the Command Deck or TrueNAS until the test ends. It can take a few hours, depending on your hardware.
-- **Storage:** asks for a [Deep check](/features/storage/deep-check) of every pool you finish setup with, including pools you keep or import. You can keep using the server during the checks, but it may be slower.
-
-> **Info:** Kept and imported pools need current HexOS server software for their setup checks. An older server build does not start these checks. Check the activity center for progress; you can also start a check later when HexOS offers it.
-{.is-info}
-
-Click the info button beside **Memory** to read **About memory tests**. Click **Okay** to close it. Opening this dialog does not tick **Memory**.
-
-<details>
-<summary> About memory tests </summary>
-
-![about-memory-tests.png](/complete-setup/about-memory-tests.png){.medium .framed}
-</details>
-
-**Almost done!** lists the checks you chose. Review them before you click **Finish setup**. If you chose both tests, the drive checks wait until the server returns from the memory test.
-
-<details>
-<summary> Hardware checks on the final review </summary>
-
-![almost-done-hardware-checks.png](/complete-setup/almost-done-hardware-checks.png){.medium .framed}
-</details>
-
-If the memory test cannot start, setup still finishes and the step explains that you can run it from **Memory** on the dashboard. A server installed in legacy boot mode needs [UEFI boot mode](/troubleshooting/uefi-boot-mode) to run the test.
-
-<details>
-<summary> A memory test that could not start </summary>
-
-![working-memory-refused.png](/complete-setup/working-memory-refused.png){.medium .framed}
-</details>
+There is no drive check to choose. HexOS can start a [Deep check](/features/storage/deep-check) by itself on a new pool made with previously used or worn drives.
 
 ## Run a memory test later
 
-The welcome includes **Run hardware checks**. Click it to open the memory test. If you dismissed the welcome, see [Show the welcome banner again](/getting-started/setup/CompleteSetup#show-the-welcome-banner-again).
-
-<details>
-<summary> Run hardware checks from the welcome </summary>
-
-![welcome-reopened.png](/complete-setup/welcome-reopened.png){.medium .framed}
-</details>
-
-You can also click the **Memory** card on the dashboard. Its info panel recommends a test until the server has a test on record. Click **Test memory**.
+Click the **Memory** card on the dashboard. Its info panel recommends a test until the server has a test on record. Click **Test memory**.
 
 <details>
 <summary> The memory test recommendation </summary>
@@ -110,7 +68,7 @@ When the server returns, HexOS reads the result. If it cannot confirm the result
 
 A failed or unfinished test does not lock your storage. If the test reports errors, resolve the memory problem before trusting the server with important data. You can run another test from the **Memory** info panel.
 
-For drive check progress and results, see [Deep check](/features/storage/deep-check). A new pool with previously used or worn drives may receive a deep check even if you leave **Storage** unticked during setup.
+For drive check progress and results, see [Deep check](/features/storage/deep-check). A new pool with previously used or worn drives may receive a deep check by itself.
 
 > **Help:** Questions about the checklist? Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 {.is-troubleshooting}

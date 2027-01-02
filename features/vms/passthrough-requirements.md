@@ -63,13 +63,13 @@ Plug the monitor into the graphics card you hand over, and the keyboard and mous
 
 Passthrough is chosen when you set up a VM. Start a [custom VM](/features/vms#building-a-custom-vm), or click **Custom install** on a system's page in the catalog.
 
-1. On **How will you access this VM?**, choose **Locally (Passthrough)**. **Note: additional hardware requirements apply.** links to this page.
+1. On **How will you access this VM?**, choose **Passthrough**. **Note: additional hardware requirements apply.** links to this page.
 2. Fill in **VM details** and click **Continue**.
 3. On **Device passthrough**, choose:
    - **Graphics**: the graphics card for the VM. This is required.
    - **USB controller (for keyboard and mouse)**: the controller your keyboard and mouse are plugged into. HexOS cannot use them while the VM runs, so keep a spare set if this is your only keyboard.
    - **Sound (optional)**: a sound device, if you want one.
-4. Continue through the other steps. On **Peripherals** you can also hand over **PCI devices (optional)** and up to 4 **USB devices (optional)**, such as a Zigbee or Z-Wave stick.
+4. Continue through the other steps. On **Hardware** you can also hand over **PCI devices (optional)** and up to 4 **USB devices (optional)**, such as a Zigbee or Z-Wave stick.
 5. On **Review**, the **Devices** card lists what you picked. Click **Create VM**.
 
 <details>
@@ -85,14 +85,14 @@ Passthrough is chosen when you set up a VM. Start a [custom VM](/features/vms#bu
 </details>
 
 <details>
-<summary> The Peripherals step </summary>
+<summary> The Hardware step </summary>
 
 ![setup-peripherals.png](/features/vms/images/setup-peripherals.png){.medium .framed}
 </details>
 
-The **Peripherals** step appears when you set up other VMs too, not only for passthrough. You can skip it.
+The **Hardware** step appears when you set up other VMs too, not only for passthrough. You can skip it.
 
-If no graphics card in your server can be handed over, **Locally (Passthrough)** is grayed out and says **No graphics card on this server can be passed through, so local access is unavailable.** Choose **Remotely** instead.
+If no graphics card in your server can be handed over, **Passthrough** is grayed out and says **No graphics card on this server can be passed through, so local access is unavailable.** Choose **Over the network** instead.
 
 Some systems in the catalog cannot use a graphics card. If you pick one for such a system, HexOS says so on **Device passthrough**. Go back and clear the **Graphics** choice, or click **Install** instead of **Custom install**.
 

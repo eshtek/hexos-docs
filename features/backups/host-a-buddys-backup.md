@@ -245,9 +245,9 @@ In the sidebar, click **Storage**, then click the pool that stores the backup. W
 
 ## Before you unclaim or reset your server
 
-If your server stores backups for others, HexOS stops you before you unclaim or reset it in **Settings**. A dialog titled "Hosted backup deletion" lists whose backups would be deleted. To go ahead, you must check "I understand these hosted backups will be permanently deleted" and click **Delete hosted backups**. Each owner gets a notice on their own server.
+If your server stores backups for others, HexOS warns you before you unclaim or wipe it in **Settings**. To go ahead, you must check "I understand that my buddy will need to send a new backup request and upload their backup data again." When you unclaim and every backup belongs to a buddy, the warning and this box are in the **Unclaim system** dialog, and the button is **Proceed with unclaim**. Otherwise a dialog titled "Hosted backup deletion" lists whose backups would be deleted, and the button is **Delete hosted backups**. Each owner gets a notice on their own server.
 
-> **Danger:** Unclaiming or resetting a server that stores backups permanently deletes those backups. The unclaim dialog's "Pool data will not be affected" means your own files, not the backups you store for others.
+> **Danger:** Unclaiming or resetting a server that stores backups permanently deletes those backups. The unclaim dialog's "Your pools, files and apps stay on the server" means your own files, not the backups you store for others.
 {.is-danger}
 
 Before you unclaim, reset, rebuild, or sell a server that stores backups:

@@ -199,7 +199,7 @@ If the app already has several addresses, the **Anywhere** tab shows a section f
 
 The old address stops working at once, and it doesn't send visitors on to the new one. Update your bookmarks and the address in any TV or phone app. Browsers have to sign in again on the new address. Devices you approved keep their approval.
 
-Each name can be used once across all the servers on your account. If another app already uses it, the Command Deck says which one, for example "Jellyfin on old-nas uses this address. Pick another."
+Each name can be used once on a server. If another app on the server already uses it, the Command Deck says which one, for example "Jellyfin on this server uses this address. Pick another."
 
 ### Turn it off
 
@@ -537,7 +537,7 @@ When an address needs attention, we try again every few minutes on our own. To t
 | **This address has conflicting settings. Contact HexOS support to recover it.** | Keep the address and its sign-in settings as they are. Tell [HexOS support](mailto:support@hexos.com) which app and server show the message. |
 | The relay could not be updated | Wait a few minutes, or turn **Anywhere** off and on in the app's **Anywhere** tab. |
 | The relay holds an entry for this address that this HexOS did not make | Choose another address, or contact support to have it released. |
-| Jellyfin on old-nas uses this address. Pick another. | Choose another name. A server you still own keeps its names, even while it's offline, until you unclaim it or change its address. |
+| Jellyfin on this server uses this address. Pick another. | Choose another name. |
 | **This app has multiple saved addresses. Contact HexOS support to rename one.** | Tell [HexOS support](mailto:support@hexos.com) which address you want to rename. |
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |

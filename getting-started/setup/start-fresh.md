@@ -93,7 +93,7 @@ The **Skip import** dialog opens, whether you clicked **Skip** or let one pool g
 
 ## Choose your new pools
 
-The drives of the pools you let go are now ready for new pools. Some special drives of a pool, such as spares and cache drives, are not offered. **New storage pools** tells you how many drives are ready. Choose **Recommended** or **Custom**. [Complete server setup](/getting-started/setup/CompleteSetup#new-storage-pools) explains both.
+The drives of the pools you let go are now ready for new pools. Some special drives of a pool, such as spares and cache drives, are not offered. **New storage pools** tells you how many drives are ready. Choose **Let HexOS decide** or **I'll configure myself**. [Complete server setup](/getting-started/setup/CompleteSetup#new-storage-pools) explains both.
 
 <details>
 <summary> Drives ready for new pools </summary>
@@ -101,18 +101,8 @@ The drives of the pools you let go are now ready for new pools. Some special dri
 ![drives-ready-for-new-pools.png](/start-fresh/drives-ready-for-new-pools.png){.medium .framed}
 </details>
 
-> **Info:** **Only use imported pools** is only offered when you keep at least one pool. If you choose it, setup makes no new pool, so no pool is erased, not even one you let go.
+> **Info:** **Use imported pools only** is only offered when you keep at least one pool. If you choose it, setup makes no new pool, so no pool is erased, not even one you let go.
 {.is-info}
-
-## Choose hardware checks
-
-Before **Almost done!**, choose either, both or neither of **Memory** and **Storage** on **Hardware checks**. Both start unticked. **Memory** restarts the server for a test after setup; **Storage** requests drive checks. See [New server checklist](/getting-started/setup/new-server-checklist#choose-checks-during-setup).
-
-<details>
-<summary> Optional hardware checks </summary>
-
-![hardware-checks.png](/complete-setup/hardware-checks.png){.medium .framed}
-</details>
 
 ## Check what will be erased
 
@@ -138,11 +128,11 @@ A pool you let go is erased only when a new pool uses one of its drives. If no n
 
 When a pool is marked to be erased, **How starting fresh works** on that screen opens this page in a new window. The same link is in the panel of each pool already on this server.
 
-If you want to change something, click **Back** to return to **Hardware checks**, then **Back** again to your pool choices. Nothing has been erased yet.
+If you want to change something, click **Back** to return to your pool choices. Nothing has been erased yet.
 
 ## Finish setup
 
-Tick the boxes and click **Finish setup**. This is when the pools marked to be erased are erased, and the new pools are built. Each step gets a check mark as it finishes. If you chose **Memory**, the server restarts for the test when setup finishes. See [Finish setup](/getting-started/setup/CompleteSetup#finish-setup) for the progress screens.
+Tick the boxes and click **Finish setup**. This is when the pools marked to be erased are erased, and the new pools are built. Each step gets a check mark as it finishes. See [Finish setup](/getting-started/setup/CompleteSetup#finish-setup) for the progress screens.
 
 <details>
 <summary> Your server is ready </summary>

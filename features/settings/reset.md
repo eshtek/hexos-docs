@@ -54,13 +54,13 @@ What Unclaim also does:
 - It clears this server's **Share hardware data** and **Share drive statistics** choices. Whoever claims the server next chooses again.
 - It clears the server's activity history in HexOS.
 - It pauses this server's own backups to other servers. The copies are kept.
-- It deletes the buddy backups this server stores for other servers, but only after you confirm that in a separate dialog.
+- It deletes the buddy backups this server stores for other servers, but only after you confirm that.
 
 > **Warning:** If this server stores buddy backups for other servers, HexOS asks you to confirm that those backups will be deleted, and deletes them. Your own server's backups on other servers are kept.
 {.is-warning}
 
 1. Click **Unclaim system**.
-2. Tick **I understand that my server will be removed from HexOS Command Deck and will not be accessible remotely.**
+2. Tick **I understand that my server will be removed from HexOS Command Deck and will not be accessible remotely.** If this server stores backups for buddies, the box can instead say **I understand that my buddy will need to send a new backup request and upload their backup data again.**
 3. Click **Proceed with unclaim**.
 
 The dialog says: **This removes the server from your HexOS account. Your pools, files and apps stay on the server. You can claim it again later. Its license goes back to your account for another server.**
