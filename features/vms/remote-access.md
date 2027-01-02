@@ -14,6 +14,9 @@ The VM console runs on your HexOS server. Your browser connects to the server to
 
 To use it away from your home network, your browser needs a route to the server. You can provide that with a VPN or a reverse proxy, such as Nginx. A VM's **Web UI** or Remote Desktop connection is a separate service and may need its own network configuration.
 
+> **Info:** [HexOS Anywhere](/features/remote-access) does not support VMs yet. This includes a custom port that a VM opens. We are looking to add VM support, but there is no date for it yet.
+{.is-info}
+
 ## Reaching a VM through a VPN
 
 A VPN can let you reach a VM's own address from another network. It must already be configured to carry traffic to your home network. The VM's firewall must allow the connection. HexOS does not configure your VPN or grant access to its users.
