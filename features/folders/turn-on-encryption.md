@@ -176,20 +176,8 @@ To remove a kept original:
 
 If a conversion stops part-way, the folder's page explains what happened and offers **Retry**, **Abandon**, or both. A copy leaves the original untouched until the switch-over. A move keeps every file in either the original or the encrypted folder, never in neither.
 
-<details>
-<summary> A stopped conversion with Retry and Abandon </summary>
-
-![turn-on-failed.png](/features/folders/images/turn-on-failed.png){.medium .framed}
-</details>
-
 - **Retry** carries on from where it stopped.
 - **Abandon** is offered when nothing has been switched yet: a copy that failed before the switch-over, or a move that has not moved any file. Click it, then **Abandon** again in **Abandon this conversion?**. The folder goes back to how it was, unencrypted, and you can turn on encryption again later.
-
-<details>
-<summary> Abandon this conversion dialog </summary>
-
-![turn-on-discard-dialog.png](/features/folders/images/turn-on-discard-dialog.png){.medium .framed}
-</details>
 
 | What HexOS says | What to do |
 |---|---|
