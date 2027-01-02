@@ -17,6 +17,8 @@ This subject has been coming up quite often since about 2022. Perhaps because Tr
 
 Please note that this is about USB attached storage for ZFS data pools. On occasion, people use USB drives, (flash, USB->SATA, USB->NVMe, etc…), for booting. In general, these do work acceptably, (when not using the cheapest USB flash drives). Though, it is always recommended to back up your configuration in case of boot drive failure.
 
+We do not recommend booting HexOS from a USB-connected SSD, such as a SATA SSD on a USB adapter. If you do, it should work just as well as it does on TrueNAS.
+
 Some of the points also apply to Thunderbolt enclosures. But, Thunderbolt might even be worse because the drivers would be even less tested than USB on TrueNAS Core or SCALE.
 
 Here is my take on why USB attached storage would make a poor selection for ZFS data pool device. Not all of them will apply in all circumstances.
