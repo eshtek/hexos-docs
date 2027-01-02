@@ -54,6 +54,9 @@ You can also [open Security directly](https://deck.hexos.com/account/settings?se
 
 </details>
 
+> **Tip:** If codes keep failing, here or when you sign in, check that your phone sets its time automatically. A phone with the wrong time shows codes that HexOS refuses.
+{.is-tip}
+
 3. Your device now appears in **Security**. Click **Generate Recovery Codes** so you can still sign in if you lose your phone.
 
 <details>
