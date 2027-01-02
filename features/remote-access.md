@@ -552,7 +552,10 @@ An address can take a few minutes or several hours to go from **Connecting** to 
 If it still says **Connecting** after a few hours:
 
 1. Check that your server is turned on and shows as online in the Command Deck. An address can't connect while its server is offline.
-2. Leave the **Anywhere** switch on. We keep trying on our own, and wait longer between tries each time one fails, so there's nothing to restart. Don't reinstall the app or HexOS.
+2. Leave the **Anywhere** switch on. We keep trying on our own, and wait longer between tries each time one fails, so you usually don't need to restart anything. Don't reinstall the app or HexOS.
+3. Did you unclaim this server and claim it again, without restarting it since? Wait for any active jobs to finish, then restart the server once from the HexOS power menu. A connection left over from before you unclaimed it can block the new one, and a restart clears it.
+
+If an address shows **On** but won't open after you claim the server again, it may need a new certificate. HexOS can request one for the same name 36 hours after the last certificate was issued. If those 36 hours have already passed, there's no extra wait for this limit. Leave **Anywhere** on so HexOS can try again.
 
 If HexOS saved the same app address more than once with the same settings, Anywhere uses one copy automatically. Your address and its sign-in setting stay the same. You can keep using your bookmark.
 
