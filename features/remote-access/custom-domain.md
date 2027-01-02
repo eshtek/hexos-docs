@@ -101,13 +101,13 @@ This works only while `_acme-challenge` has no other records at your provider. A
 
 To fix it:
 
-1. At your DNS provider, delete the `_acme-challenge` TXT records.
-2. Add the `_acme-challenge` CNAME record that the Command Deck shows.
-3. In the Command Deck, click **Re-check**.
+1. At your DNS provider, delete only unused `_acme-challenge` TXT records.
+2. In the Command Deck, click **Re-check**.
+3. If the Command Deck asks for a second DNS record, add the `_acme-challenge` CNAME it shows and click **Re-check** again.
 
 If HexOS says that the DNS check didn't get through, it could not read your records. Click **Re-check** again after a few minutes. If your addresses open, you don't need to do anything.
 
-Keep the `_acme-challenge` CNAME after that. HexOS uses it when it renews the certificate.
+If you added an `_acme-challenge` CNAME, keep it after that. HexOS uses it when it renews the certificate.
 
 ### If your DNS provider does not accept the asterisk
 
