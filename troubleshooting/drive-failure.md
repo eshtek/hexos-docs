@@ -95,9 +95,9 @@ Do this before you open the **Replace Drive** dialog.
 
 If the newest report says something else, or there is no report:
 
+- **The newest test failed, whatever kind it was, or a Thorough test can't finish**: use a different drive.
 - **The test is still running**: wait until it finishes, then read its report.
-- **There is no report, the newest test was a different one, or it was interrupted or can't be read**: run a read-only **Thorough** test and wait until it finishes. See [Drive Certification](/features/storage/drive-certification).
-- **The test failed, or the Thorough test can't finish**: use a different drive.
+- **There is no report, the newest test passed but was not a Thorough test, or it was interrupted or can't be read**: run a read-only **Thorough** test and wait until it finishes. See [Drive Certification](/features/storage/drive-certification).
 
 > **Warning:** Do not rely on an older pass. When a newer test is interrupted, the drive can still show the older result beside **Tested**. Only the newest report counts.
 {.is-warning}
@@ -135,7 +135,7 @@ Click the **Select Replacement Drive** list and pick your new drive.
 Read any message that appears under the list. It tells you what HexOS knows about the drive you picked:
 
 - **Failed its most recent drive test**: pick a different drive. This drive may not be able to hold your files safely.
-- **Reported unreadable sectors**: close the dialog and check the drive's newest report as described above, or pick a different drive.
+- **Reported unreadable sectors**: pick a different drive, or close the dialog and run a new read-only **Thorough** test now. Continue only if that new test passes. A pass from before this message does not count.
 - **Has never been tested**: close the dialog and run a read-only **Thorough** test first.
 - **A drive test is still running**: wait until it finishes and read its report. If you continue, HexOS cancels that test.
 - **HexOS couldn't check the newest test result**: what HexOS shows about this drive may be out of date. Click **Try again**. If HexOS still can't read the result, stop here until you can read the newest report and it says the drive passed.
