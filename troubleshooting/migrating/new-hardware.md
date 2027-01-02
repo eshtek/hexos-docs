@@ -76,7 +76,7 @@ Log in to the new server directly at `https://<new-server-ip>` and create your p
 
 Two things to know:
 
-- **HexOS's own pool creator can't make a RAIDZ2 pool.** It creates a stripe for a single drive, a mirror for two, and RAIDZ1 for three or more. RAIDZ2 has to be created from the TrueNAS UI.
+- **Use the TrueNAS UI for this pool, even though HexOS can also make a RAIDZ2 pool.** The new server isn't claimed yet, and HexOS chooses the pool's name for you.
 - **Give the new pool exactly the same name as the old server's pool** (for example, `HDDs`).
 
 That second point is the single most valuable thing in this guide. Apps and VMs store absolute paths like `/mnt/HDDs/…` and `/dev/zvol/HDDs/…`. If the pool name matches, everything you copy across simply works. If it doesn't, you'll be hand-editing paths in every app and every VM

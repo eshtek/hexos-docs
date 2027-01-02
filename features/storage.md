@@ -33,7 +33,7 @@ A pool combines drives into storage. Its layout determines how much space is ava
 ![Choose a pool configuration](/storage/pool-create-configuration.png){.medium .framed}
 </details>
 
-2. In **Drives**, check the drives you want to use. Read the usable-capacity and protection summary. Review the drive-test warning; an offered drive is not necessarily tested or healthy. Click **Continue**.
+2. In **Drives**, check the drives you want to use. To choose how the pool protects your data, open **Layout**. It lists only the layouts that fit the number of drives you checked. **RAID-Z1** survives one failed drive, **RAID-Z2** survives two and needs at least four drives, and **RAID-Z3** survives three and needs at least five. A **Mirror** keeps a full copy on every drive. **No protection** survives no failed drive. If you leave **Layout** alone, HexOS uses **Mirror** for two drives and **RAID-Z1** for three or more. If you do not see **Layout**, update HexOS on that server first. A RAID-Z1 pool cannot be changed to RAID-Z2 later without rebuilding it. Read the usable-capacity and protection summary. Review the drive-test warning; an offered drive is not necessarily tested or healthy. Click **Continue**.
 
 <details>
 <summary> Select drives and review protection </summary>
@@ -49,7 +49,7 @@ A pool combines drives into storage. Its layout determines how much space is ava
 ![Name the pool](/storage/pool-create-name.png){.medium .framed}
 </details>
 
-4. Review every listed drive. Check **I understand that any existing data on the selected drives will be permanently deleted.** only after confirming the selection, then click **Create pool**.
+4. Review the layout and every listed drive. Check **I understand that any existing data on the selected drives will be permanently deleted.** only after confirming the selection, then click **Create pool**.
 
 <details>
 <summary> Confirm the drives that will be erased </summary>
@@ -60,9 +60,9 @@ A pool combines drives into storage. Its layout determines how much space is ava
 5. Wait for creation to finish. Open the resulting pool and check the drive count, layout, capacity and protection. A submitted request alone is not a completed pool.
 
 <details>
-<summary> The completed three-drive RAIDZ1 sample pool </summary>
+<summary> The completed six-drive RAIDZ2 sample pool </summary>
 
-![The completed three-drive RAIDZ1 sample pool](/storage/pool-created-details.png){.medium .framed}
+![The completed six-drive RAIDZ2 sample pool](/storage/pool-created-details.png){.medium .framed}
 </details>
 
 ## Replacing drives
@@ -125,9 +125,9 @@ This procedure applies to a supported RAIDZ pool with **Add drive** available. A
 1. Connect a suitable unused drive. Open the pool from **Storage**, then click **Add drive**.
 
 <details>
-<summary> Add drive on the sample RAIDZ1 pool </summary>
+<summary> Add drive on the three-drive RAIDZ1 sample pool </summary>
 
-![Add drive on the sample RAIDZ1 pool](/storage/pool-created-details.png){.medium .framed}
+![Add drive on the three-drive RAIDZ1 sample pool](/storage/pool-expand-start.png){.medium .framed}
 </details>
 
 2. Select one candidate. Check its serial number and capacity, then click **Continue**.
