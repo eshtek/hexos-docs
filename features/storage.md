@@ -125,9 +125,9 @@ This procedure applies to a supported RAIDZ pool with **Add drive** available. A
 1. Connect a suitable unused drive. Open the pool from **Storage**, then click **Add drive**.
 
 <details>
-<summary> Add drive on the sample RAIDZ1 pool </summary>
+<summary> Add drive on the three-drive RAIDZ1 sample pool </summary>
 
-![Add drive on the sample RAIDZ1 pool](/storage/pool-created-details.png){.medium .framed}
+![Add drive on the three-drive RAIDZ1 sample pool](/storage/pool-expand-start.png){.medium .framed}
 </details>
 
 2. Select one candidate. Check its serial number and capacity, then click **Continue**.
