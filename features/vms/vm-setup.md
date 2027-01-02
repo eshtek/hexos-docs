@@ -138,7 +138,7 @@ The buttons under the line depend on the row.
 - **Skip** to leave the step out. The steps after it still run.
 - **Dismiss** to set the step aside. The steps after it do not run.
 
-**VM setup step failed** means the step has ended. If the row has **Retry**, click it to run the step again. An optional step that failed, such as **Sign in to Plex**, does not hold up the steps after it.
+**VM setup step failed** means the step has ended. If the row has **Retry**, click it to run the step again. An optional step that failed, such as **Sign in to Plex**, does not stop the rest of the setup. What needs that step stays off, though: until HexOS has signed in to Plex, it does not scan your libraries after a media folder reconnects.
 
 Some failed rows have no button. HexOS started those steps by itself, such as the Plex scan after a media folder reconnects. To scan now, start a library scan inside Plex.
 
