@@ -87,7 +87,20 @@ HexOS does not have a setting for the low battery shutdown point yet. Depending 
 > **Warning:** A UPS that shows readings in HexOS does not mean automatic shutdown works. Turn on **Shut down server when battery runs low**. It may be off by default.
 {.is-warning}
 
-If a UPS was already set up in TrueNAS, HexOS can show its readings while TrueNAS keeps managing shutdown protection. Leave the TrueNAS setup as it is. You do not need to click **Start USB monitoring** for that UPS. To turn its automatic shutdown off and on from HexOS, click **Power**, then click **Manage existing UPS in HexOS**. This keeps the UPS driver and the shutdown settings from TrueNAS. To stop managing it in HexOS, click **Manage only in TrueNAS**. If automatic shutdown is off at that moment, it stays off.
+If a UPS was already set up in TrueNAS, HexOS can show its readings while TrueNAS keeps managing shutdown protection. Leave the TrueNAS setup as it is. You do not need to click **Start USB monitoring** for that UPS. You can also control its automatic shutdown from HexOS:
+
+1. Click **Power**, then click **Manage existing UPS in HexOS**.
+2. Read the shutdown policy in the dialog. Check the box to approve the change, then confirm.
+
+This connects the controls only. It does not turn automatic shutdown on, and it does not change the UPS driver or the shutdown settings. For this to work, the UPS service must be running in TrueNAS, and the UPS must report that it is on wall power.
+
+After that, **Power** shows whether automatic shutdown is on, with its own button to change it:
+
+- **Disable automatic shutdown** turns it off. HexOS keeps the saved policy.
+- **Restore saved shutdown policy** turns it back on. The UPS must be on wall power for this too.
+- **Manage only in TrueNAS** removes the controls from HexOS. Automatic shutdown stays as it is, so if it is off, it stays off.
+
+If TrueNAS only monitors the UPS and HexOS has no saved shutdown policy for it, HexOS cannot turn automatic shutdown on. Set up the shutdown policy in TrueNAS first.
 
 If an old USB UPS remains after you replace it, see [Remove a disconnected UPS](/features/settings/remove-a-disconnected-ups).
 

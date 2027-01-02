@@ -93,7 +93,7 @@ Open the VM's details under **VMs** > **Installed VMs**. Once setup has run, a *
 ![setup-row.png](/features/vms/images/setup-row.png){.medium .framed}
 </details>
 
-The activity center has a row for each step, such as **VM setup step complete** or **VM setup step skipped**. A step that failed reads **VM setup step failed**. See [When a step needs attention](/features/vms/vm-setup#when-a-step-needs-attention).
+The activity center has a row for each step, such as **VM setup step complete** or **VM setup step skipped**. A step that failed reads **VM setup step failed**, and a step that waits for you reads **VM setup needs attention**. See [When a step needs attention](/features/vms/vm-setup#when-a-step-needs-attention).
 
 <details>
 <summary> A skipped setup step </summary>
@@ -130,11 +130,17 @@ A step that could not finish shows **VM setup needs attention** or **VM setup st
 ![setup-needs-attention.png](/features/vms/images/setup-needs-attention.png){.medium .framed}
 </details>
 
-Under the line, click:
+The buttons under the line depend on the row.
+
+**VM setup needs attention** means the step waits for you. Click:
 
 - **Retry** to run the step again.
 - **Skip** to leave the step out. The steps after it still run.
 - **Dismiss** to set the step aside. The steps after it do not run.
+
+**VM setup step failed** means the step has ended. If the row has **Retry**, click it to run the step again. An optional step that failed, such as **Sign in to Plex**, does not hold up the steps after it.
+
+Some failed rows have no button. HexOS started those steps by itself, such as the Plex scan after a media folder reconnects. To scan now, start a library scan inside Plex.
 
 > **Info:** Before HexOS sends anything to a VM, it checks that the machine at the VM's address really is that VM. If it cannot be sure, it sends nothing and the step stops. This keeps your sign-in from reaching another machine on your network.
 {.is-info}
