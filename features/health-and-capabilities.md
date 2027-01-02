@@ -75,7 +75,7 @@ To keep sharing off, click **I don't want hardware monitoring**, then click **Co
 
 If you close the window without clicking **Continue**, nothing is saved. The window opens again the next time you open HexOS in a new browser tab.
 
-> **Info:** The window says that HexOS warns you about hardware known to cause trouble with TrueNAS. For now, those warnings appear only in your diagnostics report. The dashboard does not show them.
+> **Info:** The window says that HexOS warns you about hardware known to cause trouble with TrueNAS. If you share hardware data, you can read hardware warnings in the diagnostics report. Depending on your access, you may also see them in places such as drive details.
 {.is-info}
 
 You can change your choice at any time in **Settings** > **Health & Capabilities**.
@@ -371,7 +371,7 @@ If the page says **This server needs a HexOS update before it can run diagnostic
 These are problems we know about. Each one says what to do for now.
 
 - **The Meet the Hardware Advisor window keeps coming back.** It opens again in each new browser tab until you click **Continue**, and it asks once for each server you own. What to do: pick one of the two choices and click **Continue**. Your choice is saved and the window stops opening for that server.
-- **Hardware warnings show only in diagnostics.** The window talks about HexOS warning you about hardware, but the dashboard does not show these warnings yet. What to do: run diagnostics and read **Hardware advisories**.
+- **You may see hardware warnings only in diagnostics.** What to do: if you share hardware data, run diagnostics and read **Hardware advisories**.
 - **You cannot mark a hardware advisory as fixed.** When HexOS can detect a fix, the entry changes to **Protection active** by itself. When HexOS cannot detect a fix on its own, the warning stays in the report after you apply the fix and still counts as a thing that needs your attention. One example is the BIOS setting for [Ryzen idle freezes](/troubleshooting/ryzen-idle-freeze). What to do: if you have applied the fix that the **Learn more** page describes, you can ignore that entry.
 
 ## Frequently asked questions
