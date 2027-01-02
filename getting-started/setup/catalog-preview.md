@@ -120,6 +120,7 @@ If you see **Claim this server**, skip ahead to [Claim your server](#claim-your-
 
 - If the page says **TrueNAS version not supported** and shows no command, this installation cannot offer the preview. You can keep using TrueNAS. Send your TrueNAS version and a screenshot of the message to [HexOS support](mailto:support@hexos.com) if you expected the option.
 - If **Shell** is locked, ask the TrueNAS administrator who manages apps and has web shell access to complete the approval.
+- If your server does not appear in the Command Deck after you click **Claim this server**, click **Having problems?** Check that the server is online and your computer is on the same local network. Reopen the HexOS setup page. [Restart the server](#restart-if-hexos-asks) only if you see **Restart your server to continue**. If you see **Check the connection**, [follow the connection steps](#check-the-connection-after-a-restart).
 - If the page says **TrueNAS connection unavailable** after you restarted, send [HexOS support](mailto:support@hexos.com) your TrueNAS version and a screenshot of that message. Leave passwords out of the screenshot.
 
 ### Check the connection after a restart
