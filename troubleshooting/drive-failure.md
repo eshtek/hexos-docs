@@ -91,13 +91,15 @@ Do this before you open the **Replace Drive** dialog.
 1. Find the **Serial number** on the new drive's label.
 2. On the **Storage** screen, click the drives under **Available drives** until you find the one with that serial number. If you are not sure which drive is the new one, stop here.
 3. Write down its size and its **Device** name, such as `sdh`, so you can recognize it in the list later.
-4. Click the result beside **Tested** to open the drive's newest report. You need a newest report from a **Thorough** test that says the drive passed.
+4. If there is a result beside **Tested**, click it to open the newest report. Before you use this drive for the rebuild, check that its newest report shows a **Thorough** test that passed.
 
-If the newest report says something else, or there is no report:
+- **The newest test failed.** Use a different drive, whichever test failed.
+- **A test is still running.** Wait for it to finish, then read the report.
+- **There is no report.** Click **Test drive** to start a read-only **Quick check**.
+- **The Quick check passed.** If the report offers **Run thorough test**, click it and wait for the result.
+- **We couldn't finish testing this drive.** Read the reason in the report. An interruption or another inconclusive result does not mean the drive failed. When the drive is available, retry a read-only test and check the new report.
 
-- **The newest test failed, whatever kind it was, or a Thorough test can't finish**: use a different drive.
-- **The test is still running**: wait until it finishes, then read its report.
-- **There is no report, the newest test passed but was not a Thorough test, or it was interrupted or can't be read**: run a read-only **Thorough** test and wait until it finishes. See [Drive Certification](/features/storage/drive-certification).
+If you can't read the newest report or can't get a passing **Thorough** result, stop here. This includes a report that only offers **Run full test**. Use a different drive or ask [HexOS support](https://discord.gg/fCW2htvYdz) before you continue. Do not start a **Full** test or **Burn-in** instead. Both erase the drive. See [Drive Certification](/features/storage/drive-certification).
 
 > **Warning:** Do not rely on an older pass. When a newer test is interrupted, the drive can still show the older result beside **Tested**. Only the newest report counts.
 {.is-warning}
@@ -135,12 +137,12 @@ Click the **Select Replacement Drive** list and pick your new drive.
 Read any message that appears under the list. It tells you what HexOS knows about the drive you picked:
 
 - **Failed its most recent drive test**: pick a different drive. This drive may not be able to hold your files safely.
-- **Reported unreadable sectors**: pick a different drive, or close the dialog and run a new read-only **Thorough** test now. Continue only if that new test passes. A pass from before this message does not count.
-- **Has never been tested**: close the dialog and run a read-only **Thorough** test first.
+- **Reported unreadable sectors**: pick a different drive, or close the dialog and run a new read-only **Thorough** test now. If HexOS doesn't offer that test, pick a different drive. Continue only if the new test passes. A pass from before this message does not count.
+- **Has never been tested**: close the dialog and follow [Check the new drive first](#check-the-new-drive-first).
 - **A drive test is still running**: wait until it finishes and read its report. If you continue, HexOS cancels that test.
 - **HexOS couldn't check the newest test result**: what HexOS shows about this drive may be out of date. Click **Try again**. If HexOS still can't read the result, stop here until you can read the newest report and it says the drive passed.
 
-These messages do not stop you from using the drive. No message does not mean the drive passed, because HexOS may still be waiting for its results. Continue only if the newest report you read was a passed **Thorough** test.
+HexOS lets you continue even with a warning. It may also be waiting for the results, so a blank space is no proof that the drive passed. Continue only when the newest report shows a **Thorough** test that passed.
 
 <details>
 <summary> Warning about a drive that failed its test </summary>
