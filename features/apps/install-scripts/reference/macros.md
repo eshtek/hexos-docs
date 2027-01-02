@@ -132,6 +132,12 @@ Automatically detects and configures GPU resources for applications. The macro q
 "$GPU_CONFIG()" → {"use_all_gpus": true}
 ```
 
+**Intel or AMD GPU without a driver:**
+```json
+// TrueNAS has no driver for the server's only GPU, such as a very new one
+"$GPU_CONFIG()" → {"use_all_gpus": false}
+```
+
 **AMD GPU detected:**
 ```json
 // System has AMD Radeon RX 6700 XT
