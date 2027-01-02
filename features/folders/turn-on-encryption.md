@@ -96,6 +96,12 @@ If something stops the conversion from starting, the folder's page shows the rea
 ![turn-on-blocked-permissions.png](/features/folders/images/turn-on-blocked-permissions.png){.medium .framed}
 </details>
 
+<details>
+<summary> When HexOS cannot name the folder that blocks encryption </summary>
+
+![turn-on-unnamed-folder.png](/features/folders/images/turn-on-unnamed-folder.png){.medium .framed}
+</details>
+
 | What HexOS says | What to do |
 |---|---|
 | In use by {apps}, which must be stopped before this folder can be encrypted. | Click **Stop App** (or **Stop Apps**). HexOS stops the apps and reminds you to "Start again from Apps once the folder is encrypted." A virtual machine, or a sync task running on the folder, is listed the same way but has no button: stop it yourself. |
@@ -106,7 +112,7 @@ If something stops the conversion from starting, the folder's page shows the rea
 | The folder contains other datasets, which can't be converted with it yet. | A dataset inside this folder has encryption of its own. Contact HexOS support. See [Known issues](/features/folders/encryption#known-issues). |
 | {folders} uses a different permission type than this folder. Move it out of this folder first, then try again. | On TrueNAS versions before 27, HexOS checks folders with network sharing on. It names the folders mounted inside that use a different permission type, such as POSIX instead of NFSv4. Move that folder out of this one, then open the folder's page again. HexOS does not move it or change its permissions for you. If you are not sure how to move it, contact HexOS support. |
 | {folders} use a different permission type than this folder. Move them out of this folder first, then try again. | Check each folder in the list. If an app uses one of them, ask HexOS support for help before moving it. |
-| A folder inside this one uses a different permission type. Move it out of this folder first, then try again. | If the message doesn't name the folder, contact HexOS support before moving anything. |
+| A folder inside this one uses a different permission type. Leave all folders in place and contact HexOS support. | Ask HexOS support to help identify the folder before you move anything. |
 | A folder conversion on this server is running or needs attention. Finish or abandon it first. | Only one conversion runs at a time on a server. Wait for the other one to finish, or open that folder's page and click **Retry** or **Abandon**. |
 | A dataset is already using a name this conversion needs, and HexOS can't confirm it's safe to remove. Contact support to clear it. | Contact HexOS support. |
 | This folder is a child of {parent}, and cannot be converted by itself. | The folder sits inside another dataset. "To encrypt the contents of this folder, you will need to convert the parent dataset instead." |
@@ -205,6 +211,12 @@ If a conversion stops part-way, the folder's page explains what happened and off
 ![turn-on-copy-mismatch.png](/features/folders/images/turn-on-copy-mismatch.png){.medium .framed}
 </details>
 
+<details>
+<summary> When encryption stops without naming the folder </summary>
+
+![turn-on-unnamed-recovery.png](/features/folders/images/turn-on-unnamed-recovery.png){.medium .framed}
+</details>
+
 | What HexOS says | What to do |
 |---|---|
 | Copying the folder into its encrypted version failed. The original is untouched and back online. | Click **Retry**, or **Abandon**. |
@@ -214,7 +226,7 @@ If a conversion stops part-way, the folder's page explains what happened and off
 | Moving files into the encrypted folder stopped before the pool ran out of free space. Every file is still in one place or the other. Free up space on the pool, then retry. | Free up space on the pool, then click **Retry**. |
 | Moving files into the encrypted folder couldn't start, so no files were moved. The folder stays offline until the move finishes or the attempt is abandoned. Retry, and contact support if it stops here again. | Click **Retry**, or **Abandon** to put the folder back. |
 | Some files couldn't be moved into the encrypted folder. Retry to try them again. | Click **Retry**. |
-| Encryption stopped because a folder inside this one uses a different permission type. Your files are safe. If a share went offline during encryption, leave both folders in place and contact support before you abandon this attempt. Otherwise, abandon this attempt and check the folder again before moving anything. If a share was off before encryption, leave it off. | If HexOS cannot identify the folder, contact HexOS support. Leave both folders in place if a share went offline during encryption. |
+| Encryption stopped because a folder inside this one uses a different permission type. Leave all folders in place and contact HexOS support. | Contact HexOS support before you click **Retry** or **Abandon**. Leave any share that was already off turned off. |
 | Encryption stopped because {path} uses a different permission type than the folder around it. Your files are safe. If a share went offline during encryption, leave both folders in place and contact support before you abandon this attempt. Otherwise, abandon this attempt and check the folder again before moving anything. If a share was off before encryption, leave it off. | If a share that used to work went offline, keep both folders in place. Ask HexOS support for help before clicking **Abandon**. Otherwise, click **Abandon** and reopen the folder page. Only move a folder if the new check still names it. Leave any share that was already off turned off. |
 | In the encrypted copy, {path} uses a different permission type. Abandon this attempt, then reopen the folder page to check the original folder again. If encryption stops here again, contact support. If a share was off before encryption, leave it off. | Click **Abandon** and confirm. Open the original folder again to see whether you can turn on encryption. The path in the message belongs to the copy. Leave any folder with the same name in the original alone. If this happens again, contact HexOS support before starting another copy. |
 | Encryption stopped because {path} uses a different permission type than the folder around it. Your files are safe. Once that folder is no longer inside this one, retry. | When the named folder is no longer inside this one, click **Retry**. If you can't move it safely, ask your storage administrator or HexOS support. |
