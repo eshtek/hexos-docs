@@ -75,7 +75,7 @@ To keep sharing off, click **I don't want hardware monitoring**, then click **Co
 
 If you close the window without clicking **Continue**, nothing is saved. The window opens again the next time you open HexOS in a new browser tab.
 
-> **Info:** The window says that HexOS warns you about hardware known to cause trouble with TrueNAS. For now, those warnings appear only in your diagnostics report. The dashboard does not show them.
+> **Info:** The window says that HexOS warns you about hardware known to cause trouble with TrueNAS. If you share hardware data, you can read hardware warnings in the diagnostics report. Depending on your access, you may also see them in places such as drive details.
 {.is-info}
 
 You can change your choice at any time in **Settings** > **Health & Capabilities**.
@@ -136,6 +136,8 @@ A second line can tell you how many servers reached a reviewed version and repor
 
 ![Known hardware issues shows measured counts for a firmware change and a change in drive role on a test server](/features/health-and-capabilities/images/weekly-outcome-notice.png){.medium .framed}
 </details>
+
+To see which storage controller a warning means, read its **Device:** line, explained in [Hardware advisories](#hardware-advisories).
 
 ## What we collect
 
@@ -260,10 +262,12 @@ This part lists known problems with parts like the ones in your server. It shows
 
 - **One entry for each known issue that matches.** Each entry says what the problem is and, when there is one, the recommended fix. It names the part after **Device:**. For a drive, that is its system name and model, such as `sda WDC_WD40EFRX-68N32N0`. A report kept from before this update shows **Drive**. For a network part, it also says what this server has seen. Click **Learn more** to open a page about the issue.
 - **Known issue, not seen on this server:** a network part has a known issue, but this server has not logged that trouble. Most of these entries do not count as things that need your attention.
-- **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS.
+- **Protection active:** a part has a known fault, and your server shows that the fix for it is turned on. This entry does not count as a thing that needs your attention. One example is a JMicron JMB582 or JMB585 SATA controller. These controllers can silently corrupt data, and current TrueNAS turns on a Linux fix for them. The entry asks you to keep TrueNAS updated and keep scrubs turned on. If your server cannot show that the fix is on, the entry is a warning instead, and it asks you to update TrueNAS. The warning is about a controller on the motherboard, or on an expansion or M.2 card. It is not about a USB adapter. In **Activity**, the line next to **See details** can instead say **Protection against this controller fault is active**.
 - **No known issues with this server's hardware.**
 - **Hardware advisories are off because this server doesn't share hardware data. Turn sharing on above to see them.** The page keeps showing this until a new run. After you turn sharing on, click **Run again**.
 - **This server hasn't compared its hardware with the known issues yet. Try again in a few minutes.** This can show shortly after the server starts, or when the server has not reached HexOS since it started. Run diagnostics again a few minutes later.
+
+For a storage controller, **Device:** shows its address in your server, such as `0000:03:00.0`. Two controllers with the same problem each have their own entry with their own address. The same warning in **Known hardware issues** and in the hardware check during setup also shows the hardware ID when your server knows it, such as `0000:03:00.0 197b:0585`. An older report can leave out this line.
 
 When HexOS can read the exact release that fixes a warning, **Protection active** shows the version your server is running. The fix can be in TrueNAS, a driver, the board's BIOS or a drive's firmware. If the server cannot read the version, an update alone will not clear the warning. Older HexOS servers can keep showing the original warning. A permanent data risk stays visible on hardware that still matches it.
 
@@ -367,7 +371,7 @@ If the page says **This server needs a HexOS update before it can run diagnostic
 These are problems we know about. Each one says what to do for now.
 
 - **The Meet the Hardware Advisor window keeps coming back.** It opens again in each new browser tab until you click **Continue**, and it asks once for each server you own. What to do: pick one of the two choices and click **Continue**. Your choice is saved and the window stops opening for that server.
-- **Hardware warnings show only in diagnostics.** The window talks about HexOS warning you about hardware, but the dashboard does not show these warnings yet. What to do: run diagnostics and read **Hardware advisories**.
+- **You may see hardware warnings only in diagnostics.** What to do: if you share hardware data, run diagnostics and read **Hardware advisories**.
 - **You cannot mark a hardware advisory as fixed.** When HexOS can detect a fix, the entry changes to **Protection active** by itself. When HexOS cannot detect a fix on its own, the warning stays in the report after you apply the fix and still counts as a thing that needs your attention. One example is the BIOS setting for [Ryzen idle freezes](/troubleshooting/ryzen-idle-freeze). What to do: if you have applied the fix that the **Learn more** page describes, you can ignore that entry.
 
 ## Frequently asked questions
