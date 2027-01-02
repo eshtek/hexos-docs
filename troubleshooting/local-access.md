@@ -183,7 +183,15 @@ Check whether the page opens now before you change anything on your router. A se
 2. If you see **Try again**, click it. An older HexOS version can say that your server is finishing setup, even when the address is the reason.
 3. If the sign-in page opens, stop here. You don't need to change your router.
 
-If the page still doesn't open, local access can work only after your router's home network uses one of the first three ranges above: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
+If the page still doesn't open, the cause can be something else, such as a certificate that isn't ready yet or a DNS problem. Check which address HexOS uses before you change anything:
+
+1. In TrueNAS, click **Apps**, select the HexOS app, then click **Edit**.
+2. Scroll to **LOCAL_LAN_IP** and read the address. Don't change it, and leave the page without saving.
+3. Compare the address with the table above.
+
+If the address is in one of those ranges, don't change your router. Follow [If the address cannot be reached](#if-the-address-cannot-be-reached) instead. If the field is empty or you are not sure, don't change your router either. Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
+
+If the address is outside all of those ranges, local access needs your router's home network to use one of the first three ranges: the ones that start with 10, with 172.16 to 172.31, or with 192.168. Do not choose the last two for a home router, because they are reserved for other uses.
 
 > **Warning:** If your server has a fixed address that you or someone else typed in, stop here and don't change the router. The server would keep its old address and you could lose access to it. Ask the person who looks after your network to plan the change for the router and the server together, and to test a way back in first.
 {.is-warning}
