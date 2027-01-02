@@ -295,7 +295,6 @@ Some phone and computer apps can't wait for approval. We turn them away, and the
 - Apps for Navidrome, such as Narjo, Substreamer and other Subsonic apps
 - Apps for Kavita and Paperless-ngx made by other developers
 - The Audiobookshelf app for Android. The Audiobookshelf website works in the browser on your phone with **Require sign-in** on
-- The Nextcloud apps (see [A Nextcloud phone app can't connect away from home](#a-nextcloud-phone-app-cant-connect-away-from-home))
 - The Bitwarden desktop app and the Bitwarden browser extension (read [Bitwarden on a computer](#bitwarden-on-a-computer) before you turn off sign-in for Vaultwarden)
 
 To use one of these apps away from home, turn off **Require sign-in** for the app it connects to:
@@ -577,11 +576,16 @@ If it still says **Connecting** the next day, [ask us on Discord](https://discor
 
 ### A Nextcloud phone app can't connect away from home
 
-The Nextcloud apps for phones and computers don't tell us which device they are, so they can't wait for approval (see [TV and phone apps](#tv-and-phone-apps)). To use them away from home:
+You can leave **Require sign-in** on. The first time someone signs in with a Nextcloud app, the app waits until you approve it:
 
-1. Open Nextcloud from your dashboard and click its **Anywhere** tab.
-2. Turn off **Require sign-in**. Nextcloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
-3. In the Nextcloud app, sign in with Nextcloud's HexOS Anywhere address. Copy it with the copy button next to the address in the **Anywhere** tab.
+1. In the Nextcloud app, enter Nextcloud's HexOS Anywhere address. Copy it with the copy button next to the address in Nextcloud's **Anywhere** tab.
+2. The app opens your browser. Sign in to HexOS Anywhere if it asks, then sign in to Nextcloud and click **Grant access**. The browser says the account is connected, but the app keeps waiting. Leave the app open.
+3. In the Command Deck, open Nextcloud's **Anywhere** tab within 20 minutes and approve the device under **Waiting for approval**. It can take up to a minute to show up there.
+4. The app finishes signing in on its own within about a minute.
+
+You approve each sign-in once. The app then works from any network. If you click **Ban**, or wait longer than 20 minutes, the app can't finish that sign-in, and the person has to start again in the app.
+
+We tested this with the Nextcloud app for computers. If a Nextcloud phone app still can't finish signing in, turn off **Require sign-in** for Nextcloud. Nextcloud still asks for its own username and password. Read the warning in [Turning sign-in off](#turning-sign-in-off) first.
 
 <details>
 <summary> Require sign-in switch and copy button </summary>
