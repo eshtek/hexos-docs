@@ -818,7 +818,7 @@ After apps have started you should see **Running** in green in the **Status** co
 
 ## Claim the new server on HexOS deck
 
-In this section we will claim the server in the HexOS deck, making sure to skip the create pool step.
+In this section we will claim the server in the HexOS deck, and keep the pools that are already on it.
 
 **You will need**
 
@@ -862,33 +862,24 @@ Click **Unclaim this server from HexOS** 
 
 [Follow the guide to claim the new server](/getting-started/setup/CompleteSetup) - noting carefully the differences described below, **your data is at risk.**
 
-#### **Skip Create Storage Pool Step**
+#### Keep your existing pools
 
-**DATA AT RISK**
+> **Danger:** Do not click **Skip** on the **Import existing pools** screen. **Skip** keeps none of your pools and offers their drives for new pools. If you then put those drives in a new pool and click **Finish setup**, your data is erased.
+{.is-danger}
 
-The following steps are **ESSENTIAL** to avoid data loss. Notice that your storage drives are shown to have data on: this is your pool data. Click **Continue**.
+1. On the **Import existing pools** screen, check that every pool you imported in TrueNAS is listed as **Already on this server** and says **Will be kept with its contents.** If one is missing, stop here and check it in TrueNAS under **Storage** before you go on.
 
-<details>
-<summary> Storage drives showing existing data </summary>
+   <details>
+   <summary> A pool already on this server </summary>
 
-![](/skip-pool-creation-1.png){.medium .framed}
-</details>
+   ![import-pools-on-this-server.png](/complete-setup/import-pools-on-this-server.png){.medium .framed}
+   </details>
 
-Next, when you reach the **Storage pools** screen you ***MUST*** click **Skip**.
+2. Click **Continue**. If the button says **Import**, click that instead.
+3. On the **New storage pools** screen, click **Use imported pools only**, then **Continue**. HexOS then creates no new pools.
+4. On the **Almost done!** screen, check that every pool has an **Imported** badge and that no pool is marked to be erased. If one is, go back and change it before you click **Finish setup**.
 
-<details>
-<summary> Skip button on Storage pools screen </summary>
-
-![](/skip-pool-creation-2.png){.medium .framed}
-</details>
-
-**Check the box** and click **Confirm**
-
-<details>
-<summary> Skip confirmation dialog </summary>
-
-![](/skip-pool-creation-3.png){.medium .framed}
-</details>
+See [Import existing pools](/getting-started/setup/CompleteSetup#import-existing-pools) for more about these screens.
 
 Then finish any remaining steps in the [guide](/getting-started/setup/CompleteSetup) and your server should now be as it was before. 
 

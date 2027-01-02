@@ -82,7 +82,10 @@ To use the server with HexOS again, claim it from [Find your server](/getting-st
 
 To unclaim and reclaim a server without losing your pool, click **Settings** > **Reset** > **Unclaim system**. Then claim the server again from [Find your server](/getting-started/setup/CompleteSetup#find-your-server).
 
-During the claim, skip pool creation. HexOS then restores your current array configuration instead of building a new one. See [Import existing pools](/getting-started/setup/CompleteSetup#import-existing-pools) for the screens.
+During the claim, keep every pool on the **Import existing pools** screen and click **Continue** (or **Import**, if the button says that). Then click **Use imported pools only** on the **New storage pools** screen, and **Continue**. See [Import existing pools](/getting-started/setup/CompleteSetup#import-existing-pools) for the screens.
+
+> **Danger:** Do not click **Skip** on the **Import existing pools** screen. **Skip** keeps none of your pools. If you then put their drives in a new pool and click **Finish setup**, your data is erased.
+{.is-danger}
 
 ## System wipe
 
