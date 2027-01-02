@@ -538,6 +538,7 @@ When an address needs attention, we try again every few minutes on our own. To t
 | Jellyfin on old-nas uses this address. Pick another. | Choose another name. A server you still own keeps its names, even while it's offline, until you unclaim it or change its address. |
 | **This app has multiple saved addresses. Contact HexOS support to rename one.** | Tell [HexOS support](mailto:support@hexos.com) which address you want to rename. |
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
+| Nextcloud opens at its HexOS Anywhere address, but documents don't | See [Open Nextcloud documents away from home](#open-nextcloud-documents-away-from-home). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |
 | OpenCloud shows "Not logged in" in your browser after you signed in | Click **Re-run** next to **Enable Anywhere for OpenCloud**. See [If OpenCloud shows "Not logged in"](#if-opencloud-shows-not-logged-in). |
 | A TV, phone or Plex desktop app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
@@ -590,6 +591,28 @@ The Nextcloud apps for phones and computers don't tell us which device they are,
 </details>
 
 If the app fails with an error such as "308", it saved the address starting with `http://`. We send every `http://` visit on to `https://`, and some apps don't follow that. Sign out of the app, or remove the server from it, and sign in again with the address starting with `https://`.
+
+### Open Nextcloud documents away from home
+
+Nextcloud opens and edits documents with Collabora, a separate app. Your browser loads the editor straight from Collabora, so Collabora needs its own HexOS Anywhere address too. With Anywhere on for Nextcloud only, your files open but documents don't.
+
+> **Warning:** After these steps, documents no longer open at Nextcloud's home address. To edit at home, open Nextcloud at its HexOS Anywhere address there too, which needs your internet connection. If OpenCloud uses Collabora too, its documents also stop opening at its home address. To open them again, [move OpenCloud to its HexOS Anywhere address](#use-opencloud-away-from-home) as well. You can go back at any time. See **Going back** below.
+{.is-warning}
+
+**Sign-in.** Nextcloud works with **Require sign-in** on or off. Turn it off for Collabora, because the sign-in page can't open inside a document. Collabora has no sign-in of its own, so anyone who finds its address can reach the editor. They can't open your files: Nextcloud still asks for a username and password. To keep **Require sign-in** on for Collabora, open Collabora's HexOS Anywhere address and sign in there first, in the same browser, each time you're asked to sign in again.
+
+1. Turn on **Anywhere** for Nextcloud.
+2. Open Collabora from your dashboard and click its **Anywhere** tab. Turn on **Anywhere**, turn off **Require sign-in**, and wait until the badge reads **On**.
+3. Click Collabora's **Customize** tab, then click **Run** next to **Enable Anywhere for Collabora**. Collabora restarts.
+4. Open Nextcloud from your dashboard and click its **Connections** tab. Run **Connect to Collabora** again. Nextcloud restarts, which takes a minute or two.
+5. Open a document at Nextcloud's HexOS Anywhere address.
+
+If you rename Collabora's address or turn its **Anywhere** off later, Collabora and Nextcloud follow on their own.
+
+**Going back.** To edit at Nextcloud's home address again, click **Run** next to **Use its home address** on Collabora's **Customize** tab, then run **Connect to Collabora** in Nextcloud again. If you moved OpenCloud too, click **Run** next to **Use its home address** on OpenCloud's **Customize** tab as well. Do this also when HexOS Anywhere stops for your server, for example when your license ends.
+
+> **Info:** If you typed your own editor address into Nextcloud's **Office** settings, HexOS leaves it as it is.
+{.is-info}
 
 ### Use OpenCloud away from home
 
