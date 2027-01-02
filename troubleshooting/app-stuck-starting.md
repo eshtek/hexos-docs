@@ -60,7 +60,7 @@ If no update is offered, or you want to fix something first, you can stop the ap
 1. In the Command Deck, click **Apps**, then click the app.
 2. Leave the app's page open. When the app has been on **Deploying** for one minute, a **Stop** button appears. HexOS waits longer if it is still installing, starting or updating the app.
 3. While the app still shows **Deploying**, click **Stop**. Wait until the app shows **Stopped**. Its folders and settings stay as they are. If an error appears and the app still shows **Deploying**, click **Stop** again. If it fails again, ask for help with the link at the end of this page.
-4. When you have fixed the cause, click **Start**.
+4. When you have fixed the cause, click **Start**. **Start** can be missing for a moment while HexOS checks the app.
 
 > **Warning:** Some apps need a long time for their first start or after an update, because they prepare their files or database. If you just installed or updated the app, give it time before you stop it.
 {.is-warning}
