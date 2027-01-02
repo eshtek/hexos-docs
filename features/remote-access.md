@@ -76,7 +76,15 @@ If you've just verified your own domain, **Choose an app** on the **Custom domai
 ![Certificate message beside the Anywhere switch](/features/remote-access/anywhere-certificate-wait.png){.medium .framed}
 </details>
 
-A new address can take a few minutes or several hours to open securely. If your browser shows a security warning, leave the switch on and try again later. If the warning persists the next day, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting).
+If you unclaim your server and claim it again, it may need a new security certificate. When **Connecting** shows a date and time, leave **Anywhere** on. Your server will try again automatically after that time. The wait can last up to 36 hours from when your server got its last certificate.
+
+<details>
+<summary> When your server can try again </summary>
+
+![The Anywhere tab shows Connecting and the next certificate retry time](/features/remote-access/anywhere-certificate-retry.png){.medium .framed}
+</details>
+
+A new address can take a few minutes or several hours to open securely. If your browser shows a security warning, leave the switch on and try again later. If the warning persists the day after the time shown, or the next day if no time appears, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting).
 
 There is no Apply button in this tab. Each switch saves on its own a moment after you flip it.
 
@@ -525,7 +533,7 @@ If you recently recreated your pools in TrueNAS, see [Links stop working after y
 | Badge | What it means |
 |---|---|
 | **Off** | HexOS Anywhere is off for this app. |
-| **Connecting** | We are setting the address up. This can take a few minutes or several hours. If it still says this the next day, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting). |
+| **Connecting** | If you see a date and time, leave sharing on until then. For other delays, see [An address that never finishes connecting](#an-address-that-never-finishes-connecting). |
 | **On** | Sharing is enabled. A new address may still be waiting for its security certificate. |
 | **Needs attention** | Something went wrong. The reason is written under the badge. |
 | **Paused** | The server doesn't have HexOS Anywhere right now. See [Get HexOS Anywhere](#get-hexos-anywhere). |
@@ -549,7 +557,9 @@ When an address needs attention, we try again every few minutes on our own. To t
 
 An address can take a few minutes or several hours to go from **Connecting** to **On**. Until your server has its certificate, a browser that opens the address can show a security or certificate error, such as `SSL_ERROR_INTERNAL_ERROR_ALERT` in Firefox. This can also go on for a while after the badge reads **On**. It doesn't mean anything is broken.
 
-If it still says **Connecting** after a few hours:
+If the app shows a date and time, wait until then before you start these checks. Leave **Anywhere** on so your server can try again.
+
+If it still says **Connecting** a few hours later:
 
 1. Check that your server is turned on and shows as online in the Command Deck. An address can't connect while its server is offline.
 2. Leave the **Anywhere** switch on. We keep trying on our own, and wait longer between tries each time one fails, so you usually don't need to restart anything. Don't reinstall the app or HexOS.
@@ -578,7 +588,7 @@ If the saved settings disagree about which app to open or whether to ask for sig
 ![Anywhere shows Needs attention for an app address with conflicting settings](/features/remote-access/anywhere-address-conflict.png){.medium .framed}
 </details>
 
-If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name and the affected app. Keep its address and sign-in settings as they are so support can check them.
+If it still says **Connecting** the day after these checks, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name and the affected app. Keep its address and sign-in settings as they are so support can check them.
 
 ### Links stop working after you recreate your pools
 
