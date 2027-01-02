@@ -74,6 +74,8 @@ Create and manage the local users who connect to private shared folders. These c
 
 Use **Update** to check for operating-system updates. **Recheck** looks for TrueNAS updates only. **Power** configures a supported uninterruptible power supply (UPS) and what happens when its battery runs low.
 
+If **Update now** is greyed out with a warning that HexOS could not verify the reviewed storage risk, TrueNAS may be offering a newer version that HexOS has not approved yet. The storage warning is misleading in this case. Clicking **Recheck** brings you back to the same screen. You do not need to repair or restart anything. You can dismiss the old update notification and keep using your current version.
+
 > **Info:** HexOS updates itself. You do not need to install HexOS updates. In TrueNAS, the **Apps** screen lists HexOS as an app named **hexos**. When that row shows **Update available**, HexOS installs the update on its own. This happens when TrueNAS next reports the update, or when HexOS next restarts. During the update, the Command Deck may disconnect for about a minute.
 {.is-info}
 
