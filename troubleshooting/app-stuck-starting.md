@@ -1,6 +1,6 @@
 ---
 title: App stuck starting
-description: Update or stop an app that keeps showing Deploying or Crashed, and what to do if the update does not fix it.
+description: Update an app that keeps showing Deploying or Crashed, or stop one that stays on Deploying.
 published: true
 date: 2027-01-01T00:00:00.000Z
 tags: apps
@@ -59,13 +59,13 @@ If no update is offered, or you want to fix something first, you can stop the ap
 
 1. In the Command Deck, click **Apps**, then click the app.
 2. Leave the app's page open. When the app has been on **Deploying** for one minute, a **Stop** button appears. HexOS waits longer if it is still installing, starting or updating the app.
-3. Click **Stop**. The app shows **Stopped**. Its folders and settings stay as they are.
+3. While the app still shows **Deploying**, click **Stop**. Wait until the app shows **Stopped**. Its folders and settings stay as they are. If an error appears and the app still shows **Deploying**, click **Stop** again. If it fails again, ask for help with the link at the end of this page.
 4. When you have fixed the cause, click **Start**.
 
 > **Warning:** Some apps need a long time for their first start or after an update, because they prepare their files or database. If you just installed or updated the app, give it time before you stop it.
 {.is-warning}
 
-Sometimes the page shows **Start** and **Stop** together. This means that the last start gave up before every part of the app was running. Click **Start** to try again. If the app goes back to **Deploying**, something still keeps it from starting, and you can stop it.
+Sometimes the page shows **Start** and **Stop** together. This means that the last start gave up before every part of the app was running. Click **Start** to try again. The app can show **Deploying** during a healthy start too, so give it time. **Stop** comes back only after the start operation ends and the app then shows **Deploying** for one full minute without a break.
 
 ## If the update does not fix it
 
