@@ -235,7 +235,7 @@ An app can open a folder beside its own. For example, Immich can show the photos
 2. Under **Folders**, click **View folders**, then **Add another folder**.
 3. Choose a folder that already exists and click **Use folder**.
 4. Write down the path that HexOS shows, such as `/extra/Anna`. The app sees the folder there.
-5. The app can only read the files. To let it add, change and delete files, turn on **Let the app change files**.
+5. Choose what the app can do before you connect the folder. It can only read the files unless you turn on **Let the app change files**, which also lets it add and delete files. Syncthing needs this turned on.
 6. Click **Connect folder**. The app restarts, as it does after a settings change. Anything it saved outside its folders is cleared.
 
 <details>
@@ -255,7 +255,7 @@ An app can open a folder beside its own. For example, Immich can show the photos
 Then tell the app about the folder, using the path from step 4.
 
 - **Immich:** Sign in as an administrator and open **Administration** > **External Libraries**. Create a library, choose its owner and add the path. Make one library for each person. Immich shows a library's photos only to its owner, unless they share them.
-- **Syncthing:** Add a folder and enter the path as its folder path. Turn on **Let the app change files** first, because Syncthing keeps a small marker in each folder it syncs.
+- **Syncthing:** Add a folder and enter the path as its folder path. Syncthing keeps a small marker in each folder it syncs, so **Let the app change files** must already be on when you click **Connect folder** in step 6.
 
 Connecting a folder doesn't change its files, its network sharing or its permissions. A private folder stays private on your network.
 
