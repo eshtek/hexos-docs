@@ -79,7 +79,13 @@ If **Connect** is gray, see [Why can I see the preview but not connect to my VM?
 
 A Home Assistant backup can include the port its web page uses. The port is the number after the colon in the address. A new Home Assistant OS VM uses port 80, so its address has no number. The Home Assistant app in TrueNAS used port 30103 unless you changed it, and the one in HexOS normally uses port 8123. After you restore a backup from one of these apps, the VM's web page can move to the app's port.
 
-HexOS checks for the web page on ports 80, 8123 and 30103. After a restore, keep the VM's page open in the Command Deck for about ten minutes, then click **Connect** again. If Home Assistant asks you to confirm its new network settings, confirm them. Otherwise, it goes back to its earlier port after five minutes, and **Connect** needs about ten more minutes to follow it.
+Open the VM's own address right after the restore. Home Assistant goes back to its earlier port after five minutes unless an administrator confirms the new one.
+
+1. In HexOS, go to **VMs** > **Installed VMs** and click the VM. Its address is beside **IP Address**.
+2. In your browser's address bar, type `http://`, then that address, then `:30103` if the backup came from the app in TrueNAS, or `:8123` if it came from the app in HexOS.
+3. Sign in to Home Assistant as an administrator. If it asks you to confirm its new network settings, confirm them.
+
+**Connect** then finds the new port by itself. HexOS checks ports 80, 8123 and 30103. Keep the VM's page open in the Command Deck for about ten minutes, then click **Connect**. If **Connect** still opens the old page, click **Power** > **Reboot** on the VM's page, confirm, and keep that page open for about ten more minutes so HexOS can check again.
 
 If the page still does not load, your old app may have used another port. In your browser, type the address beside **IP Address** on the VM's page, then a colon and the port you used to open the old app. For example, type `http://192.168.1.50:8200` if the old app used port 8200. **Connect** cannot open a port other than those three, so save the address as a bookmark.
 
