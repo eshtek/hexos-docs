@@ -542,6 +542,7 @@ When an address needs attention, we try again every few minutes on our own. To t
 | An app has no **Anywhere** tab | See [If an app has no Anywhere tab](#if-an-app-has-no-anywhere-tab). |
 | OpenCloud shows "Missing or invalid configuration", or its apps say "Server doesn't seem to support any authentication method supported by this app" | See [Use OpenCloud away from home](#use-opencloud-away-from-home). |
 | OpenCloud shows "Not logged in" in your browser after you signed in | Click **Re-run** next to **Enable Anywhere for OpenCloud**. See [If OpenCloud shows "Not logged in"](#if-opencloud-shows-not-logged-in). |
+| Profilarr refuses the right username and password | See [Profilarr refuses the sign-in](#profilarr-refuses-the-sign-in). |
 | A TV, phone or Plex desktop app can't connect | Look for it under **Waiting for approval** in the app's **Anywhere** tab. If it never shows up there, see [TV and phone apps](#tv-and-phone-apps). |
 | Too many attempts. Try again in 15 minutes. | Wait 15 minutes, then sign in with the right password or PIN code. |
 
@@ -601,6 +602,26 @@ The Nextcloud apps for phones and computers don't tell us which device they are,
 </details>
 
 If the app fails with an error such as "308", it saved the address starting with `http://`. We send every `http://` visit on to `https://`, and some apps don't follow that. Sign out of the app, or remove the server from it, and sign in again with the address starting with `https://`.
+
+### Profilarr refuses the sign-in
+
+If you installed Profilarr from the HexOS app list, its own sign-in page works at home and at its HexOS Anywhere address. You don't need to change anything in TrueNAS. This doesn't cover a Profilarr that you added as a custom app with your own Compose file. That one still accepts a sign-in at one address only.
+
+If you installed Profilarr from the HexOS app list and added a setting named `ORIGIN` to it in TrueNAS, Profilarr accepts a sign-in at that one address only. With your HexOS Anywhere address in `ORIGIN`, the sign-in at home stops working. HexOS never changes this setting.
+
+> **Warning:** If you use Profilarr through a web address of your own that isn't part of HexOS Anywhere, you might still need `ORIGIN` for that address. In that case, leave it in place and skip the steps below.
+{.is-warning}
+
+Follow these steps only if you installed Profilarr from the HexOS app list. If you added it as a custom app, skip them. To remove `ORIGIN`:
+
+1. Update HexOS first. An older version needs `ORIGIN` for the sign-in at the HexOS Anywhere address.
+2. Use a computer on the same network as your server. TrueNAS opens on your local network and may not work remotely.
+3. In the Command Deck, open **Settings** > **TrueNAS** and click the **TrueNAS** button. Sign in with your server's TrueNAS administrator account. The username is usually `truenas_admin`.
+4. In the TrueNAS menu on the left, click **Apps**.
+5. Click Profilarr in the list, then click **Edit**.
+6. Under **Profilarr Configuration**, find **Additional Environment Variables**. Remove the entry with the name `ORIGIN`. Leave any other entries as they are.
+7. Scroll to the bottom and click **Update**. Profilarr restarts. Its profiles, linked apps and account stay as they are.
+8. Wait five minutes, then sign in to Profilarr at its HexOS Anywhere address.
 
 ### Use OpenCloud away from home
 
