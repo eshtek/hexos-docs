@@ -193,7 +193,7 @@ If the page still doesn't open, the cause can be something else, such as a certi
 Don't change your router when any of these is true:
 
 - **LOCAL_LAN_IP** is in one of the ranges in the table, and your server still has that address. Follow [If the address cannot be reached](#if-the-address-cannot-be-reached) instead.
-- Your server no longer has the address in **LOCAL_LAN_IP**. HexOS has an old address. See [The HexOS app on your server](/troubleshooting/server-address-changed#the-hexos-app-on-your-server).
+- Your server no longer has the address in **LOCAL_LAN_IP**, so HexOS has an old address. If your server now has exactly one address that is in the table and you know your devices can use it, follow [The HexOS app on your server](/troubleshooting/server-address-changed#the-hexos-app-on-your-server) to enter it. If it has none, if it has more than one, or if you are not sure, don't save anything. Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz).
 - Another connection on your server that you can use has an address in one of those ranges. Ask in the [HexOS Discord Community](https://discord.gg/fCW2htvYdz) how to use it.
 - **LOCAL_LAN_IP** is missing or empty, or you are not sure. Ask there too.
 
