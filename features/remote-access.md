@@ -520,6 +520,8 @@ Two limits can apply. Visits through the relay are limited to your server's rela
 
 The badge beside the app's **Anywhere** switch shows its sharing status. You can also see apps that need attention in **Settings** > **Anywhere** > **Overview**.
 
+If you recently recreated your pools in TrueNAS, see [Links stop working after you recreate your pools](#links-stop-working-after-you-recreate-your-pools).
+
 | Badge | What it means |
 |---|---|
 | **Off** | HexOS Anywhere is off for this app. |
@@ -574,6 +576,12 @@ If the saved settings disagree about which app to open or whether to ask for sig
 </details>
 
 If it still says **Connecting** the next day, [ask us on Discord](https://discord.com/invite/DjEp3WRHKz) and tell us your server's name and the affected app. Keep its address and sign-in settings as they are so support can check them.
+
+### Links stop working after you recreate your pools
+
+After you recreate your pools in TrueNAS, check that your server is online in the Command Deck. If the app shows **Connecting** or is waiting for a certificate, leave **Anywhere** on and follow the [connection checks](#an-address-that-never-finishes-connecting). Allow time for the server to try again.
+
+If the address still won't open the day after these checks, keep the address and sign-in settings as they are. Tell [HexOS support](mailto:support@hexos.com) which server and app are affected and that you recreated your pools.
 
 ### A Nextcloud phone app can't connect away from home
 
